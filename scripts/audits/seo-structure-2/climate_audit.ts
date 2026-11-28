@@ -1,7 +1,7 @@
 // Read-only validation of src/data/climate.json (NASA POWER) and best-time review samples (gated, not published).
 // No network, no AI. Run after scripts/climate/build_climate.py:
 //   npx tsx scripts/audits/seo-structure-2/climate_audit.ts
-import { readFileSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { bestTimeModel, sanityIssues, type ClimateMeta, type ClimatePlace } from "../../../src/lib/climate/bestTime";
 
@@ -10,8 +10,13 @@ const ROOT = join(HERE, "../../..");
 const geo: Record<string, string> = JSON.parse(readFileSync(join(ROOT, "src/data/destination-geo.json"), "utf8"));
 const climate = JSON.parse(readFileSync(join(ROOT, "src/data/climate.json"), "utf8")) as { meta: ClimateMeta; places: Record<string, ClimatePlace> };
 const names: Record<string, string> = {};
-for (const f of ["scripts/content-pipeline/claude-handoff/oceania/au-catalog.json", "scripts/content-pipeline/claude-handoff/oceania/nz-catalog.json"])
-  for (const r of JSON.parse(readFileSync(join(ROOT, f), "utf8"))) names[r.slug] = r.name;
+// Place names from every stored catalog (all countries).
+const walk = (dir: string) => { for (const f of readdirSync(dir, { withFileTypes: true })) {
+  const p = join(dir, f.name);
+  if (f.isDirectory() && !/cache|completion|batches|source-packets|multiday/.test(f.name)) walk(p);
+  else if (/(^|-)catalog\.json$/.test(f.name)) { try { for (const r of JSON.parse(readFileSync(p, "utf8"))) if (r?.slug && r.name && !names[r.slug]) names[r.slug] = r.name; } catch { /* not a list */ } }
+} };
+walk(join(ROOT, "scripts/content-pipeline"));
 const nameOf = (s: string) => names[s] ?? s.replace(/-(nsw|vic|qld|wa|sa|tas|nt|act)$/, "").split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
 const cc = (s: string) => geo[s]?.split("/")[0] ?? "?";
 const group = (c: string) => (c === "au" ? "Australia" : c === "nz" ? "New Zealand" : c === "us" ? "United States" : c === "ca" ? "Canada" : "Europe");
@@ -101,9 +106,11 @@ let md = "# Best-time samples (gated, not published)\n\n";
 md += "**Status.** These are review samples only. The model is `indexable=false` and no route renders it.\n\n";
 md += `**Data.** The text comes from NASA POWER climate averages (${climate.meta.period}) plus daylight computed from the coordinates.\n\n`;
 md += "**Wording.** The text says \"climate averages\". It never claims a verified or recommended season.\n\n";
+md += "**Excluded from these samples.** Places that failed a sanity check, and mountain-named places in low grid cells (grid elevation under 600 m), where grid averages would overstate warmth.\n\n";
+md += "**Grid resolution.** NASA POWER meteorology is at the source grid's native resolution, so nearby places often share identical values (see report).\n\n";
 md += `**Attribution included in every model:**\n\n> ${climate.meta.attribution}\n>\n> ${climate.meta.dataReference}\n\n`;
 for (const g of ["Europe", "Australia", "New Zealand"]) {
-  const pool = slugs.filter((s) => group(cc(s)) === g && !issues[s]).sort((a, b) => hash(a) - hash(b));
+  const pool = slugs.filter((s) => group(cc(s)) === g && !issues[s] && !lowGridMountains.includes(s)).sort((a, b) => hash(a) - hash(b));
   const byC = new Map<string, string[]>();
   for (const s of pool) byC.set(cc(s), [...(byC.get(cc(s)) ?? []), s]);
   const picked: string[] = [];
