@@ -61,6 +61,7 @@ import { TravelFlow, LocalIntel } from "@/components/destination/TravelFlow";
 import { TopShowcase } from "@/components/destination/TopShowcase";
 import { DestinationAnswers } from "@/components/destination/DestinationAnswers";
 import { NearbyPlaces } from "@/components/destination/NearbyPlaces";
+import { ClimateAverages } from "@/components/destination/ClimateAverages";
 
 const RoadTripMap = lazy(() => import("@/components/destination/RoadTripMap"));
 
@@ -124,6 +125,8 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
           <TripRadar dest={dest} />
           <RoadTrip dest={dest} />
         </div>
+
+        <ClimateAverages name={dest.name} climate={dest.climate} country={dest.countryCode ?? null} />
 
         <TopStays dest={dest} />
 

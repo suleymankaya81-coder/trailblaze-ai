@@ -14,6 +14,8 @@ import { genuineSeason } from "@/lib/seo/season";
 import { cleanTravelPlan, knownFactsOnly, knownHeadline } from "@/lib/seo/unknownFacts";
 import { nearbyPlaces } from "./nearby";
 import routesData from "@/data/routes.json";
+import { climateForPlace } from "@/lib/data/climate.functions";
+import type { PlaceClimate } from "@/lib/climate/placeClimate";
 
 const ROUTES = routesData as unknown as Record<string, [number, number][]>;
 
@@ -74,6 +76,8 @@ export type DestinationView = {
   /** This place's stored airport→place route line (src/data/routes.json), loaded server-side so the
    *  browser never downloads every place's route. Null for boat/fly-in places. */
   route: [number, number][] | null;
+  /** This place's NASA POWER climate averages (server-side lookup), or null when excluded. */
+  climate: PlaceClimate | null;
   airportCode: string | null;
   countryCode: string;
   accessType: string;
@@ -221,6 +225,7 @@ export const getDestinationPageData = createServerFn({ method: "GET" })
       permitSourceUrl: dest.permit_source_url,
       travelPlan: cleanTravelPlan(parseTravelPlan(dest.travel_plan)),
       route: nonRoad ? null : ROUTES[dest.slug] ?? null,
+      climate: climateForPlace(dest.slug),
       airportCode: dest.nearest_airport_code,
       countryCode: dest.country_code ?? "us",
       accessType: dest.access_type ?? "road",
