@@ -1,8 +1,14 @@
 import { tp, type Locale } from "@/lib/i18n";
-import { isNonRoadDestination } from "@/lib/data/destinationAccess";
+import { isFerryDestination, isNonRoadDestination } from "@/lib/data/destinationAccess";
+import { isSeasonText } from "./season";
+
+export { isSeasonText };
 
 export type AnswerFacts = {
   slug: string;
+  /** Used for a location sentence when there is no tagline. */
+  name?: string | null;
+  region?: string | null;
   tagline: string | null;
   bestSeason: string | null;
   tripDurationDays: string | null;
@@ -18,15 +24,22 @@ const drive = (mins: number) => {
 };
 const sentence = (s: string) => (/[.!?]$/.test(s.trim()) ? s.trim() : `${s.trim()}.`);
 
+
+
 /**
  * A 1–3 sentence direct answer for the top of a destination page, built only from stored fields
- * (tagline, best season, suggested stay, nearest airport and drive time). Missing data → that part
- * is left out; nothing is generated per visit.
+ * (tagline or region, best season, suggested stay, nearest airport and drive time, access type).
+ * Missing or non-season data → that part is left out; nothing is generated per visit.
  */
 export function destinationShortAnswer(d: AnswerFacts, locale: Locale = "en"): string[] {
   const out: string[] = [];
   if (d.tagline?.trim()) out.push(sentence(d.tagline));
-  const season = d.bestSeason?.trim() ? tp(locale, d.bestSeason.trim()) : null;
+  else if (d.name?.trim() && d.region?.trim()) {
+    const name = d.name.trim(), region = d.region.trim();
+    out.push({ en: `${name} is in ${region}.`, de: `${name} liegt in ${region}.`, fr: `${name} se situe dans la région suivante : ${region}.` }[locale]);
+  }
+  // Only a real season/month range is quoted; stored "no verified recommendation" sentences are left out.
+  const season = isSeasonText(d.bestSeason) ? tp(locale, d.bestSeason!.trim()) : null;
   const days = d.tripDurationDays?.trim() ? tp(locale, d.tripDurationDays.trim()) : null;
   if (season || days) {
     const t = {
@@ -36,8 +49,14 @@ export function destinationShortAnswer(d: AnswerFacts, locale: Locale = "en"): s
     };
     out.push(t[locale]);
   }
-  // Remote places (boat, flight or expedition access) get no road-trip airport sentence.
-  if (d.airportCode && !isNonRoadDestination(d.slug, d.accessType ?? null)) {
+  // Remote places (boat, flight or expedition access) get an access sentence instead of a road-trip airport sentence.
+  const nonRoad = isNonRoadDestination(d.slug, d.accessType ?? null);
+  if (nonRoad) {
+    const ferry = isFerryDestination(d.slug, d.accessType ?? null);
+    out.push(ferry
+      ? { en: "It is reached by scheduled boat, not by road.", de: "Die Anreise erfolgt mit dem Linienschiff, nicht über die Straße.", fr: "On s'y rend en bateau de ligne, pas par la route." }[locale]
+      : { en: "It is reached by flight or as an expedition, not by road.", de: "Die Anreise erfolgt per Flug oder als Expedition, nicht über die Straße.", fr: "On s'y rend en avion ou en expédition, pas par la route." }[locale]);
+  } else if (d.airportCode) {
     const airport = d.airportName ? `${d.airportName} (${d.airportCode})` : d.airportCode;
     const t = d.driveMinutes != null
       ? { en: `The closest arrival airport is ${airport}, about ${drive(d.driveMinutes)} away by car.`, de: `Der nächste Ankunftsflughafen ist ${airport}, etwa ${drive(d.driveMinutes)} mit dem Auto entfernt.`, fr: `L'aéroport d'arrivée le plus proche est ${airport}, à environ ${drive(d.driveMinutes)} en voiture.` }

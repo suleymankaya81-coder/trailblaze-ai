@@ -9,6 +9,13 @@ import { isApprovedRental } from "@/lib/affiliates/rentalPolicy";
 import { withWebjetAffiliate } from "@/lib/affiliates/webjet";
 import { isNonRoadDestination, isOfferEligibleForPlace } from "./destinationAccess";
 import { cadToUsd } from "./canadaPricing";
+import { toCurrentOrigin } from "@/lib/seo/originUrl";
+import { genuineSeason } from "@/lib/seo/season";
+import { cleanTravelPlan, knownFactsOnly, knownHeadline } from "@/lib/seo/unknownFacts";
+import { nearbyPlaces } from "./nearby";
+import routesData from "@/data/routes.json";
+
+const ROUTES = routesData as unknown as Record<string, [number, number][]>;
 
 export type OfferView = {
   id: string;
@@ -33,6 +40,8 @@ export type SimilarDestination = {
   name: string;
   region: string;
   heroImage: string;
+  /** Great-circle distance from the current place (nearby list only). */
+  distanceKm?: number;
 };
 
 export type FeaturedGearOffer = OfferView & {
@@ -59,8 +68,12 @@ export type DestinationView = {
   permitLevel: "high" | "moderate" | "none" | null;
   permitHeadline: string | null;
   permitNote: string | null;
+  hasStoredPermitNote: boolean;
   permitSourceUrl: string | null;
   travelPlan: TravelPlan | null;
+  /** This place's stored airport→place route line (src/data/routes.json), loaded server-side so the
+   *  browser never downloads every place's route. Null for boat/fly-in places. */
+  route: [number, number][] | null;
   airportCode: string | null;
   countryCode: string;
   accessType?: string;
@@ -163,22 +176,25 @@ export const getDestinationPageData = createServerFn({ method: "GET" })
         )
         .map(toOfferView);
 
+    // Nearby places from stored coordinates (static table); the stored similar_slugs list is only a fallback.
+    const near = nearbyPlaces(dest.slug);
+    const wanted = near.length ? near.map((n) => n.slug) : dest.similar_slugs;
     let similar: SimilarDestination[] = [];
-    if (dest.similar_slugs.length > 0) {
+    if (wanted.length > 0) {
       const { data: similarRows, error: similarError } = await supabase
         .from("destinations")
         .select("slug, name, region, hero_image")
-        .in("slug", dest.similar_slugs)
+        .in("slug", wanted)
         .eq("status", "published");
 
       if (similarError) throw similarError;
 
-      similar = (similarRows ?? []).map((s) => ({
-        slug: s.slug,
-        name: s.name,
-        region: s.region ?? "",
-        heroImage: s.hero_image ?? "",
-      }));
+      const km = new Map(near.map((n) => [n.slug, n.km]));
+      const rows = new Map((similarRows ?? []).map((s) => [s.slug, s]));
+      similar = wanted.flatMap((slug) => {
+        const s = rows.get(slug);
+        return s ? [{ slug: s.slug, name: s.name, region: s.region ?? "", heroImage: toCurrentOrigin(s.hero_image) ?? "", ...(km.has(slug) ? { distanceKm: km.get(slug) } : {}) }] : [];
+      });
     }
 
     return {
@@ -187,21 +203,24 @@ export const getDestinationPageData = createServerFn({ method: "GET" })
       region: dest.region ?? "",
       tagline: dest.tagline ?? "",
       destinationType: dest.destination_type,
-      heroImage: dest.hero_image ?? "",
-      gallery: dest.gallery,
+      heroImage: toCurrentOrigin(dest.hero_image) ?? "",
+      gallery: (dest.gallery ?? []).map((g) => toCurrentOrigin(g)),
       photoCredit: dest.photo_credit,
       aliases: dest.aliases,
-      bestSeason: dest.best_season,
+      bestSeason: genuineSeason(dest.best_season),
       scenicScore: dest.scenic_score,
       campingScore: dest.camping_score,
        avgDailyBudget: dest.avg_daily_budget == null ? null : dest.currency === "CAD" ? cadToUsd(dest.avg_daily_budget) : dest.avg_daily_budget,
       tripDurationDays: dest.trip_duration_days,
       id: dest.id,
       permitLevel: dest.permit_level,
-      permitHeadline: dest.permit_headline,
-      permitNote: dest.permit_note,
+      // Unknown-fact wording ("Check visitor access before departure", "…do not establish…") is omitted.
+      permitHeadline: knownHeadline(dest.permit_headline),
+      permitNote: knownFactsOnly(dest.permit_note),
+      hasStoredPermitNote: !!dest.permit_note?.trim(),
       permitSourceUrl: dest.permit_source_url,
-      travelPlan: parseTravelPlan(dest.travel_plan),
+      travelPlan: cleanTravelPlan(parseTravelPlan(dest.travel_plan)),
+      route: nonRoad ? null : ROUTES[dest.slug] ?? null,
       airportCode: dest.nearest_airport_code,
       countryCode: dest.country_code ?? "us",
       accessType: dest.access_type ?? "road",
@@ -347,8 +366,8 @@ export const getHomepageDestinations = createServerFn({ method: "GET" }).handler
       slug: d.slug,
       name: d.name,
       region: d.region ?? "",
-      heroImage: d.hero_image ?? "",
-      bestSeason: d.best_season,
+      heroImage: toCurrentOrigin(d.hero_image) ?? "",
+      bestSeason: genuineSeason(d.best_season),
       tripDurationDays: d.trip_duration_days,
       countryCode: d.country_code ?? "us",
     }));
@@ -446,8 +465,8 @@ export const getDestinationsList = createServerFn({ method: "GET" })
         slug: d.slug,
         name: d.name,
         region: d.region ?? "",
-        heroImage: d.hero_image ?? "",
-        bestSeason: d.best_season,
+        heroImage: toCurrentOrigin(d.hero_image) ?? "",
+        bestSeason: genuineSeason(d.best_season),
         tripDurationDays: d.trip_duration_days,
         countryCode: d.country_code ?? "us",
       })),
@@ -469,5 +488,5 @@ export const getDestinationCovers = createServerFn({ method: "GET" })
       console.error("[getDestinationCovers] query failed", error);
       return {};
     }
-    return Object.fromEntries((rows ?? []).filter((r) => r.hero_image).map((r) => [r.slug, r.hero_image as string]));
+    return Object.fromEntries((rows ?? []).filter((r) => r.hero_image).map((r) => [r.slug, toCurrentOrigin(r.hero_image) as string]));
   });

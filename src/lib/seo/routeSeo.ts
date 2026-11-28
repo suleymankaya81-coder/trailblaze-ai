@@ -1,3 +1,4 @@
+import { genuineSeason } from "./season";
 // Search-phrase titles/descriptions for road-trip loop and gateway corridor pages.
 // Keywords chosen from Semrush US data (Oct 2026); each page targets a distinct phrase to avoid overlap.
 
@@ -81,9 +82,9 @@ function listNames(names: string[], max: number): string {
 
 const shortDays = (d: string) => d.replace(/\s*days?$/i, "").replace(/–/g, "-");
 
-export function loopSearchTitle(slug: string, fallback: string, stopCount: number): string {
+export function loopSearchTitle(slug: string, fallback: string, stopCount: number, days?: number): string {
   const kw = LOOP_KEYWORDS[slug] ?? fallback;
-  return fitText([`${kw}: ${stopCount}-Stop Itinerary & Map${BRAND}`, `${kw}: ${stopCount}-Stop Itinerary${BRAND}`, `${kw} Itinerary${BRAND}`, `${kw}${BRAND}`, kw], TITLE_MAX);
+  return fitText([...(days ? [`${kw}: ${stopCount} Stops in ${days} Days${BRAND}`, `${kw}: ${stopCount} Stops, ${days} Days`] : []), `${kw}: ${stopCount}-Stop Itinerary & Map${BRAND}`, `${kw}: ${stopCount}-Stop Itinerary${BRAND}`, `${kw} Itinerary${BRAND}`, `${kw}${BRAND}`, kw], TITLE_MAX);
 }
 
 export function loopSearchDescription(slug: string, fallback: string, stopNames: string[]): string {
@@ -112,9 +113,21 @@ export function destinationSearchTitle(name: string): string {
   return fitText([`${name} Travel Guide${BRAND}`, `${name} Guide${BRAND}`, `${name}${BRAND}`, name], TITLE_MAX);
 }
 
+/**
+ * Place main-page title in every language: the place is the hub (name + what the page offers).
+ * Never "road trip"/"itinerary" wording — that intent belongs to the place's /itinerary guide and the
+ * road-trip pages. Stored German/French metaTitles ("X – Reiseplan", "X : itinéraire …") are not used.
+ */
+export function placeTitle(name: string, locale: "en" | "de" | "fr" = "en"): string {
+  if (locale === "de") return fitText([`${name}: Reiseführer mit Karte & Anreise${BRAND}`, `${name}: Reiseführer${BRAND}`, `${name} Reiseführer`, name], TITLE_MAX);
+  if (locale === "fr") return fitText([`${name} : guide de voyage, carte et accès${BRAND}`, `${name} : guide de voyage${BRAND}`, `${name} : guide de voyage`, name], TITLE_MAX);
+  return destinationSearchTitle(name);
+}
+
 export function destinationSearchDescription(name: string, tagline: string | null, bestSeason: string | null): string {
   const base = (tagline ?? "").trim().replace(/[.!]?$/, ".");
-  const season = bestSeason ? ` When to go: ${bestSeason}.` : "";
+  const stored = genuineSeason(bestSeason);
+  const season = stored ? ` When to go: ${stored}.` : "";
   const plan = ` Plan a trip to ${name}: when to go, a day-by-day plan, stays, RV rentals and the road trip map.`;
   return fitText(
     [

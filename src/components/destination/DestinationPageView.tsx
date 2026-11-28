@@ -57,13 +57,12 @@ import { VehicleChooser, VEHICLE_PILOT_SLUGS, type VehiclePick } from "@/compone
 import { ClientOnly } from "@tanstack/react-router";
 import { BookingStepsStrip } from "@/components/guides/BookingStepsStrip";
 import { JumpBar, TripRadar, formatDrive } from "@/components/destination/TripRadar";
-import routes from "@/data/routes.json";
 import { TravelFlow, LocalIntel } from "@/components/destination/TravelFlow";
 import { TopShowcase } from "@/components/destination/TopShowcase";
 import { DestinationAnswers } from "@/components/destination/DestinationAnswers";
+import { NearbyPlaces } from "@/components/destination/NearbyPlaces";
 
 const RoadTripMap = lazy(() => import("@/components/destination/RoadTripMap"));
-const ROUTES = routes as unknown as Record<string, [number, number][]>;
 
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
@@ -87,6 +86,7 @@ import { ROAD_PREPARATION_PARTNERS, preparationLink } from "@/lib/affiliates/tra
 import { commonsFilePage, parsePhotoCredit } from "@/lib/seo/imageCredit";
 import { isFerryDestination, isNonRoadDestination } from "@/lib/data/destinationAccess";
 import { CANADA_PRICE_BASIS } from "@/lib/data/canadaPricing";
+import { genuineSeason } from "@/lib/seo/season";
 
 
 /* =========================================================
@@ -143,7 +143,7 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
 
         <PlanDeeper dest={dest} landingLinks={landingLinks} current="destination" />
 
-        <SimilarDestinations dest={dest} />
+        <NearbyPlaces name={dest.name} places={dest.similar} />
         <FinalCta dest={dest} />
       </main>
 
@@ -161,7 +161,8 @@ function Hero({ dest, crumbs }: { dest: DestinationView; crumbs?: Crumb[] }) {
   const source = credit?.sourceUrl ?? commonsFilePage(dest.heroImage);
 
   const stats: { label: string; value: string }[] = [];
-  if (dest.bestSeason) stats.push({ label: "Best time", value: dest.bestSeason });
+  const season = genuineSeason(dest.bestSeason);
+  if (season) stats.push({ label: "Best time", value: season });
   if (dest.tripDurationDays) stats.push({ label: "Duration", value: dest.tripDurationDays });
   if (dest.avgDailyBudget != null)
     stats.push({ label: "Est. budget · USD", value: `US$${dest.avgDailyBudget} / day` });
@@ -512,13 +513,6 @@ function StayCard({
   );
 }
 
-function EmptyState({ message }: { message: string }) {
-  return (
-    <div className="mt-5 rounded-lg border border-dashed border-border bg-card p-8 text-center text-xs text-muted-foreground">
-      {message}
-    </div>
-  );
-}
 
 /* =========================================================
    3 — TRIP BUDGET
@@ -735,7 +729,7 @@ function ServiceRow({ service, destinationSlug }: { service: OfferView; destinat
 /* =========================================================
    7 — ROAD TRIP
    Free stack: OpenFreeMap tiles + routes precomputed once with OSRM
-   (src/data/routes.json). Visitors never trigger a paid map API.
+   (src/data/routes.json, served per page by the loader). Visitors never trigger a paid map API.
 ========================================================= */
 function RoadTrip({ dest }: { dest: DestinationView }) {
   const nonRoad = isNonRoadDestination(dest.slug, dest.accessType);
@@ -744,7 +738,8 @@ function RoadTrip({ dest }: { dest: DestinationView }) {
     dest.lat != null && dest.lng != null && dest.airportLat != null && dest.airportLng != null;
   const from: [number, number] | null = dest.airportLng != null && dest.airportLat != null ? [dest.airportLng, dest.airportLat] : null;
   const to: [number, number] | null = dest.lng != null && dest.lat != null ? [dest.lng, dest.lat] : null;
-  const route = nonRoad ? null : ROUTES[dest.slug] ?? null;
+  // Only this place's route arrives with the page data (getDestinationPageData), not the whole routes.json.
+  const route = nonRoad ? null : dest.route ?? null;
   const directions = hasGeo && !nonRoad
     ? `https://www.google.com/maps/dir/?api=1&origin=${dest.airportLat},${dest.airportLng}&destination=${dest.lat},${dest.lng}&travelmode=driving`
     : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dest.name)}`;
@@ -956,28 +951,6 @@ function TripFlow({ dest }: { dest: DestinationView }) {
           </li>
         ))}
       </ol>
-    </section>
-  );
-}
-
-/* =========================================================
-   11 — SIMILAR DESTINATIONS
-========================================================= */
-function SimilarDestinations({ dest }: { dest: DestinationView }) {
-  const similar = dest.similar.slice(0, 4);
-  return (
-    <section>
-      <SectionHeader
-        title="More destinations you'll love"
-        action={<Link to="/destinations" className="inline-flex min-h-12 items-center text-sm font-semibold text-primary"><T>All destinations</T> <ArrowRight className="ml-1 h-4 w-4" /></Link>}
-      />
-      {similar.length === 0 ? (
-        <EmptyState message="No related destinations yet." />
-      ) : (
-        <SwipeRow className="md:grid-cols-2 xl:grid-cols-4">
-          {similar.map((d) => <PlaceCard key={d.slug} to="/destinations/$slug" params={{ slug: d.slug }} image={d.heroImage} alt={d.name} title={d.name} info={d.region} />)}
-        </SwipeRow>
-      )}
     </section>
   );
 }

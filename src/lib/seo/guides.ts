@@ -8,6 +8,7 @@ import { getDestinationAnswers } from "@/lib/data/destinationAnswers";
 import { SITE, formatDriveShort, type Faq } from "@/lib/seo/flyDrive";
 import { isNonRoadDestination } from "@/lib/data/destinationAccess";
 import { ORGANIZATION_REF } from "@/lib/seo/siteJsonLd";
+import { genuineSeason } from "./season";
 
 export type GuideDest = {
   slug: string;
@@ -17,6 +18,8 @@ export type GuideDest = {
   driveMinutes: number | null;
   permitLevel: "high" | "moderate" | "none" | null;
   permitNote: string | null;
+  /** A permit note is stored, even if it only says the facts are unknown (kept for the existing eligibility rule). */
+  hasStoredPermitNote?: boolean;
   permitHeadline: string | null;
   campingScore: number | null;
   bestSeason: string | null;
@@ -31,9 +34,13 @@ export function reservationNote(d: GuideDest): string | null {
   return getDestinationAnswers(d.slug)?.reservation.note ?? d.permitNote ?? null;
 }
 
-/** Only destinations whose stored permit level says booking matters, with a real note. */
+/**
+ * Destinations whose stored permit level says booking matters and that have a stored note.
+ * Unchanged rule: a stored note that only states unknown facts still qualifies (it is not shown);
+ * see scripts/audits/seo-structure-1/report.md for the count and the pending owner decision.
+ */
 export function isNoReservationEligible(d: GuideDest): boolean {
-  return (d.permitLevel === "high" || d.permitLevel === "moderate") && !!reservationNote(d);
+  return (d.permitLevel === "high" || d.permitLevel === "moderate") && (!!reservationNote(d) || !!d.hasStoredPermitNote);
 }
 
 export function isRvEligible(d: GuideDest): boolean {
@@ -63,8 +70,9 @@ export function noReservationFaqs(d: GuideDest): Faq[] {
 export function destinationFaqs(d: GuideDest & { tagline?: string | null; tripDurationDays?: string | null; avgDailyBudget?: number | null }): Faq[] {
   const faqs: Faq[] = [];
   const reviewed = getDestinationAnswers(d.slug)?.answers ?? [];
-  if (d.bestSeason)
-    faqs.push({ q: `When is the best time to visit ${d.name}?`, a: `The best window is typically ${d.bestSeason}. Outside that window weather and seasonal closures can limit what is open, so check current conditions before booking.` });
+  const season = genuineSeason(d.bestSeason);
+  if (season)
+    faqs.push({ q: `When is the best time to visit ${d.name}?`, a: `The best window is typically ${season}. Outside that window weather and seasonal closures can limit what is open, so check current conditions before booking.` });
   if (d.airportCode && d.airportName)
     faqs.push({ q: `What is the closest airport to ${d.name}?`, a: `${d.airportName} (${d.airportCode}) is the closest airport${d.driveMinutes != null ? `, about ${formatDriveShort(d.driveMinutes)} away by car, without stops` : ""}.` });
   // Topics already covered by the reviewed "A few things worth knowing" panel stay there — no duplicate answers on the page.

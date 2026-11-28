@@ -8,6 +8,7 @@ import { landingCoverAssets } from "@/lib/data/landingCoverAssets";
 import { toAbsoluteImageUrl } from "./imageCredit";
 import { flyDriveSlug } from "./flyDrive";
 import { LOOPS, isNoReservationEligible, isRvEligible } from "./guides";
+import { knownFactsOnly, knownHeadline } from "./unknownFacts";
 
 const STATIC_PATHS = ["/", "/destinations", "/about", "/contact", "/privacy", "/terms", "/affiliate-disclosure", "/road-trips", "/corridors", "/trip-guides", "/fly-and-drive", "/rv-camping", "/no-reservation", ...CORRIDORS.filter((c) => !c.pilot).map((c) => `/corridors/${c.slug}`), "/gear", "/gear/7-bikepacking-essentials", "/gear/best-cycling-accessories", "/gear/bike-repair-kit-essentials", ...["camping", "hiking", "cycling", "lights", "apparel", "eyewear", "bags"].map((k) => `/gear/category/${k}`)];
 const BASE_URL = SITE_ORIGIN;
@@ -85,7 +86,21 @@ export function destinationAlternates(slug: string, locales: ("de" | "fr")[] = [
   return [{ lang: "en", href: en }, ...locales.map(lang => ({ lang, href: SITE_ORIGIN + destinationPath(slug, lang) })), { lang: "x-default", href: en }];
 }
 
-export function urlsetXml(urls: Url[]): string {
+/** More URLs than this sharing one lastmod day in a sitemap file means a bulk write, not content changes. */
+export const BULK_LASTMOD_THRESHOLD = 20;
+
+/**
+ * lastmod only from real content dates: a day shared by more than BULK_LASTMOD_THRESHOLD URLs in one
+ * file is a bulk timestamp (batch scripts, migrations), so those URLs get no lastmod at all.
+ */
+export function realLastmods(urls: Url[]): Url[] {
+  const perDay = new Map<string, number>();
+  for (const u of urls) if (u.lastmod) perDay.set(u.lastmod.slice(0, 10), (perDay.get(u.lastmod.slice(0, 10)) ?? 0) + 1);
+  return urls.map((u) => (u.lastmod && (perDay.get(u.lastmod.slice(0, 10)) ?? 0) > BULK_LASTMOD_THRESHOLD ? { ...u, lastmod: undefined } : u));
+}
+
+export function urlsetXml(input: Url[]): string {
+  const urls = realLastmods(input);
   return (
     [
       '<?xml version="1.0" encoding="UTF-8"?>',
@@ -252,7 +267,7 @@ export async function buildChildSitemap(name: string): Promise<Response | null> 
       const ok = name === "no-reservation" ? isNoReservationEligible : isRvEligible;
       return urlset(
         rows
-          .filter((d) => ok({ slug: d.slug, name: d.name, airportCode: d.nearest_airport_code, airportName: d.nearest_airport_name, driveMinutes: d.drive_minutes, permitLevel: d.permit_level, permitNote: d.permit_note, permitHeadline: d.permit_headline, campingScore: d.camping_score, bestSeason: d.best_season, accessType: d.access_type }))
+          .filter((d) => ok({ slug: d.slug, name: d.name, airportCode: d.nearest_airport_code, airportName: d.nearest_airport_name, driveMinutes: d.drive_minutes, permitLevel: d.permit_level, permitNote: knownFactsOnly(d.permit_note), hasStoredPermitNote: !!d.permit_note?.trim(), permitHeadline: knownHeadline(d.permit_headline), campingScore: d.camping_score, bestSeason: d.best_season, accessType: d.access_type }))
           .map((d) => ({ loc: `${BASE_URL}/${name}/${d.slug}`, images: uniqueImages([d.hero_image]) })),
       );
     }
