@@ -1,5 +1,5 @@
 {
- "sample_size": 280,
+ "sample_size": 255,
  "by_locale_country": {
   "fr/fr": {
    "pages": 25,
@@ -8,14 +8,14 @@
    "dup_titles": 0,
    "dup_descriptions": 0,
    "canonical_ok": 25,
-   "hreflang_ok": 0,
+   "hreflang_ok": 25,
    "noindex": 0,
    "redirected": 0,
    "median_english_share": 0.013,
    "pages_english_over_20pct": 0,
    "title_same_as_en": 4,
    "description_same_as_en": 0,
-   "reciprocal_hreflang": 0
+   "reciprocal_hreflang": 25
   },
   "fr/us": {
    "pages": 25,
@@ -24,14 +24,14 @@
    "dup_titles": 0,
    "dup_descriptions": 0,
    "canonical_ok": 25,
-   "hreflang_ok": 0,
+   "hreflang_ok": 25,
    "noindex": 0,
    "redirected": 0,
    "median_english_share": 0.01,
    "pages_english_over_20pct": 0,
    "title_same_as_en": 0,
    "description_same_as_en": 0,
-   "reciprocal_hreflang": 0
+   "reciprocal_hreflang": 25
   },
   "en/fr": {
    "pages": 25,
@@ -40,7 +40,7 @@
    "dup_titles": 0,
    "dup_descriptions": 0,
    "canonical_ok": 25,
-   "hreflang_ok": 0,
+   "hreflang_ok": 25,
    "noindex": 0,
    "redirected": 0
   },
@@ -51,18 +51,18 @@
    "dup_titles": 0,
    "dup_descriptions": 0,
    "canonical_ok": 25,
-   "hreflang_ok": 0,
+   "hreflang_ok": 25,
    "noindex": 0,
    "redirected": 0
   },
   "en/us": {
-   "pages": 50,
+   "pages": 25,
    "median_words": 1560,
-   "median_unique_words": 799,
-   "dup_titles": 50,
-   "dup_descriptions": 50,
-   "canonical_ok": 50,
-   "hreflang_ok": 0,
+   "median_unique_words": 1010,
+   "dup_titles": 0,
+   "dup_descriptions": 0,
+   "canonical_ok": 25,
+   "hreflang_ok": 25,
    "noindex": 0,
    "redirected": 0
   },
@@ -73,14 +73,14 @@
    "dup_titles": 0,
    "dup_descriptions": 0,
    "canonical_ok": 25,
-   "hreflang_ok": 0,
+   "hreflang_ok": 25,
    "noindex": 0,
    "redirected": 0,
    "median_english_share": 0.042,
    "pages_english_over_20pct": 0,
    "title_same_as_en": 7,
    "description_same_as_en": 0,
-   "reciprocal_hreflang": 0
+   "reciprocal_hreflang": 25
   },
   "de/us": {
    "pages": 25,
@@ -89,14 +89,14 @@
    "dup_titles": 0,
    "dup_descriptions": 0,
    "canonical_ok": 25,
-   "hreflang_ok": 0,
+   "hreflang_ok": 25,
    "noindex": 0,
    "redirected": 0,
    "median_english_share": 0.005,
    "pages_english_over_20pct": 0,
    "title_same_as_en": 0,
    "description_same_as_en": 0,
-   "reciprocal_hreflang": 0
+   "reciprocal_hreflang": 25
   }
  },
  "by_family": {
@@ -107,23 +107,23 @@
    "dup_titles": 0,
    "dup_descriptions": 0,
    "canonical_ok": 50,
-   "hreflang_ok": 0,
+   "hreflang_ok": 50,
    "noindex": 0,
    "redirected": 0,
    "median_english_share": 0.01,
    "pages_english_over_20pct": 0,
    "title_same_as_en": 4,
    "description_same_as_en": 0,
-   "reciprocal_hreflang": 0
+   "reciprocal_hreflang": 50
   },
   "place:en": {
-   "pages": 100,
-   "median_words": 1477,
-   "median_unique_words": 701,
-   "dup_titles": 50,
-   "dup_descriptions": 50,
-   "canonical_ok": 100,
-   "hreflang_ok": 0,
+   "pages": 75,
+   "median_words": 1178,
+   "median_unique_words": 579,
+   "dup_titles": 0,
+   "dup_descriptions": 0,
+   "canonical_ok": 75,
+   "hreflang_ok": 75,
    "noindex": 0,
    "redirected": 0
   },
@@ -134,14 +134,14 @@
    "dup_titles": 0,
    "dup_descriptions": 0,
    "canonical_ok": 50,
-   "hreflang_ok": 0,
+   "hreflang_ok": 50,
    "noindex": 0,
    "redirected": 0,
    "median_english_share": 0.034,
    "pages_english_over_20pct": 0,
    "title_same_as_en": 7,
    "description_same_as_en": 0,
-   "reciprocal_hreflang": 0
+   "reciprocal_hreflang": 50
   },
   "fly-and-drive:en": {
    "pages": 40,
@@ -150,7 +150,7 @@
    "dup_titles": 0,
    "dup_descriptions": 0,
    "canonical_ok": 40,
-   "hreflang_ok": 0,
+   "hreflang_ok": 40,
    "noindex": 0,
    "redirected": 0
   },
@@ -161,7 +161,7 @@
    "dup_titles": 0,
    "dup_descriptions": 0,
    "canonical_ok": 40,
-   "hreflang_ok": 0,
+   "hreflang_ok": 40,
    "noindex": 31,
    "redirected": 0
   }

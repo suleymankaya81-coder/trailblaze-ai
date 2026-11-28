@@ -14,7 +14,10 @@ from collections import Counter, defaultdict
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 SITE = "https://wildparkroutes.com"
 geo = json.load(open(os.path.join(ROOT, "src/data/destination-geo.json")))
-tr = json.load(open(os.path.join(ROOT, "src/data/translated-places.json")))
+_tp = sys.argv[sys.argv.index("--translated") + 1] if "--translated" in sys.argv else os.path.join(ROOT, "src/data/translated-places.json")
+_raw = json.load(open(_tp))
+# Both list formats: plain slug lists, or {"only": [...]} / {"except": [...]}.
+tr = {l: (v if isinstance(v, list) else v.get("only") or [s for s in geo if s not in set(v.get("except", []))]) for l, v in _raw.items() if l in ("de", "fr")}
 live = json.load(open(os.path.join(ROOT, "src/test/fixtures/live-family-pages.json")))
 CACHE = sys.argv[sys.argv.index("--cache") + 1]
 PER = int(sys.argv[sys.argv.index("--per-country") + 1]) if "--per-country" in sys.argv else 25
@@ -84,12 +87,14 @@ def head(h):
         "description": html.unescape(g(r'<meta name="description" content="([^"]*)"') or ""),
         "canonical": g(r'<link rel="canonical" href="([^"]+)"'),
         "robots": g(r'<meta name="robots" content="([^"]+)"'),
-        "hreflang": dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', h)),
+        "hreflang": dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', h, re.I)),
         "h1": len(re.findall(r"<h1[\s>]", h)),
         "final": g(r"<!--final ([^>]+)-->"), "status": g(r"<!--status (\d+)-->"),
     }
 
 pages = []
+seen_paths = set()
+sample = [x for x in sample if not (x[4] in seen_paths or seen_paths.add(x[4]))]  # each URL once
 for i, (fam, loc, c, slug, path) in enumerate(sample):
     h = fetch(path)
     pages.append({"family": fam, "locale": loc, "country": c, "slug": slug, "path": path, **head(h), "sentences": main_text(h)})

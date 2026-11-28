@@ -112,6 +112,11 @@ afterAll(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
 
 describe("internal link graph (repo data, en/de/fr)", () => {
   it("emits a large, multi-family URL set", () => {
+    if (process.env.LINK_GRAPH_OUT) {
+      const byPrefix: Record<string, number> = {};
+      for (const u of emitted.keys()) { const k = u.split("/").slice(0, u.startsWith("/de/") || u.startsWith("/fr/") ? 3 : 2).join("/"); byPrefix[k] = (byPrefix[k] ?? 0) + 1; }
+      require("node:fs").writeFileSync(process.env.LINK_GRAPH_OUT, JSON.stringify({ urls: emitted.size, sitemapUrls: sitemapUrls.size, byPrefix }, null, 1));
+    }
     expect(emitted.size).toBeGreaterThan(5000);
     for (const fam of ["/fly-and-drive/", "/rv-camping/", "/no-reservation/", "/de/destinations/", "/fr/destinations/"]) expect([...emitted.keys()].some((u) => u.startsWith(fam)), fam).toBe(true);
   });
