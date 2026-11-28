@@ -1,5 +1,6 @@
 import { AUTHORITY_HOSTS, LEGACY_HOSTS, MIGRATED, REDIRECT_HOSTS, SITE_ORIGIN } from "@/config/site";
-import { canonicalPath } from "@/lib/routes/paths";
+import { canonicalPath, destinationPath, parseLegacyGuidePath } from "@/lib/routes/paths";
+import { hasTranslatedDirectoryPage } from "@/lib/i18n/localPath";
 import destinationGeo from "@/data/destination-geo.json";
 // Addresses from the previous site design (deleted on purpose). Answer them
 // with 301 (clear modern equivalent) or 410 Gone so Google drops them fast.
@@ -89,6 +90,15 @@ function goneResponse(): Response {
   );
 }
 
+/** A localized directory path whose translation is not published resolves to the English page (no 301 → 302 chain). */
+export function finalPlacePath(path: string): string {
+  const m = path.match(/^\/(de|fr)(\/destinations\/.+)$/);
+  if (!m) return path;
+  const parts = m[2].split("/").filter(Boolean);
+  if (hasTranslatedDirectoryPage(parts, m[1] as "de" | "fr")) return path;
+  return parts.length === 4 ? destinationPath(parts[3]) : m[2];
+}
+
 export function legacyResponse(url: URL): Response | null {
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const host = url.hostname.toLowerCase();
@@ -97,8 +107,11 @@ export function legacyResponse(url: URL): Response | null {
   if (mapped) return moved301(`${SITE_ORIGIN}${mapped}`);
   // Old/extra domains → primary domain, same (canonical) address.
   if (REDIRECT_HOSTS.includes(host)) return moved301(`${SITE_ORIGIN}${canonicalPath(path)}${url.search}`);
-  // Flat destination and root guide addresses → country/region structure.
-  const moved = canonicalPath(path);
+  // Flat destination addresses → country/region structure, in ONE hop to the final page: a German/French
+  // address for a place without a published translation goes straight to the English page.
+  // Root guide addresses (/zion-glamping) are left to the $landing route, which redirects only to guides that exist.
+  const rewritten = parseLegacyGuidePath(path) ? path : canonicalPath(path);
+  const moved = rewritten === path ? path : finalPlacePath(rewritten);
   if (moved !== path) {
     return new Response(null, {
       status: 301,

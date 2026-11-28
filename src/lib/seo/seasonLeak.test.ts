@@ -111,6 +111,7 @@ const PASS_THROUGH: Record<string, string> = {
   "src/lib/seo/rss.server.ts": "pinTitle/pinDescription re-check",
   "src/lib/seo/destinationAnswer.ts": "guarded by isSeasonText",
   "src/lib/seo/guides.ts": "GuideRow type declaration; guideDestFromRow applies genuineSeason",
+  "src/test/repoRows.ts": "test fixture rows: raw stored values, filtered by guideDestFromRow like production",
 };
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((n) => { const p = join(dir, n); return statSync(p).isDirectory() ? files(p) : /\.(ts|tsx)$/.test(n) && !/\.test\./.test(n) ? [p] : []; });

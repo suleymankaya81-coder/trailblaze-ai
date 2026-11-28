@@ -1,14 +1,13 @@
 import { SITE_ORIGIN } from "@/config/site";
-import { canonicalPath, COUNTRIES, countryPath, destinationGeo, destinationPath, parseLegacyGuidePath, regionPath, regionSlugsOf } from "@/lib/routes/paths";
+import { canonicalPath, COUNTRIES, GUIDES, countryPath, destinationGeo, destinationPath, parseLegacyGuidePath, regionPath, regionSlugsOf } from "@/lib/routes/paths";
 import { CORRIDORS } from "@/lib/seo/corridors";
 // Server-only: sitemap index at /sitemap.xml plus child sitemaps under
 // /sitemaps/*.xml, built live from published rows — never edited by hand.
 
 import { landingCoverAssets } from "@/lib/data/landingCoverAssets";
 import { toAbsoluteImageUrl } from "./imageCredit";
-import { flyDriveSlug } from "./flyDrive";
-import { LOOPS, guideDestFromRow, isRvEligible, noReservationIndexing, type GuideDest } from "./guides";
-import { guideTypeAllowed } from "./guidePolicy";
+import { LOOPS, guideDestFromRow } from "./guides";
+import { flyDriveFamily, noReservationFamily, placeGuideFamily, rvCampingFamily } from "./families";
 
 const STATIC_PATHS = ["/", "/destinations", "/about", "/contact", "/privacy", "/terms", "/affiliate-disclosure", "/road-trips", "/corridors", "/trip-guides", "/fly-and-drive", "/rv-camping", "/no-reservation", ...CORRIDORS.filter((c) => !c.pilot).map((c) => `/corridors/${c.slug}`), "/gear", "/gear/7-bikepacking-essentials", "/gear/best-cycling-accessories", "/gear/bike-repair-kit-essentials", ...["camping", "hiking", "cycling", "lights", "apparel", "eyewear", "bags"].map((k) => `/gear/category/${k}`)];
 const BASE_URL = SITE_ORIGIN;
@@ -254,8 +253,8 @@ export async function buildChildSitemap(name: string): Promise<Response | null> 
       );
       const urls: Url[] = [];
       for (const d of rows) {
-        const slug = flyDriveSlug({ slug: d.slug, name: d.name, airportCode: d.nearest_airport_code, airportName: d.nearest_airport_name, driveMinutes: d.drive_minutes, driveMiles: d.drive_miles, accessType: d.access_type });
-        if (slug) urls.push({ loc: `${BASE_URL}/fly-and-drive/${slug}`, images: uniqueImages([d.hero_image]) });
+        const f = flyDriveFamily({ slug: d.slug, name: d.name, airportCode: d.nearest_airport_code, airportName: d.nearest_airport_name, driveMinutes: d.drive_minutes, driveMiles: d.drive_miles, accessType: d.access_type });
+        if (f.inSitemap && f.path) urls.push({ loc: `${BASE_URL}${f.path}`, images: uniqueImages([d.hero_image]) });
       }
       return urlset(urls);
     }
@@ -264,27 +263,25 @@ export async function buildChildSitemap(name: string): Promise<Response | null> 
       const rows = await fetchAll<{ slug: string; name: string; updated_at: string; hero_image: string | null; nearest_airport_code: string | null; nearest_airport_name: string | null; drive_minutes: number | null; permit_level: "high" | "moderate" | "none" | null; permit_note: string | null; permit_headline: string | null; camping_score: number | null; best_season: string | null; access_type: string | null }>(
         "destinations?select=slug,name,updated_at,hero_image,nearest_airport_code,nearest_airport_name,drive_minutes,permit_level,permit_note,permit_headline,camping_score,best_season,access_type&status=eq.published&order=slug.asc",
       );
-      // no-reservation: only indexable pages (noReservationIndexing); rv-camping: eligibility as before.
-      const ok = name === "no-reservation" ? (g: GuideDest) => noReservationIndexing(g).indexable : isRvEligible;
-      return urlset(
-        rows
-          .filter((d) => ok(guideDestFromRow(d)))
-          .map((d) => ({ loc: `${BASE_URL}/${name}/${d.slug}`, images: uniqueImages([d.hero_image]) })),
-      );
+      const decide = name === "no-reservation" ? noReservationFamily : rvCampingFamily;
+      return urlset(rows.flatMap((d) => {
+        const f = decide(guideDestFromRow(d));
+        return f.inSitemap && f.path ? [{ loc: `${BASE_URL}${f.path}`, images: uniqueImages([d.hero_image]) }] : [];
+      }));
     }
     const suffix = name.slice("guides-".length);
     const rows = await fetchAll<{ path: string; updated_at: string; cover_image: string | null; destinations: { hero_image: string | null } | null }>(
       `seo_landing_pages?select=path,updated_at,cover_image,destinations(hero_image)&status=eq.published&indexable=eq.true&path=like.*-${suffix}&order=path.asc`,
     );
-    return urlset(
-      rows.filter((p) => {
-        const slug = parseLegacyGuidePath(p.path)?.slug ?? "";
-        return (!country || inCountry(slug, country)) && guideTypeAllowed(suffix === "glamping" ? "glamping" : suffix, slug);
-      }).map((p) => {
-        const cover = guideCover(p.path, p.cover_image, p.destinations?.hero_image);
-        return { loc: `${BASE_URL}${p.path}`, lastmod: new Date(p.updated_at).toISOString(), images: cover ? [cover] : [] };
-      }),
-    );
+    const pageType = GUIDES.find((g) => g.legacySuffix === suffix)?.pageType ?? suffix;
+    return urlset(rows.flatMap((p) => {
+      const slug = parseLegacyGuidePath(p.path)?.slug ?? "";
+      if (country && !inCountry(slug, country)) return [];
+      const f = placeGuideFamily({ pageType, published: true, storedIndexable: true, destinationSlug: slug, destinationPublished: !!destinationGeo(slug), path: p.path });
+      if (!f.inSitemap || !f.path) return [];
+      const cover = guideCover(p.path, p.cover_image, p.destinations?.hero_image);
+      return [{ loc: `${BASE_URL}${f.path}`, lastmod: new Date(p.updated_at).toISOString(), images: cover ? [cover] : [] }];
+    }));
   } catch (err) {
     console.error("[sitemap]", err);
     return new Response("Sitemap temporarily unavailable", { status: 503 });

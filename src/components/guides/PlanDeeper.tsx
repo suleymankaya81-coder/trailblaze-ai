@@ -6,8 +6,8 @@ import type { DestinationView } from "@/lib/data/destinations.functions";
 import type { LandingLink } from "@/lib/data/landingPages.functions";
 import { LANDING_TYPE_LABEL } from "@/lib/data/landingTypes";
 import { CORRIDORS } from "@/lib/seo/corridors";
-import { flyDriveSlug } from "@/lib/seo/flyDrive";
-import { isNoReservationEligible, isRvEligible, loopsForDestination } from "@/lib/seo/guides";
+import { loopsForDestination } from "@/lib/seo/guides";
+import { flyDriveFamily, noReservationFamily, rvCampingFamily } from "@/lib/seo/families";
 import { canonicalPath, destinationGeo, guideByPageType, guidePath, regionPath } from "@/lib/routes/paths";
 import { regionName } from "@/lib/seo/breadcrumbs";
 
@@ -30,9 +30,10 @@ export function PlanDeeper({
   currentPath?: string;
 }) {
   const shortName = dest.name.replace(" National Park", "");
-  const arrivalSlug = current === "fly-and-drive" ? null : flyDriveSlug(dest);
-  const noRes = current !== "no-reservation" && isNoReservationEligible(dest);
-  const rv = current !== "rv-camping" && isRvEligible(dest);
+  const fly = flyDriveFamily(dest);
+  const arrivalPath = current === "fly-and-drive" || !fly.linkable ? null : fly.path;
+  const noRes = current !== "no-reservation" && noReservationFamily(dest).linkable;
+  const rv = current !== "rv-camping" && rvCampingFamily(dest).linkable;
   const loops = loopsForDestination(dest.slug);
   const gatewayTrips = CORRIDORS.filter((c) => c.stops.includes(dest.slug));
   const landing = landingLinks.filter((p) => p.path !== currentPath);
@@ -55,8 +56,8 @@ export function PlanDeeper({
             <T>{`All places in ${regionName(geo.region)}`}</T> <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         )}
-        {arrivalSlug && (
-          <Link to="/fly-and-drive/$slug" params={{ slug: arrivalSlug }} className={pill}>
+        {arrivalPath && (
+          <Link to={arrivalPath} className={pill}>
             <T>{`Fly into ${dest.airportCode}: flights, car & first night`}</T> <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         )}

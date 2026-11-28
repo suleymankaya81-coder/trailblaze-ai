@@ -1,6 +1,31 @@
 import { STATIC_TRANSLATED_PATHS } from "@/lib/seo/hreflang";
 import { localizePath, type Locale } from "./locales";
 import { canonicalPath } from "@/lib/routes/paths";
+import translated from "@/data/translated-places.json";
+import geo from "@/data/destination-geo.json";
+
+// Localized place/region/country pages exist only where a translation is published (they otherwise
+// 302 to English). src/data/translated-places.json is rebuilt by build-translated-places.py on publish.
+const GEO = geo as Record<string, string>;
+type L2 = "de" | "fr";
+const PLACES: Record<L2, Set<string>> = { de: new Set(translated.de), fr: new Set(translated.fr) };
+const AREAS: Record<L2, Set<string>> = { de: new Set(), fr: new Set() };
+for (const l of ["de", "fr"] as L2[]) for (const s of PLACES[l]) {
+  const g = GEO[s];
+  if (!g) continue;
+  AREAS[l].add(g.split("/")[0]);
+  AREAS[l].add(g);
+}
+
+/** True when a localized directory page (/destinations/{country}[/{region}[/{place}]]) exists in this language. */
+export function hasTranslatedDirectoryPage(parts: string[], locale: Locale): boolean {
+  if (locale === "en") return true;
+  const l = locale as L2;
+  if (parts.length === 2) return AREAS[l].has(parts[1]);
+  if (parts.length === 3) return AREAS[l].has(`${parts[1]}/${parts[2]}`);
+  if (parts.length === 4) return PLACES[l].has(parts[3]) && GEO[parts[3]] === `${parts[1]}/${parts[2]}`;
+  return false;
+}
 
 /** Page families that have a German route for every slug the English route serves. */
 const SLUG_FAMILIES = ["destinations", "trip-builder", "road-trips", "corridors", "fly-and-drive", "no-reservation", "rv-camping"];
@@ -13,7 +38,7 @@ export function hasTranslatedPage(path: string, locale: Locale = "de"): boolean 
   if ((STATIC_TRANSLATED_PATHS as readonly string[]).includes(clean)) return true;
   const parts = clean.split("/").filter(Boolean);
   // Country, region and destination pages (/destinations/us[/utah[/zion]]) all have German versions; guides do not.
-  if (parts[0] === "destinations") return parts.length >= 2 && parts.length <= 4;
+  if (parts[0] === "destinations") return parts.length >= 2 && parts.length <= 4 && hasTranslatedDirectoryPage(parts, locale);
   return parts.length === 2 && SLUG_FAMILIES.includes(parts[0]);
 }
 

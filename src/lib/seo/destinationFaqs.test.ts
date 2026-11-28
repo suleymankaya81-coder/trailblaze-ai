@@ -6,6 +6,7 @@ import type { DestinationView } from "@/lib/data/destinations.functions";
 
 const base = {
   slug: "test-place",
+  accessType: "road",
   name: "Test Place",
   airportCode: "TST",
   airportName: "Test Place International",
@@ -52,7 +53,7 @@ describe("destinationFaqs", () => {
   });
 
   it("returns nothing for a bare destination", () => {
-    expect(destinationFaqs({ slug: "bare", name: "Bare", airportCode: null, airportName: null, driveMinutes: null, permitLevel: null, permitNote: null, permitHeadline: null, campingScore: null, bestSeason: null })).toEqual([]);
+    expect(destinationFaqs({ accessType: "road", slug: "bare", name: "Bare", airportCode: null, airportName: null, driveMinutes: null, permitLevel: null, permitNote: null, permitHeadline: null, campingScore: null, bestSeason: null })).toEqual([]);
   });
 
   it("skips topics the reviewed answers panel already covers", () => {

@@ -4,7 +4,7 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json, Tables } from "@/integrations/supabase/types";
 import { toCurrentOrigin } from "@/lib/seo/originUrl";
-import { guideTypeAllowed } from "@/lib/seo/guidePolicy";
+import { placeGuideFamily } from "@/lib/seo/families";
 
 // SEO landing pages (e.g. /yellowstone-camping) live in seo_landing_pages and
 // link to a destination by FK — destination core data is never copied here.
@@ -124,9 +124,12 @@ export const getLandingLinksForDestination = createServerFn({ method: "GET" })
       .eq("indexable", true)
       .order("priority", { ascending: false });
     if (error) return [];
-    return (rows ?? [])
-      .filter((r) => guideTypeAllowed(r.page_type, (r.destinations as { slug: string } | null)?.slug ?? ""))
-      .map((r) => ({ path: r.path, pageType: r.page_type }));
+    return (rows ?? []).flatMap((r) => {
+      const slug = (r.destinations as { slug: string } | null)?.slug ?? "";
+      // Indexable rows only (query) and only where the family decision allows it; links use the final canonical path.
+      const f = placeGuideFamily({ pageType: r.page_type, published: true, storedIndexable: true, destinationSlug: slug, destinationPublished: !!slug, path: r.path });
+      return f.inSitemap && f.path ? [{ path: f.path, pageType: r.page_type }] : [];
+    });
   });
 
 export type LandingBundle = {
@@ -161,7 +164,7 @@ export const getLandingBundle = createServerFn({ method: "GET" })
     if (!dest) return null;
     const { data: sib } = await supabase
       .from("seo_landing_pages")
-      .select("path, page_type")
+      .select("path, page_type, indexable")
       .eq("destination_id", row.destination_id)
       .eq("status", "published")
       .neq("id", row.id)
@@ -177,10 +180,9 @@ export const getLandingBundle = createServerFn({ method: "GET" })
         sections.push({ heading: o.heading, body: o.body });
     }
     const view = toView(row);
-    if (!guideTypeAllowed(row.page_type, dest.slug)) {
-      view.indexable = false;
-      view.noindexReason = view.noindexReason ?? "guide type not offered in this country";
-    }
+    const family = placeGuideFamily({ pageType: row.page_type, published: true, storedIndexable: row.indexable, destinationSlug: dest.slug, destinationPublished: true, path: row.path });
+    view.indexable = family.indexable;
+    if (!family.indexable) view.noindexReason = view.noindexReason ?? family.reason;
     return {
       page: view,
       h1,
@@ -191,6 +193,9 @@ export const getLandingBundle = createServerFn({ method: "GET" })
         heroImage: toCurrentOrigin(dest.hero_image) ?? "",
         photoCredit: dest.photo_credit,
       },
-      siblings: (sib ?? []).filter((s) => guideTypeAllowed(s.page_type, dest.slug)).map((s) => ({ path: s.path, pageType: s.page_type })),
+      siblings: (sib ?? []).flatMap((s) => {
+        const f = placeGuideFamily({ pageType: s.page_type, published: true, storedIndexable: s.indexable, destinationSlug: dest.slug, destinationPublished: true, path: s.path });
+        return f.linkable && f.path ? [{ path: f.path, pageType: s.page_type }] : [];
+      }),
     };
   });

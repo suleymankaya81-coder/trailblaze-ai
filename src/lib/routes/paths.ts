@@ -147,8 +147,10 @@ export function legacyGuidePath(slug: string, segment: string): string | null {
  */
 export function canonicalPath(input: string): string {
   const [base, rest = ""] = input.split(/(?=[?#])/);
-  const loc: Locale = base === "/de" || base.startsWith("/de/") ? "de" : "en";
-  const path = loc === "de" ? base.slice(3) || "/" : base;
+  // Any non-English locale prefix (/de, /fr, …): legacy two-segment place URLs keep their language.
+  const m = base.match(/^\/([a-z]{2})(?=\/|$)/);
+  const loc: Locale = m && (m[1] === "de" || m[1] === "fr") ? m[1] : "en";
+  const path = loc !== "en" ? base.slice(3) || "/" : base;
   const flat = path.match(/^\/destinations\/([a-z0-9-]+)\/?$/);
   if (flat && GEO[flat[1]] && !isCountry(flat[1])) return destinationPath(flat[1], loc) + rest;
   if (loc === "en") {

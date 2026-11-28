@@ -16,7 +16,7 @@ export type FlyDriveInput = {
   airportName: string | null;
   driveMinutes: number | null;
   driveMiles: number | null;
-  accessType?: string | null;
+  accessType: string | null;
 };
 
 const TRANSLIT: Record<string, string> = { "ø": "o", "æ": "ae", "å": "a", "ð": "d", "þ": "th", "ß": "ss", "œ": "oe", "ł": "l", "đ": "d", "ı": "i" };
@@ -37,6 +37,18 @@ export function flyDriveSlug(d: FlyDriveInput): string | null {
   if (isNonRoadDestination(d.slug, d.accessType)) return null;
   if (!d.airportCode || !d.airportName || d.driveMinutes == null) return null;
   return `${airportCity(d.airportName)}-${d.airportCode.toLowerCase()}-${d.slug}`;
+}
+
+/**
+ * Every possible (iata, destination) split of "{city}-{iata}-{destination}", left to right. Old URLs built
+ * with an earlier slugify ("r-ros-rrs-femundsmarka-…" for Røros) put a 3-letter city fragment first, so the
+ * route tries each candidate until one names a published place, then 301s once to the canonical slug.
+ */
+export function parseFlyDriveCandidates(raw: string): { iata: string; destinationSlug: string }[] {
+  const parts = raw.toLowerCase().split("-");
+  const out: { iata: string; destinationSlug: string }[] = [];
+  for (let i = 1; i < parts.length - 1; i++) if (/^[a-z]{3}$/.test(parts[i])) out.push({ iata: parts[i], destinationSlug: parts.slice(i + 1).join("-") });
+  return out;
 }
 
 /** Extracts the destination slug from "{city}-{iata}-{destination}". */

@@ -1,6 +1,7 @@
 import access from "@/data/destination-access.json";
 /** Reviewed non-road places cannot receive driving actions or vehicle pickup claims. */
-const accessOf = (slug: string, accessType?: string | null) => accessType ?? (access as Record<string, string>)[slug];
+// The reviewed access list wins over the stored column (which defaults to "road" when empty).
+const accessOf = (slug: string, accessType?: string | null) => (access as Record<string, string>)[slug] ?? accessType;
 export const isNonRoadDestination = (slug: string, accessType?: string | null): boolean =>
   ["fly-in", "ferry"].includes(accessOf(slug, accessType) ?? "");
 /** Islands reached by scheduled boat: no road route, but not an expedition. */

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { airportCity, flyDriveDescription, flyDriveFaqs, flyDriveJsonLd, flyDriveSlug, flyDriveTitle, parseFlyDriveSlug, SITE } from "./flyDrive";
 
-const ys = { slug: "yellowstone", name: "Yellowstone", airportCode: "BZN", airportName: "Bozeman Yellowstone International Airport", driveMinutes: 116, driveMiles: 90 };
+const ys = { accessType: null as string | null, slug: "yellowstone", name: "Yellowstone", airportCode: "BZN", airportName: "Bozeman Yellowstone International Airport", driveMinutes: 116, driveMiles: 90 };
 
 describe("fly & drive slugs", () => {
   it("does not create road guides for remote Canadian expedition parks", () => {

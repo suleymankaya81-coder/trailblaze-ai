@@ -27,14 +27,15 @@ import { PlanDeeper } from "@/components/guides/PlanDeeper";
 import { getGuideAlternatives } from "@/lib/data/guides.functions";
 import { getDestinationAnswers } from "@/lib/data/destinationAnswers";
 import { SITE, formatDriveShort } from "@/lib/seo/flyDrive";
-import { destGuideJsonLd, jsonLdScript, noReservationFaqs, noReservationIndexing, reservationNote } from "@/lib/seo/guides";
+import { destGuideJsonLd, jsonLdScript, noReservationFaqs, reservationNote } from "@/lib/seo/guides";
+import { noReservationFamily } from "@/lib/seo/families";
 import { noReservationDescription, noReservationTitle } from "@/lib/seo/guidesSeo";
 import { AnswerLead } from "@/components/guides/AnswerLead";
 import { noReservationAnswer } from "@/lib/seo/familyAnswers";
 
 const loadPage = async ({ params }: { params: { slug: string } }) => {
   const dest = await getDestinationPageData({ data: { slug: params.slug } }).catch(() => null);
-  const indexing = dest ? noReservationIndexing(dest) : null;
+  const indexing = dest ? noReservationFamily(dest) : null;
   if (!dest || !indexing?.exists) throw notFound();
   const altSlugs = dest.similar.map((s) => s.slug);
   const alts = altSlugs.length ? (await getGuideAlternatives({ data: { slugs: altSlugs } })).filter((a) => a.permitLevel === "none") : [];

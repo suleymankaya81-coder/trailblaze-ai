@@ -8,8 +8,8 @@ import { CORRIDORS } from "./corridors";
 import { LOOPS } from "./guides";
 import { STORED_UNKNOWN_FACT } from "./season";
 
-const zion = { slug: "zion", name: "Zion National Park", airportCode: "SGU", airportName: "St. George Regional Airport", driveMinutes: 71, driveMiles: 46, permitLevel: "high", campingScore: 8, tripDurationDays: "3–4 days" };
-const geuldal = { slug: "geuldal", name: "Geuldal", airportCode: "MST", airportName: "Maastricht Aachen Airport", driveMinutes: 25, driveMiles: null, permitLevel: "moderate", campingScore: null, tripDurationDays: "3 days" };
+const zion = { accessType: "road", slug: "zion", name: "Zion National Park", airportCode: "SGU", airportName: "St. George Regional Airport", driveMinutes: 71, driveMiles: 46, permitLevel: "high", campingScore: 8, tripDurationDays: "3–4 days" };
+const geuldal = { accessType: "road", slug: "geuldal", name: "Geuldal", airportCode: "MST", airportName: "Maastricht Aachen Airport", driveMinutes: 25, driveMiles: null, permitLevel: "moderate", campingScore: null, tripDurationDays: "3 days" };
 const boiler = "Check the official visitor information for Geuldal. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.";
 
 describe("family answers (stored facts only)", () => {
@@ -64,7 +64,7 @@ describe("no-reservation eligibility rule is unchanged by the boilerplate filter
     const { isNoReservationEligible, reservationNote, noReservationFaqs } = await import("./guides");
     const { knownFactsOnly } = await import("./unknownFacts");
     const stored = "Check the official visitor information for Hoge Veluwe before departure. Entry, activity permits and overnight stays are separate checks; the source excerpts below do not establish availability for your dates.";
-    const d = { slug: "x-test", name: "Hoge Veluwe", airportCode: null, airportName: null, driveMinutes: null, permitLevel: "moderate" as const, permitNote: knownFactsOnly(stored), hasStoredPermitNote: true, permitHeadline: null, campingScore: null, bestSeason: null };
+    const d = { accessType: "road", slug: "x-test", name: "Hoge Veluwe", airportCode: null, airportName: null, driveMinutes: null, permitLevel: "moderate" as const, permitNote: knownFactsOnly(stored), hasStoredPermitNote: true, permitHeadline: null, campingScore: null, bestSeason: null };
     expect(d.permitNote).toBeNull();
     expect(isNoReservationEligible(d)).toBe(true);
     expect(reservationNote(d)).toBeNull();

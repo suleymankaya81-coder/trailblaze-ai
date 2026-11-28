@@ -76,7 +76,7 @@ export type DestinationView = {
   route: [number, number][] | null;
   airportCode: string | null;
   countryCode: string;
-  accessType?: string;
+  accessType: string;
   airportName: string | null;
   airportLat: number | null;
   airportLng: number | null;
