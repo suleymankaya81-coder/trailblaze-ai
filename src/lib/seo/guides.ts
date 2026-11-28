@@ -9,6 +9,7 @@ import { SITE, formatDriveShort, type Faq } from "@/lib/seo/flyDrive";
 import { isNonRoadDestination } from "@/lib/data/destinationAccess";
 import { ORGANIZATION_REF } from "@/lib/seo/siteJsonLd";
 import { genuineSeason } from "./season";
+import { knownFactsOnly, knownHeadline } from "./unknownFacts";
 
 export type GuideDest = {
   slug: string;
@@ -46,6 +47,35 @@ export function isNoReservationEligible(d: GuideDest): boolean {
 export function isRvEligible(d: GuideDest): boolean {
   if (isNonRoadDestination(d.slug, d.accessType)) return false;
   return (d.campingScore ?? 0) >= RV_MIN_CAMPING_SCORE && !!d.airportCode && !!d.airportName && d.driveMinutes != null;
+}
+
+/** Stored destination columns used by the guide families (sitemaps, hubs). */
+export type GuideRow = {
+  slug: string; name: string; nearest_airport_code: string | null; nearest_airport_name: string | null; drive_minutes: number | null;
+  permit_level: "high" | "moderate" | "none" | null; permit_note: string | null; permit_headline: string | null;
+  camping_score: number | null; best_season: string | null; access_type?: string | null;
+};
+
+/** One mapping from stored columns to GuideDest, with the cleaned (non-boilerplate) note and headline. */
+export function guideDestFromRow(r: GuideRow): GuideDest {
+  return {
+    slug: r.slug, name: r.name, airportCode: r.nearest_airport_code, airportName: r.nearest_airport_name, driveMinutes: r.drive_minutes,
+    permitLevel: r.permit_level, permitNote: knownFactsOnly(r.permit_note), hasStoredPermitNote: !!r.permit_note?.trim(),
+    permitHeadline: knownHeadline(r.permit_headline), campingScore: r.camping_score, bestSeason: genuineSeason(r.best_season), accessType: r.access_type ?? null,
+  };
+}
+
+export type GuideIndexing = { exists: boolean; indexable: boolean; robots: string | null; reason: string | null };
+
+/**
+ * The single decision for a no-reservation page: does it exist (HTTP 200), is it indexable, and its robots meta.
+ * Sitemap, robots meta and the hub lead all read this. A page whose only stored note is boilerplate
+ * ("not established / check official") stays reachable with its content but is "noindex, follow" and left out of the sitemap.
+ */
+export function noReservationIndexing(d: GuideDest): GuideIndexing {
+  if (!isNoReservationEligible(d)) return { exists: false, indexable: false, robots: "noindex", reason: "not eligible" };
+  if (!reservationNote(d)) return { exists: true, indexable: false, robots: "noindex, follow", reason: "stored note is boilerplate only" };
+  return { exists: true, indexable: true, robots: null, reason: null };
 }
 
 export function noReservationFaqs(d: GuideDest): Faq[] {

@@ -53,7 +53,7 @@ describe("hub summaries from stored facts", () => {
 
 describe("hub and list page structure", () => {
   it("GuideHub: answer first, H2s, and every guide linked in the server HTML (not just the first 24)", () => {
-    const entries = Array.from({ length: 40 }, (_, i) => ({ slug: `place-${i}`, name: `Place ${String(i).padStart(2, "0")}`, state: "Utah", heroImage: "", airportCode: "SLC", driveMinutes: 60 + i, countryCode: "us" }));
+    const entries = Array.from({ length: 40 }, (_, i) => ({ indexable: true, slug: `place-${i}`, name: `Place ${String(i).padStart(2, "0")}`, state: "Utah", heroImage: "", airportCode: "SLC", driveMinutes: 60 + i, countryCode: "us" }));
     const html = renderToStaticMarkup(createElement(GuideHub, { family: "rv-camping", kicker: "RV & Camping", title: "RV & camping guides", intro: "i", entries }));
     expect(html).toContain('id="answer"');
     expect((html.match(/<h2/g) ?? []).length).toBeGreaterThanOrEqual(2);

@@ -33,3 +33,6 @@ scripts/output/
 *.njsproj
 *.sln
 *.sw?
+
+# NASA POWER raw responses (re-fetchable; see scripts/climate/build_climate.py)
+scripts/climate/cache/
