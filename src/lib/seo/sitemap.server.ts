@@ -7,7 +7,8 @@ import { CORRIDORS } from "@/lib/seo/corridors";
 import { landingCoverAssets } from "@/lib/data/landingCoverAssets";
 import { toAbsoluteImageUrl } from "./imageCredit";
 import { LOOPS, guideDestFromRow } from "./guides";
-import { flyDriveFamily, noReservationFamily, placeGuideFamily, rvCampingFamily } from "./families";
+import { hreflangLocales, localeIndexing } from "./localeGate";
+import { flyDriveFamily, noReservationFamily, placeGuideFamily, placePageFamily, rvCampingFamily } from "./families";
 
 const STATIC_PATHS = ["/", "/destinations", "/about", "/contact", "/privacy", "/terms", "/affiliate-disclosure", "/road-trips", "/corridors", "/trip-guides", "/fly-and-drive", "/rv-camping", "/no-reservation", ...CORRIDORS.filter((c) => !c.pilot).map((c) => `/corridors/${c.slug}`), "/gear", "/gear/7-bikepacking-essentials", "/gear/best-cycling-accessories", "/gear/bike-repair-kit-essentials", ...["camping", "hiking", "cycling", "lights", "apparel", "eyewear", "bags"].map((k) => `/gear/category/${k}`)];
 const BASE_URL = SITE_ORIGIN;
@@ -218,7 +219,8 @@ export async function buildChildSitemap(name: string): Promise<Response | null> 
       const rows = await fetchAll<{ entity_id: string; updated_at: string }>(
         `content_translations?select=entity_id,updated_at&entity_type=eq.destination&locale=eq.${locale}&status=eq.published&order=entity_id.asc`,
       );
-      const publishedRows = rows.filter(r => destinationGeo(r.entity_id) && inCountry(r.entity_id, country));
+      // The optional locale index gate (localeGate.ts) keeps thin translations out of the sitemap.
+      const publishedRows = rows.filter(r => destinationGeo(r.entity_id) && inCountry(r.entity_id, country) && localeIndexing(r.entity_id, locale).indexable);
       const translatedGeo = new Set<string>();
       for (const row of publishedRows) {
         const geo = destinationGeo(row.entity_id);
@@ -228,22 +230,22 @@ export async function buildChildSitemap(name: string): Promise<Response | null> 
       }
       return urlset([
         ...(country ? [...translatedGeo] : [`/${locale}`, `/${locale}/destinations`, ...(locale === "de" ? ["/de/road-trips"] : []), ...translatedGeo]).map((p) => ({ loc: `${BASE_URL}${p}` })),
-        ...publishedRows.map((r) => ({ loc: `${BASE_URL}${destinationPath(r.entity_id, locale)}`, lastmod: new Date(r.updated_at).toISOString(), alternates: destinationAlternates(r.entity_id, (["de", "fr"] as const).filter(l => l === locale || other.has(r.entity_id))) })),
+        ...publishedRows.map((r) => ({ loc: `${BASE_URL}${destinationPath(r.entity_id, locale)}`, lastmod: new Date(r.updated_at).toISOString(), alternates: destinationAlternates(r.entity_id, hreflangLocales(r.entity_id, (["de", "fr"] as const).filter(l => l === locale || other.has(r.entity_id)))) })),
       ]);
     }
     if (name === "destinations") {
       const de = new Set((await fetchAll<{ entity_id: string }>("content_translations?select=entity_id&entity_type=eq.destination&locale=eq.de&status=eq.published")).map((r) => r.entity_id));
       const fr = new Set((await fetchAll<{ entity_id: string }>("content_translations?select=entity_id&entity_type=eq.destination&locale=eq.fr&status=eq.published&order=entity_id.asc")).map((r) => r.entity_id));
-      const rows = await fetchAll<{ slug: string; updated_at: string; hero_image: string | null; gallery: string[] | null }>(
-        "destinations?select=slug,updated_at,hero_image,gallery&status=eq.published&order=slug.asc",
-      );
+      const rows = (await fetchAll<{ slug: string; updated_at: string; hero_image: string | null; gallery: string[] | null; tagline: string | null }>(
+        "destinations?select=slug,updated_at,hero_image,gallery,tagline&status=eq.published&order=slug.asc",
+      )).filter((d) => placePageFamily({ slug: d.slug, tagline: d.tagline, heroImage: d.hero_image }).inSitemap);
       return urlset([
         ...(country ? geoPathsOf(country, "en") : geoPaths("en")).map((p) => ({ loc: `${BASE_URL}${p}` })),
         ...rows.filter((d) => inCountry(d.slug, country)).map((d) => ({
           loc: `${BASE_URL}/destinations/${d.slug}`,
           lastmod: new Date(d.updated_at).toISOString(),
           images: uniqueImages([d.hero_image, ...(d.gallery ?? [])]),
-          alternates: de.has(d.slug) || fr.has(d.slug) ? destinationAlternates(d.slug, (["de", "fr"] as const).filter(l => (l === "de" ? de : fr).has(d.slug))) : undefined,
+          alternates: (() => { const ls = hreflangLocales(d.slug, (["de", "fr"] as const).filter(l => (l === "de" ? de : fr).has(d.slug))); return ls.length ? destinationAlternates(d.slug, ls) : undefined; })(),
         })),
       ]);
     }

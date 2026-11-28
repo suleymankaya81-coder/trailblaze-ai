@@ -1,9 +1,13 @@
+import { destinationGeo } from "@/lib/routes/paths";
+import { regionName } from "@/lib/seo/breadcrumbs";
 import { genuineSeason } from "./season";
 // Search-phrase titles/descriptions for road-trip loop and gateway corridor pages.
 // Keywords chosen from Semrush US data (Oct 2026); each page targets a distinct phrase to avoid overlap.
 
 export const TITLE_MAX = 60;
 export const DESCRIPTION_MAX = 160;
+/** Shorter snippets are usually rewritten by Google; descriptions aim for at least this many characters. */
+export const DESCRIPTION_MIN = 70;
 export const BRAND = " — WildParkRoutes";
 
 export const LOOP_KEYWORDS: Record<string, string> = {
@@ -109,8 +113,38 @@ export function corridorTitle(slug: string, fallback: string, idealDays: string)
 // Main destination pages target "{name} travel guide" / "plan a trip to {name}"; the four
 // per-destination search pages own "things to do in {name}", "{name} itinerary",
 // "best time to visit {name}" and "{name} glamping", so those phrases stay out of this metadata.
+/**
+ * Name used in titles: places whose slug carries a region or country suffix (two places with the same name,
+ * e.g. "…-centro" and "…-extremadura") get " – Region" so titles stay unique within each family.
+ */
+export function titleName(name: string, slug?: string | null): string {
+  const g = slug ? destinationGeo(slug) : null;
+  if (!g || !slug) return name;
+  const suffix = slug.endsWith(`-${g.region}`) || slug.endsWith(`-${g.country}`);
+  if (!suffix) return name;
+  const region = regionName(g.region);
+  return name.toLowerCase().includes(region.toLowerCase()) ? name : `${name} – ${region}`;
+}
+
+/**
+ * French/German place description from the stored translation: drops a doubled "Name : Name :" prefix and, when
+ * the stored text is under DESCRIPTION_MIN, appends the stored tagline/region and what the page offers.
+ */
+export function localizedPlaceDescription(stored: string | null | undefined, f: { name: string; tagline?: string | null; region?: string | null }, locale: "de" | "fr"): string {
+  const esc = f.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  let s = (stored ?? "").trim().replace(new RegExp(`^(${esc}\\s*:\\s*){2,}`, "i"), `${f.name} : `);
+  const offer = locale === "fr" ? "Plan de voyage, carte, accès et climat." : "Reiseplan, Karte, Anreise und Klima.";
+  if (s.length < DESCRIPTION_MIN) {
+    const extra = [f.tagline && !s.includes(f.tagline) ? f.tagline : null, f.region && !s.includes(f.region) ? f.region : null].filter(Boolean).join(" · ");
+    const base = s || `${f.name}${locale === "fr" ? " :" : ":"}`;
+    s = fitText([`${base.replace(/[.\s]*$/, ".")} ${extra ? `${extra}. ` : ""}${offer}`, `${base.replace(/[.\s]*$/, ".")} ${offer}`], DESCRIPTION_MAX);
+  }
+  return fitText([s], DESCRIPTION_MAX);
+}
+
 export function destinationSearchTitle(name: string): string {
-  return fitText([`${name} Travel Guide${BRAND}`, `${name} Guide${BRAND}`, `${name}${BRAND}`, name], TITLE_MAX);
+  // Long names keep a "Travel Guide" suffix (shortened name) so en/de/fr titles never collapse to the bare name.
+  return fitText([`${name} Travel Guide${BRAND}`, `${name} Guide${BRAND}`, `${name} Travel Guide`, `${shortName(name, TITLE_MAX - 13)} Travel Guide`], TITLE_MAX);
 }
 
 /**
@@ -119,9 +153,28 @@ export function destinationSearchTitle(name: string): string {
  * road-trip pages. Stored German/French metaTitles ("X – Reiseplan", "X : itinéraire …") are not used.
  */
 export function placeTitle(name: string, locale: "en" | "de" | "fr" = "en"): string {
-  if (locale === "de") return fitText([`${name}: Reiseführer mit Karte & Anreise${BRAND}`, `${name}: Reiseführer${BRAND}`, `${name} Reiseführer`, name], TITLE_MAX);
-  if (locale === "fr") return fitText([`${name} : guide de voyage, carte et accès${BRAND}`, `${name} : guide de voyage${BRAND}`, `${name} : guide de voyage`, name], TITLE_MAX);
+  if (locale === "de") return fitText([`${name}: Reiseführer mit Karte & Anreise${BRAND}`, `${name}: Reiseführer${BRAND}`, `${name} Reiseführer`, `${shortName(name, TITLE_MAX - 13)}: Reiseführer`], TITLE_MAX);
+  if (locale === "fr") return fitText([`${name} : guide de voyage, carte et accès${BRAND}`, `${name} : guide de voyage${BRAND}`, `${name} : guide de voyage`, `${shortName(name, TITLE_MAX - 18)} : guide de voyage`], TITLE_MAX);
   return destinationSearchTitle(name);
+}
+
+/** A long place name shortened for titles: bracketed parts dropped first, then whole words, ending in "…". */
+export function shortName(name: string, max: number): string {
+  // A " – Region" tail (titleName disambiguation) is kept; only the base name is shortened, eliding the middle
+  // so the distinctive last words stay ("Parc … de la Martinique").
+  const i = name.lastIndexOf(" – ");
+  const tail = i > 0 ? name.slice(i) : "";
+  const plain = (i > 0 ? name.slice(0, i) : name).replace(/\s*\([^)]*\)/g, "").trim();
+  const room = max - tail.length;
+  if (plain.length <= room) return plain + tail;
+  const words = plain.split(/\s+/);
+  let end: string[] = [];
+  for (let k = words.length - 1; k > 0; k--) {
+    if (`${words[0]} … ${[words[k], ...end].join(" ")}`.length > room) break;
+    end = [words[k], ...end];
+  }
+  if (!end.length) return `${plain.slice(0, Math.max(1, room - 1)).trimEnd()}…${tail}`;
+  return `${words[0]} … ${end.join(" ")}${tail}`;
 }
 
 export function destinationSearchDescription(name: string, tagline: string | null, bestSeason: string | null): string {

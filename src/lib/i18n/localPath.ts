@@ -8,7 +8,17 @@ import geo from "@/data/destination-geo.json";
 // 302 to English). src/data/translated-places.json is rebuilt by build-translated-places.py on publish.
 const GEO = geo as Record<string, string>;
 type L2 = "de" | "fr";
-const PLACES: Record<L2, Set<string>> = { de: new Set(translated.de), fr: new Set(translated.fr) };
+// Compact form: {"only": [...]} lists translated slugs, {"except": [...]} lists the untranslated ones.
+type Coverage = { only?: string[]; except?: string[] };
+const expand = (c: Coverage): Set<string> => {
+  if (c.only) return new Set(c.only);
+  const out = new Set(Object.keys(GEO));
+  for (const s of c.except ?? []) out.delete(s);
+  return out;
+};
+const PLACES: Record<L2, Set<string>> = { de: expand(translated.de as Coverage), fr: expand(translated.fr as Coverage) };
+/** Slugs with a published place translation in this language. */
+export const translatedPlaces = (locale: L2): ReadonlySet<string> => PLACES[locale];
 const AREAS: Record<L2, Set<string>> = { de: new Set(), fr: new Set() };
 for (const l of ["de", "fr"] as L2[]) for (const s of PLACES[l]) {
   const g = GEO[s];

@@ -1,4 +1,4 @@
-import { T } from "@/lib/i18n";
+import { T, tp, useLocale } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight, Plane, ShieldAlert } from "lucide-react";
 import type { DestinationView } from "@/lib/data/destinations.functions";
@@ -20,18 +20,30 @@ export function formatDrive(mins: number) {
 }
 
 /** Fallback until a place has its own stored note: still names the place and season. */
-export function permitFallback(name: string, level: string, storedSeason: string | null) {
+export function permitFallback(name: string, level: string, storedSeason: string | null, locale: "en" | "de" | "fr" = "en") {
   const season = genuineSeason(storedSeason);
-  const when = season ? ` during ${season.toLowerCase()}` : " in peak season";
-  if (level === "high")
-    return `Popular campsites, lodges and any entry reservations around ${name} can fill well ahead${when}. Check the official park site for current reservation windows before locking in flights.`;
-  if (level === "moderate")
-    return `Most visits to ${name} need no entry permit, but nearby campsites and stays get busy${when}. Reserving your first nights early keeps the rest of the trip flexible.`;
-  return `${name} usually needs no advance entry permit. Weekends${when} still get busy, so booking a place to sleep a little ahead is the safest move.`;
+  const s = season ? (locale === "en" ? season.toLowerCase() : tp(locale, season)) : null;
+  // Built only from the stored demand level (and a genuine stored season); no generic "check official" advice.
+  const T = {
+    en: { high: `Popular campsites, lodges and any entry reservations around ${name} can fill well ahead${s ? ` during ${s}` : " in peak season"}.`,
+          moderate: `Most visits to ${name} need no entry permit, but nearby campsites and stays get busy${s ? ` during ${s}` : " in peak season"}. Reserving your first nights early keeps the rest of the trip flexible.`,
+          none: `${name} usually needs no advance entry permit. Weekends${s ? ` during ${s}` : " in peak season"} still get busy, so booking a place to sleep a little ahead is the safest move.` },
+    de: { high: `Beliebte Campingplätze, Unterkünfte und etwaige Einlassreservierungen rund um ${name} können ${s ? `in der Zeit ${s}` : "in der Hauptsaison"} früh ausgebucht sein.`,
+          moderate: `Für die meisten Besuche in ${name} ist keine Einlassgenehmigung nötig, aber Campingplätze und Unterkünfte in der Nähe sind ${s ? `in der Zeit ${s}` : "in der Hauptsaison"} gefragt. Wer die ersten Nächte früh reserviert, bleibt für den Rest der Reise flexibel.`,
+          none: `Für ${name} ist meist keine Einlassgenehmigung im Voraus nötig. Wochenenden ${s ? `in der Zeit ${s}` : "in der Hauptsaison"} sind trotzdem gefragt, daher ist es am sichersten, die Unterkunft etwas früher zu buchen.` },
+    fr: { high: `Les campings, hébergements et éventuelles réservations d'entrée autour de ${name} peuvent être complets longtemps à l'avance ${s ? `en période « ${s} »` : "en haute saison"}.`,
+          moderate: `La plupart des visites à ${name} ne nécessitent pas de permis d'entrée, mais les campings et hébergements proches sont très demandés ${s ? `en période « ${s} »` : "en haute saison"}. Réserver tôt vos premières nuits laisse le reste du voyage flexible.`,
+          none: `${name} ne demande généralement pas de permis d'entrée à l'avance. Les week-ends ${s ? `en période « ${s} »` : "en haute saison"} restent chargés : réserver un peu à l'avance où dormir est le plus sûr.` },
+  }[locale];
+  return level === "high" ? T.high : level === "moderate" ? T.moderate : T.none;
 }
+
+/** Headline when no stored or reviewed reservation headline exists. */
+export const planningHeadline = (name: string, locale: "en" | "de" | "fr" = "en") => ({ en: `Planning ${name}`, de: `Planung: ${name}`, fr: `Préparer ${name}` })[locale];
 
 /** Reservation intel + flight gateway shown right under the hero. */
 export function TripRadar({ dest }: { dest: DestinationView }) {
+  const locale = useLocale();
   const { data: fare } = useQuery({
     queryKey: ["flight-price", dest.airportCode],
     queryFn: () =>
@@ -50,7 +62,7 @@ export function TripRadar({ dest }: { dest: DestinationView }) {
   const note =
     reviewedReservation?.note ??
     dest.permitNote ??
-    (dest.permitLevel ? permitFallback(dest.name, dest.permitLevel, dest.bestSeason) : "");
+    (dest.permitLevel ? permitFallback(dest.name, dest.permitLevel, dest.bestSeason, locale) : "");
 
   return (
     <div className="grid gap-4 md:grid-cols-2">
@@ -65,7 +77,7 @@ export function TripRadar({ dest }: { dest: DestinationView }) {
                 <T>Reservations</T> · <T>{permit.label}</T>
               </p>
               <p className="font-display text-xl font-semibold leading-tight text-foreground">
-                {reviewedReservation?.headline ?? dest.permitHeadline ?? `Planning ${dest.name}`}
+                {reviewedReservation?.headline ?? dest.permitHeadline ?? planningHeadline(dest.name, locale)}
               </p>
             </div>
           </div>

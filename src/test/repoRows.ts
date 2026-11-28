@@ -9,12 +9,14 @@ const CP = join(ROOT, "scripts/content-pipeline");
 const read = (p: string) => { try { return JSON.parse(readFileSync(p, "utf8")); } catch { return null; } };
 
 export const GEO: Record<string, string> = read(join(ROOT, "src/data/destination-geo.json"));
+const ROUTES: Record<string, [number, number][]> = read(join(ROOT, "src/data/routes.json"));
+const ROUTE_END: Record<string, [number, number]> = Object.fromEntries(Object.entries(ROUTES).map(([s, pts]) => [s, pts[pts.length - 1]]));
 const REVIEWED_ACCESS: Record<string, string> = read(join(ROOT, "src/data/destination-access.json"));
 
 /** Catalog access words → stored access_type (boats/islands are reached by ferry). */
 const ACCESS_MAP: Record<string, string> = { boat: "ferry", island: "ferry", boat_or_island: "ferry", ferry: "ferry", "fly-in": "fly-in", fly_in: "fly-in" };
 
-export type RepoRow = HubRow & { region_slug: string; destination_type: string | null };
+export type RepoRow = HubRow & { region_slug: string; destination_type: string | null; tagline: string | null; lat: number | null; lng: number | null };
 
 let cached: RepoRow[] | null = null;
 export function repoRows(): RepoRow[] {
@@ -46,6 +48,7 @@ export function repoRows(): RepoRow[] {
       permit_headline: t.headline ?? facts[slug]?.permit_headline ?? null,
       camping_score: s.camping_score ?? facts[slug]?.camping_score ?? null,
       best_season: s.best_season ?? facts[slug]?.best_season ?? null,
+      tagline: s.tagline ?? facts[slug]?.tagline ?? null,
     };
   }
   cached = Object.entries(GEO).map(([slug, g]) => {
@@ -57,7 +60,8 @@ export function repoRows(): RepoRow[] {
       nearest_airport_code: f.nearest_airport_code ?? null, nearest_airport_name: f.nearest_airport_name ?? null,
       drive_minutes: f.drive_minutes ?? null, drive_miles: f.drive_miles ?? null,
       permit_level: (f.permit_level as RepoRow["permit_level"]) ?? null, permit_note: f.permit_note ?? null, permit_headline: f.permit_headline ?? null,
-      camping_score: f.camping_score ?? null, best_season: f.best_season ?? null,
+      camping_score: f.camping_score ?? null, best_season: f.best_season ?? null, tagline: f.tagline ?? null,
+      lat: ROUTE_END[slug]?.[1] ?? null, lng: ROUTE_END[slug]?.[0] ?? null,
       access_type: REVIEWED_ACCESS[slug] ?? ACCESS_MAP[access[slug] ?? ""] ?? "road",
     };
   });
@@ -65,4 +69,6 @@ export function repoRows(): RepoRow[] {
 }
 
 /** Indexable guide paths from the saved live sitemaps are not in the repo; US guides come from a stored list. */
-export const TRANSLATED: { de: string[]; fr: string[] } = read(join(ROOT, "src/data/translated-places.json"));
+const COVERAGE: Record<"de" | "fr", { only?: string[]; except?: string[] }> = read(join(ROOT, "src/data/translated-places.json"));
+const expandCoverage = (c: { only?: string[]; except?: string[] }) => c.only ?? Object.keys(GEO).filter((s) => !(c.except ?? []).includes(s));
+export const TRANSLATED: { de: string[]; fr: string[] } = { de: expandCoverage(COVERAGE.de), fr: expandCoverage(COVERAGE.fr) };

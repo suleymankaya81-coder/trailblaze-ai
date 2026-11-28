@@ -4,7 +4,7 @@
 import { flyDriveSlug, type FlyDriveInput } from "./flyDrive";
 import { isRvEligible, noReservationIndexing, type GuideDest } from "./guides";
 import { guideTypeAllowed } from "./guidePolicy";
-import { canonicalPath, guideByPageType, guidePath } from "@/lib/routes/paths";
+import { canonicalPath, destinationPath, guideByPageType, guidePath } from "@/lib/routes/paths";
 
 export type FamilyDecision = {
   /** The route answers 200. */
@@ -25,6 +25,12 @@ export type FamilyDecision = {
 const absent = (reason: string): FamilyDecision => ({ exists: false, indexable: false, inSitemap: false, linkable: false, path: null, robots: "noindex", reason });
 const present = (path: string, indexable: boolean, reason: string | null = null): FamilyDecision =>
   ({ exists: true, indexable, inSitemap: indexable, linkable: true, path, robots: indexable ? null : "noindex, follow", reason });
+
+/** Place pages: always exist when published; thin pages (no tagline or no hero image) are noindex and out of the sitemap. */
+export function placePageFamily(d: { slug: string; tagline: string | null | undefined; heroImage: string | null | undefined }): FamilyDecision {
+  const indexable = !!d.tagline?.trim() && !!d.heroImage?.trim();
+  return present(destinationPath(d.slug), indexable, indexable ? null : "no tagline or hero image yet");
+}
 
 export function flyDriveFamily(d: FlyDriveInput): FamilyDecision {
   const slug = flyDriveSlug(d);

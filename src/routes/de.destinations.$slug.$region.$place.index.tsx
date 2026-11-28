@@ -13,9 +13,10 @@ import { regionName } from "@/lib/seo/breadcrumbs";
 import { buildDestinationJsonLd } from "@/lib/seo/destinationJsonLd";
 import { visibleAnswerFaqs } from "@/lib/seo/visibleAnswers";
 import { hreflangLinks } from "@/lib/seo/hreflang";
+import { hreflangLocales, localeIndexing } from "@/lib/seo/localeGate";
 import { translateDest } from "@/lib/i18n/translateDest";
 import { isLocale } from "@/lib/i18n/locales";
-import { placeTitle } from "@/lib/seo/routeSeo";
+import { placeTitle, titleName } from "@/lib/seo/routeSeo";
 
 export const Route = createFileRoute("/de/destinations/$slug/$region/$place/")({
   loader: async ({ params }): Promise<{ dest: DestinationView; tr: DestinationTranslation; landingLinks: LandingLink[]; locales: string[] }> => {
@@ -42,12 +43,13 @@ export const Route = createFileRoute("/de/destinations/$slug/$region/$place/")({
     const crumbs = placeCrumbsDe(dest.slug, tr.name);
     return {
       meta: [
-        ...deMeta(placeTitle(tr.name || dest.name, "de"), travelDescription(dest, "destination", tr.metaDescription, "de"), url),
+        ...deMeta(placeTitle(titleName(tr.name || dest.name, dest.slug), "de"), travelDescription(dest, "destination", tr.metaDescription, "de"), url),
+        ...(localeIndexing(dest.slug, "de").robots ? [{ name: "robots", content: localeIndexing(dest.slug, "de").robots! }] : []),
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },
         ...(dest.heroImage.startsWith("https://") ? [{ property: "og:image", content: dest.heroImage }, { name: "twitter:image", content: dest.heroImage }] : []),
       ],
-      links: [{ rel: "canonical", href: url }, ...hreflangLinks(destinationPath(dest.slug), ["en", ...loaderData.locales.filter(isLocale)])],
+      links: [{ rel: "canonical", href: url }, ...hreflangLinks(destinationPath(dest.slug), hreflangLocales(dest.slug, ["en", ...loaderData.locales.filter(isLocale)]))],
       // Same types as the English page (TouristDestination, WebPage, TouristTrip, BreadcrumbList, FAQPage where shown), in de.
       scripts: [{ id: "destination-jsonld", type: "application/ld+json", children: JSON.stringify(buildDestinationJsonLd(dest, url, visibleAnswerFaqs(dest.slug, "de"), { locale: "de", crumbs })).replace(/</g, "\\u003c") }],
     };

@@ -1,4 +1,4 @@
-import { T } from "@/lib/i18n";
+import { T, useLocale } from "@/lib/i18n";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { placeGuideCrumbs } from "@/lib/seo/breadcrumbs";
 import { PhotoCredit } from "@/components/shared/PhotoCredit";
@@ -16,7 +16,7 @@ import { buildExpediaHotelSearchUrl } from "@/lib/affiliates/expedia";
 import { buildVrboSearchUrl } from "@/lib/affiliates/vrbo";
 import { servicePhoto } from "@/lib/data/servicePhotos";
 import type { Photo } from "@/lib/data/destinationCardPhotos";
-import { permitFallback } from "@/components/destination/TripRadar";
+import { permitFallback, planningHeadline } from "@/components/destination/TripRadar";
 import { formatDriveShort, type Faq } from "@/lib/seo/flyDrive";
 import { flyDriveFamily } from "@/lib/seo/families";
 import { getDestinationAnswers } from "@/lib/data/destinationAnswers";
@@ -212,19 +212,20 @@ export function ArrivalPlan({ dest }: { dest: DestinationView }) {
 export function BeforeYouLand({ dest }: { dest: DestinationView }) {
   const reviewed = getDestinationAnswers(dest.slug)?.reservation;
   const season = genuineSeason(dest.bestSeason);
-  const note = reviewed?.note ?? dest.permitNote ?? (dest.permitLevel ? permitFallback(dest.name, dest.permitLevel, season) : null);
+  const locale = useLocale();
+  const note = reviewed?.note ?? dest.permitNote ?? (dest.permitLevel ? permitFallback(dest.name, dest.permitLevel, season, locale) : null);
   const sourceUrl = reviewed?.sourceUrl ?? dest.permitSourceUrl;
   if (!note && !season) return null;
   return (
     <div className="grid gap-4 md:grid-cols-3">
       {note && (
         <div className="rounded-lg border border-border bg-sand/40 p-6 md:col-span-2 md:p-8">
-          <p className="text-xs uppercase tracking-wider text-muted-foreground">Reservations</p>
-          <p className="mt-2 font-display text-xl font-semibold text-foreground">{reviewed?.headline ?? dest.permitHeadline ?? `Planning ${dest.name}`}</p>
+          <p className="text-xs uppercase tracking-wider text-muted-foreground"><T>Reservations</T></p>
+          <p className="mt-2 font-display text-xl font-semibold text-foreground">{reviewed?.headline ?? dest.permitHeadline ?? planningHeadline(dest.name, locale)}</p>
           <p className="mt-3 leading-relaxed text-foreground/80">{note}</p>
           {sourceUrl && (
             <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
-              Official reservation info <ArrowUpRight className="h-4 w-4" />
+              <T>Official reservation info</T> <ArrowUpRight className="h-4 w-4" />
             </a>
           )}
         </div>

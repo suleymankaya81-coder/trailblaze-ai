@@ -355,6 +355,7 @@ export const DE_PATTERNS: [RegExp, string][] = [
   [/^All (\d+) guides A–Z$/, "Alle $1 Ratgeber von A bis Z"],
   [/^Places near (.+)$/, "Orte in der Nähe: $1"],
   [/^Monthly climate averages for (.+)$/, "Monatliche Klimamittelwerte für $1"],
+  [/^3 · Where to park the rig near (.+)$/, "3 · Wo Sie das Wohnmobil in der Nähe von $1 abstellen"],
   [/^(\d+) km away$/, "$1 km entfernt"],
   [/^All places in (.+)$/, "Alle Reiseziele in $1"],
   [/^(\d+) countries · (\d+)\+ wild places$/, "$1 Länder · über $2 Naturziele"],

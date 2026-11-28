@@ -2,6 +2,7 @@ import { SITE_ORIGIN } from "@/config/site";
 import { DestinationPageView } from "@/components/destination/DestinationPageView";
 import { travelDescription } from "@/lib/seo/travelMetadata";
 import { hreflangLinks } from "@/lib/seo/hreflang";
+import { hreflangLocales } from "@/lib/seo/localeGate";
 import { getDestinationLocales } from "@/lib/data/translations.functions";
 import { isLocale } from "@/lib/i18n/locales";
 import { TripSnapshot, TripQuickNav } from "@/components/destination/TripSnapshot";
@@ -92,7 +93,8 @@ import { offerPhoto, type Photo } from "@/lib/data/destinationCardPhotos";
 import { ROAD_PREPARATION_PARTNERS, preparationLink } from "@/lib/affiliates/travelpayouts";
 import { commonsFilePage, parsePhotoCredit } from "@/lib/seo/imageCredit";
 
-import { destinationSearchDescription, destinationSearchTitle } from "@/lib/seo/routeSeo";
+import { destinationSearchDescription, destinationSearchTitle, titleName } from "@/lib/seo/routeSeo";
+import { placePageFamily } from "@/lib/seo/families";
 
 export const Route = createFileRoute("/destinations/$slug/$region/$place/")({
   loader: async ({ params }): Promise<{ dest: DestinationView; landingLinks: LandingLink[]; locales: string[] }> => {
@@ -112,7 +114,7 @@ export const Route = createFileRoute("/destinations/$slug/$region/$place/")({
   head: ({ loaderData }) => {
     const d = loaderData?.dest;
     if (!d) return { meta: [{ title: "Destination — WildParkRoutes" }] };
-    const title = destinationSearchTitle(d.name);
+    const title = destinationSearchTitle(titleName(d.name, d.slug));
     const description = travelDescription(d, "destination", destinationSearchDescription(d.name, d.tagline, d.bestSeason));
     const pageUrl = `${SITE_ORIGIN}${destinationPath(d.slug)}`;
     // FAQPage only for the reviewed answers rendered by <DestinationAnswers> on this page.
@@ -127,11 +129,11 @@ export const Route = createFileRoute("/destinations/$slug/$region/$place/")({
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:image", content: d.heroImage },
         // Thin pages (no tagline or hero yet) stay out of search indexes.
-        ...(d.tagline && d.heroImage ? [] : [{ name: "robots", content: "noindex, follow" }]),
+        ...(placePageFamily(d).robots ? [{ name: "robots", content: placePageFamily(d).robots! }] : []),
         { property: "og:url", content: pageUrl },
         { property: "og:type", content: "article" },
       ],
-      links: [{ rel: "canonical", href: pageUrl }, ...hreflangLinks(destinationPath(d.slug), ["en", ...(loaderData?.locales ?? []).filter(isLocale)])],
+      links: [{ rel: "canonical", href: pageUrl }, ...hreflangLinks(destinationPath(d.slug), hreflangLocales(d.slug, ["en", ...(loaderData?.locales ?? []).filter(isLocale)]))],
       scripts: [{ id: "destination-jsonld", type: "application/ld+json", children: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }],
     };
   },

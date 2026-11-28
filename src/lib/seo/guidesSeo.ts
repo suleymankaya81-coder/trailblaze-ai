@@ -4,17 +4,19 @@
 // "{name} reservations" (e.g. "yellowstone reservations", 1,600/mo; top
 // question "do you need a reservation for {name}"). Distinct phrase families
 // from the destination guide ("{name} travel guide") and the four search pages.
-import { BRAND, DESCRIPTION_MAX, TITLE_MAX, fitText } from "./routeSeo";
+import { BRAND, DESCRIPTION_MAX, TITLE_MAX, fitText, titleName } from "./routeSeo";
 import { formatDriveShort } from "./flyDrive";
 
 export type GuideSeoInput = {
   name: string;
+  slug?: string;
   airportCode: string | null;
   driveMinutes: number | null;
   permitLevel?: string | null;
 };
 
-export function rvCampingTitle(d: GuideSeoInput): string {
+export function rvCampingTitle(input: GuideSeoInput): string {
+  const d = { ...input, name: titleName(input.name, input.slug) };
   return fitText(
     [
       // Stored fact first: the pickup airport and drive time.
@@ -45,7 +47,8 @@ export function rvCampingDescription(d: GuideSeoInput): string {
   );
 }
 
-export function noReservationTitle(d: GuideSeoInput): string {
+export function noReservationTitle(input: GuideSeoInput): string {
+  const d = { ...input, name: titleName(input.name, input.slug) };
   return fitText(
     [
       // Stored permit level as the fact in the title.

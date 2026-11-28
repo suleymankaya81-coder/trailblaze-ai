@@ -1,4 +1,5 @@
-"""Build src/data/translated-places.json: slugs with a PUBLISHED German/French place translation.
+"""Build src/data/translated-places.json: which places have a PUBLISHED German/French translation
+({"only": [...]} or {"except": [...]}, whichever list is shorter).
 
 Links on /de and /fr pages point to a localized place, region or country page only when it exists
 (src/lib/i18n/localPath.ts); otherwise they point to the English page directly instead of a URL that
@@ -50,11 +51,24 @@ def main():
     geo = json.load(open(os.path.join(ROOT, "src/data/destination-geo.json")))
     src = sys.argv[sys.argv.index("--from-sitemaps") + 1] if "--from-sitemaps" in sys.argv else None
     sets = from_sitemaps(src) if src else from_api()
-    data = {l: sorted(s for s in sets[l] if s in geo) for l in LOCALES}
+    # Compact form for the browser bundle: list whichever side is shorter (translated slugs, or the untranslated ones).
+    data = {}
+    for l in LOCALES:
+        yes = sorted(s for s in sets[l] if s in geo)
+        no = sorted(s for s in geo if s not in sets[l])
+        data[l] = {"only": yes} if len(yes) <= len(no) else {"except": no}
+    # Keep the locale-gate "thin" lists (built from stored translation fields) unless rebuilt separately.
+    try:
+        old = json.load(open(OUT))
+        for k in ("thin", "thinSource"):
+            if k in old:
+                data[k] = old[k]
+    except (OSError, ValueError):
+        pass
     with open(OUT, "w") as f:
         json.dump(data, f, separators=(",", ":"))
         f.write("\n")
-    print({l: len(v) for l, v in data.items()})
+    print({l: (len(sets[l] & set(geo)), next(iter(v)), len(next(iter(v.values())))) for l, v in data.items()})
 
 
 if __name__ == "__main__":

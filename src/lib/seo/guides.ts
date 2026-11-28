@@ -180,10 +180,11 @@ export function loopFaqs(loop: Loop, stops: LoopStop[]): Faq[] {
 }
 
 // ---------- JSON-LD ----------
-const faqPage = (faqs: Faq[]) => ({
+// FAQPage only when there are visible answers; an empty FAQPage is invalid structured data.
+const faqPage = (faqs: Faq[]) => faqs.length ? [{
   "@type": "FAQPage",
   mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-});
+}] : [];
 
 export function destGuideJsonLd(opts: { name: string; slug: string; heroImage: string; faqs: Faq[]; url: string; label: string; title: string }) {
   return {
@@ -191,7 +192,7 @@ export function destGuideJsonLd(opts: { name: string; slug: string; heroImage: s
     "@graph": [
       { "@type": "Article", headline: opts.title, url: opts.url, publisher: ORGANIZATION_REF, author: ORGANIZATION_REF, about: { "@type": "TouristDestination", name: opts.name, url: `${SITE}${destinationPath(opts.slug)}` }, ...(opts.heroImage.startsWith("https://") ? { image: opts.heroImage } : {}) },
       breadcrumbJsonLd(placeGuideCrumbs(opts, opts.label, opts.url.replace(SITE, ""))),
-      faqPage(opts.faqs),
+      ...faqPage(opts.faqs),
     ],
   };
 }
@@ -214,7 +215,7 @@ export function loopJsonLd(loop: Loop, stops: LoopStop[], faqs: Faq[], url: stri
         },
       },
       breadcrumbJsonLd([HOME, ROAD_TRIPS, { name: loop.title, path: `/road-trips/${loop.slug}` }]),
-      faqPage(faqs),
+      ...faqPage(faqs),
     ],
   };
 }
