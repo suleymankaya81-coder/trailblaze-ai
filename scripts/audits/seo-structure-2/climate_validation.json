@@ -1,0 +1,305 @@
+{
+ "meta": {
+  "api": "https://power.larc.nasa.gov/api/temporal/climatology/point",
+  "apiVersion": "v2.10.2",
+  "attribution": "The data was obtained from National Aeronautics and Space Administration (NASA) Langley Research Center's Prediction Of Worldwide Energy Resources (POWER) project funded through the NASA Earth Science Division.",
+  "community": "RE",
+  "dataReference": "The data was obtained from the POWER Project's Climatology v2.10.2 version on 2026/11/28.",
+  "derived": "high/low = T2M +/- T2M_RANGE/2; precipMm = PRECTOTCORR mm/day x days; recordHigh/recordLow = period extremes",
+  "parameters": [
+   "T2M",
+   "T2M_RANGE",
+   "T2M_MAX",
+   "T2M_MIN",
+   "PRECTOTCORR",
+   "RH2M"
+  ],
+  "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)",
+  "source": "NASA POWER Climatology API"
+ },
+ "byGroup": {
+  "Europe": {
+   "places": 2370,
+   "withClimate": 1,
+   "sanityFail": 0,
+   "highGrid": 1
+  },
+  "New Zealand": {
+   "places": 55,
+   "withClimate": 2,
+   "sanityFail": 0,
+   "highGrid": 0
+  },
+  "Australia": {
+   "places": 162,
+   "withClimate": 0,
+   "sanityFail": 0,
+   "highGrid": 0
+  },
+  "United States": {
+   "places": 500,
+   "withClimate": 0,
+   "sanityFail": 0,
+   "highGrid": 0
+  },
+  "Canada": {
+   "places": 144,
+   "withClimate": 0,
+   "sanityFail": 0,
+   "highGrid": 0
+  }
+ },
+ "sanityFailures": {},
+ "highGridCells": 1,
+ "lowGridMountains": [],
+ "known": {
+  "United States": [
+   {
+    "slug": "death-valley-national-park",
+    "expectation": "July average high ≥ 38 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "yellowstone",
+    "expectation": "January average high ≤ 2 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "denali-national-park",
+    "expectation": "January average high ≤ −5 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "everglades-national-park",
+    "expectation": "January average low ≥ 8 °C and wettest month Jun–Sep",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "hawaii-volcanoes-national-park",
+    "expectation": "Average highs vary < 6 °C through the year",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "zion",
+    "expectation": "July average high 28–42 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "acadia",
+    "expectation": "January average high ≤ 3 °C, July 19–30 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "olympic",
+    "expectation": "Wettest month Oct–Jan",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "joshua-tree",
+    "expectation": "Annual precipitation < 350 mm",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "glacier",
+    "expectation": "January average high ≤ 2 °C",
+    "result": "no data",
+    "values": null
+   }
+  ],
+  "Europe": [
+   {
+    "slug": "amalfi-coast",
+    "expectation": "July average high 25–33 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "cliffs-of-moher",
+    "expectation": "July average high 14–22 °C, annual precipitation > 700 mm",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "thingvellir-national-park",
+    "expectation": "July average high 9–17 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "abisko-national-park",
+    "expectation": "January average high ≤ −3 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "lofoten",
+    "expectation": "January average low ≥ −9 °C (mild for its latitude)",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "swiss-national-park",
+    "expectation": "January average high ≤ 3 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "berchtesgaden-national-park",
+    "expectation": "January average high ≤ 4 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "plitvice-lakes-national-park",
+    "expectation": "July average high 21–31 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "lake-bled",
+    "expectation": "January average high −2–7 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "peak-district-national-park",
+    "expectation": "July average high 16–24 °C",
+    "result": "no data",
+    "values": null
+   }
+  ],
+  "Australia": [
+   {
+    "slug": "uluru-kata-tjuta-national-park-nt",
+    "expectation": "January average high ≥ 33 °C, annual precipitation < 450 mm",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "karijini-national-park-wa",
+    "expectation": "January average high ≥ 33 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "nitmiluk-national-park-nt",
+    "expectation": "Wettest month Dec–Mar (tropical wet season)",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "royal-national-park-nsw",
+    "expectation": "January average high 22–30 °C, July 14–21 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "freycinet-national-park-tas",
+    "expectation": "January average high 17–26 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "grampians-national-park-vic",
+    "expectation": "January average high 23–32 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "wilsons-promontory-national-park-vic",
+    "expectation": "January average high 17–26 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "lamington-national-park-qld",
+    "expectation": "Wettest month Dec–Mar",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "ikara-flinders-ranges-national-park-sa",
+    "expectation": "Annual precipitation < 500 mm",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "springbrook-national-park-qld",
+    "expectation": "Annual precipitation > 1,000 mm",
+    "result": "no data",
+    "values": null
+   }
+  ],
+  "New Zealand": [
+   {
+    "slug": "fiordland-national-park",
+    "expectation": "Annual precipitation > 1,200 mm",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "franz-josef-glacier",
+    "expectation": "Annual precipitation > 1,500 mm",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "aoraki-mount-cook-national-park",
+    "expectation": "January average high ≤ 22 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "tongariro-national-park",
+    "expectation": "July average high ≤ 10 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "mount-aspiring-national-park",
+    "expectation": "July average high ≤ 8 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "kepler-track",
+    "expectation": "July average high ≤ 10 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "abel-tasman-national-park",
+    "expectation": "January average high 18–26 °C",
+    "result": "plausible",
+    "values": "Jan 14.3/20.7 °C, Jul 6.9/10.9 °C, 1054 mm/yr, grid 156 m"
+   },
+   {
+    "slug": "waitomo-caves",
+    "expectation": "January average high 20–27 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "cathedral-cove",
+    "expectation": "January average high 20–27 °C",
+    "result": "no data",
+    "values": null
+   },
+   {
+    "slug": "banks-peninsula",
+    "expectation": "January average high 17–25 °C",
+    "result": "no data",
+    "values": null
+   }
+  ]
+ }
+}
