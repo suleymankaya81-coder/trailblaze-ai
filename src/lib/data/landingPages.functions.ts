@@ -4,6 +4,7 @@ import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json, Tables } from "@/integrations/supabase/types";
 import { toCurrentOrigin } from "@/lib/seo/originUrl";
+import { guideTypeAllowed } from "@/lib/seo/guidePolicy";
 
 // SEO landing pages (e.g. /yellowstone-camping) live in seo_landing_pages and
 // link to a destination by FK — destination core data is never copied here.
@@ -117,13 +118,15 @@ export const getLandingLinksForDestination = createServerFn({ method: "GET" })
   .handler(async ({ data }): Promise<LandingLink[]> => {
     const { data: rows, error } = await supabase
       .from("seo_landing_pages")
-      .select("path, page_type")
+      .select("path, page_type, destinations(slug)")
       .eq("destination_id", data.destinationId)
       .eq("status", "published")
       .eq("indexable", true)
       .order("priority", { ascending: false });
     if (error) return [];
-    return (rows ?? []).map((r) => ({ path: r.path, pageType: r.page_type }));
+    return (rows ?? [])
+      .filter((r) => guideTypeAllowed(r.page_type, (r.destinations as { slug: string } | null)?.slug ?? ""))
+      .map((r) => ({ path: r.path, pageType: r.page_type }));
   });
 
 export type LandingBundle = {
@@ -173,8 +176,13 @@ export const getLandingBundle = createServerFn({ method: "GET" })
       else if (typeof o.heading === "string" && typeof o.body === "string")
         sections.push({ heading: o.heading, body: o.body });
     }
+    const view = toView(row);
+    if (!guideTypeAllowed(row.page_type, dest.slug)) {
+      view.indexable = false;
+      view.noindexReason = view.noindexReason ?? "guide type not offered in this country";
+    }
     return {
-      page: toView(row),
+      page: view,
       h1,
       sections,
       destination: {
@@ -183,6 +191,6 @@ export const getLandingBundle = createServerFn({ method: "GET" })
         heroImage: toCurrentOrigin(dest.hero_image) ?? "",
         photoCredit: dest.photo_credit,
       },
-      siblings: (sib ?? []).map((s) => ({ path: s.path, pageType: s.page_type })),
+      siblings: (sib ?? []).filter((s) => guideTypeAllowed(s.page_type, dest.slug)).map((s) => ({ path: s.path, pageType: s.page_type })),
     };
   });

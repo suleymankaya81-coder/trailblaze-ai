@@ -8,7 +8,7 @@ import { landingCoverAssets } from "@/lib/data/landingCoverAssets";
 import { toAbsoluteImageUrl } from "./imageCredit";
 import { flyDriveSlug } from "./flyDrive";
 import { LOOPS, guideDestFromRow, isRvEligible, noReservationIndexing, type GuideDest } from "./guides";
-import { knownFactsOnly, knownHeadline } from "./unknownFacts";
+import { guideTypeAllowed } from "./guidePolicy";
 
 const STATIC_PATHS = ["/", "/destinations", "/about", "/contact", "/privacy", "/terms", "/affiliate-disclosure", "/road-trips", "/corridors", "/trip-guides", "/fly-and-drive", "/rv-camping", "/no-reservation", ...CORRIDORS.filter((c) => !c.pilot).map((c) => `/corridors/${c.slug}`), "/gear", "/gear/7-bikepacking-essentials", "/gear/best-cycling-accessories", "/gear/bike-repair-kit-essentials", ...["camping", "hiking", "cycling", "lights", "apparel", "eyewear", "bags"].map((k) => `/gear/category/${k}`)];
 const BASE_URL = SITE_ORIGIN;
@@ -277,7 +277,10 @@ export async function buildChildSitemap(name: string): Promise<Response | null> 
       `seo_landing_pages?select=path,updated_at,cover_image,destinations(hero_image)&status=eq.published&indexable=eq.true&path=like.*-${suffix}&order=path.asc`,
     );
     return urlset(
-      rows.filter((p) => !country || inCountry(parseLegacyGuidePath(p.path)?.slug ?? "", country)).map((p) => {
+      rows.filter((p) => {
+        const slug = parseLegacyGuidePath(p.path)?.slug ?? "";
+        return (!country || inCountry(slug, country)) && guideTypeAllowed(suffix === "glamping" ? "glamping" : suffix, slug);
+      }).map((p) => {
         const cover = guideCover(p.path, p.cover_image, p.destinations?.hero_image);
         return { loc: `${BASE_URL}${p.path}`, lastmod: new Date(p.updated_at).toISOString(), images: cover ? [cover] : [] };
       }),
