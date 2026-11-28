@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { mapsUrl, mapsUrlParts, buildGpx, findMarker, toPoint, dayPoints, MAPS_MAX_WAYPOINTS } from "./dayRoute";
+import { mapsUrl, mapsUrlParts, buildGpx, findMarker, toPoint, dayPoints, MAPS_MAX_WAYPOINTS, type RoutePoint } from "./dayRoute";
 import { decodeLayout, encodeLayout, campLinks } from "./tripBuilder";
 import storedPoints from "@/data/daily-route-points.json";
 
@@ -69,7 +69,8 @@ describe("GPX", () => {
 describe("stop matching", () => {
   it("keeps German display labels independent of Acadia day-two routing identities", () => {
     const day = { title: "Gipfel", start: "Morgen", driving: "Drive", note: "Note", stops: [{ name: "Cadillac-Berg", routingName: "Cadillac Mountain Summit", detail: "View" }, { name: "Jordan-Teich", routingName: "Jordan Pond", detail: "Walk" }] };
-    const points = dayPoints(day, [], "Acadia", "Maine", "acadia");
+    const stored = (storedPoints as Record<string, RoutePoint[][]>).acadia;
+    const points = dayPoints(day, [], "Acadia", "Maine", stored);
     expect(points[0].name).toBe("Cadillac-Berg");
     expect(points[0].query).toContain("Cadillac Mountain Summit");
     expect(points[1].query).toContain("Jordan Pond");

@@ -1,6 +1,4 @@
 /** Credited Commons photos mirrored locally. All partner photos are illustrative, not listing/product photography. */
-import wavePhotos from "@/data/destinationCardPhotos.wave.json";
-import canadaPhotos from "@/data/canada-photo-overrides.json";
 import { servicePhoto, serviceCategory } from "./servicePhotos";
 export type Photo = { url: string; source: string; credit: string; license: string; subject: string };
 type CardCategory = "stay" | "rental" | "activity" | "gear" | "toolkit";
@@ -146,23 +144,28 @@ const photos: Record<string, Record<CardCategory, Photo[]>> = {
     toolkit: [{"subject": "Cross-bedded Navajo Sandstone, Canyon Overlook Trail, Zion National Park, Utah", "url": "/images/destination-cards/a6563ca475b52ece.jpg", "source": "https://commons.wikimedia.org/wiki/File:Cross-bedded_Navajo_Sandstone,_Canyon_Overlook_Trail,_Zion_National_Park,_Utah.jpg", "credit": "\nChristian David", "license": "CC BY-SA 4.0"}, {"subject": "Hiking in Zion National Park SW02", "url": "/images/destination-cards/5651ab071c9e3075.jpg", "source": "https://commons.wikimedia.org/wiki/File:Hiking_in_Zion_National_Park_SW02.jpg", "credit": "Scotwriter21", "license": "CC BY-SA 4.0"}, {"subject": "Mountains in Zion National Park, Utah", "url": "/images/destination-cards/effdd739e87b8570.jpg", "source": "https://commons.wikimedia.org/wiki/File:Mountains_in_Zion_National_Park,_Utah.jpg", "credit": "“Jon Zander(digon3)”", "license": "CC BY-SA 3.0"}, {"subject": "End of the road (Zion National Park)", "url": "/images/destination-cards/45a6af558f367256.jpg", "source": "https://commons.wikimedia.org/wiki/File:End_of_the_road_(Zion_National_Park).jpg", "credit": "Kirt Edblom", "license": "CC BY-SA 2.0"}],
   },
 };
-// Tier rollout waves (scripts/content-pipeline/apply-wave.py) add place-specific
-// activity/toolkit photos; stay/rental/gear photos are the shared illustrative set.
-for (const [slug, p] of Object.entries(wavePhotos as Record<string, { activity: Photo[]; toolkit?: Photo[] }>)) {
-  if (photos[slug]) continue;
+/**
+ * Place-specific activity/toolkit photos from the rollout waves and the Canada overrides
+ * (src/data/destinationCardPhotos.wave.json, canada-photo-overrides.json). They are looked up on the server
+ * (cardPhotos.server.ts) and passed with the page data, so the 830 KB table never ships to the browser.
+ */
+export type PlacePhotos = { activity: Photo[]; toolkit: Photo[] };
+/** Built-in set for the first US places, else the shared illustrative stay/rental/gear set + this place's own photos. */
+function photosFor(slug: string, place?: PlacePhotos | null): Record<CardCategory, Photo[]> | undefined {
+  if (photos[slug]) return photos[slug];
+  if (!place) return undefined;
   const base = photos["acadia"];
-  photos[slug] = { stay: base.stay, rental: base.rental, gear: base.gear, activity: p.activity, toolkit: p.toolkit ?? [] };
+  return { stay: base.stay, rental: base.rental, gear: base.gear, activity: place.activity, toolkit: place.toolkit };
 }
-export const offerPhoto = (slug: string, category: Exclude<CardCategory, "toolkit">, index: number, serviceText?: string): Photo | undefined => {
+export const offerPhoto = (slug: string, category: Exclude<CardCategory, "toolkit">, index: number, serviceText?: string, place?: PlacePhotos | null): Photo | undefined => {
   // Keep place-specific activity photos tied to their own destination.
-  if (category === "activity" && slug in canadaPhotos) return (canadaPhotos as Record<string, Photo[]>)[slug]?.[index];
-  if (category === "activity") return photos[slug]?.activity?.[index];
+  if (category === "activity") return photosFor(slug, place)?.activity?.[index];
   const defaults = { stay: ["tent", "rvpark", "tent"], rental: ["rv", "campervan", "car"], gear: ["power", "bottle", "layers", "headlamp", "firstaid", "jacket"] } as const;
   const type = serviceText ? serviceCategory(serviceText, category) : defaults[category][index];
   if (!type) return undefined;
   const selected = servicePhoto(type, `${slug}:${category}`, index);
   if (selected) return selected;
   // Only retain a fallback when its subject actually matches the requested service.
-  return photos[slug]?.[category]?.find((photo) => serviceCategory(photo.subject, category) === type);
+  return photosFor(slug, place)?.[category]?.find((photo) => serviceCategory(photo.subject, category) === type);
 };
-export const cardPhoto = (slug: string, index: number): Photo | undefined => photos[slug]?.toolkit?.[index];
+export const cardPhoto = (slug: string, index: number, place?: PlacePhotos | null): Photo | undefined => photosFor(slug, place)?.toolkit?.[index];

@@ -15,6 +15,10 @@ import { cleanTravelPlan, knownFactsOnly, knownHeadline } from "@/lib/seo/unknow
 import { nearbyPlaces } from "./nearby";
 import routesData from "@/data/routes.json";
 import { climateForPlace } from "@/lib/data/climate.functions";
+import { storedDayPoints } from "@/lib/routes/dayRoutePoints.server";
+import { placeCardPhotos } from "@/lib/data/cardPhotos.server";
+import type { PlacePhotos } from "@/lib/data/destinationCardPhotos";
+import type { RoutePoint } from "@/lib/routes/dayRoute";
 import type { PlaceClimate } from "@/lib/climate/placeClimate";
 
 const ROUTES = routesData as unknown as Record<string, [number, number][]>;
@@ -78,6 +82,10 @@ export type DestinationView = {
   route: [number, number][] | null;
   /** This place's NASA POWER climate averages (server-side lookup), or null when excluded. */
   climate: PlaceClimate | null;
+  /** This place's canonical stored day routes (server-side lookup). */
+  dayRoutePoints: RoutePoint[][] | null;
+  /** Place-specific card photos (server-side lookup), or null for built-in/shared photos only. */
+  cardPhotos: PlacePhotos | null;
   airportCode: string | null;
   countryCode: string;
   accessType: string;
@@ -226,6 +234,8 @@ export const getDestinationPageData = createServerFn({ method: "GET" })
       travelPlan: cleanTravelPlan(parseTravelPlan(dest.travel_plan)),
       route: nonRoad ? null : ROUTES[dest.slug] ?? null,
       climate: climateForPlace(dest.slug),
+      dayRoutePoints: storedDayPoints(dest.slug),
+      cardPhotos: placeCardPhotos(dest.slug),
       airportCode: dest.nearest_airport_code,
       countryCode: dest.country_code ?? "us",
       accessType: dest.access_type ?? "road",

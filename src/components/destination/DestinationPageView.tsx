@@ -121,7 +121,7 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
         {!nonRoad && <RentBeforeYouGo dest={dest} />}
 
         <div className="space-y-12 md:space-y-16">
-          {dest.travelPlan ? <TravelFlow name={dest.name} plan={dest.travelPlan} airportCode={dest.airportCode} nudges region={dest.region} slug={dest.slug} /> : <TripFlow dest={dest} />}
+          {dest.travelPlan ? <TravelFlow name={dest.name} plan={dest.travelPlan} airportCode={dest.airportCode} nudges region={dest.region} slug={dest.slug} storedPoints={dest.dayRoutePoints} /> : <TripFlow dest={dest} />}
           <TripRadar dest={dest} />
           <RoadTrip dest={dest} />
         </div>
@@ -405,8 +405,8 @@ function TopStays({ dest }: { dest: DestinationView }) {
   const usedStayPhotos = new Set<string>();
   const stayPhoto = (offer: OfferView, index: number) => {
     const context = `${offer.title} ${offer.subcategory ?? ""} ${offer.partner ?? ""}`;
-    let photo = offerPhoto(dest.slug, "stay", index, context);
-    for (let offset = 1; photo && usedStayPhotos.has(photo.url) && offset < 20; offset++) photo = offerPhoto(dest.slug, "stay", index + offset, context);
+    let photo = offerPhoto(dest.slug, "stay", index, context, dest.cardPhotos);
+    for (let offset = 1; photo && usedStayPhotos.has(photo.url) && offset < 20; offset++) photo = offerPhoto(dest.slug, "stay", index + offset, context, dest.cardPhotos);
     if (photo) usedStayPhotos.add(photo.url);
     return photo;
   };
@@ -613,7 +613,7 @@ function ThingsToDo({ dest }: { dest: DestinationView }) {
       <SectionHeader step={4} title="The moments you came for" />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
         <ViatorPlaceBlock slug={dest.slug} name={dest.name} anchored={false} />
-        <div className="travel-card-row sm:grid-cols-2 lg:pt-[92px]"><TourTicketItems slug={dest.slug} name={dest.name} /></div>
+        <div className="travel-card-row sm:grid-cols-2 lg:pt-[92px]"><TourTicketItems slug={dest.slug} name={dest.name} placePhotos={dest.cardPhotos} /></div>
       </div>
       <GetYourGuideWidget query={dest.name} />
     </section>

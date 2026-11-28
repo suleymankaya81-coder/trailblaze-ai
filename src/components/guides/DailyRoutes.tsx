@@ -17,7 +17,7 @@ export function DailyRoutes({ dest, arrival = false }: { dest: DestinationView; 
       {plan.days.map((day, i) => <li key={i} className="border-b border-border py-4">
         <h3 className="text-lg text-foreground"><T>Day</T> {i + 1} · <T>{day.title}</T></h3>
         <p className="mt-2 text-sm text-muted-foreground">{day.stops.map(s => s.name).join(" → ")}</p>
-        <DayRouteActions title={`${dest.name} day ${i + 1}`} points={dayPoints(day, plan.markers, dest.name, dest.region, dest.slug)} />
+        <DayRouteActions title={`${dest.name} day ${i + 1}`} points={dayPoints(day, plan.markers, dest.name, dest.region, dest.dayRoutePoints)} />
       </li>)}
     </ol>
   </section>;

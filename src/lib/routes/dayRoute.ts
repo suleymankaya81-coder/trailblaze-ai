@@ -1,5 +1,4 @@
 import type { TravelPlan, TravelMarker } from "@/lib/data/travelPlan";
-import storedPoints from "@/data/daily-route-points.json";
 
 /** A routable point: real coordinates when verified, otherwise a disambiguated text query. */
 export type RoutePoint = { name: string; lat?: number; lng?: number; query: string };
@@ -25,9 +24,12 @@ export function toPoint(name: string, markers: TravelMarker[], place: string, re
   return m ? { name, lat: m.lat, lng: m.lng, query } : { name, query };
 }
 
-export function dayPoints(day: TravelPlan["days"][number], markers: TravelMarker[], place: string, region?: string, slug?: string): RoutePoint[] {
-  const cache = storedPoints as Record<string, RoutePoint[][]>;
-  const canonical = slug ? cache[slug]?.find(points => points.length === day.stops.length && points.every((p, i) => normalizeName(p.name) === normalizeName(day.stops[i].routingName ?? day.stops[i].name))) : undefined;
+/**
+ * `stored` are this place's canonical day routes (src/data/daily-route-points.json), passed from the server
+ * (DestinationView.dayRoutePoints) so the 440 KB table never ships to the browser.
+ */
+export function dayPoints(day: TravelPlan["days"][number], markers: TravelMarker[], place: string, region?: string, stored?: RoutePoint[][] | null): RoutePoint[] {
+  const canonical = stored?.find(points => points.length === day.stops.length && points.every((p, i) => normalizeName(p.name) === normalizeName(day.stops[i].routingName ?? day.stops[i].name)));
   if (canonical) return canonical.map((p, i) => ({ ...p, name: day.stops[i].name }));
   return day.stops.map(s => ({ ...toPoint(s.routingName ?? s.name, markers, place, region), name: s.name }));
 }
