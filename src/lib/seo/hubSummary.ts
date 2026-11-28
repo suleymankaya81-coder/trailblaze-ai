@@ -116,7 +116,9 @@ export function hubFacts(s: HubStats, locale: Locale3 = "en"): { label: string; 
 }
 
 /** Lead for the guide-family list pages (Fly & Drive, No reservation, RV & camping). */
-export function familyLead(family: "fly-and-drive" | "no-reservation" | "rv-camping", entries: { countryCode: string; airportCode: string | null; driveMinutes: number | null }[], locale: Locale3 = "en"): string[] {
+export function familyLead(family: "fly-and-drive" | "no-reservation" | "rv-camping", all: { countryCode: string; airportCode: string | null; driveMinutes: number | null; indexable?: boolean }[], locale: Locale3 = "en"): string[] {
+  // The lead counts and describes only indexable guides; noindex pages stay linked from the A–Z list.
+  const entries = all.filter((e) => e.indexable !== false);
   if (!entries.length) return [];
   const countries = new Set(entries.map((e) => e.countryCode)).size;
   const n = entries.length;

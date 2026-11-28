@@ -7,8 +7,8 @@ import { CORRIDORS } from "@/lib/seo/corridors";
 import { landingCoverAssets } from "@/lib/data/landingCoverAssets";
 import { toAbsoluteImageUrl } from "./imageCredit";
 import { flyDriveSlug } from "./flyDrive";
-import { LOOPS, isNoReservationEligible, isRvEligible } from "./guides";
-import { knownFactsOnly, knownHeadline } from "./unknownFacts";
+import { LOOPS, guideDestFromRow, isRvEligible, noReservationIndexing, type GuideDest } from "./guides";
+import { guideTypeAllowed } from "./guidePolicy";
 
 const STATIC_PATHS = ["/", "/destinations", "/about", "/contact", "/privacy", "/terms", "/affiliate-disclosure", "/road-trips", "/corridors", "/trip-guides", "/fly-and-drive", "/rv-camping", "/no-reservation", ...CORRIDORS.filter((c) => !c.pilot).map((c) => `/corridors/${c.slug}`), "/gear", "/gear/7-bikepacking-essentials", "/gear/best-cycling-accessories", "/gear/bike-repair-kit-essentials", ...["camping", "hiking", "cycling", "lights", "apparel", "eyewear", "bags"].map((k) => `/gear/category/${k}`)];
 const BASE_URL = SITE_ORIGIN;
@@ -264,10 +264,11 @@ export async function buildChildSitemap(name: string): Promise<Response | null> 
       const rows = await fetchAll<{ slug: string; name: string; updated_at: string; hero_image: string | null; nearest_airport_code: string | null; nearest_airport_name: string | null; drive_minutes: number | null; permit_level: "high" | "moderate" | "none" | null; permit_note: string | null; permit_headline: string | null; camping_score: number | null; best_season: string | null; access_type: string | null }>(
         "destinations?select=slug,name,updated_at,hero_image,nearest_airport_code,nearest_airport_name,drive_minutes,permit_level,permit_note,permit_headline,camping_score,best_season,access_type&status=eq.published&order=slug.asc",
       );
-      const ok = name === "no-reservation" ? isNoReservationEligible : isRvEligible;
+      // no-reservation: only indexable pages (noReservationIndexing); rv-camping: eligibility as before.
+      const ok = name === "no-reservation" ? (g: GuideDest) => noReservationIndexing(g).indexable : isRvEligible;
       return urlset(
         rows
-          .filter((d) => ok({ slug: d.slug, name: d.name, airportCode: d.nearest_airport_code, airportName: d.nearest_airport_name, driveMinutes: d.drive_minutes, permitLevel: d.permit_level, permitNote: knownFactsOnly(d.permit_note), hasStoredPermitNote: !!d.permit_note?.trim(), permitHeadline: knownHeadline(d.permit_headline), campingScore: d.camping_score, bestSeason: d.best_season, accessType: d.access_type }))
+          .filter((d) => ok(guideDestFromRow(d)))
           .map((d) => ({ loc: `${BASE_URL}/${name}/${d.slug}`, images: uniqueImages([d.hero_image]) })),
       );
     }
@@ -276,7 +277,10 @@ export async function buildChildSitemap(name: string): Promise<Response | null> 
       `seo_landing_pages?select=path,updated_at,cover_image,destinations(hero_image)&status=eq.published&indexable=eq.true&path=like.*-${suffix}&order=path.asc`,
     );
     return urlset(
-      rows.filter((p) => !country || inCountry(parseLegacyGuidePath(p.path)?.slug ?? "", country)).map((p) => {
+      rows.filter((p) => {
+        const slug = parseLegacyGuidePath(p.path)?.slug ?? "";
+        return (!country || inCountry(slug, country)) && guideTypeAllowed(suffix === "glamping" ? "glamping" : suffix, slug);
+      }).map((p) => {
         const cover = guideCover(p.path, p.cover_image, p.destinations?.hero_image);
         return { loc: `${BASE_URL}${p.path}`, lastmod: new Date(p.updated_at).toISOString(), images: cover ? [cover] : [] };
       }),

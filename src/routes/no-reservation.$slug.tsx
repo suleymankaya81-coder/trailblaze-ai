@@ -27,25 +27,26 @@ import { PlanDeeper } from "@/components/guides/PlanDeeper";
 import { getGuideAlternatives } from "@/lib/data/guides.functions";
 import { getDestinationAnswers } from "@/lib/data/destinationAnswers";
 import { SITE, formatDriveShort } from "@/lib/seo/flyDrive";
-import { destGuideJsonLd, isNoReservationEligible, jsonLdScript, noReservationFaqs, reservationNote } from "@/lib/seo/guides";
+import { destGuideJsonLd, jsonLdScript, noReservationFaqs, noReservationIndexing, reservationNote } from "@/lib/seo/guides";
 import { noReservationDescription, noReservationTitle } from "@/lib/seo/guidesSeo";
 import { AnswerLead } from "@/components/guides/AnswerLead";
 import { noReservationAnswer } from "@/lib/seo/familyAnswers";
 
 const loadPage = async ({ params }: { params: { slug: string } }) => {
   const dest = await getDestinationPageData({ data: { slug: params.slug } }).catch(() => null);
-  if (!dest || !isNoReservationEligible(dest)) throw notFound();
+  const indexing = dest ? noReservationIndexing(dest) : null;
+  if (!dest || !indexing?.exists) throw notFound();
   const altSlugs = dest.similar.map((s) => s.slug);
   const alts = altSlugs.length ? (await getGuideAlternatives({ data: { slugs: altSlugs } })).filter((a) => a.permitLevel === "none") : [];
   const landingLinks = await getLandingLinksForDestination({ data: { destinationId: dest.id } }).catch(() => []);
-  return { dest, landingLinks, alts, faqs: noReservationFaqs(dest), url: `${SITE}/no-reservation/${dest.slug}` };
+  return { dest, landingLinks, alts, robots: indexing.robots, faqs: noReservationFaqs(dest), url: `${SITE}/no-reservation/${dest.slug}` };
 };
 
 export const Route = createFileRoute("/no-reservation/$slug")({
   loader: loadPage,
   head: ({ loaderData }) => {
     if (!loaderData) return { meta: [{ title: "Unavailable — WildParkRoutes" }, { name: "robots", content: "noindex" }] };
-    const { dest, faqs, url } = loaderData;
+    const { dest, faqs, url, robots } = loaderData;
     const title = noReservationTitle(dest);
     const description = travelDescription(dest, "no-reservation", noReservationDescription(dest));
     const img = dest.heroImage.startsWith("https://") ? dest.heroImage : null;
@@ -53,6 +54,7 @@ export const Route = createFileRoute("/no-reservation/$slug")({
       meta: [
         { title },
         { name: "description", content: description },
+        ...(robots ? [{ name: "robots", content: robots }] : []),
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "article" },

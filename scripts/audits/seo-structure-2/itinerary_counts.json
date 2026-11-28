@@ -1,0 +1,186 @@
+{
+ "rule": ">= 2 real days (stop detail >= 8 words after knownFactsOnly; repeated stops do not add a day)",
+ "stats": {
+  "Europe": {
+   "places": 2370,
+   "withPlan": 2300,
+   "eligible": 436,
+   "days": {
+    "0": 3,
+    "1": 1861,
+    "2": 301,
+    "3": 135
+   }
+  },
+  "New Zealand": {
+   "places": 55,
+   "withPlan": 12,
+   "eligible": 0,
+   "days": {
+    "1": 12
+   }
+  },
+  "Australia": {
+   "places": 162,
+   "withPlan": 162,
+   "eligible": 0,
+   "days": {
+    "1": 162
+   }
+  }
+ },
+ "perCountry": {
+  "ch": {
+   "places": 67,
+   "eligible": 33
+  },
+  "nz": {
+   "places": 55,
+   "eligible": 0
+  },
+  "gb": {
+   "places": 144,
+   "eligible": 14
+  },
+  "au": {
+   "places": 162,
+   "eligible": 0
+  },
+  "se": {
+   "places": 82,
+   "eligible": 18
+  },
+  "it": {
+   "places": 198,
+   "eligible": 87
+  },
+  "ie": {
+   "places": 133,
+   "eligible": 27
+  },
+  "nl": {
+   "places": 168,
+   "eligible": 14
+  },
+  "hu": {
+   "places": 29,
+   "eligible": 0
+  },
+  "es": {
+   "places": 164,
+   "eligible": 42
+  },
+  "fr": {
+   "places": 123,
+   "eligible": 0
+  },
+  "gr": {
+   "places": 38,
+   "eligible": 0
+  },
+  "cy": {
+   "places": 3,
+   "eligible": 0
+  },
+  "al": {
+   "places": 25,
+   "eligible": 0
+  },
+  "is": {
+   "places": 127,
+   "eligible": 41
+  },
+  "bg": {
+   "places": 31,
+   "eligible": 0
+  },
+  "pt": {
+   "places": 38,
+   "eligible": 0
+  },
+  "de": {
+   "places": 168,
+   "eligible": 69
+  },
+  "dk": {
+   "places": 48,
+   "eligible": 0
+  },
+  "no": {
+   "places": 140,
+   "eligible": 34
+  },
+  "ee": {
+   "places": 41,
+   "eligible": 0
+  },
+  "ro": {
+   "places": 33,
+   "eligible": 0
+  },
+  "fi": {
+   "places": 94,
+   "eligible": 5
+  },
+  "lt": {
+   "places": 16,
+   "eligible": 0
+  },
+  "at": {
+   "places": 81,
+   "eligible": 49
+  },
+  "rs": {
+   "places": 22,
+   "eligible": 0
+  },
+  "be": {
+   "places": 38,
+   "eligible": 3
+  },
+  "pl": {
+   "places": 65,
+   "eligible": 0
+  },
+  "sk": {
+   "places": 52,
+   "eligible": 0
+  },
+  "hr": {
+   "places": 32,
+   "eligible": 0
+  },
+  "ba": {
+   "places": 35,
+   "eligible": 0
+  },
+  "mk": {
+   "places": 32,
+   "eligible": 0
+  },
+  "me": {
+   "places": 15,
+   "eligible": 0
+  },
+  "cz": {
+   "places": 30,
+   "eligible": 0
+  },
+  "mt": {
+   "places": 6,
+   "eligible": 0
+  },
+  "si": {
+   "places": 31,
+   "eligible": 0
+  },
+  "lv": {
+   "places": 15,
+   "eligible": 0
+  },
+  "lu": {
+   "places": 6,
+   "eligible": 0
+  }
+ }
+}

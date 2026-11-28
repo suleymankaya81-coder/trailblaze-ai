@@ -50,4 +50,10 @@ describe("client bundle stays small", () => {
     const nearbyUsers = files("src").filter((f) => /from "(\.\/nearby|@\/lib\/data\/nearby)"/.test(readFileSync(f, "utf8")));
     expect(nearbyUsers).toEqual(["src/lib/data/destinations.functions.ts"]);
   });
+  it("climate.json is imported only by its server function, and nothing renders it yet (gated)", () => {
+    const importers = files("src").filter((f) => /from "@\/data\/climate\.json"/.test(readFileSync(f, "utf8")));
+    expect(importers).toEqual(["src/lib/data/climate.functions.ts"]);
+    const users = files("src").filter((f) => /climate\.functions/.test(readFileSync(f, "utf8")));
+    expect(users).toEqual([]);
+  });
 });
