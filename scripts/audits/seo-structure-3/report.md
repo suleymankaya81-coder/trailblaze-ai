@@ -272,3 +272,41 @@ The index chunk shrank by **1.22 MB raw / 254 KB gzip** (target was ≥ 0.4 MB):
 - C2: N = 10 distinct grid cells.
 - D3: threshold 0.5; the gate ships OFF.
 - A1: island and ferry fly-and-drive URLs stay 404 rather than redirecting to the place page, because they never existed as pages.
+
+---
+
+## D1 extended (live, 350 pages, sampled from the current translation set)
+
+The sample covers 15 places per locale and country, for the top 6 countries per language, plus their English pages and 80 family pages.
+
+| Locale / country | Median words | Median unique words | English share | Pages > 20 % English | Title = English | hreflang ok / reciprocal |
+|---|---|---|---|---|---|---|
+| fr / it | 1,381 | 629 | 0.9 % | 0 | 4 | 15 / 15 |
+| fr / us | 1,888 | 1,237 | 0.9 % | 0 | 0 | 15 / 15 |
+| fr / nl | 1,279 | 550 | 1.4 % | 0 | 0 | 15 / 15 |
+| fr / au | 1,301 | 598 | 1.4 % | 0 | 0 | 15 / 15 |
+| fr / de | 1,370 | 612 | 1.4 % | 0 | 0 | 15 / 15 |
+| fr / es | 1,420 | 662 | 1.3 % | 0 | 3 | 15 / 15 |
+| de / it | 1,069 | 507 | 3.8 % | 0 | 4 | 15 / 15 |
+| de / us | 1,525 | 1,036 | 0.5 % | 0 | 0 | 15 / 15 |
+| de / nl | 998 | 415 | 3.8 % | 0 | 0 | 15 / 15 |
+| de / au | 1,023 | 473 | 0.7 % | 0 | 0 | 15 / 15 |
+| de / de, es | 1,048 / 1,131 | 498 / 540 | 3.8 % | 0 | 0 / 2 | 15 / 15 |
+| en (same places) | 1,053–1,545 | 445–1,001 | – | – | – | 90 / – |
+
+**Totals on the live site (main):**
+
+- **No redirects or noindex:** 0 of the 180 de/fr place pages redirected, and none is noindex.
+- **H1:** every one of the 350 pages has exactly one H1.
+- **Titles identical to English:** 13 of 180 de/fr pages (long names). This branch fixes that, and the invariants suite holds it at 0.
+
+**English text that remained on de/fr pages** (count of sampled pages), all fixed on this branch:
+
+| Text | Pages |
+|---|---|
+| "Or choose an RV · Motorhome Republic" | 180 |
+| The reservation fallback ("Reserving your first nights early…") | 60 |
+| Trip-essentials product notes | 42 / 41 |
+| "3 · Where to park the rig near …" | 36 |
+
+**Still English: stored region and place names.** For example, "Alle Reiseziele in Castile and Leon" (3 pages) and English names of French or Italian parks. These come from stored names that have no translation; changing them needs a stored-name translation run, which was not done here.

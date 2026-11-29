@@ -1,147 +1,308 @@
 {
- "sample_size": 255,
+ "sample_size": 350,
  "by_locale_country": {
-  "fr/fr": {
-   "pages": 25,
-   "median_words": 1374,
-   "median_unique_words": 666,
+  "fr/au": {
+   "pages": 15,
+   "median_words": 1301,
+   "median_unique_words": 598,
    "dup_titles": 0,
    "dup_descriptions": 0,
-   "canonical_ok": 25,
-   "hreflang_ok": 25,
+   "canonical_ok": 15,
+   "hreflang_ok": 15,
+   "noindex": 0,
+   "redirected": 0,
+   "median_english_share": 0.014,
+   "pages_english_over_20pct": 0,
+   "title_same_as_en": 0,
+   "description_same_as_en": 0,
+   "reciprocal_hreflang": 15
+  },
+  "fr/de": {
+   "pages": 15,
+   "median_words": 1370,
+   "median_unique_words": 612,
+   "dup_titles": 0,
+   "dup_descriptions": 0,
+   "canonical_ok": 15,
+   "hreflang_ok": 15,
+   "noindex": 0,
+   "redirected": 0,
+   "median_english_share": 0.014,
+   "pages_english_over_20pct": 0,
+   "title_same_as_en": 0,
+   "description_same_as_en": 0,
+   "reciprocal_hreflang": 15
+  },
+  "fr/es": {
+   "pages": 15,
+   "median_words": 1420,
+   "median_unique_words": 662,
+   "dup_titles": 0,
+   "dup_descriptions": 0,
+   "canonical_ok": 15,
+   "hreflang_ok": 15,
    "noindex": 0,
    "redirected": 0,
    "median_english_share": 0.013,
    "pages_english_over_20pct": 0,
-   "title_same_as_en": 4,
+   "title_same_as_en": 3,
    "description_same_as_en": 0,
-   "reciprocal_hreflang": 25
+   "reciprocal_hreflang": 15
   },
-  "fr/us": {
-   "pages": 25,
-   "median_words": 1893,
-   "median_unique_words": 969,
+  "fr/it": {
+   "pages": 15,
+   "median_words": 1381,
+   "median_unique_words": 629,
    "dup_titles": 0,
    "dup_descriptions": 0,
-   "canonical_ok": 25,
-   "hreflang_ok": 25,
+   "canonical_ok": 15,
+   "hreflang_ok": 15,
    "noindex": 0,
    "redirected": 0,
-   "median_english_share": 0.01,
+   "median_english_share": 0.009,
+   "pages_english_over_20pct": 0,
+   "title_same_as_en": 4,
+   "description_same_as_en": 0,
+   "reciprocal_hreflang": 15
+  },
+  "fr/nl": {
+   "pages": 15,
+   "median_words": 1279,
+   "median_unique_words": 550,
+   "dup_titles": 0,
+   "dup_descriptions": 0,
+   "canonical_ok": 15,
+   "hreflang_ok": 15,
+   "noindex": 0,
+   "redirected": 0,
+   "median_english_share": 0.014,
    "pages_english_over_20pct": 0,
    "title_same_as_en": 0,
    "description_same_as_en": 0,
-   "reciprocal_hreflang": 25
+   "reciprocal_hreflang": 15
   },
-  "en/fr": {
-   "pages": 25,
-   "median_words": 1140,
-   "median_unique_words": 533,
+  "fr/us": {
+   "pages": 15,
+   "median_words": 1888,
+   "median_unique_words": 1237,
    "dup_titles": 0,
    "dup_descriptions": 0,
-   "canonical_ok": 25,
-   "hreflang_ok": 25,
+   "canonical_ok": 15,
+   "hreflang_ok": 15,
+   "noindex": 0,
+   "redirected": 0,
+   "median_english_share": 0.009,
+   "pages_english_over_20pct": 0,
+   "title_same_as_en": 0,
+   "description_same_as_en": 0,
+   "reciprocal_hreflang": 15
+  },
+  "en/au": {
+   "pages": 15,
+   "median_words": 1065,
+   "median_unique_words": 487,
+   "dup_titles": 0,
+   "dup_descriptions": 0,
+   "canonical_ok": 15,
+   "hreflang_ok": 15,
+   "noindex": 0,
+   "redirected": 0
+  },
+  "en/de": {
+   "pages": 15,
+   "median_words": 1108,
+   "median_unique_words": 506,
+   "dup_titles": 0,
+   "dup_descriptions": 0,
+   "canonical_ok": 15,
+   "hreflang_ok": 15,
+   "noindex": 0,
+   "redirected": 0
+  },
+  "en/es": {
+   "pages": 15,
+   "median_words": 1193,
+   "median_unique_words": 561,
+   "dup_titles": 0,
+   "dup_descriptions": 0,
+   "canonical_ok": 15,
+   "hreflang_ok": 15,
    "noindex": 0,
    "redirected": 0
   },
   "en/it": {
-   "pages": 25,
-   "median_words": 1150,
-   "median_unique_words": 550,
+   "pages": 15,
+   "median_words": 1136,
+   "median_unique_words": 522,
    "dup_titles": 0,
    "dup_descriptions": 0,
-   "canonical_ok": 25,
-   "hreflang_ok": 25,
+   "canonical_ok": 15,
+   "hreflang_ok": 15,
+   "noindex": 0,
+   "redirected": 0
+  },
+  "en/nl": {
+   "pages": 15,
+   "median_words": 1053,
+   "median_unique_words": 445,
+   "dup_titles": 0,
+   "dup_descriptions": 0,
+   "canonical_ok": 15,
+   "hreflang_ok": 15,
    "noindex": 0,
    "redirected": 0
   },
   "en/us": {
-   "pages": 25,
-   "median_words": 1560,
-   "median_unique_words": 1010,
+   "pages": 15,
+   "median_words": 1545,
+   "median_unique_words": 1001,
    "dup_titles": 0,
    "dup_descriptions": 0,
-   "canonical_ok": 25,
-   "hreflang_ok": 25,
+   "canonical_ok": 15,
+   "hreflang_ok": 15,
    "noindex": 0,
    "redirected": 0
   },
-  "de/it": {
-   "pages": 25,
-   "median_words": 1081,
+  "de/au": {
+   "pages": 15,
+   "median_words": 1023,
+   "median_unique_words": 473,
+   "dup_titles": 0,
+   "dup_descriptions": 0,
+   "canonical_ok": 15,
+   "hreflang_ok": 15,
+   "noindex": 0,
+   "redirected": 0,
+   "median_english_share": 0.007,
+   "pages_english_over_20pct": 0,
+   "title_same_as_en": 0,
+   "description_same_as_en": 0,
+   "reciprocal_hreflang": 15
+  },
+  "de/de": {
+   "pages": 15,
+   "median_words": 1048,
+   "median_unique_words": 498,
+   "dup_titles": 0,
+   "dup_descriptions": 0,
+   "canonical_ok": 15,
+   "hreflang_ok": 15,
+   "noindex": 0,
+   "redirected": 0,
+   "median_english_share": 0.038,
+   "pages_english_over_20pct": 0,
+   "title_same_as_en": 0,
+   "description_same_as_en": 0,
+   "reciprocal_hreflang": 15
+  },
+  "de/es": {
+   "pages": 15,
+   "median_words": 1131,
    "median_unique_words": 540,
    "dup_titles": 0,
    "dup_descriptions": 0,
-   "canonical_ok": 25,
-   "hreflang_ok": 25,
+   "canonical_ok": 15,
+   "hreflang_ok": 15,
    "noindex": 0,
    "redirected": 0,
-   "median_english_share": 0.042,
+   "median_english_share": 0.038,
    "pages_english_over_20pct": 0,
-   "title_same_as_en": 7,
+   "title_same_as_en": 2,
    "description_same_as_en": 0,
-   "reciprocal_hreflang": 25
+   "reciprocal_hreflang": 15
   },
-  "de/us": {
-   "pages": 25,
-   "median_words": 1535,
-   "median_unique_words": 823,
+  "de/it": {
+   "pages": 15,
+   "median_words": 1069,
+   "median_unique_words": 507,
    "dup_titles": 0,
    "dup_descriptions": 0,
-   "canonical_ok": 25,
-   "hreflang_ok": 25,
+   "canonical_ok": 15,
+   "hreflang_ok": 15,
+   "noindex": 0,
+   "redirected": 0,
+   "median_english_share": 0.038,
+   "pages_english_over_20pct": 0,
+   "title_same_as_en": 4,
+   "description_same_as_en": 0,
+   "reciprocal_hreflang": 15
+  },
+  "de/nl": {
+   "pages": 15,
+   "median_words": 998,
+   "median_unique_words": 415,
+   "dup_titles": 0,
+   "dup_descriptions": 0,
+   "canonical_ok": 15,
+   "hreflang_ok": 15,
+   "noindex": 0,
+   "redirected": 0,
+   "median_english_share": 0.038,
+   "pages_english_over_20pct": 0,
+   "title_same_as_en": 0,
+   "description_same_as_en": 0,
+   "reciprocal_hreflang": 15
+  },
+  "de/us": {
+   "pages": 15,
+   "median_words": 1525,
+   "median_unique_words": 1036,
+   "dup_titles": 0,
+   "dup_descriptions": 0,
+   "canonical_ok": 15,
+   "hreflang_ok": 15,
    "noindex": 0,
    "redirected": 0,
    "median_english_share": 0.005,
    "pages_english_over_20pct": 0,
    "title_same_as_en": 0,
    "description_same_as_en": 0,
-   "reciprocal_hreflang": 25
+   "reciprocal_hreflang": 15
   }
  },
  "by_family": {
   "place:fr": {
-   "pages": 50,
-   "median_words": 1757,
-   "median_unique_words": 856,
+   "pages": 90,
+   "median_words": 1370,
+   "median_unique_words": 633,
    "dup_titles": 0,
    "dup_descriptions": 0,
-   "canonical_ok": 50,
-   "hreflang_ok": 50,
+   "canonical_ok": 90,
+   "hreflang_ok": 90,
    "noindex": 0,
    "redirected": 0,
-   "median_english_share": 0.01,
+   "median_english_share": 0.012,
    "pages_english_over_20pct": 0,
-   "title_same_as_en": 4,
+   "title_same_as_en": 7,
    "description_same_as_en": 0,
-   "reciprocal_hreflang": 50
+   "reciprocal_hreflang": 90
   },
   "place:en": {
-   "pages": 75,
-   "median_words": 1178,
-   "median_unique_words": 579,
+   "pages": 90,
+   "median_words": 1122,
+   "median_unique_words": 515,
    "dup_titles": 0,
    "dup_descriptions": 0,
-   "canonical_ok": 75,
-   "hreflang_ok": 75,
+   "canonical_ok": 90,
+   "hreflang_ok": 90,
    "noindex": 0,
    "redirected": 0
   },
   "place:de": {
-   "pages": 50,
-   "median_words": 1408,
-   "median_unique_words": 716,
+   "pages": 90,
+   "median_words": 1069,
+   "median_unique_words": 503,
    "dup_titles": 0,
    "dup_descriptions": 0,
-   "canonical_ok": 50,
-   "hreflang_ok": 50,
+   "canonical_ok": 90,
+   "hreflang_ok": 90,
    "noindex": 0,
    "redirected": 0,
-   "median_english_share": 0.034,
+   "median_english_share": 0.037,
    "pages_english_over_20pct": 0,
-   "title_same_as_en": 7,
+   "title_same_as_en": 6,
    "description_same_as_en": 0,
-   "reciprocal_hreflang": 50
+   "reciprocal_hreflang": 90
   },
   "fly-and-drive:en": {
    "pages": 40,
@@ -169,27 +330,27 @@
  "top_english_sentences_on_de_fr": [
   [
    "Or choose an RV · Motorhome Republic",
-   100
-  ],
-  [
-   "For cold or windy stops.",
-   24
+   180
   ],
   [
    "Reserving your first nights early keeps the rest of the trip flexible.",
-   24
+   60
   ],
   [
-   "3 · Where to park the rig near Yellowstone National Park",
-   23
+   "For cold or windy stops.",
+   42
   ],
   [
    "Confirm fabric, fit and the two-pack variant at the store.",
-   23
+   41
   ],
   [
-   "Marine natural park of Picardy and Opale coast",
-   6
+   "3 · Where to park the rig near Yellowstone National Park",
+   36
+  ],
+  [
+   "Alle Reiseziele in Castile and Leon",
+   3
   ],
   [
    "The Museum under the Arch",
@@ -204,7 +365,7 @@
    2
   ],
   [
-   "Regional Natural Park of the Ardennes",
+   "Park of the Rupestrian Churches of Matera",
    2
   ],
   [
@@ -212,23 +373,43 @@
    2
   ],
   [
+   "The Alta Valsesia Natural Park is a nature reserve\\regional park in Piedmont, in Italy.",
+   2
+  ],
+  [
    "Capri and the Blue Grotto",
    2
   ],
   [
-   "Black Canyon of the Gunnison",
+   "wooden observation tower in the Hirschauer Bucht",
+   2
+  ],
+  [
+   "Ronda and the Tajo Gorge",
+   2
+  ],
+  [
+   "Land at TSV, pick up your rental, and take the 1 h 21 min drive in.",
+   2
+  ],
+  [
+   "Stock up on groceries and fuel in the gateway town before prices rise near the park.",
+   2
+  ],
+  [
+   "Head out early for the headline sights — they are quietest before 9 AM.",
+   2
+  ],
+  [
+   "Save flexible stops for the afternoon.",
+   2
+  ],
+  [
+   "Le Gennargentu National Park (également National Park of the Bay of Orosei and Gennargentu ; en italien : Parco Naziona.",
    1
   ],
   [
-   "Excursion d'une journée : Regional Natural Park of the Ardennes",
-   1
-  ],
-  [
-   "Regional Natural Park of the Ardennes : parc naturel en France.",
-   1
-  ],
-  [
-   "Excursion d'une journée : Marine natural park of Picardy and Opale coast",
+   "Church of the Nativity of the Blessed Virgin Mary (Bergamo)",
    1
   ],
   [
@@ -236,15 +417,7 @@
    1
   ],
   [
-   "Orte in der Nähe: Truth or Consequences",
-   1
-  ],
-  [
    "Most visits to Riserva naturale regionale orientata Bosco delle Pianelle (gia' Parco Comunale) need no entry permit, but",
-   1
-  ],
-  [
-   "Park of the Rupestrian Churches of Matera",
    1
   ],
   [
@@ -253,18 +426,6 @@
   ],
   [
    "Most visits to Gennargentu National Park need no entry permit, but nearby campsites and stays get busy in peak season.",
-   1
-  ],
-  [
-   "Most visits to Arcipelago Toscano National Park need no entry permit, but nearby campsites and stays get busy in peak se",
-   1
-  ],
-  [
-   "Most visits to Parco naturale regionale di Porto Venere need no entry permit, but nearby campsites and stays get busy in",
-   1
-  ],
-  [
-   "Most visits to Parco dei Colli di Bergamo need no entry permit, but nearby campsites and stays get busy in peak season.",
    1
   ]
  ]
