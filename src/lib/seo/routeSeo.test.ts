@@ -45,7 +45,7 @@ describe("road trip search metadata", () => {
 describe("destination search metadata", () => {
   it("targets '{name} travel guide' within limits", () => {
     const title = destinationSearchTitle("Yellowstone");
-    expect(title).toBe("Yellowstone Travel Guide — WildParkRoutes");
+    expect(title).toBe("Yellowstone Trip Planner: Map, Stays & RV — WildParkRoutes");
     expect(title.length).toBeLessThanOrEqual(60);
     expect(destinationSearchTitle("Great Smoky Mountains National Park").length).toBeLessThanOrEqual(60);
     expect(destinationSearchTitle("A Very Long Destination Name That Will Not Fit The Title Limit").length).toBeLessThanOrEqual(60);

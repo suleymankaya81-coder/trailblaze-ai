@@ -221,6 +221,7 @@ export const DE_PHRASES: Record<string, string> = {
   "See the route": "Route ansehen",
   "Where to stay": "Übernachten",
   "Pick the stay that fits your trip": "Wählen Sie die passende Unterkunft",
+  "Trip planner: map, stays & RV rentals": "Reiseplaner: Karte, Unterkünfte & Wohnmobile",
   "Trip guides": "Reiseführer",
   "Guides for the way you travel": "Reiseführer für Ihre Art zu reisen",
   "Fly & Drive": "Fly & Drive",

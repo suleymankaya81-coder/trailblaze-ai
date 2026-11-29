@@ -190,6 +190,7 @@ function Hero({ dest, crumbs }: { dest: DestinationView; crumbs?: Crumb[] }) {
 
           <h1 className="mt-4 max-w-2xl font-display text-4xl leading-[1.05] md:text-5xl">
             <T>{dest.name}</T>
+            <span className="mt-2 block font-sans text-lg font-medium text-off-white/80 md:text-xl"><T>Trip planner: map, stays & RV rentals</T></span>
           </h1>
           <p className="mt-3 line-clamp-2 max-w-lg text-base text-off-white/85 md:line-clamp-none"><T>{dest.tagline}</T></p>
 

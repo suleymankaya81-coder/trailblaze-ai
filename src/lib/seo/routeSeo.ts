@@ -143,8 +143,8 @@ export function localizedPlaceDescription(stored: string | null | undefined, f: 
 }
 
 export function destinationSearchTitle(name: string): string {
-  // Long names keep a "Travel Guide" suffix (shortened name) so en/de/fr titles never collapse to the bare name.
-  return fitText([`${name} Travel Guide${BRAND}`, `${name} Guide${BRAND}`, `${name} Travel Guide`, `${shortName(name, TITLE_MAX - 13)} Travel Guide`], TITLE_MAX);
+  // "Trip planner" intent (map, stays, RV) — "road trip"/"itinerary" stay with the /itinerary guide to avoid cannibalization.
+  return fitText([`${name} Trip Planner: Map, Stays & RV${BRAND}`, `${name} Trip Planner & Map${BRAND}`, `${name} Trip Planner${BRAND}`, `${name} Trip Planner`, `${shortName(name, TITLE_MAX - 13)} Trip Planner`], TITLE_MAX);
 }
 
 /**

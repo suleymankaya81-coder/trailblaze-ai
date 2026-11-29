@@ -2,6 +2,7 @@ import generated from "./phrases.fr.generated.json";
 // French wording for fixed English page text, keyed by the exact English phrase.
 // Missing phrases fall back to English; generated once, never per visit.
 export const FR_PHRASES: Record<string, string> = {
+  "Trip planner: map, stays & RV rentals": "Planificateur de voyage : carte, hébergements et camping-cars",
   ...(generated as Record<string, string>),
   FR: "FR", EN: "EN", DE: "DE",
   "Black Friday: Cruise America & Cruise Canada motorhomes up to 35% off — ends 2 Dec.": "Black Friday : camping-cars Cruise America & Cruise Canada jusqu'à -35 % — se termine le 2 déc.",
