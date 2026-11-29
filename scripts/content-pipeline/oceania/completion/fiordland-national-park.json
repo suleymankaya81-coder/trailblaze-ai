@@ -1,0 +1,292 @@
+{
+  "slug": "fiordland-national-park",
+  "country": "nz",
+  "status": "published-export",
+  "lang": "en",
+  "name": "Fiordland National Park",
+  "lat": -45.41666667,
+  "lng": 167.71666667,
+  "coordinate_source": "database export 2026-11-29 (read-only, scripts/audits/seo-structure-5/nz-43-export.json)",
+  "region": "southland",
+  "airport": {
+    "code": "ZQN",
+    "name": "Queenstown Airport",
+    "lat": -45.0192,
+    "lng": 168.7464
+  },
+  "route": {
+    "minutes": 130,
+    "miles": 102.7
+  },
+  "bundle": {
+    "summary": {
+      "region": "Southland",
+      "tagline": "Fiordland National Park is a national park in the south-west corner of South Island of New Zealand.",
+      "best_season": "No verified visitor-season recommendation is available for Fiordland National Park; consult the park authority for your travel dates.",
+      "best_seasons": [],
+      "scenic_score": null,
+      "camping_score": null,
+      "trip_duration_days": "3 days",
+      "recommended_duration": "3 days",
+      "permit_level": "moderate",
+      "gateway_cities": [],
+      "seo_title": "Fiordland National Park Visit Guide",
+      "seo_description": "Fiordland National Park is a national park in the south-west corner of South Island of New Zealand.",
+      "aliases": [],
+      "similar_slugs": [],
+      "trip_tags": [],
+      "avg_daily_budget": null,
+      "activities": [
+        "Fiordland National Park",
+        "Kepler Track",
+        "Lake Te Anau"
+      ]
+    },
+    "travel": {
+      "slug": "fiordland-national-park",
+      "overview_name": "Fiordland National Park",
+      "headline": "Check visitor access before departure",
+      "reservation": "Check the official visitor information for Fiordland National Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+      "source_url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/",
+      "plan": {
+        "days": [
+          {
+            "note": "Check the official visitor information for Fiordland National Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+            "start": "Suggested: choose a daytime visit after checking official access hours",
+            "stops": [
+              {
+                "name": "Fiordland National Park",
+                "detail": "Fiordland National Park is a national park in the south-west corner of South Island of New Zealand. It is the largest of the 13 national parks in New Zealand, with an area of 12,607 km2 . The park occupies almost half of the area of Te Wāhipounamu, a UNESCO World Heritage Site established in 1990, and is administered by the Department of Conservation . The park is the largest Dark Sky park in the Southern Hemisphere, and the third largest in the world. The southern ranges of the Southern Alps cover most of Fiordland National Park, combined with the deep glacier-carved valleys.",
+                "stop_id": "fiordland-national-park"
+              }
+            ],
+            "title": "Visit highlights: Fiordland National Park",
+            "driving": "Choose one local visit; travel time and onward transfers are not verified."
+          },
+          {
+            "note": "Open the Kepler Track guide for its sourced access notes, opening rules and photos.",
+            "start": "Suggested: morning departure from Fiordland National Park",
+            "stops": [
+              {
+                "name": "Kepler Track",
+                "detail": "Like the mountains it traverses, the track is named after Johannes Kepler.",
+                "placePath": "/destinations/nz/southland/kepler-track",
+                "routingName": "Kepler Track"
+              }
+            ],
+            "title": "Day trip: Kepler Track",
+            "driving": "About 16 km from Fiordland National Park in a straight line; road distance is longer, so check the route before departure."
+          },
+          {
+            "note": "Open the Lake Te Anau guide for its sourced access notes, opening rules and photos.",
+            "start": "Suggested: morning departure from Kepler Track",
+            "stops": [
+              {
+                "name": "Lake Te Anau",
+                "detail": "Lake Te Anau is in the southwestern corner of the South Island of New Zealand.",
+                "placePath": "/destinations/nz/southland/lake-te-anau",
+                "routingName": "Lake Te Anau"
+              }
+            ],
+            "title": "Day trip: Lake Te Anau",
+            "driving": "About 25 km from Kepler Track in a straight line; road distance is longer, so check the route before departure."
+          }
+        ],
+        "intel": [
+          {
+            "kind": "parking",
+            "text": "The reviewed sources do not establish current parking conditions for Fiordland National Park. Check the official visitor information before departure.",
+            "title": "Parking check"
+          },
+          {
+            "kind": "signal",
+            "text": "The reviewed sources do not establish mobile coverage for Fiordland National Park. Check the official visitor information before departure.",
+            "title": "Signal check"
+          },
+          {
+            "kind": "fuel",
+            "text": "The reviewed sources do not establish fuel availability for Fiordland National Park. Check the official visitor information before departure.",
+            "title": "Fuel check"
+          },
+          {
+            "kind": "timing",
+            "text": "The reviewed sources do not establish a best-season recommendation for Fiordland National Park. Check the official visitor information before departure.",
+            "title": "Timing check"
+          },
+          {
+            "kind": "access",
+            "text": "The reviewed sources do not establish all current access restrictions for Fiordland National Park. Check the official visitor information before departure.",
+            "title": "Access check"
+          }
+        ],
+        "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Fiordland National Park. Check the official visitor information before departure.",
+        "markers": [
+          {
+            "lat": -45.424167,
+            "lng": 167.5125,
+            "name": "Kepler Track",
+            "sourceUrl": "https://wildparkroutes.com/destinations/nz/southland/kepler-track"
+          },
+          {
+            "lat": -45.2,
+            "lng": 167.8,
+            "name": "Lake Te Anau",
+            "sourceUrl": "https://wildparkroutes.com/destinations/nz/southland/lake-te-anau"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Fiordland_National_Park",
+            "label": "Wikipedia · CC BY-SA"
+          },
+          {
+            "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/",
+            "label": "Official visitor information"
+          }
+        ],
+        "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Fiordland National Park. Check the official visitor information before departure.",
+        "version": 1,
+        "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Fiordland National Park. Check the official visitor information before departure.",
+        "reviewedAt": "2026-11-20"
+      }
+    }
+  },
+  "payload": {
+    "region": "Southland",
+    "tagline": "Fiordland National Park is a national park in the south-west corner of South Island of New Zealand.",
+    "best_season": "No verified visitor-season recommendation is available for Fiordland National Park; consult the park authority for your travel dates.",
+    "best_seasons": [],
+    "scenic_score": null,
+    "camping_score": null,
+    "trip_duration_days": "3 days",
+    "recommended_duration": "3 days",
+    "permit_level": "moderate",
+    "gateway_cities": [],
+    "seo_title": "Fiordland National Park Visit Guide",
+    "seo_description": "Fiordland National Park is a national park in the south-west corner of South Island of New Zealand.",
+    "aliases": [],
+    "similar_slugs": [],
+    "trip_tags": [],
+    "avg_daily_budget": null,
+    "activities": [
+      "Fiordland National Park",
+      "Kepler Track",
+      "Lake Te Anau"
+    ],
+    "lat": -45.41666667,
+    "lng": 167.71666667,
+    "nearest_airport_code": "ZQN",
+    "nearest_airport_name": "Queenstown Airport",
+    "airport_lat": -45.0192,
+    "airport_lng": 168.7464,
+    "drive_minutes": 130,
+    "drive_miles": 102.7,
+    "travel_plan": {
+      "days": [
+        {
+          "note": "Check the official visitor information for Fiordland National Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: choose a daytime visit after checking official access hours",
+          "stops": [
+            {
+              "name": "Fiordland National Park",
+              "detail": "Fiordland National Park is a national park in the south-west corner of South Island of New Zealand. It is the largest of the 13 national parks in New Zealand, with an area of 12,607 km2 . The park occupies almost half of the area of Te Wāhipounamu, a UNESCO World Heritage Site established in 1990, and is administered by the Department of Conservation . The park is the largest Dark Sky park in the Southern Hemisphere, and the third largest in the world. The southern ranges of the Southern Alps cover most of Fiordland National Park, combined with the deep glacier-carved valleys.",
+              "stop_id": "fiordland-national-park"
+            }
+          ],
+          "title": "Visit highlights: Fiordland National Park",
+          "driving": "Choose one local visit; travel time and onward transfers are not verified."
+        },
+        {
+          "note": "Open the Kepler Track guide for its sourced access notes, opening rules and photos.",
+          "start": "Suggested: morning departure from Fiordland National Park",
+          "stops": [
+            {
+              "name": "Kepler Track",
+              "detail": "Like the mountains it traverses, the track is named after Johannes Kepler.",
+              "placePath": "/destinations/nz/southland/kepler-track",
+              "routingName": "Kepler Track"
+            }
+          ],
+          "title": "Day trip: Kepler Track",
+          "driving": "About 16 km from Fiordland National Park in a straight line; road distance is longer, so check the route before departure."
+        },
+        {
+          "note": "Open the Lake Te Anau guide for its sourced access notes, opening rules and photos.",
+          "start": "Suggested: morning departure from Kepler Track",
+          "stops": [
+            {
+              "name": "Lake Te Anau",
+              "detail": "Lake Te Anau is in the southwestern corner of the South Island of New Zealand.",
+              "placePath": "/destinations/nz/southland/lake-te-anau",
+              "routingName": "Lake Te Anau"
+            }
+          ],
+          "title": "Day trip: Lake Te Anau",
+          "driving": "About 25 km from Kepler Track in a straight line; road distance is longer, so check the route before departure."
+        }
+      ],
+      "intel": [
+        {
+          "kind": "parking",
+          "text": "The reviewed sources do not establish current parking conditions for Fiordland National Park. Check the official visitor information before departure.",
+          "title": "Parking check"
+        },
+        {
+          "kind": "signal",
+          "text": "The reviewed sources do not establish mobile coverage for Fiordland National Park. Check the official visitor information before departure.",
+          "title": "Signal check"
+        },
+        {
+          "kind": "fuel",
+          "text": "The reviewed sources do not establish fuel availability for Fiordland National Park. Check the official visitor information before departure.",
+          "title": "Fuel check"
+        },
+        {
+          "kind": "timing",
+          "text": "The reviewed sources do not establish a best-season recommendation for Fiordland National Park. Check the official visitor information before departure.",
+          "title": "Timing check"
+        },
+        {
+          "kind": "access",
+          "text": "The reviewed sources do not establish all current access restrictions for Fiordland National Park. Check the official visitor information before departure.",
+          "title": "Access check"
+        }
+      ],
+      "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Fiordland National Park. Check the official visitor information before departure.",
+      "markers": [
+        {
+          "lat": -45.424167,
+          "lng": 167.5125,
+          "name": "Kepler Track",
+          "sourceUrl": "https://wildparkroutes.com/destinations/nz/southland/kepler-track"
+        },
+        {
+          "lat": -45.2,
+          "lng": 167.8,
+          "name": "Lake Te Anau",
+          "sourceUrl": "https://wildparkroutes.com/destinations/nz/southland/lake-te-anau"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Fiordland_National_Park",
+          "label": "Wikipedia · CC BY-SA"
+        },
+        {
+          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/",
+          "label": "Official visitor information"
+        }
+      ],
+      "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Fiordland National Park. Check the official visitor information before departure.",
+      "version": 1,
+      "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Fiordland National Park. Check the official visitor information before departure.",
+      "reviewedAt": "2026-11-20"
+    },
+    "permit_headline": "Check visitor access before departure",
+    "permit_note": "Check the official visitor information for Fiordland National Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+    "permit_source_url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/",
+    "access_type": "road",
+    "destination_type": "national_park"
+  },
+  "source": "database export 2026-11-29 (read-only, scripts/audits/seo-structure-5/nz-43-export.json)"
+}

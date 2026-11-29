@@ -1,0 +1,292 @@
+{
+  "slug": "mount-taranaki",
+  "country": "nz",
+  "status": "published-export",
+  "lang": "en",
+  "name": "Mount Taranaki",
+  "lat": -39.29638889,
+  "lng": 174.06472222,
+  "coordinate_source": "database export 2026-11-29 (read-only, scripts/audits/seo-structure-5/nz-43-export.json)",
+  "region": "taranaki",
+  "airport": {
+    "code": "NPL",
+    "name": "New Plymouth Airport",
+    "lat": -39.0086,
+    "lng": 174.179
+  },
+  "route": {
+    "minutes": 51,
+    "miles": 36.9
+  },
+  "bundle": {
+    "summary": {
+      "region": "Taranaki",
+      "tagline": "At 2,518 metres, it is the second highest mountain in the North Island, after Mount Ruapehu.",
+      "best_season": "No verified visitor-season recommendation is available for Mount Taranaki; consult the park authority for your travel dates.",
+      "best_seasons": [],
+      "scenic_score": null,
+      "camping_score": null,
+      "trip_duration_days": "3 days",
+      "recommended_duration": "3 days",
+      "permit_level": "moderate",
+      "gateway_cities": [],
+      "seo_title": "Mount Taranaki Visit Guide",
+      "seo_description": "At 2,518 metres, it is the second highest mountain in the North Island, after Mount Ruapehu.",
+      "aliases": [],
+      "similar_slugs": [],
+      "trip_tags": [],
+      "avg_daily_budget": null,
+      "activities": [
+        "Mount Taranaki",
+        "Whanganui National Park",
+        "Tongariro National Park"
+      ]
+    },
+    "travel": {
+      "slug": "mount-taranaki",
+      "overview_name": "Mount Taranaki",
+      "headline": "Check visitor access before departure",
+      "reservation": "Check the official visitor information for Mount Taranaki before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+      "source_url": "https://www.doc.govt.nz/pouakai-crossing",
+      "plan": {
+        "days": [
+          {
+            "note": "Check the official visitor information for Mount Taranaki before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+            "start": "Suggested: choose a daytime visit after checking official access hours",
+            "stops": [
+              {
+                "name": "Mount Taranaki",
+                "detail": "Mount Taranaki, officially Taranaki Maunga and also known as Mount Egmont, is a dormant stratovolcano in the Taranaki region on the west coast of New Zealand's North Island. At 2,518 metres, it is the second highest mountain in the North Island, after Mount Ruapehu. It has a secondary cone, Fanthams Peak, 1,966 metres, on its south side.",
+                "stop_id": "mount-taranaki"
+              }
+            ],
+            "title": "Visit highlights: Mount Taranaki",
+            "driving": "Choose one local visit; travel time and onward transfers are not verified."
+          },
+          {
+            "note": "Open the Whanganui National Park guide for its sourced access notes, opening rules and photos.",
+            "start": "Suggested: morning departure from Mount Taranaki",
+            "stops": [
+              {
+                "name": "Whanganui National Park",
+                "detail": "The Whanganui National Park is a national park located in the North Island of New Zealand.",
+                "placePath": "/destinations/nz/manawatu-whanganui/whanganui-national-park",
+                "routingName": "Whanganui National Park"
+              }
+            ],
+            "title": "Day trip: Whanganui National Park",
+            "driving": "About 93 km from Mount Taranaki in a straight line; road distance is longer, so check the route before departure."
+          },
+          {
+            "note": "Open the Tongariro National Park guide for its sourced access notes, opening rules and photos.",
+            "start": "Suggested: morning departure from Whanganui National Park",
+            "stops": [
+              {
+                "name": "Tongariro National Park",
+                "detail": "It has been recognised by UNESCO as a World Heritage Site for its mixed cultural and natural values.",
+                "placePath": "/destinations/nz/manawatu-whanganui/tongariro-national-park",
+                "routingName": "Tongariro National Park"
+              }
+            ],
+            "title": "Day trip: Tongariro National Park",
+            "driving": "About 129 km from Whanganui National Park in a straight line; road distance is longer, so check the route before departure."
+          }
+        ],
+        "intel": [
+          {
+            "kind": "parking",
+            "text": "The reviewed sources do not establish current parking conditions for Mount Taranaki. Check the official visitor information before departure.",
+            "title": "Parking check"
+          },
+          {
+            "kind": "signal",
+            "text": "The reviewed sources do not establish mobile coverage for Mount Taranaki. Check the official visitor information before departure.",
+            "title": "Signal check"
+          },
+          {
+            "kind": "fuel",
+            "text": "The reviewed sources do not establish fuel availability for Mount Taranaki. Check the official visitor information before departure.",
+            "title": "Fuel check"
+          },
+          {
+            "kind": "timing",
+            "text": "The reviewed sources do not establish a best-season recommendation for Mount Taranaki. Check the official visitor information before departure.",
+            "title": "Timing check"
+          },
+          {
+            "kind": "access",
+            "text": "The reviewed sources do not establish all current access restrictions for Mount Taranaki. Check the official visitor information before departure.",
+            "title": "Access check"
+          }
+        ],
+        "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Mount Taranaki. Check the official visitor information before departure.",
+        "markers": [
+          {
+            "lat": -39.58333333,
+            "lng": 175.08333333,
+            "name": "Whanganui National Park",
+            "sourceUrl": "https://wildparkroutes.com/destinations/nz/manawatu-whanganui/whanganui-national-park"
+          },
+          {
+            "lat": -39.29083333,
+            "lng": 175.56222222,
+            "name": "Tongariro National Park",
+            "sourceUrl": "https://wildparkroutes.com/destinations/nz/manawatu-whanganui/tongariro-national-park"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Mount_Taranaki",
+            "label": "Wikipedia · CC BY-SA"
+          },
+          {
+            "url": "https://www.doc.govt.nz/pouakai-crossing",
+            "label": "Official visitor information"
+          }
+        ],
+        "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Mount Taranaki. Check the official visitor information before departure.",
+        "version": 1,
+        "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Mount Taranaki. Check the official visitor information before departure.",
+        "reviewedAt": "2026-11-20"
+      }
+    }
+  },
+  "payload": {
+    "region": "Taranaki",
+    "tagline": "At 2,518 metres, it is the second highest mountain in the North Island, after Mount Ruapehu.",
+    "best_season": "No verified visitor-season recommendation is available for Mount Taranaki; consult the park authority for your travel dates.",
+    "best_seasons": [],
+    "scenic_score": null,
+    "camping_score": null,
+    "trip_duration_days": "3 days",
+    "recommended_duration": "3 days",
+    "permit_level": "moderate",
+    "gateway_cities": [],
+    "seo_title": "Mount Taranaki Visit Guide",
+    "seo_description": "At 2,518 metres, it is the second highest mountain in the North Island, after Mount Ruapehu.",
+    "aliases": [],
+    "similar_slugs": [],
+    "trip_tags": [],
+    "avg_daily_budget": null,
+    "activities": [
+      "Mount Taranaki",
+      "Whanganui National Park",
+      "Tongariro National Park"
+    ],
+    "lat": -39.29638889,
+    "lng": 174.06472222,
+    "nearest_airport_code": "NPL",
+    "nearest_airport_name": "New Plymouth Airport",
+    "airport_lat": -39.0086,
+    "airport_lng": 174.179,
+    "drive_minutes": 51,
+    "drive_miles": 36.9,
+    "travel_plan": {
+      "days": [
+        {
+          "note": "Check the official visitor information for Mount Taranaki before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: choose a daytime visit after checking official access hours",
+          "stops": [
+            {
+              "name": "Mount Taranaki",
+              "detail": "Mount Taranaki, officially Taranaki Maunga and also known as Mount Egmont, is a dormant stratovolcano in the Taranaki region on the west coast of New Zealand's North Island. At 2,518 metres, it is the second highest mountain in the North Island, after Mount Ruapehu. It has a secondary cone, Fanthams Peak, 1,966 metres, on its south side.",
+              "stop_id": "mount-taranaki"
+            }
+          ],
+          "title": "Visit highlights: Mount Taranaki",
+          "driving": "Choose one local visit; travel time and onward transfers are not verified."
+        },
+        {
+          "note": "Open the Whanganui National Park guide for its sourced access notes, opening rules and photos.",
+          "start": "Suggested: morning departure from Mount Taranaki",
+          "stops": [
+            {
+              "name": "Whanganui National Park",
+              "detail": "The Whanganui National Park is a national park located in the North Island of New Zealand.",
+              "placePath": "/destinations/nz/manawatu-whanganui/whanganui-national-park",
+              "routingName": "Whanganui National Park"
+            }
+          ],
+          "title": "Day trip: Whanganui National Park",
+          "driving": "About 93 km from Mount Taranaki in a straight line; road distance is longer, so check the route before departure."
+        },
+        {
+          "note": "Open the Tongariro National Park guide for its sourced access notes, opening rules and photos.",
+          "start": "Suggested: morning departure from Whanganui National Park",
+          "stops": [
+            {
+              "name": "Tongariro National Park",
+              "detail": "It has been recognised by UNESCO as a World Heritage Site for its mixed cultural and natural values.",
+              "placePath": "/destinations/nz/manawatu-whanganui/tongariro-national-park",
+              "routingName": "Tongariro National Park"
+            }
+          ],
+          "title": "Day trip: Tongariro National Park",
+          "driving": "About 129 km from Whanganui National Park in a straight line; road distance is longer, so check the route before departure."
+        }
+      ],
+      "intel": [
+        {
+          "kind": "parking",
+          "text": "The reviewed sources do not establish current parking conditions for Mount Taranaki. Check the official visitor information before departure.",
+          "title": "Parking check"
+        },
+        {
+          "kind": "signal",
+          "text": "The reviewed sources do not establish mobile coverage for Mount Taranaki. Check the official visitor information before departure.",
+          "title": "Signal check"
+        },
+        {
+          "kind": "fuel",
+          "text": "The reviewed sources do not establish fuel availability for Mount Taranaki. Check the official visitor information before departure.",
+          "title": "Fuel check"
+        },
+        {
+          "kind": "timing",
+          "text": "The reviewed sources do not establish a best-season recommendation for Mount Taranaki. Check the official visitor information before departure.",
+          "title": "Timing check"
+        },
+        {
+          "kind": "access",
+          "text": "The reviewed sources do not establish all current access restrictions for Mount Taranaki. Check the official visitor information before departure.",
+          "title": "Access check"
+        }
+      ],
+      "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Mount Taranaki. Check the official visitor information before departure.",
+      "markers": [
+        {
+          "lat": -39.58333333,
+          "lng": 175.08333333,
+          "name": "Whanganui National Park",
+          "sourceUrl": "https://wildparkroutes.com/destinations/nz/manawatu-whanganui/whanganui-national-park"
+        },
+        {
+          "lat": -39.29083333,
+          "lng": 175.56222222,
+          "name": "Tongariro National Park",
+          "sourceUrl": "https://wildparkroutes.com/destinations/nz/manawatu-whanganui/tongariro-national-park"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Mount_Taranaki",
+          "label": "Wikipedia · CC BY-SA"
+        },
+        {
+          "url": "https://www.doc.govt.nz/pouakai-crossing",
+          "label": "Official visitor information"
+        }
+      ],
+      "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Mount Taranaki. Check the official visitor information before departure.",
+      "version": 1,
+      "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Mount Taranaki. Check the official visitor information before departure.",
+      "reviewedAt": "2026-11-20"
+    },
+    "permit_headline": "Check visitor access before departure",
+    "permit_note": "Check the official visitor information for Mount Taranaki before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+    "permit_source_url": "https://www.doc.govt.nz/pouakai-crossing",
+    "access_type": "road",
+    "destination_type": "natural_attraction"
+  },
+  "source": "database export 2026-11-29 (read-only, scripts/audits/seo-structure-5/nz-43-export.json)"
+}
