@@ -45,6 +45,9 @@ export function knownHeadline(text: string | null | undefined): string | null {
 
 const sentences = (text: string) => text.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜÉÈÀÂÎÔÛÇÅØ«"“(0-9])/u).map((s) => s.trim()).filter(Boolean);
 
+// "Check official …" sentences are generic advice, not a stored fact; they never reach output (even inside a real note).
+const CHECK_OFFICIAL = /^(check|verify|consult|confirm)\s+(the\s+)?(current\s+)?official(?!\p{L})|^(überprüfen|prüfen)\s+sie\s+(die|den)\s+(aktuellen\s+)?offiziellen|^(vérifiez|consultez)\s+(les|la|le)\s+.{0,30}officiel/iu;
+
 export function isUnknownFactSentence(s: string): boolean {
   return UNKNOWN.test(s.trim());
 }
@@ -52,7 +55,7 @@ export function isUnknownFactSentence(s: string): boolean {
 /** The text without "not established / not verified" sentences; null when no stored fact remains. */
 export function knownFactsOnly(text: string | null | undefined): string | null {
   if (!text?.trim()) return null;
-  const kept = sentences(text).filter((s) => !isUnknownFactSentence(s));
+  const kept = sentences(text).filter((s) => !isUnknownFactSentence(s) && !CHECK_OFFICIAL.test(s));
   if (!kept.length || kept.every((s) => ADVICE.test(s))) return null;
   return kept.join(" ");
 }

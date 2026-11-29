@@ -1,4 +1,4 @@
-import { T } from "@/lib/i18n";
+import { T, useLocale } from "@/lib/i18n";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { placeGuideCrumbs } from "@/lib/seo/breadcrumbs";
 import { PhotoCredit } from "@/components/shared/PhotoCredit";
@@ -16,8 +16,9 @@ import { buildExpediaHotelSearchUrl } from "@/lib/affiliates/expedia";
 import { buildVrboSearchUrl } from "@/lib/affiliates/vrbo";
 import { servicePhoto } from "@/lib/data/servicePhotos";
 import type { Photo } from "@/lib/data/destinationCardPhotos";
-import { permitFallback } from "@/components/destination/TripRadar";
-import { flyDriveSlug, formatDriveShort, type Faq } from "@/lib/seo/flyDrive";
+import { permitFallback, planningHeadline } from "@/components/destination/TripRadar";
+import { formatDriveShort, type Faq } from "@/lib/seo/flyDrive";
+import { flyDriveFamily } from "@/lib/seo/families";
 import { getDestinationAnswers } from "@/lib/data/destinationAnswers";
 import { airportRentalsLink } from "@/lib/affiliates/webjet";
 import { airportRentalPhoto } from "@/lib/data/servicePhotos";
@@ -39,7 +40,7 @@ export function FlyDriveHero({ dest }: { dest: DestinationView }) {
       )}
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/85 via-ink/45 to-ink/20" />
       <div className="container-page py-12 md:py-20">
-        <Breadcrumbs crumbs={placeGuideCrumbs(dest, "Fly & Drive", `/fly-and-drive/${flyDriveSlug(dest) ?? dest.slug}`)} className="mb-6 text-off-white/80" />
+        <Breadcrumbs crumbs={placeGuideCrumbs(dest, "Fly & Drive", flyDriveFamily(dest).path ?? `/fly-and-drive/${dest.slug}`)} className="mb-6 text-off-white/80" />
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-off-white/80">Fly & Drive guide</p>
         <h1 className="mt-3 max-w-3xl font-display text-[34px] font-semibold leading-tight text-off-white md:text-[56px]">
           Fly into {dest.airportCode}, drive to {dest.name}
@@ -211,19 +212,20 @@ export function ArrivalPlan({ dest }: { dest: DestinationView }) {
 export function BeforeYouLand({ dest }: { dest: DestinationView }) {
   const reviewed = getDestinationAnswers(dest.slug)?.reservation;
   const season = genuineSeason(dest.bestSeason);
-  const note = reviewed?.note ?? dest.permitNote ?? (dest.permitLevel ? permitFallback(dest.name, dest.permitLevel, season) : null);
+  const locale = useLocale();
+  const note = reviewed?.note ?? dest.permitNote ?? (dest.permitLevel ? permitFallback(dest.name, dest.permitLevel, season, locale) : null);
   const sourceUrl = reviewed?.sourceUrl ?? dest.permitSourceUrl;
   if (!note && !season) return null;
   return (
     <div className="grid gap-4 md:grid-cols-3">
       {note && (
         <div className="rounded-lg border border-border bg-sand/40 p-6 md:col-span-2 md:p-8">
-          <p className="text-xs uppercase tracking-wider text-muted-foreground">Reservations</p>
-          <p className="mt-2 font-display text-xl font-semibold text-foreground">{reviewed?.headline ?? dest.permitHeadline ?? `Planning ${dest.name}`}</p>
+          <p className="text-xs uppercase tracking-wider text-muted-foreground"><T>Reservations</T></p>
+          <p className="mt-2 font-display text-xl font-semibold text-foreground">{reviewed?.headline ?? dest.permitHeadline ?? planningHeadline(dest.name, locale)}</p>
           <p className="mt-3 leading-relaxed text-foreground/80">{note}</p>
           {sourceUrl && (
             <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
-              Official reservation info <ArrowUpRight className="h-4 w-4" />
+              <T>Official reservation info</T> <ArrowUpRight className="h-4 w-4" />
             </a>
           )}
         </div>

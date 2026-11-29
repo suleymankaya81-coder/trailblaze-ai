@@ -46,7 +46,7 @@ export function Header() {
                       <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground"><T>{ct.label}</T></p>
                       <ul className="mt-2 space-y-1">
                         {COUNTRY_DIRECTORY.filter((c) => c.continent === ct.key).map((c) => (
-                          <li key={c.code}><Link to={countryPath(c.code, locale)} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-foreground hover:bg-muted"><span aria-hidden="true">{c.flag}</span>{countryLabel(c.code, locale)}<span className="ml-auto text-xs text-muted-foreground">{c.places}</span></Link></li>
+                          <li key={c.code}><Link to={countryPath(c.code)} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-foreground hover:bg-muted"><span aria-hidden="true">{c.flag}</span>{countryLabel(c.code, locale)}<span className="ml-auto text-xs text-muted-foreground">{c.places}</span></Link></li>
                         ))}
                       </ul>
                     </div>
@@ -90,7 +90,7 @@ export function Header() {
             ))}
             <div className="flex flex-wrap gap-2 py-3">
               {COUNTRY_DIRECTORY.map((c) => (
-                <Link key={c.code} to={countryPath(c.code, locale)} onClick={() => setOpen(false)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border px-3 text-sm text-foreground">
+                <Link key={c.code} to={countryPath(c.code)} onClick={() => setOpen(false)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border px-3 text-sm text-foreground">
                   <span aria-hidden="true">{c.flag}</span>{countryLabel(c.code, locale)}
                 </Link>
               ))}

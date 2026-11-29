@@ -51,7 +51,7 @@ export function ReservationPanel({ headline, note, sourceUrl }: { headline: stri
         <Thumb src={planImg} size={48} />
         <p className="font-display text-xl font-semibold text-foreground">{headline ?? "Reservations"}</p>
       </div>
-      <p className="mt-4 text-sm leading-relaxed text-foreground/85">{note}</p>
+      {note && <p className="mt-4 text-sm leading-relaxed text-foreground/85">{note}</p>}
       {sourceUrl && (
         <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary underline underline-offset-4">
           Official source <ArrowUpRight className="h-4 w-4" />

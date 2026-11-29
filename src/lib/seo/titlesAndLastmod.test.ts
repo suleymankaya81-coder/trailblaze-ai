@@ -34,3 +34,15 @@ describe("sitemap lastmod only from real content dates", () => {
     expect(realLastmods(day).every((u) => u.lastmod)).toBe(true);
   });
 });
+
+describe("long place names: titles stay distinct across languages", () => {
+  it("en/de/fr keep their own suffix instead of collapsing to the bare name", async () => {
+    const { placeTitle } = await import("./routeSeo");
+    const n = "Riserva naturale regionale orientata Bosco delle Pianelle (gia' Parco Comunale)";
+    const t = (["en", "de", "fr"] as const).map((l) => placeTitle(n, l));
+    expect(new Set(t).size).toBe(3);
+    for (const x of t) expect(x.length).toBeLessThanOrEqual(60);
+    expect(t[1]).toMatch(/Reiseführer$/);
+    expect(t[2]).toMatch(/guide de voyage$/);
+  });
+});

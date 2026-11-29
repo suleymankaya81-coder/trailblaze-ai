@@ -56,9 +56,9 @@ export const Route = createFileRoute("/destinations/$slug/$region/$place/$guide"
     const slug = bundle.destination.slug;
     const tagged = dest
       ? [
-          ...dest.stays.map((o, i) => ({ o, photo: offerPhoto(slug, "stay", i, `${o.title} ${o.subcategory ?? ""} ${o.partner ?? ""}`) })),
+          ...dest.stays.map((o, i) => ({ o, photo: offerPhoto(slug, "stay", i, `${o.title} ${o.subcategory ?? ""} ${o.partner ?? ""}`, dest.cardPhotos) })),
           ...dest.rentals.filter((o) => o.partner === "motorhome_republic").map((o, i) => ({ o, photo: offerPhoto(slug, "rental", i, `${o.title} ${o.subcategory ?? ""} ${o.partner ?? ""}`) })),
-          ...dest.activities.map((o, i) => ({ o, photo: offerPhoto(slug, "activity", i) })),
+          ...dest.activities.map((o, i) => ({ o, photo: offerPhoto(slug, "activity", i, undefined, dest.cardPhotos) })),
         ]
       : [];
     const picked = tagged.filter((t) => cats.includes(t.o.category)).slice(0, 6);

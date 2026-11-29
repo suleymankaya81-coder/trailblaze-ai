@@ -3,6 +3,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { getDestinationGeo } from "@/lib/data/geo.functions";
 import { parseLegacyGuidePath, guidePath, destinationPath } from "@/lib/routes/paths";
+import { getLandingBundle } from "@/lib/data/landingPages.functions";
 
 // Root-level single-segment addresses from the earlier structure:
 // /zion-glamping → place guide, /zion → destination page (both 301).
@@ -11,7 +12,12 @@ export const Route = createFileRoute("/$landing")({
   loader: async ({ params }) => {
     const slug = params.landing.toLowerCase();
     const lg = parseLegacyGuidePath(`/${slug}`);
-    if (lg) throw redirect({ href: guidePath(lg.slug, lg.guide.segment), statusCode: 301 });
+    if (lg) {
+      // One 301 only to a guide that exists; a never-published guide answers 404 instead of redirecting to a 404.
+      const bundle = await getLandingBundle({ data: { path: `/${slug}` } }).catch(() => null);
+      if (bundle) throw redirect({ href: guidePath(lg.slug, lg.guide.segment), statusCode: 301 });
+      throw notFound();
+    }
     if (/^[a-z0-9-]+$/.test(slug)) {
       const geo = await getDestinationGeo({ data: { slug } }).catch(() => null);
       if (geo) throw redirect({ href: `/destinations/${geo.country}/${geo.region}/${slug}`, statusCode: 301 });

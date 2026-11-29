@@ -24,7 +24,8 @@ export type GuideDest = {
   permitHeadline: string | null;
   campingScore: number | null;
   bestSeason: string | null;
-  accessType?: string | null;
+  /** Required: non-road (ferry/fly-in) places have no driving guides; omitting it caused the 2026-11 hub 404s. */
+  accessType: string | null;
 };
 
 export const RV_MIN_CAMPING_SCORE = 7;
@@ -53,7 +54,7 @@ export function isRvEligible(d: GuideDest): boolean {
 export type GuideRow = {
   slug: string; name: string; nearest_airport_code: string | null; nearest_airport_name: string | null; drive_minutes: number | null;
   permit_level: "high" | "moderate" | "none" | null; permit_note: string | null; permit_headline: string | null;
-  camping_score: number | null; best_season: string | null; access_type?: string | null;
+  camping_score: number | null; best_season: string | null; access_type: string | null;
 };
 
 /** One mapping from stored columns to GuideDest, with the cleaned (non-boilerplate) note and headline. */
@@ -179,10 +180,11 @@ export function loopFaqs(loop: Loop, stops: LoopStop[]): Faq[] {
 }
 
 // ---------- JSON-LD ----------
-const faqPage = (faqs: Faq[]) => ({
+// FAQPage only when there are visible answers; an empty FAQPage is invalid structured data.
+const faqPage = (faqs: Faq[]) => faqs.length ? [{
   "@type": "FAQPage",
   mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-});
+}] : [];
 
 export function destGuideJsonLd(opts: { name: string; slug: string; heroImage: string; faqs: Faq[]; url: string; label: string; title: string }) {
   return {
@@ -190,7 +192,7 @@ export function destGuideJsonLd(opts: { name: string; slug: string; heroImage: s
     "@graph": [
       { "@type": "Article", headline: opts.title, url: opts.url, publisher: ORGANIZATION_REF, author: ORGANIZATION_REF, about: { "@type": "TouristDestination", name: opts.name, url: `${SITE}${destinationPath(opts.slug)}` }, ...(opts.heroImage.startsWith("https://") ? { image: opts.heroImage } : {}) },
       breadcrumbJsonLd(placeGuideCrumbs(opts, opts.label, opts.url.replace(SITE, ""))),
-      faqPage(opts.faqs),
+      ...faqPage(opts.faqs),
     ],
   };
 }
@@ -213,7 +215,7 @@ export function loopJsonLd(loop: Loop, stops: LoopStop[], faqs: Faq[], url: stri
         },
       },
       breadcrumbJsonLd([HOME, ROAD_TRIPS, { name: loop.title, path: `/road-trips/${loop.slug}` }]),
-      faqPage(faqs),
+      ...faqPage(faqs),
     ],
   };
 }

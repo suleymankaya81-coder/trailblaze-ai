@@ -42,7 +42,7 @@ export function HomeHero({ scenes = [] }: { scenes?: HeroScene[] }) {
           <p className="mt-7 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground"><T>Browse by country</T></p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {COUNTRY_DIRECTORY.slice(0, 8).map((c) => <li key={c.code}>
-              <Link to={countryPath(c.code, locale)} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-card px-3 text-sm font-medium text-foreground transition hover:border-primary">
+              <Link to={countryPath(c.code)} className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-card px-3 text-sm font-medium text-foreground transition hover:border-primary">
                 <span aria-hidden="true">{c.flag}</span>{countryLabel(c.code, locale)}<span className="text-xs text-muted-foreground">{c.places}</span>
               </Link>
             </li>)}

@@ -1,8 +1,8 @@
-import { DESCRIPTION_MAX, TITLE_MAX, fitText } from "./routeSeo";
+import { DESCRIPTION_MAX, DESCRIPTION_MIN, TITLE_MAX, fitText, shortName, titleName } from "./routeSeo";
 import { tp } from "@/lib/i18n";
 import { genuineSeason } from "./season";
 
-export type TravelFacts = { name: string; region?: string | null; destinationType?: string | null; tripDurationDays?: string | null; bestSeason?: string | null; campingScore?: number | null; airportCode?: string | null };
+export type TravelFacts = { name: string; slug?: string; region?: string | null; destinationType?: string | null; tripDurationDays?: string | null; bestSeason?: string | null; campingScore?: number | null; airportCode?: string | null };
 type Family = "destination" | "fly-and-drive" | "no-reservation" | "rv-camping" | "road-trips" | "corridors";
 const typeNames: Record<string, string> = { national_park: "national park", state_park: "state park", national_monument: "national monument", city: "city", town: "town", gateway_city: "gateway city", scenic_region: "scenic region", island: "island" };
 const typeNamesDe: Record<string, string> = { national_park: "Nationalpark", state_park: "State Park", national_monument: "National Monument", city: "Stadt", town: "Ort", gateway_city: "Ausgangsstadt", scenic_region: "Landschaftsregion", island: "Insel" };
@@ -24,14 +24,20 @@ export function travelDescription(facts: TravelFacts, family: Family, fallback: 
   const full = `${facts.name}: ${parts.join("; ")}.`;
   // Prefer all supplied facts; shorten only location detail before losing season/duration.
   const compact = `${facts.name}: ${[days, season, arrival].filter(Boolean).join("; ")}.`;
-  return fitText([full, compact, fallback], DESCRIPTION_MAX);
+  // A fact line under DESCRIPTION_MIN is extended with the family's stored-fact fallback sentence.
+  const extend = (s: string) => (s.length < DESCRIPTION_MIN && fallback && !fallback.startsWith(s) ? `${s} ${fallback}` : s);
+  const candidates = [full, compact].map(extend);
+  const long = [...candidates, fallback].filter((s) => s && s.length >= DESCRIPTION_MIN && s.length <= DESCRIPTION_MAX);
+  return fitText(long.length ? long : [full, compact, fallback], DESCRIPTION_MAX);
 }
 
 type Tag = Record<string, unknown>;
 export function germanTravelHead(head: { meta?: Tag[]; [key: string]: unknown }, facts: TravelFacts, family: Family) {
   const topic = { destination: "Reiseführer", "fly-and-drive": "Flughafen & Anreise", "no-reservation": "Reservierung & Einlass", "rv-camping": "Wohnmobil & Camping", "road-trips": "Roadtrip", corridors: "Roadtrip ab Flughafen" }[family];
-  const name = tp("de", facts.name);
-  const title = fitText([`${name}: ${topic} — WildParkRoutes`, `${name}: ${topic}`, name], TITLE_MAX);
+  const name = titleName(tp("de", facts.name), facts.slug);
+  // Long names are shortened so the German topic always stays (never the bare English-identical name).
+  const short = { destination: "Reiseführer", "fly-and-drive": "Anreise", "no-reservation": "Reservierung", "rv-camping": "Wohnmobil", "road-trips": "Roadtrip", corridors: "Roadtrip" }[family];
+  const title = fitText([`${name}: ${topic} — WildParkRoutes`, `${name}: ${topic}`, `${name}: ${short}`, `${shortName(name, TITLE_MAX - short.length - 2)}: ${short}`], TITLE_MAX);
   const description = travelDescription(facts, family, `${facts.name}: ${topic}.`, "de");
   return { ...head, meta: (head.meta ?? []).map(tag => typeof tag.title === "string" ? { ...tag, title } : tag.property === "og:title" ? { ...tag, content: title } : tag.name === "description" || tag.property === "og:description" ? { ...tag, content: description } : tag) };
 }

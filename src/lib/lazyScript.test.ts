@@ -50,10 +50,19 @@ describe("client bundle stays small", () => {
     const nearbyUsers = files("src").filter((f) => /from "(\.\/nearby|@\/lib\/data\/nearby)"/.test(readFileSync(f, "utf8")));
     expect(nearbyUsers).toEqual(["src/lib/data/destinations.functions.ts"]);
   });
-  it("climate.json is imported only by its server function, and nothing renders it yet (gated)", () => {
+  it("per-place tables (day routes, card photos) are imported only by server modules", () => {
+    const importers = (name: string) => files("src").filter((f) => readFileSync(f, "utf8").includes(`from "@/data/${name}"`)).sort();
+    expect(importers("daily-route-points.json")).toEqual(["src/lib/routes/dayRoutePoints.server.ts"]);
+    expect(importers("destinationCardPhotos.wave.json")).toEqual(["src/lib/data/cardPhotos.server.ts"]);
+    expect(importers("canada-photo-overrides.json")).toEqual(["src/lib/data/cardPhotos.server.ts"]);
+    for (const m of ["dayRoutePoints.server", "cardPhotos.server"]) expect(files("src").filter((f) => new RegExp(`from "[^"]*${m.replace(".", "\\.")}"`).test(readFileSync(f, "utf8")))).toEqual(["src/lib/data/destinations.functions.ts"]);
+  });
+  it("climate.json is imported only by its server module, used only by the place-page data function", () => {
     const importers = files("src").filter((f) => /from "@\/data\/climate\.json"/.test(readFileSync(f, "utf8")));
     expect(importers).toEqual(["src/lib/data/climate.functions.ts"]);
     const users = files("src").filter((f) => /climate\.functions/.test(readFileSync(f, "utf8")));
-    expect(users).toEqual([]);
+    expect(users).toEqual(["src/lib/data/destinations.functions.ts"]);
+    // The gated best-time server function is still called by no route.
+    expect(files("src").filter((f) => /getBestTimeClimate/.test(readFileSync(f, "utf8")))).toEqual(["src/lib/data/climate.functions.ts"]);
   });
 });

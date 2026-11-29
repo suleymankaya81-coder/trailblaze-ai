@@ -32,7 +32,8 @@ import { getDestinationAnswers } from "@/lib/data/destinationAnswers";
 import { servicePhoto } from "@/lib/data/servicePhotos";
 import { partnerLabel } from "@/lib/affiliates/compliance";
 import { SITE, formatDriveShort } from "@/lib/seo/flyDrive";
-import { destGuideJsonLd, isRvEligible, jsonLdScript, reservationNote, rvFaqs } from "@/lib/seo/guides";
+import { destGuideJsonLd, jsonLdScript, reservationNote, rvFaqs } from "@/lib/seo/guides";
+import { rvCampingFamily } from "@/lib/seo/families";
 import { rvCampingDescription, rvCampingTitle } from "@/lib/seo/guidesSeo";
 import { AnswerLead } from "@/components/guides/AnswerLead";
 import { rvAnswer } from "@/lib/seo/familyAnswers";
@@ -41,7 +42,7 @@ const CAMP_PARTNERS = new Set(["campspot", "roverpass"]);
 
 const loadPage = async ({ params }: { params: { slug: string } }) => {
   const dest = await getDestinationPageData({ data: { slug: params.slug } }).catch(() => null);
-  if (!dest || !isRvEligible(dest)) throw notFound();
+  if (!dest || !rvCampingFamily(dest).exists) throw notFound();
   const landingLinks = await getLandingLinksForDestination({ data: { destinationId: dest.id } }).catch(() => []);
   return { dest, landingLinks, faqs: rvFaqs(dest), url: `${SITE}/rv-camping/${dest.slug}` };
 };

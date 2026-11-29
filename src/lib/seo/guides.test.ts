@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { LOOPS, haversineMiles, isNoReservationEligible, isRvEligible, suggestedDays, validateLoop, type GuideDest, type LoopStop } from "./guides";
 
-const base: GuideDest = { slug: "x-test", name: "X", airportCode: "AAA", airportName: "A Airport", driveMinutes: 60, permitLevel: "high", permitNote: "Timed entry May–Oct.", permitHeadline: null, campingScore: 8, bestSeason: null };
+const base: GuideDest = { accessType: "road", slug: "x-test", name: "X", airportCode: "AAA", airportName: "A Airport", driveMinutes: 60, permitLevel: "high", permitNote: "Timed entry May–Oct.", permitHeadline: null, campingScore: 8, bestSeason: null };
 const stop = (slug: string, lng: number, lat: number): LoopStop => ({ slug, name: slug, lng, lat, heroImage: "", tripDurationDays: "2–3 days", permitLevel: "none", permitHeadline: null });
 
 describe("guide eligibility", () => {
