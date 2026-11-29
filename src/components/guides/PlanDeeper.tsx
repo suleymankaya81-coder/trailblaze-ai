@@ -7,7 +7,8 @@ import type { LandingLink } from "@/lib/data/landingPages.functions";
 import { LANDING_TYPE_LABEL } from "@/lib/data/landingTypes";
 import { CORRIDORS } from "@/lib/seo/corridors";
 import { loopsForDestination } from "@/lib/seo/guides";
-import { flyDriveFamily, noReservationFamily, rvCampingFamily } from "@/lib/seo/families";
+import { areaBestTimeFamily, flyDriveFamily, noReservationFamily, rvCampingFamily } from "@/lib/seo/families";
+import { countryLabel } from "@/lib/data/countryDirectory";
 import { canonicalPath, destinationGeo, guideByPageType, guidePath, regionPath } from "@/lib/routes/paths";
 import { regionName } from "@/lib/seo/breadcrumbs";
 
@@ -40,6 +41,8 @@ export function PlanDeeper({
   const showDest = current !== "destination";
   // Every place, guide and family page links up to its region hub (stored geo, no lookup per visit).
   const geo = destinationGeo(dest.slug);
+  // One climate link per place: its region's best-time page when it qualifies, else its country's.
+  const climate = geo ? [areaBestTimeFamily({ country: geo.country, region: geo.region }), areaBestTimeFamily({ country: geo.country })].find((f) => f.linkable) : undefined;
   return (
     <section className="border-y border-border py-6" aria-labelledby="plan-deeper-title">
       <h2 id="plan-deeper-title" className="font-display text-2xl text-foreground">
@@ -54,6 +57,11 @@ export function PlanDeeper({
         {geo && (
           <Link to={regionPath(geo.country, geo.region)} className={pill}>
             <T>{`All places in ${regionName(geo.region)}`}</T> <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        )}
+        {climate?.path && (
+          <Link to={climate.path} className={pill}>
+            <T>{`Climate averages: ${climate.path.includes(`/${geo!.region}/`) ? regionName(geo!.region) : countryLabel(geo!.country)}`}</T> <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         )}
         {arrivalPath && (

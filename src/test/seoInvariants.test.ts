@@ -25,7 +25,10 @@ import { Route as CorDe } from "@/routes/de.corridors.$slug";
 import { Route as LoopEn } from "@/routes/road-trips.$slug";
 import { Route as LoopDe } from "@/routes/de.road-trips.$slug";
 import { CHILDREN, buildChildSitemap } from "@/lib/seo/sitemap.server";
-import { flyDriveFamily, noReservationFamily, rvCampingFamily } from "@/lib/seo/families";
+import { areaBestTimeFamily, flyDriveFamily, noReservationFamily, rvCampingFamily } from "@/lib/seo/families";
+import { buildAreaView } from "@/lib/climate/areaBestTimeInput";
+import { areaBestTimeHead } from "@/lib/seo/areaBestTimeSeo";
+import bestTimeAreas from "@/data/best-time-areas.json";
 import { flyDriveFaqs } from "@/lib/seo/flyDrive";
 import { guideDestFromRow, LOOPS, loopFaqs, noReservationFaqs, rvFaqs, type LoopStop } from "@/lib/seo/guides";
 import { CORRIDORS } from "@/lib/seo/corridors";
@@ -118,6 +121,17 @@ beforeAll(async () => {
     add("road-trips", "en", data.url, head(LoopEn, data));
     add("road-trips", "de", `${SITE}/de/road-trips/${l.slug}`, head(LoopDe, data));
   }
+  // Country/region climate-average pages (en/de/fr), assembled like the server function.
+  const climate = JSON.parse(readFileSync("src/data/climate.json", "utf8"));
+  const geo = JSON.parse(readFileSync("src/data/destination-geo.json", "utf8"));
+  const dests = rows.map((r) => ({ slug: r.slug, name: r.name, scenicScore: null, heroImage: r.hero_image ?? "" }));
+  const areas = [...bestTimeAreas.countries.map((c) => [c, null] as const), ...bestTimeAreas.regions.map((g) => [g.split("/")[0], g.split("/")[1]] as const)];
+  for (const [country, region] of areas) for (const l of ["en", "de", "fr"] as const) {
+    const f = areaBestTimeFamily({ country, region }, l);
+    if (!f.exists) continue;
+    const view = buildAreaView(geo, climate, country, region, l, {}, dests)!;
+    add("best-time", l, `${SITE}${f.path}`, areaBestTimeHead(view, l));
+  }
   vi.stubEnv("SUPABASE_URL", "https://example.invalid");
   vi.stubEnv("SUPABASE_PUBLISHABLE_KEY", "sb_publishable_test");
   vi.stubGlobal("fetch", vi.fn(async (u: string) => fakeFetch(u)));
@@ -208,6 +222,9 @@ describe("SEO invariants (all page families, en/de/fr, repo data)", () => {
     expect(n("place", "fr")).toBeGreaterThanOrEqual(10); // French fields are stored only for the sample in the repo
     expect(n("corridors", "en")).toBe(CORRIDORS.length);
     expect(n("road-trips", "en")).toBe(LOOPS.length);
+    expect(n("best-time", "en")).toBe(bestTimeAreas.countries.length + bestTimeAreas.regions.length);
+    expect(n("best-time", "de")).toBeGreaterThan(70);
+    expect(n("best-time", "fr")).toBeGreaterThan(70);
   });
   it("has zero violations", () => {
     const out = check();

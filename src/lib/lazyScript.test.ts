@@ -61,7 +61,8 @@ describe("client bundle stays small", () => {
     const importers = files("src").filter((f) => /from "@\/data\/climate\.json"/.test(readFileSync(f, "utf8")));
     expect(importers).toEqual(["src/lib/data/climate.functions.ts"]);
     const users = files("src").filter((f) => /climate\.functions/.test(readFileSync(f, "utf8")));
-    expect(users).toEqual(["src/lib/data/destinations.functions.ts"]);
+    expect(users.sort()).toEqual(["src/lib/data/destinations.functions.ts", "src/routes/de.destinations.$slug.$region.best-time.tsx", "src/routes/de.destinations.$slug.best-time.tsx",
+      "src/routes/destinations.$slug.$region.best-time.tsx", "src/routes/destinations.$slug.best-time.tsx", "src/routes/fr.destinations.$slug.$region.best-time.tsx", "src/routes/fr.destinations.$slug.best-time.tsx"]);
     // The gated best-time server function is still called by no route.
     expect(files("src").filter((f) => /getBestTimeClimate/.test(readFileSync(f, "utf8")))).toEqual(["src/lib/data/climate.functions.ts"]);
   });

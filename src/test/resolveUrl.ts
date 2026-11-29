@@ -2,7 +2,7 @@
 // family decisions, geo data and translation list as the code. 200 = final page; 301/302 = redirect; 404.
 import { readFileSync } from "node:fs";
 import { canonicalPath, destinationPath, guidePath, isCountry, parseLegacyGuidePath, regionSlugsOf } from "@/lib/routes/paths";
-import { flyDriveFamily, noReservationFamily, rvCampingFamily } from "@/lib/seo/families";
+import { areaBestTimeFamily, flyDriveFamily, noReservationFamily, rvCampingFamily } from "@/lib/seo/families";
 import { parseFlyDriveCandidates } from "@/lib/seo/flyDrive";
 import { guideDestFromRow, LOOPS } from "@/lib/seo/guides";
 import { CORRIDORS } from "@/lib/seo/corridors";
@@ -44,6 +44,11 @@ export function resolveUrl(url: string): Resolution {
   const locale = (m?.[1] ?? "en") as "en" | "de" | "fr";
   const p = locale === "en" ? path : path.slice(3) || "/";
   const parts = p.split("/").filter(Boolean);
+  // Country/region climate-average pages: the family decision is the single source.
+  if (parts[0] === "destinations" && parts[parts.length - 1] === "best-time" && (parts.length === 3 || parts.length === 4)) {
+    const f = areaBestTimeFamily({ country: parts[1], region: parts.length === 4 ? parts[2] : null }, locale);
+    return f.exists && f.path === path ? { status: 200, indexable: f.indexable } : { status: 404 };
+  }
   if (parts[0] === "destinations" && parts.length >= 2) {
     const [, c, r, place, guide] = parts;
     const ok = parts.length === 2 ? isCountry(c) && regionSlugsOf(c).length > 0

@@ -1,3 +1,4 @@
+import { Link } from "@/components/site/LocalLink";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { PageHero } from "@/components/site/PageHero";
@@ -9,12 +10,14 @@ import type { ReactNode } from "react";
 export type DirectoryItem = { to: string; title: string; image: string; summary?: string | null; info?: string | null };
 
 /** Shared country and region directory: hero with breadcrumb trail and a grid of place cards. */
-export function GeoDirectory({ kicker, title, intro, crumbs, heading, items, action, image, children, lead = [], facts = [], factsHeading = "At a glance" }: {
+export function GeoDirectory({ kicker, title, intro, crumbs, heading, items, action, image, children, lead = [], facts = [], factsHeading = "At a glance", climateLink }: {
   kicker: string; title: string; intro: string; crumbs: Crumb[]; heading: string; items: DirectoryItem[]; action: string; image?: string; children?: ReactNode;
   /** Answer-first sentences from stored facts (hubSummary.hubLead); already in the page language. */
   lead?: string[];
   facts?: { label: string; value: string }[];
   factsHeading?: string;
+  /** Link to this area's "Best time to visit … : climate averages" page (only when the family says it exists). */
+  climateLink?: { to: string; label: string } | null;
 }) {
   return (
     <div className="bg-background">
@@ -30,6 +33,7 @@ export function GeoDirectory({ kicker, title, intro, crumbs, heading, items, act
             </dl>
           </section>
         )}
+        {climateLink && <p className="mb-8"><Link to={climateLink.to} className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground hover:bg-muted"><T>{climateLink.label}</T></Link></p>}
         {children}
         <h2 className="mb-5 font-display text-2xl text-foreground"><T>{heading}</T></h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
