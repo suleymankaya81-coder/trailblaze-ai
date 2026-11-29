@@ -158,8 +158,8 @@
     "best_seasons": [],
     "scenic_score": null,
     "camping_score": null,
-    "trip_duration_days": "3 days",
-    "recommended_duration": "3 days",
+    "trip_duration_days": "3 visit days",
+    "recommended_duration": "3 visit days",
     "permit_level": "moderate",
     "gateway_cities": [],
     "seo_title": "Routeburn Track Visit Guide",
@@ -185,44 +185,72 @@
       "days": [
         {
           "note": "Check the official visitor information for Routeburn Track before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
-          "start": "Suggested: choose a daytime visit after checking official access hours",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Routeburn Track",
-              "detail": "The Routeburn Track is a 32 km tramping track found in the South Island of New Zealand. The track can be done in either direction, starting on the Queenstown side of the Southern Alps, at the northern end of Lake Wakatipu or on the Te Anau side, at the Divide, several kilometres from the Homer Tunnel to Milford Sound.",
-              "stop_id": "routeburn-track"
+              "name": "Bridal Veil waterfall",
+              "detail": "The well graded track crosses Sugarloaf stream (start/finish of the classic five pass tramp) and the Bridal Veil waterfall and leads to a steeper climb that goes above the gorge to Forge Flats, the site of an early blacksmith camp.",
+              "stop_id": "routeburn-track--s3"
+            },
+            {
+              "name": "Routeburn Flats Hut",
+              "detail": "The New Zealand Department of Conservation classifies this track as a Great Walk and maintains three huts along the track: Routeburn Flats Hut, Routeburn Falls Hut, and Lake Mackenzie Hut; in addition there is an emergency shelter at Harris Saddle.",
+              "stop_id": "routeburn-track--s1"
             }
           ],
-          "title": "Visit highlights: Routeburn Track",
-          "driving": "Choose one local visit; travel time and onward transfers are not verified."
+          "title": "Eastern Valley and Alpine Falls",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Mount Aspiring National Park guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Routeburn Track",
+          "note": "Check the official visitor information for Routeburn Track before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Mount Aspiring National Park",
-              "detail": "The park forms part of the Te Wahipounamu World Heritage Site.",
-              "placePath": "/destinations/nz/otago/mount-aspiring-national-park",
-              "routingName": "Mount Aspiring National Park"
+              "name": "Lake Harris",
+              "detail": "Past the Routeburn Falls hut, the track becomes narrower and more technical as it climbs past Lake Harris.",
+              "stop_id": "routeburn-track--s5"
+            },
+            {
+              "name": "Harris Saddle",
+              "detail": "The track spends a long time on the high ridges around Harris Saddle, with great long-distance views in many directions.",
+              "stop_id": "routeburn-track--s6"
+            },
+            {
+              "name": "Conical Hill",
+              "detail": "The popular side trip to Conical Hill (1515m) is commonly done from the shelter, and offers a 360 degree view of the area.",
+              "stop_id": "routeburn-track--s7"
             }
           ],
-          "title": "Day trip: Mount Aspiring National Park",
-          "driving": "About 59 km from Routeburn Track in a straight line; road distance is longer, so check the route before departure."
+          "title": "The High Saddle and Summit Views",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Lake Te Anau guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Mount Aspiring National Park",
+          "note": "Check the official visitor information for Routeburn Track before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Lake Te Anau",
-              "detail": "Lake Te Anau is in the southwestern corner of the South Island of New Zealand.",
-              "placePath": "/destinations/nz/southland/lake-te-anau",
-              "routingName": "Lake Te Anau"
+              "name": "Lake Mackenzie Hut",
+              "detail": "On the western side, most trampers stay at the Lake Mackenzie Hut, but on the eastern side, one can stay at the Falls Hut or Flats Hut.",
+              "stop_id": "routeburn-track--s8"
+            },
+            {
+              "name": "Earland Falls",
+              "detail": "It then gradually descends past the 'Orchard', an open grassy area dotted with ribbonwood trees, to Earland Falls (174m high).",
+              "stop_id": "routeburn-track--s9"
+            },
+            {
+              "name": "Lake Howden",
+              "detail": "The track continues its gradual descent down to Lake Howden.",
+              "stop_id": "routeburn-track--s10"
+            },
+            {
+              "name": "Key Summit",
+              "detail": "Key Summit (918m), on the western end is the site of a popular viewpoint and nature walk not far from the roadway, and the return to the Routeburn Flats Hut are both commonly done in a day.",
+              "stop_id": "routeburn-track--s11"
             }
           ],
-          "title": "Day trip: Lake Te Anau",
-          "driving": "About 60 km from Mount Aspiring National Park in a straight line; road distance is longer, so check the route before departure."
+          "title": "Western Forests and Waterfalls",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         }
       ],
       "intel": [
@@ -253,34 +281,17 @@
         }
       ],
       "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Routeburn Track. Check the official visitor information before departure.",
-      "markers": [
-        {
-          "lat": -44.38333333,
-          "lng": 168.73333333,
-          "name": "Mount Aspiring National Park",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/otago/mount-aspiring-national-park"
-        },
-        {
-          "lat": -45.2,
-          "lng": 167.8,
-          "name": "Lake Te Anau",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/southland/lake-te-anau"
-        }
-      ],
+      "markers": [],
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Routeburn_Track",
           "label": "Wikipedia · CC BY-SA"
-        },
-        {
-          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/routeburn-track/",
-          "label": "Official visitor information"
         }
       ],
       "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Routeburn Track. Check the official visitor information before departure.",
       "version": 1,
       "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Routeburn Track. Check the official visitor information before departure.",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-29T12:27:07.760043+00:00"
     },
     "permit_headline": "Check visitor access before departure",
     "permit_note": "Check the official visitor information for Routeburn Track before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",

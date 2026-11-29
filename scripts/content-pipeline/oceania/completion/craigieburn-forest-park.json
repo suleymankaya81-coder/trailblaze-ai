@@ -158,8 +158,8 @@
     "best_seasons": [],
     "scenic_score": null,
     "camping_score": null,
-    "trip_duration_days": "3 days",
-    "recommended_duration": "3 days",
+    "trip_duration_days": "3 visit days",
+    "recommended_duration": "3 visit days",
     "permit_level": "moderate",
     "gateway_cities": [],
     "seo_title": "Craigieburn Forest Park Visit Guide",
@@ -185,44 +185,72 @@
       "days": [
         {
           "note": "Check the official visitor information for Craigieburn Forest Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
-          "start": "Suggested: choose a daytime visit after checking official access hours",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Craigieburn Forest Park",
-              "detail": "Craigieburn Forest Park is a protected area in the South Island of New Zealand, adjacent to Arthur's Pass National Park to the north.",
-              "stop_id": "craigieburn-forest-park"
+              "name": "Nature Trail",
+              "detail": "Nature Trail (20 min return), a short walk through a mountain beech forest.",
+              "stop_id": "craigieburn-forest-park--s5"
+            },
+            {
+              "name": "Bridge Hill Walk",
+              "detail": "Bridge Hill Walk (10 min one way) a walk from the lookout carpark to a carpark with panoramic views.",
+              "stop_id": "craigieburn-forest-park--s6"
+            },
+            {
+              "name": "Hut Creek Walk",
+              "detail": "Hut Creek Walk (60 min return, 1.2 km), a walk from the between the Nature Trail and Bridge Hut Walk, following the trial planting area.",
+              "stop_id": "craigieburn-forest-park--s7"
             }
           ],
-          "title": "Visit highlights: Craigieburn Forest Park",
-          "driving": "Choose one local visit; travel time and onward transfers are not verified."
+          "title": "Lowland Beech Forest and Picnic Trails",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Arthur's Pass National Park guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Craigieburn Forest Park",
+          "note": "Check the official visitor information for Craigieburn Forest Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Arthur's Pass National Park",
-              "detail": "Adjacent to it lies Craigieburn Forest Park.",
-              "placePath": "/destinations/nz/canterbury/arthur-s-pass-national-park",
-              "routingName": "Arthur's Pass National Park"
+              "name": "Broken River Ski Area",
+              "detail": "The park is administered by the Department of Conservation, and features the Broken River Ski Area and the Craigieburn Valley Ski Area.",
+              "stop_id": "craigieburn-forest-park--s1"
+            },
+            {
+              "name": "Craigieburn Valley Track",
+              "detail": "Craigieburn Valley Track begins beside the Craigieburn Valley ski field road, 1.5 km from State Highway 73, and passes through mountain beech forest until it reaches alpine tussocks near the ski field huts and car park.",
+              "stop_id": "craigieburn-forest-park--s4"
+            },
+            {
+              "name": "Lyndon Saddle",
+              "detail": "Lyndon Saddle (90 min one way, 2.3 km), a track from the picnic area, across Cave Stream, through grassy terrace and down through mountain beech forest to Lyndon Saddle.",
+              "stop_id": "craigieburn-forest-park--s9"
+            },
+            {
+              "name": "Helicopter Hill",
+              "detail": "Lyndon Saddle to Helicopter Hill summit (30 min one way, 500 m), a track up a steep ridge with open screes between the mountain beech forest.",
+              "stop_id": "craigieburn-forest-park--s10"
             }
           ],
-          "title": "Day trip: Arthur's Pass National Park",
-          "driving": "About 26 km from Craigieburn Forest Park in a straight line; road distance is longer, so check the route before departure."
+          "title": "High Ridges and Alpine Ski Basins",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Hakatere Conservation Park guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Arthur's Pass National Park",
+          "note": "Check the official visitor information for Craigieburn Forest Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Hakatere Conservation Park",
-              "detail": "These diverse environments provide significant wildlife habitat.",
-              "placePath": "/destinations/nz/canterbury/hakatere-conservation-park",
-              "routingName": "Hakatere Conservation Park"
+              "name": "Mount Bruce",
+              "detail": "At Mount Bruce, chainsaws were used to cut down 30 hectares of mature Douglas Fir and helicopters were used to fly the wood out.",
+              "stop_id": "craigieburn-forest-park--s3"
+            },
+            {
+              "name": "Lagoon Saddle shelter",
+              "detail": "Near the top of the saddle stands the Lagoon Saddle shelter, built in an A frame style.",
+              "stop_id": "craigieburn-forest-park--s13"
             }
           ],
-          "title": "Day trip: Hakatere Conservation Park",
-          "driving": "About 58 km from Arthur's Pass National Park in a straight line; road distance is longer, so check the route before departure."
+          "title": "Cass-Lagoon Backcountry Tramp",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         }
       ],
       "intel": [
@@ -253,34 +281,17 @@
         }
       ],
       "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Craigieburn Forest Park. Check the official visitor information before departure.",
-      "markers": [
-        {
-          "lat": -42.95,
-          "lng": 171.56666667,
-          "name": "Arthur's Pass National Park",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/canterbury/arthur-s-pass-national-park"
-        },
-        {
-          "lat": -43.5,
-          "lng": 171.2,
-          "name": "Hakatere Conservation Park",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/canterbury/hakatere-conservation-park"
-        }
-      ],
+      "markers": [],
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Craigieburn_Forest_Park",
           "label": "Wikipedia · CC BY-SA"
-        },
-        {
-          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/craigieburn-forest-park/?tab-id=50578",
-          "label": "Official visitor information"
         }
       ],
       "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Craigieburn Forest Park. Check the official visitor information before departure.",
       "version": 1,
       "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Craigieburn Forest Park. Check the official visitor information before departure.",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-29T12:25:18.555132+00:00"
     },
     "permit_headline": "Check visitor access before departure",
     "permit_note": "Check the official visitor information for Craigieburn Forest Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",

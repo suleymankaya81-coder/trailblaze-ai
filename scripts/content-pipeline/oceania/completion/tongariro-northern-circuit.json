@@ -158,8 +158,8 @@
     "best_seasons": [],
     "scenic_score": null,
     "camping_score": null,
-    "trip_duration_days": "3 days",
-    "recommended_duration": "3 days",
+    "trip_duration_days": "3 visit days",
+    "recommended_duration": "3 visit days",
     "permit_level": "moderate",
     "gateway_cities": [],
     "seo_title": "Tongariro Northern Circuit Visit Guide",
@@ -185,44 +185,67 @@
       "days": [
         {
           "note": "Check the official visitor information for Tongariro Northern Circuit before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
-          "start": "Suggested: choose a daytime visit after checking official access hours",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Tongariro Northern Circuit",
-              "detail": "The Tongariro Northern Circuit, one of the New Zealand Great Walks, offers a three- to four-day tramp through Tongariro National Park New Zealand. Highlighted by the Tongariro Alpine Crossing, a full day of awe-inspiring landscapes, The entire trail spans a 50-kilometre around Mount Ngauruhoe. This contrasts with the roughly 25,000 who solely walk the Tongariro Crossing segment.",
-              "stop_id": "tongariro-northern-circuit"
+              "name": "Whakapapa Village",
+              "detail": "The starting and ending point of the tour is usually the Visitors Centre in Whakapapa Village.",
+              "stop_id": "tongariro-northern-circuit--s1"
+            },
+            {
+              "name": "Mount Ngauruhoe",
+              "detail": "On a route of a total of 48 kilometers, the volcano Mount Ngauruhoe is circumnavigated.",
+              "stop_id": "tongariro-northern-circuit--s2"
+            },
+            {
+              "name": "Mangatepopo Valley",
+              "detail": "The heavily jagged peak of Mount Tongariro and the classic volcanic cone of Mount Ngauruhoe lie ahead before the Mangatepopo Valley is finally reached after bypassing the volcanic vent Pukekaikiore.",
+              "stop_id": "tongariro-northern-circuit--s3"
             }
           ],
-          "title": "Visit highlights: Tongariro Northern Circuit",
-          "driving": "Choose one local visit; travel time and onward transfers are not verified."
+          "title": "Village to Volcanic Craters",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Tongariro National Park guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Tongariro Northern Circuit",
+          "note": "Check the official visitor information for Tongariro Northern Circuit before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Tongariro National Park",
-              "detail": "It has been recognised by UNESCO as a World Heritage Site for its mixed cultural and natural values.",
-              "placePath": "/destinations/nz/manawatu-whanganui/tongariro-national-park",
-              "routingName": "Tongariro National Park"
+              "name": "South Crater",
+              "detail": "After passing through the South Crater, another ascent follows to the Red Crater, the highest point of this day tour.",
+              "stop_id": "tongariro-northern-circuit--s4"
+            },
+            {
+              "name": "Emerald Lakes",
+              "detail": "After a descent to the turquoise Emerald Lakes, a relatively steep descent follows past bizarre lava formations to the Oturere Hut.",
+              "stop_id": "tongariro-northern-circuit--s5"
             }
           ],
-          "title": "Day trip: Tongariro National Park",
-          "driving": "About 17 km from Tongariro Northern Circuit in a straight line; road distance is longer, so check the route before departure."
+          "title": "High Peaks and Emerald Waters",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Pureora Forest Park guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Tongariro National Park",
+          "note": "Check the official visitor information for Tongariro Northern Circuit before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Pureora Forest Park",
-              "detail": "Pureora Forest Park is a 760-square-kilometre protected area in the North Island of New Zealand.",
-              "placePath": "/destinations/nz/waikato/pureora-forest-park",
-              "routingName": "Pureora Forest Park"
+              "name": "Waihohonu Stream",
+              "detail": "The path continues to wind along the foot of Mount Ngauruhoe and drops into the valley of the Waihohonu Stream.",
+              "stop_id": "tongariro-northern-circuit--s6"
+            },
+            {
+              "name": "Tama Lakes",
+              "detail": "From there, side paths branch off to the Tama Lakes.",
+              "stop_id": "tongariro-northern-circuit--s7"
+            },
+            {
+              "name": "Taranaki Falls",
+              "detail": "Following the main path further, a visit to the Taranaki Falls is recommended immediately before reaching Whakapapa Village.",
+              "stop_id": "tongariro-northern-circuit--s8"
             }
           ],
-          "title": "Day trip: Pureora Forest Park",
-          "driving": "About 59 km from Tongariro National Park in a straight line; road distance is longer, so check the route before departure."
+          "title": "River Valleys and Falls",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         }
       ],
       "intel": [
@@ -253,34 +276,17 @@
         }
       ],
       "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Tongariro Northern Circuit. Check the official visitor information before departure.",
-      "markers": [
-        {
-          "lat": -39.29083333,
-          "lng": 175.56222222,
-          "name": "Tongariro National Park",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/manawatu-whanganui/tongariro-national-park"
-        },
-        {
-          "lat": -38.61666667,
-          "lng": 175.53333333,
-          "name": "Pureora Forest Park",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/waikato/pureora-forest-park"
-        }
-      ],
+      "markers": [],
       "sources": [
         {
-          "url": "https://en.wikipedia.org/wiki/Tongariro_Northern_Circuit",
+          "url": "https://de.wikipedia.org/wiki/Tongariro_Northern_Circuit",
           "label": "Wikipedia · CC BY-SA"
-        },
-        {
-          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/central-north-island/places/tongariro-national-park/things-to-do/tracks/tongariro-northern-circuit/",
-          "label": "Official visitor information"
         }
       ],
       "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Tongariro Northern Circuit. Check the official visitor information before departure.",
       "version": 1,
       "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Tongariro Northern Circuit. Check the official visitor information before departure.",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-29T12:27:16.312632+00:00"
     },
     "permit_headline": "Check visitor access before departure",
     "permit_note": "Check the official visitor information for Tongariro Northern Circuit before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",

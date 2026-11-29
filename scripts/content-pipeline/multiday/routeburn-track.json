@@ -1,0 +1,99 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Routeburn Flats Hut",
+      "quote": "The New Zealand Department of Conservation classifies this track as a Great Walk and maintains three huts along the track: Routeburn Flats Hut, Routeburn Falls Hut, and Lake Mackenzie Hut; in addition there is an emergency shelter at Harris Saddle.",
+      "english": "The New Zealand Department of Conservation classifies this track as a Great Walk and maintains three huts along the track: Routeburn Flats Hut, Routeburn Falls Hut, and Lake Mackenzie Hut; in addition there is an emergency shelter at Harris Saddle."
+    },
+    {
+      "id": "s2",
+      "name": "Routeburn Falls Hut",
+      "quote": "In the winter, the Falls Hut is commonly used as a ski touring base for easy access into the Serpentine Range and beyond.",
+      "english": "In the winter, the Falls Hut is commonly used as a ski touring base for easy access into the Serpentine Range and beyond."
+    },
+    {
+      "id": "s3",
+      "name": "Bridal Veil waterfall",
+      "quote": "The well graded track crosses Sugarloaf stream (start/finish of the classic five pass tramp) and the Bridal Veil waterfall and leads to a steeper climb that goes above the gorge to Forge Flats, the site of an early blacksmith camp.",
+      "english": "The well graded track crosses Sugarloaf stream (start/finish of the classic five pass tramp) and the Bridal Veil waterfall and leads to a steeper climb that goes above the gorge to Forge Flats, the site of an early blacksmith camp."
+    },
+    {
+      "id": "s4",
+      "name": "Forge Flats",
+      "quote": "The well graded track crosses Sugarloaf stream (start/finish of the classic five pass tramp) and the Bridal Veil waterfall and leads to a steeper climb that goes above the gorge to Forge Flats, the site of an early blacksmith camp.",
+      "english": "The well graded track crosses Sugarloaf stream (start/finish of the classic five pass tramp) and the Bridal Veil waterfall and leads to a steeper climb that goes above the gorge to Forge Flats, the site of an early blacksmith camp."
+    },
+    {
+      "id": "s5",
+      "name": "Lake Harris",
+      "quote": "Past the Routeburn Falls hut, the track becomes narrower and more technical as it climbs past Lake Harris.",
+      "english": "Past the Routeburn Falls hut, the track becomes narrower and more technical as it climbs past Lake Harris."
+    },
+    {
+      "id": "s6",
+      "name": "Harris Saddle",
+      "quote": "The track spends a long time on the high ridges around Harris Saddle, with great long-distance views in many directions.",
+      "english": "The track spends a long time on the high ridges around Harris Saddle, with great long-distance views in many directions."
+    },
+    {
+      "id": "s7",
+      "name": "Conical Hill",
+      "quote": "The popular side trip to Conical Hill (1515m) is commonly done from the shelter, and offers a 360 degree view of the area.",
+      "english": "The popular side trip to Conical Hill (1515m) is commonly done from the shelter, and offers a 360 degree view of the area."
+    },
+    {
+      "id": "s8",
+      "name": "Lake Mackenzie Hut",
+      "quote": "On the western side, most trampers stay at the Lake Mackenzie Hut, but on the eastern side, one can stay at the Falls Hut or Flats Hut.",
+      "english": "On the western side, most trampers stay at the Lake Mackenzie Hut, but on the eastern side, one can stay at the Falls Hut or Flats Hut."
+    },
+    {
+      "id": "s9",
+      "name": "Earland Falls",
+      "quote": "It then gradually descends past the 'Orchard', an open grassy area dotted with ribbonwood trees, to Earland Falls (174m high).",
+      "english": "It then gradually descends past the 'Orchard', an open grassy area dotted with ribbonwood trees, to Earland Falls (174m high)."
+    },
+    {
+      "id": "s10",
+      "name": "Lake Howden",
+      "quote": "The track continues its gradual descent down to Lake Howden.",
+      "english": "The track continues its gradual descent down to Lake Howden."
+    },
+    {
+      "id": "s11",
+      "name": "Key Summit",
+      "quote": "Key Summit (918m), on the western end is the site of a popular viewpoint and nature walk not far from the roadway, and the return to the Routeburn Flats Hut are both commonly done in a day.",
+      "english": "Key Summit (918m), on the western end is the site of a popular viewpoint and nature walk not far from the roadway, and the return to the Routeburn Flats Hut are both commonly done in a day."
+    }
+  ],
+  "days": [
+    {
+      "title": "Eastern Valley and Alpine Falls",
+      "stop_ids": [
+        "s3",
+        "s4",
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "title": "The High Saddle and Summit Views",
+      "stop_ids": [
+        "s5",
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "title": "Western Forests and Waterfalls",
+      "stop_ids": [
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ]
+    }
+  ],
+  "_text_sha": "d038b401723036bfaaf182be9253bcb889c514cee4d5791c48d7f8773bb153dc"
+}

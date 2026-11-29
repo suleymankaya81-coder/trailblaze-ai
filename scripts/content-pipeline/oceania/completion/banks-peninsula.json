@@ -158,8 +158,8 @@
     "best_seasons": [],
     "scenic_score": null,
     "camping_score": null,
-    "trip_duration_days": "3 days",
-    "recommended_duration": "3 days",
+    "trip_duration_days": "2 visit days",
+    "recommended_duration": "2 visit days",
     "permit_level": "moderate",
     "gateway_cities": [],
     "seo_title": "Banks Peninsula Visit Guide",
@@ -185,44 +185,44 @@
       "days": [
         {
           "note": "Check the official visitor information for Banks Peninsula before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
-          "start": "Suggested: choose a daytime visit after checking official access hours",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Banks Peninsula",
-              "detail": "Banks Peninsula is a rocky peninsula on the east coast of the South Island of New Zealand that was formed by two now-extinct volcanoes. It has an area of approximately 1,200 square kilometres . It includes two large deep-water harbours – Lyttelton Harbour and Akaroa Harbour – and many smaller bays and coves. The South Island's largest city, Christchurch, is immediately north of the peninsula, which is administered by Christchurch City Council. The main settlements are Lyttelton and Akaroa. The peninsula's economy is based on fisheries, farming and tourism.",
-              "stop_id": "banks-peninsula"
+              "name": "Lyttelton Harbour",
+              "detail": "It includes two large deep-water harbours – Lyttelton Harbour and Akaroa Harbour – and many smaller bays and coves.",
+              "stop_id": "banks-peninsula--s1"
+            },
+            {
+              "name": "Port Hills",
+              "detail": "The portion of crater rim lying between Lyttelton Harbour / Whakaraupō and Christchurch city forms the Port Hills.",
+              "stop_id": "banks-peninsula--s8"
+            },
+            {
+              "name": "Lyttelton",
+              "detail": "Lyttelton is an historic port town in Lyttelton Harbour.",
+              "stop_id": "banks-peninsula--s9"
             }
           ],
-          "title": "Visit highlights: Banks Peninsula",
-          "driving": "Choose one local visit; travel time and onward transfers are not verified."
+          "title": "Lyttelton and the Northern Rim",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Craigieburn Forest Park guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Banks Peninsula",
+          "note": "Check the official visitor information for Banks Peninsula before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Craigieburn Forest Park",
-              "detail": "Craigieburn Forest Park: nature park in New Zealand.",
-              "placePath": "/destinations/nz/canterbury/craigieburn-forest-park",
-              "routingName": "Craigieburn Forest Park"
-            }
-          ],
-          "title": "Day trip: Craigieburn Forest Park",
-          "driving": "About 112 km from Banks Peninsula in a straight line; road distance is longer, so check the route before departure."
-        },
-        {
-          "note": "Open the Hanmer Conservation Park guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Craigieburn Forest Park",
-          "stops": [
+              "name": "Akaroa Harbour",
+              "detail": "The French colonists arrived in Akaroa Harbour on 18 August and established a settlement centred on the present-day site of Akaroa.",
+              "stop_id": "banks-peninsula--s2"
+            },
             {
-              "name": "Hanmer Conservation Park",
-              "detail": "Hanmer Conservation Park: nature park in New Zealand.",
-              "placePath": "/destinations/nz/canterbury/hanmer-conservation-park",
-              "routingName": "Hanmer Conservation Park"
+              "name": "Akaroa",
+              "detail": "Akaroa is a main township of Akaroa harbour.",
+              "stop_id": "banks-peninsula--s10"
             }
           ],
-          "title": "Day trip: Hanmer Conservation Park",
-          "driving": "About 133 km from Craigieburn Forest Park in a straight line; road distance is longer, so check the route before departure."
+          "title": "Akaroa Village and Historic Points",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         }
       ],
       "intel": [
@@ -253,34 +253,17 @@
         }
       ],
       "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Banks Peninsula. Check the official visitor information before departure.",
-      "markers": [
-        {
-          "lat": -43.1527,
-          "lng": 171.7315,
-          "name": "Craigieburn Forest Park",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/canterbury/craigieburn-forest-park"
-        },
-        {
-          "lat": -42.5545058,
-          "lng": 172.7099264,
-          "name": "Hanmer Conservation Park",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/canterbury/hanmer-conservation-park"
-        }
-      ],
+      "markers": [],
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Banks_Peninsula",
           "label": "Wikipedia · CC BY-SA"
-        },
-        {
-          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/banks-peninsula-area/things-to-do/te-ara-pataka/te-ara-pataka-summit-walkway/",
-          "label": "Official visitor information"
         }
       ],
       "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Banks Peninsula. Check the official visitor information before departure.",
       "version": 1,
       "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Banks Peninsula. Check the official visitor information before departure.",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-29T12:25:05.460020+00:00"
     },
     "permit_headline": "Check visitor access before departure",
     "permit_note": "Check the official visitor information for Banks Peninsula before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",

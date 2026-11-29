@@ -1,0 +1,92 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Fox / Te Moeka o Tuawe",
+      "quote": "The park borders the Aoraki / Mount Cook National Park along the Main Divide of the Southern Alps, and includes many of the West Coast's glaciers, most notably including the Fox / Te Moeka o Tuawe and Franz Josef / Kā Roimata o Hine Hukatere glaciers.",
+      "english": "The park borders the Aoraki / Mount Cook National Park along the Main Divide of the Southern Alps, and includes many of the West Coast's glaciers, most notably including the Fox / Te Moeka o Tuawe and Franz Josef / Kā Roimata o Hine Hukatere glaciers."
+    },
+    {
+      "id": "s2",
+      "name": "Franz Josef / Kā Roimata o Hine Hukatere",
+      "quote": "The park borders the Aoraki / Mount Cook National Park along the Main Divide of the Southern Alps, and includes many of the West Coast's glaciers, most notably including the Fox / Te Moeka o Tuawe and Franz Josef / Kā Roimata o Hine Hukatere glaciers.",
+      "english": "The park borders the Aoraki / Mount Cook National Park along the Main Divide of the Southern Alps, and includes many of the West Coast's glaciers, most notably including the Fox / Te Moeka o Tuawe and Franz Josef / Kā Roimata o Hine Hukatere glaciers."
+    },
+    {
+      "id": "s3",
+      "name": "Fox Glacier",
+      "quote": "The small tourist towns of Fox Glacier and Franz Josef / Waiau are the main settlements within the park, while remnants of old gold mining towns can be found along the coast.",
+      "english": "The small tourist towns of Fox Glacier and Franz Josef / Waiau are the main settlements within the park, while remnants of old gold mining towns can be found along the coast."
+    },
+    {
+      "id": "s4",
+      "name": "Franz Josef / Waiau",
+      "quote": "The small tourist towns of Fox Glacier and Franz Josef / Waiau are the main settlements within the park, while remnants of old gold mining towns can be found along the coast.",
+      "english": "The small tourist towns of Fox Glacier and Franz Josef / Waiau are the main settlements within the park, while remnants of old gold mining towns can be found along the coast."
+    },
+    {
+      "id": "s5",
+      "name": "Copland Track",
+      "quote": "The popular Copland Track runs upstream from the Karangarua River bridge.",
+      "english": "The popular Copland Track runs upstream from the Karangarua River bridge."
+    },
+    {
+      "id": "s6",
+      "name": "Welcome Flat Hut",
+      "quote": "Along with the mountain scenery visible from the track, there are hot springs at Welcome Flat Hut.",
+      "english": "Along with the mountain scenery visible from the track, there are hot springs at Welcome Flat Hut."
+    },
+    {
+      "id": "s7",
+      "name": "Gillespies Beach",
+      "quote": "As a result of the gold rush, settlements at Gillespies Beach, Ōkārito, Three Mile beach and Five Mile beach were created or expanded.",
+      "english": "As a result of the gold rush, settlements at Gillespies Beach, Ōkārito, Three Mile beach and Five Mile beach were created or expanded."
+    },
+    {
+      "id": "s8",
+      "name": "Ōkārito Lagoon",
+      "quote": "The park covers a wide variety of environments, ranging from high alpine tundra near the park's border with Aoraki / Mount Cook National Park to coastal wetlands around Ōkārito Lagoon.",
+      "english": "The park covers a wide variety of environments, ranging from high alpine tundra near the park's border with Aoraki / Mount Cook National Park to coastal wetlands around Ōkārito Lagoon."
+    },
+    {
+      "id": "s9",
+      "name": "Mount Tasman",
+      "quote": "This contributes to a large variation in elevation within the park, which extends from sea level to 3,498 metres (11,476 ft) at Mount Tasman.",
+      "english": "This contributes to a large variation in elevation within the park, which extends from sea level to 3,498 metres (11,476 ft) at Mount Tasman."
+    },
+    {
+      "id": "s10",
+      "name": "Lake Māpōurika",
+      "quote": "Lake Māpōurika is home to the threatened Kāmana / Pūteketeke, while Ōkārito Lagoon is known for the presence of kōtuku.",
+      "english": "Lake Māpōurika is home to the threatened Kāmana / Pūteketeke, while Ōkārito Lagoon is known for the presence of kōtuku."
+    }
+  ],
+  "days": [
+    {
+      "title": "Glaciers and Mountain Peaks",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s9"
+      ]
+    },
+    {
+      "title": "Coastal Wetlands and Historic Gold Beaches",
+      "stop_ids": [
+        "s7",
+        "s8",
+        "s10"
+      ]
+    },
+    {
+      "title": "Southern Valley Trails and Springs",
+      "stop_ids": [
+        "s5",
+        "s6"
+      ]
+    }
+  ],
+  "_text_sha": "8f333f8c0fb1e6b19f59fb3ce0fe4c6728c6a9881d1e6622c9a621085c243f5b"
+}

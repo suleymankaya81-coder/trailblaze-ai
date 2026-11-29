@@ -158,8 +158,8 @@
     "best_seasons": [],
     "scenic_score": null,
     "camping_score": null,
-    "trip_duration_days": "3 days",
-    "recommended_duration": "3 days",
+    "trip_duration_days": "2 visit days",
+    "recommended_duration": "2 visit days",
     "permit_level": "moderate",
     "gateway_cities": [],
     "seo_title": "Paparoa National Park Visit Guide",
@@ -185,44 +185,49 @@
       "days": [
         {
           "note": "Check the official visitor information for Paparoa National Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
-          "start": "Suggested: choose a daytime visit after checking official access hours",
-          "stops": [
-            {
-              "name": "Paparoa",
-              "detail": "The park was established in 1987 and encompasses 430 km2 . The park ranges from or near the coastline to the peaks of the Paparoa Range. A separate section of the park lies to the north and is centred at Ananui Creek. The park protects a limestone karst area. The park contains several caves, of which Metro Cave / Te Ananui Cave is a commercial tourist attraction. The majority of the park is forested with a wide variety of vegetation. The park was the site of the 1995 Cave Creek disaster, where fourteen people died as a result of the collapse of a scenic viewing platform.",
-              "stop_id": "paparoa-national-park"
-            }
-          ],
-          "title": "Visit highlights: Paparoa National Park",
-          "driving": "Choose one local visit; travel time and onward transfers are not verified."
-        },
-        {
-          "note": "Open the Punakaiki guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Paparoa National Park",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
               "name": "Punakaiki",
-              "detail": "Punakaiki is a small village on the West Coast of the South Island of New Zealand.",
-              "placePath": "/destinations/nz/west-coast/punakaiki",
-              "routingName": "Punakaiki"
+              "detail": "The small settlement of Punakaiki, adjacent to the Pancake Rocks and Blowholes tourist attraction, lies on the edge of the park.",
+              "stop_id": "paparoa-national-park--s4"
+            },
+            {
+              "name": "Pancake Rocks and Blowholes",
+              "detail": "The most well-known feature of the coastal region is the Pancake Rocks and Blowholes at Dolomite Point, near Punakaiki, where evenly layered stacks of platey limestone have been eroded in places to form surge pools and blowholes.",
+              "stop_id": "paparoa-national-park--s5"
+            },
+            {
+              "name": "Metro Cave / Te Ananui Cave",
+              "detail": "The park contains several caves, of which Metro Cave / Te Ananui Cave is a commercial tourist attraction.",
+              "stop_id": "paparoa-national-park--s2"
             }
           ],
-          "title": "Day trip: Punakaiki",
-          "driving": "About 14 km from Paparoa National Park in a straight line; road distance is longer, so check the route before departure."
+          "title": "Coastal Landmarks and Limestone Caves",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Paparoa Track guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Punakaiki",
+          "note": "Check the official visitor information for Paparoa National Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
+              "name": "Paparoa Range",
+              "detail": "The park ranges from or near the coastline to the peaks of the Paparoa Range.",
+              "stop_id": "paparoa-national-park--s1"
+            },
+            {
+              "name": "Mt Lodge",
+              "detail": "Mt Lodge, the highest mountain in the park at 1,447 metres (4,747 ft), has rocks that are the oldest in New Zealand.",
+              "stop_id": "paparoa-national-park--s6"
+            },
+            {
               "name": "Paparoa Track",
-              "detail": "The track was created as a memorial for the 29 miners who lost their lives in the Pike River Mine disaster.",
-              "placePath": "/destinations/nz/west-coast/paparoa-track",
-              "routingName": "Paparoa Track"
+              "detail": "The Paparoa Track, one of New Zealand's Great Walks, runs through the park.",
+              "stop_id": "paparoa-national-park--s3"
             }
           ],
-          "title": "Day trip: Paparoa Track",
-          "driving": "About 15 km from Punakaiki in a straight line; road distance is longer, so check the route before departure."
+          "title": "Mountain Peaks and Wilderness Trails",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         }
       ],
       "intel": [
@@ -253,34 +258,17 @@
         }
       ],
       "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Paparoa National Park. Check the official visitor information before departure.",
-      "markers": [
-        {
-          "lat": -42.10833333,
-          "lng": 171.33611111,
-          "name": "Punakaiki",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/west-coast/punakaiki"
-        },
-        {
-          "lat": -42.2138,
-          "lng": 171.4383,
-          "name": "Paparoa Track",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/west-coast/paparoa-track"
-        }
-      ],
+      "markers": [],
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Paparoa_National_Park",
           "label": "Wikipedia · CC BY-SA"
-        },
-        {
-          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/west-coast/places/paparoa-national-park/",
-          "label": "Official visitor information"
         }
       ],
       "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Paparoa National Park. Check the official visitor information before departure.",
       "version": 1,
       "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Paparoa National Park. Check the official visitor information before departure.",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-29T12:26:39.744466+00:00"
     },
     "permit_headline": "Check visitor access before departure",
     "permit_note": "Check the official visitor information for Paparoa National Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",

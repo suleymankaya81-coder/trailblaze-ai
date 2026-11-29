@@ -137,8 +137,8 @@
     "best_seasons": [],
     "scenic_score": null,
     "camping_score": null,
-    "trip_duration_days": "2 days",
-    "recommended_duration": "2 days",
+    "trip_duration_days": "2 visit days",
+    "recommended_duration": "2 visit days",
     "permit_level": "moderate",
     "gateway_cities": [],
     "seo_title": "Cathedral Cove Visit Guide",
@@ -163,30 +163,44 @@
       "days": [
         {
           "note": "Check the official visitor information for Cathedral Cove before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
-          "start": "Suggested: choose a daytime visit after checking official access hours",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Whanganui",
-              "detail": "Te Whanganui-o-Hei Marine Reserve is in the southern part of Mercury Bay on the Coromandel Peninsula in New Zealand covering an area of 840 hectares . On the coast of the mainland, it stretches from Cook Bluff in the north-west to the northern end of Hahei Beach in the south-east. Its offshore extremes run from Motukorure Island through Waikaranga Island to Okorotere Island and the northern end of Mahurangi Island .",
-              "stop_id": "cathedral-cove"
+              "name": "Cathedral Cave",
+              "detail": "The name generally includes the Cathedral Cave.",
+              "stop_id": "cathedral-cove--s1"
+            },
+            {
+              "name": "Mare’s Leg Cove",
+              "detail": "From the parking lot near Hahei and Gemstone Bay, it is about a 45-minute walk and a descent down the stairs to the beach at Mare's Leg Cove.",
+              "stop_id": "cathedral-cove--s4"
             }
           ],
-          "title": "Visit highlights: Cathedral Cove",
-          "driving": "Choose one local visit; travel time and onward transfers are not verified."
+          "title": "Coves and Coastal Formations",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Coromandel Peninsula guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Cathedral Cove",
+          "note": "Check the official visitor information for Cathedral Cove before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Coromandel Peninsula",
-              "detail": "Bush-clad ranges and Hauraki Gulf coastline, about an hour and a half by road from Auckland.",
-              "placePath": "/destinations/nz/waikato/coromandel-peninsula",
-              "routingName": "Coromandel Peninsula"
+              "name": "Motueka",
+              "detail": "In doing so, he designated the Motueka Island a few kilometers off the coast as Te Kuraetanga-o-taku-Ihu (meaning the outer curve of my nose) included in this area.",
+              "stop_id": "cathedral-cove--s2"
+            },
+            {
+              "name": "Hahei Beach",
+              "detail": "From Hahei Beach you can also be taken by small boat to Cathedral Cove.",
+              "stop_id": "cathedral-cove--s6"
+            },
+            {
+              "name": "Hot Water Beach",
+              "detail": "A few kilometers south of Hahei lies the Hot Water Beach, which is also very interesting for tourists.",
+              "stop_id": "cathedral-cove--s7"
             }
           ],
-          "title": "Day trip: Coromandel Peninsula",
-          "driving": "About 18 km from Cathedral Cove in a straight line; road distance is longer, so check the route before departure."
+          "title": "Islands and Surrounding Beaches",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         }
       ],
       "intel": [
@@ -217,28 +231,17 @@
         }
       ],
       "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Cathedral Cove. Check the official visitor information before departure.",
-      "markers": [
-        {
-          "lat": -36.83333333,
-          "lng": 175.58333333,
-          "name": "Coromandel Peninsula",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/waikato/coromandel-peninsula"
-        }
-      ],
+      "markers": [],
       "sources": [
         {
-          "url": "https://en.wikipedia.org/wiki/Whanganui_A_Hei_%28Cathedral_Cove%29_Marine_Reserve",
+          "url": "https://de.wikipedia.org/wiki/Cathedral_Cove_%28Coromandel%29",
           "label": "Wikipedia · CC BY-SA"
-        },
-        {
-          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/coromandel/places/hahei-area/whanganui-a-hei-cathedral-cove-marine-reserve/",
-          "label": "Official visitor information"
         }
       ],
       "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Cathedral Cove. Check the official visitor information before departure.",
       "version": 1,
       "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Cathedral Cove. Check the official visitor information before departure.",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-29T12:25:10.046542+00:00"
     },
     "permit_headline": "Check visitor access before departure",
     "permit_note": "Check the official visitor information for Cathedral Cove before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",

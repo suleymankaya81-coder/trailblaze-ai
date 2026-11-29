@@ -1,0 +1,40 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "backcountry huts",
+      "quote": "The park has six backcountry huts and a recreational hunting area in the park.",
+      "english": "The park has six backcountry huts and a recreational hunting area in the park."
+    },
+    {
+      "id": "s2",
+      "name": "recreational hunting area",
+      "quote": "The park has six backcountry huts and a recreational hunting area in the park.",
+      "english": "The park has six backcountry huts and a recreational hunting area in the park."
+    },
+    {
+      "id": "s3",
+      "name": "Aorangi Forest Park",
+      "quote": "For the Wairarapa reserve, the dark core is the entire area of the Aorangi Forest Park in the south of the reserve.",
+      "english": "For the Wairarapa reserve, the dark core is the entire area of the Aorangi Forest Park in the south of the reserve."
+    },
+    {
+      "id": "s4",
+      "name": "Haurangi Forest Park",
+      "quote": "It had been called the Haurangi Forest Park but DOC changed to reflect the Māori name of the range protected by the park.",
+      "english": "It had been called the Haurangi Forest Park but DOC changed to reflect the Māori name of the range protected by the park."
+    }
+  ],
+  "days": [
+    {
+      "title": "Park Facilities and Dark Sky Core",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    }
+  ],
+  "_text_sha": "ede29804ad43b548b24a5315435a4abb97b659ad5b7b1c9dfd5f46b9154da7c7"
+}

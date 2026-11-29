@@ -1,0 +1,71 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Otira Gorge",
+      "quote": "Land in Arthur's Pass and the Otira Gorge was originally set aside under the Lands Act 1885 and the Scenery Preservation Act of 1903.",
+      "english": "Land in Arthur's Pass and the Otira Gorge was originally set aside under the Lands Act 1885 and the Scenery Preservation Act of 1903."
+    },
+    {
+      "id": "s2",
+      "name": "Arthur's Pass village",
+      "quote": "The township of Arthur's Pass is situated on State Highway 73 within the park.",
+      "english": "The township of Arthur's Pass is situated on State Highway 73 within the park."
+    },
+    {
+      "id": "s3",
+      "name": "visitor centre",
+      "quote": "The first national park visitor centre was built in Arthur′s Pass in 1959, with the help of the Christchurch Wanderers Tramping Club.",
+      "english": "The first national park visitor centre was built in Arthur′s Pass in 1959, with the help of the Christchurch Wanderers Tramping Club."
+    },
+    {
+      "id": "s4",
+      "name": "Mt Murchison",
+      "quote": "Mt Murchison at 2400 m is the highest peak within the park.",
+      "english": "Mt Murchison at 2400 m is the highest peak within the park."
+    },
+    {
+      "id": "s5",
+      "name": "Hawdon",
+      "quote": "It is most commonly seen in the Hawdon and Poulter valleys.",
+      "english": "It is most commonly seen in the Hawdon and Poulter valleys."
+    },
+    {
+      "id": "s6",
+      "name": "Poulter",
+      "quote": "Numerous tributaries to the Waimakariri River, including the Bealey, Poulter, Hawdon, White, Crow and Anti Crow Rivers.",
+      "english": "Numerous tributaries to the Waimakariri River, including the Bealey, Poulter, Hawdon, White, Crow and Anti Crow Rivers."
+    },
+    {
+      "id": "s7",
+      "name": "Mingha–Deception Valley",
+      "quote": "Seventeen birds were released into the Mingha–Deception Valley area in March 2021, and monitored stoat traps help reduce predation on them.",
+      "english": "Seventeen birds were released into the Mingha–Deception Valley area in March 2021, and monitored stoat traps help reduce predation on them."
+    }
+  ],
+  "days": [
+    {
+      "title": "Village and Gorge Discovery",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "title": "Rivers and High Peaks",
+      "stop_ids": [
+        "s4",
+        "s6"
+      ]
+    },
+    {
+      "title": "Eastern Valleys and Wildlife",
+      "stop_ids": [
+        "s5",
+        "s7"
+      ]
+    }
+  ],
+  "_text_sha": "c89b21c9385773f3fc042479faf0c948a2e9b630c4f810e68773fc8a332492ef"
+}

@@ -158,8 +158,8 @@
     "best_seasons": [],
     "scenic_score": null,
     "camping_score": null,
-    "trip_duration_days": "3 days",
-    "recommended_duration": "3 days",
+    "trip_duration_days": "2 visit days",
+    "recommended_duration": "2 visit days",
     "permit_level": "moderate",
     "gateway_cities": [],
     "seo_title": "Fiordland National Park Visit Guide",
@@ -185,44 +185,54 @@
       "days": [
         {
           "note": "Check the official visitor information for Fiordland National Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
-          "start": "Suggested: choose a daytime visit after checking official access hours",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Fiordland National Park",
-              "detail": "Fiordland National Park is a national park in the south-west corner of South Island of New Zealand. It is the largest of the 13 national parks in New Zealand, with an area of 12,607 km2 . The park occupies almost half of the area of Te Wāhipounamu, a UNESCO World Heritage Site established in 1990, and is administered by the Department of Conservation . The park is the largest Dark Sky park in the Southern Hemisphere, and the third largest in the world. The southern ranges of the Southern Alps cover most of Fiordland National Park, combined with the deep glacier-carved valleys.",
-              "stop_id": "fiordland-national-park"
+              "name": "Milford Sound",
+              "detail": "But habitation in Fiordland has always been thin, although Māori made seasonal visits here to fish, hunt, and collect greenstone from Milford Sound.",
+              "stop_id": "fiordland-national-park--s1"
+            },
+            {
+              "name": "Homer Tunnel",
+              "detail": "Fiordland National Park's establishment in the early 1950s occurred at the same time with the opening of the Homer Tunnel for public use, which provided road access to Milford Sound.",
+              "stop_id": "fiordland-national-park--s5"
+            },
+            {
+              "name": "Darran Mountains",
+              "detail": "At the northern end of the park, the Darran Mountains contain several peaks rising to over 2,500 metres (8,200 ft), with views of Mount Aspiring / Tititea to the north in the neighbouring Mount Aspiring National Park.",
+              "stop_id": "fiordland-national-park--s7"
+            },
+            {
+              "name": "Milford Track",
+              "detail": "The Sutherland Falls, to the southwest of the Sound on the Milford Track, are among the world's highest waterfalls.",
+              "stop_id": "fiordland-national-park--s4"
             }
           ],
-          "title": "Visit highlights: Fiordland National Park",
-          "driving": "Choose one local visit; travel time and onward transfers are not verified."
+          "title": "Northern Fiords and Alpine Peaks",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Kepler Track guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Fiordland National Park",
+          "note": "Check the official visitor information for Fiordland National Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Kepler Track",
-              "detail": "Like the mountains it traverses, the track is named after Johannes Kepler.",
-              "placePath": "/destinations/nz/southland/kepler-track",
-              "routingName": "Kepler Track"
-            }
-          ],
-          "title": "Day trip: Kepler Track",
-          "driving": "About 16 km from Fiordland National Park in a straight line; road distance is longer, so check the route before departure."
-        },
-        {
-          "note": "Open the Lake Te Anau guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Kepler Track",
-          "stops": [
+              "name": "Dusky Sound",
+              "detail": "They managed to shelter at Dusky Sound during their second voyage aboard HMS Resolution, and Cook met some Māori families while they were sheltered here.",
+              "stop_id": "fiordland-national-park--s2"
+            },
             {
-              "name": "Lake Te Anau",
-              "detail": "Lake Te Anau is in the southwestern corner of the South Island of New Zealand.",
-              "placePath": "/destinations/nz/southland/lake-te-anau",
-              "routingName": "Lake Te Anau"
+              "name": "Doubtful Sound / Patea",
+              "detail": "Other notable fiords include Doubtful Sound / Patea and Tamatea / Dusky Sound.",
+              "stop_id": "fiordland-national-park--s6"
+            },
+            {
+              "name": "Caroline Peak",
+              "detail": "Although these glaciers are long-gone, a few small glaciers and permanent snow fields remain, with the southernmost glacier situated below Caroline Peak.",
+              "stop_id": "fiordland-national-park--s10"
             }
           ],
-          "title": "Day trip: Lake Te Anau",
-          "driving": "About 25 km from Kepler Track in a straight line; road distance is longer, so check the route before departure."
+          "title": "Southern Sounds and Glacial Peaks",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         }
       ],
       "intel": [
@@ -253,34 +263,17 @@
         }
       ],
       "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Fiordland National Park. Check the official visitor information before departure.",
-      "markers": [
-        {
-          "lat": -45.424167,
-          "lng": 167.5125,
-          "name": "Kepler Track",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/southland/kepler-track"
-        },
-        {
-          "lat": -45.2,
-          "lng": 167.8,
-          "name": "Lake Te Anau",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/southland/lake-te-anau"
-        }
-      ],
+      "markers": [],
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Fiordland_National_Park",
           "label": "Wikipedia · CC BY-SA"
-        },
-        {
-          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/",
-          "label": "Official visitor information"
         }
       ],
       "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Fiordland National Park. Check the official visitor information before departure.",
       "version": 1,
       "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Fiordland National Park. Check the official visitor information before departure.",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-29T12:25:23.019298+00:00"
     },
     "permit_headline": "Check visitor access before departure",
     "permit_note": "Check the official visitor information for Fiordland National Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",

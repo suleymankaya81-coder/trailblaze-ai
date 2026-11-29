@@ -158,8 +158,8 @@
     "best_seasons": [],
     "scenic_score": null,
     "camping_score": null,
-    "trip_duration_days": "3 days",
-    "recommended_duration": "3 days",
+    "trip_duration_days": "2 visit days",
+    "recommended_duration": "2 visit days",
     "permit_level": "moderate",
     "gateway_cities": [],
     "seo_title": "Nelson Lakes National Park Visit Guide",
@@ -185,44 +185,39 @@
       "days": [
         {
           "note": "Check the official visitor information for Nelson Lakes National Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
-          "start": "Suggested: choose a daytime visit after checking official access hours",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Nelson Lakes National Park",
-              "detail": "Nelson Lakes National Park is in the South Island of New Zealand, at the northern end of the Southern Alps. It was created in 1956 . The park contains beech forests, multiple lakes, snow-covered mountains and valleys created by glaciers during the ice ages.",
-              "stop_id": "nelson-lakes-national-park"
+              "name": "Lake Rotoroa",
+              "detail": "There is a population of kererū at Lake Rotoroa which is considered stable.",
+              "stop_id": "nelson-lakes-national-park--s4"
+            },
+            {
+              "name": "Travers Valley",
+              "detail": "The park management plan divides the park into four management areas: St Arnaud, Travers Valley, Rotoroa and Marakitaki-Glenroy.",
+              "stop_id": "nelson-lakes-national-park--s8"
             }
           ],
-          "title": "Visit highlights: Nelson Lakes National Park",
-          "driving": "Choose one local visit; travel time and onward transfers are not verified."
+          "title": "Lake Rotoroa and Western Valleys",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Mount Richmond Forest Park guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Nelson Lakes National Park",
+          "note": "Check the official visitor information for Nelson Lakes National Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Mount Richmond Forest Park",
-              "detail": "Mount Richmond Forest Park is a forest park in New Zealand, administered by the Department of Conservation.",
-              "placePath": "/destinations/nz/marlborough/mount-richmond-forest-park",
-              "routingName": "Mount Richmond Forest Park"
-            }
-          ],
-          "title": "Day trip: Mount Richmond Forest Park",
-          "driving": "About 58 km from Nelson Lakes National Park in a straight line; road distance is longer, so check the route before departure."
-        },
-        {
-          "note": "Open the Kahurangi National Park guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Mount Richmond Forest Park",
-          "stops": [
+              "name": "Mount Ella",
+              "detail": "Two permanent snowfields are located on Mount Ella and Mount Hopeless, and are the northernmost of this feature on the South Island.",
+              "stop_id": "nelson-lakes-national-park--s6"
+            },
             {
-              "name": "Kahurangi National Park",
-              "detail": "Kahurangi National Park is a national park in the northwest of the South Island of New Zealand.",
-              "placePath": "/destinations/nz/tasman/kahurangi-national-park",
-              "routingName": "Kahurangi National Park"
+              "name": "Mount Franklin",
+              "detail": "Mount Franklin, at 2,340 metres (7,680 ft), is the highest point in the park.",
+              "stop_id": "nelson-lakes-national-park--s7"
             }
           ],
-          "title": "Day trip: Kahurangi National Park",
-          "driving": "About 79 km from Mount Richmond Forest Park in a straight line; road distance is longer, so check the route before departure."
+          "title": "High Alpine Peaks and Ranges",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         }
       ],
       "intel": [
@@ -253,34 +248,17 @@
         }
       ],
       "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Nelson Lakes National Park. Check the official visitor information before departure.",
-      "markers": [
-        {
-          "lat": -41.47,
-          "lng": 173.35,
-          "name": "Mount Richmond Forest Park",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/marlborough/mount-richmond-forest-park"
-        },
-        {
-          "lat": -41.13,
-          "lng": 172.61,
-          "name": "Kahurangi National Park",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/tasman/kahurangi-national-park"
-        }
-      ],
+      "markers": [],
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Nelson_Lakes_National_Park",
           "label": "Wikipedia · CC BY-SA"
-        },
-        {
-          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/nelson-tasman/places/nelson-lakes-national-park/",
-          "label": "Official visitor information"
         }
       ],
       "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Nelson Lakes National Park. Check the official visitor information before departure.",
       "version": 1,
       "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Nelson Lakes National Park. Check the official visitor information before departure.",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-29T12:26:29.655129+00:00"
     },
     "permit_headline": "Check visitor access before departure",
     "permit_note": "Check the official visitor information for Nelson Lakes National Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",

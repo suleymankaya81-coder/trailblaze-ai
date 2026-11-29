@@ -1,0 +1,64 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Tarawera Falls",
+      "quote": "Tarawera Falls is a 65 m (213 ft) high waterfall on the Tarawera River in the Bay of Plenty region in New Zealand's North Island."
+    },
+    {
+      "id": "s2",
+      "name": "Tarawera River",
+      "quote": "The Tarawera River flows out of Lake Tarawera and across a rhyolitic lava flow that erupted from Mt Tarawera about 14,000 years ago."
+    },
+    {
+      "id": "s3",
+      "name": "Lake Tarawera",
+      "quote": "Lake Tarawera's river outlet is 3 km (1.9 mi) upstream from the falls and at times of normal flow the Tarawera River progressively drains into fissures, flowing subsurface, until it emerges about mid cliff from caves in the Pokohu lava flow."
+    },
+    {
+      "id": "s4",
+      "name": "Mt Tarawera",
+      "quote": "The falls were formed where the 14,009 ± 155 BP Pokohu lava flow from the Waiohau eruption of Mount Tarawera covered earlier tephra deposits."
+    },
+    {
+      "id": "s5",
+      "name": "flooded caves",
+      "quote": "The river disappears about 30 metres (98 feet) back from the clifftop into flooded caves in the lava and pours out halfway up the cliff on the far side of the flow."
+    },
+    {
+      "id": "s6",
+      "name": "amphitheatre",
+      "quote": "It is postulated that plunge-pool undercutting rather than kolking created the amphitheatre."
+    },
+    {
+      "id": "s7",
+      "name": "Information Centre",
+      "quote": "A forestry access permit is required, available from the Information Centre in Kawerau."
+    }
+  ],
+  "days": [
+    {
+      "title": "Riverside Exploration",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s5"
+      ]
+    },
+    {
+      "title": "Geological Landmarks",
+      "stop_ids": [
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "title": "Local Access and Landscapes",
+      "stop_ids": [
+        "s6",
+        "s7"
+      ]
+    }
+  ],
+  "_text_sha": "8e313d701c4bbc93829a3de67fcd2214864e34df7465d578fd4d2e1a09f473a5"
+}

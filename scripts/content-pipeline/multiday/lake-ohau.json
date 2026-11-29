@@ -1,0 +1,59 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Lake Ōhau Alpine Village",
+      "quote": "Lake Ohau Alpine Village is located on the western shore of the Lake."
+    },
+    {
+      "id": "s2",
+      "name": "Ōhau Ski Field",
+      "quote": "Ōhau Ski Field is located on the western shore of the lake and is a 20 minute drive up a 9.6 km well-formed access road from the Lake Ohau Lodge."
+    },
+    {
+      "id": "s3",
+      "name": "Mount Sutton",
+      "quote": "The skifield was established in 1953 on Mount Sutton."
+    },
+    {
+      "id": "s4",
+      "name": "Lake Middleton",
+      "quote": "Next to Lake Ōhau is the much smaller Lake Middleton."
+    },
+    {
+      "id": "s5",
+      "name": "Freehold Creek Track",
+      "quote": "The many options for tramping around Lake Ōhau range from short walks such as the Freehold Creek Track (6 km, 2–3 hours), to longer over night trips up the Hopkins and Huxley Valleys."
+    },
+    {
+      "id": "s6",
+      "name": "Monument Hut",
+      "quote": "Several back country huts in the Hopkins Valley are worth a visit, including Monument Hut, Red Hut, Elcho Hut and Erceg Hut."
+    },
+    {
+      "id": "s7",
+      "name": "Alps to Ocean Cycle Trail",
+      "quote": "Lake Ōhau is on the route of the Alps to Ocean Cycle Trail, which has been constructed in the years after approval in 2010."
+    }
+  ],
+  "days": [
+    {
+      "title": "Western Shore Adventures",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s7"
+      ]
+    },
+    {
+      "title": "Lakes and Hiking Trails",
+      "stop_ids": [
+        "s4",
+        "s5",
+        "s6"
+      ]
+    }
+  ],
+  "_text_sha": "d96aa7a306c6da3389377353b095818f59530a9bf673539e2a3304f2357218e2"
+}

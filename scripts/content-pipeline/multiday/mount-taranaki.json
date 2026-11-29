@@ -1,0 +1,64 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Fanthams Peak",
+      "quote": "It has a secondary cone, Fanthams Peak (Māori: Panitahi), 1,966 metres (6,450 ft), on its south side."
+    },
+    {
+      "id": "s2",
+      "name": "Paritutu Rock",
+      "quote": "The oldest volcanic remnants consist of a series of lava plugs: Paritutu Rock (156 metres), which forms part of New Plymouth's harbour, and the Sugar Loaf Islands close offshore."
+    },
+    {
+      "id": "s3",
+      "name": "Sugar Loaf Islands",
+      "quote": "The oldest volcanic remnants consist of a series of lava plugs: Paritutu Rock (156 metres), which forms part of New Plymouth's harbour, and the Sugar Loaf Islands close offshore."
+    },
+    {
+      "id": "s4",
+      "name": "Kaitake Range",
+      "quote": "On the coast, 15 kilometres southwest of New Plymouth is the Kaitake Range (682 metres), last active over 500,000 years ago."
+    },
+    {
+      "id": "s5",
+      "name": "Pouākai Range",
+      "quote": "Nearest to Taranaki is the Pouākai Range."
+    },
+    {
+      "id": "s6",
+      "name": "Te Toka a Rahotu",
+      "quote": "Taranaki headed westwards, following Te Toka a Rahotu (the Rock of Rahotu) and forming the deep gorges of the Whanganui River, paused for a while, creating the depression that formed the Ngaere swamp, then heading north."
+    },
+    {
+      "id": "s7",
+      "name": "Ngaere swamp",
+      "quote": "Taranaki headed westwards, following Te Toka a Rahotu (the Rock of Rahotu) and forming the deep gorges of the Whanganui River, paused for a while, creating the depression that formed the Ngaere swamp, then heading north."
+    }
+  ],
+  "days": [
+    {
+      "title": "Ancient Peaks and Offshore Plugs",
+      "stop_ids": [
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "title": "Taranaki Slopes and Nearby Ranges",
+      "stop_ids": [
+        "s1",
+        "s5"
+      ]
+    },
+    {
+      "title": "Mythological Landmarks and Swamplands",
+      "stop_ids": [
+        "s6",
+        "s7"
+      ]
+    }
+  ],
+  "_text_sha": "96fa540ff95bc61a76b390616e1eab2990d4ac3374ead8e91c15331038a7b2f9"
+}

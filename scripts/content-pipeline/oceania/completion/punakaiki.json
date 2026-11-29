@@ -158,8 +158,8 @@
     "best_seasons": [],
     "scenic_score": null,
     "camping_score": null,
-    "trip_duration_days": "3 days",
-    "recommended_duration": "3 days",
+    "trip_duration_days": "2 visit days",
+    "recommended_duration": "2 visit days",
     "permit_level": "moderate",
     "gateway_cities": [],
     "seo_title": "Punakaiki Visit Guide",
@@ -185,44 +185,49 @@
       "days": [
         {
           "note": "Check the official visitor information for Punakaiki before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
-          "start": "Suggested: choose a daytime visit after checking official access hours",
-          "stops": [
-            {
-              "name": "Punakaiki",
-              "detail": "Punakaiki is a small village on the West Coast of the South Island of New Zealand. It is located between Westport and Greymouth on State Highway 6, the only through-road on the West Coast. Punakaiki is immediately adjacent to Paparoa National Park, and is also the access point for a popular visitor attraction, the Pancake Rocks and Blowholes.",
-              "stop_id": "punakaiki"
-            }
-          ],
-          "title": "Visit highlights: Punakaiki",
-          "driving": "Choose one local visit; travel time and onward transfers are not verified."
-        },
-        {
-          "note": "Open the Paparoa National Park guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Punakaiki",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
               "name": "Paparoa National Park",
-              "detail": "The park was established in 1987 and encompasses 430 km2 .",
-              "placePath": "/destinations/nz/west-coast/paparoa-national-park",
-              "routingName": "Paparoa National Park"
+              "detail": "Punakaiki is immediately adjacent to Paparoa National Park, and is also the access point for a popular visitor attraction, the Pancake Rocks and Blowholes.",
+              "stop_id": "punakaiki--s1"
+            },
+            {
+              "name": "Pancake Rocks",
+              "detail": "To the south of the village is Dolomite Point, site of the Pancake Rocks, and Razorback Point at the mouth of the Punakaiki River.",
+              "stop_id": "punakaiki--s2"
+            },
+            {
+              "name": "Paparoa National Park visitor centre",
+              "detail": "The Paparoa National Park visitor centre is located at Dolomite Point, opposite the entrance to the Pancake Rocks & Blowholes.",
+              "stop_id": "punakaiki--s8"
             }
           ],
-          "title": "Day trip: Paparoa National Park",
-          "driving": "About 14 km from Punakaiki in a straight line; road distance is longer, so check the route before departure."
+          "title": "Dolomite Point and Park Basics",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Paparoa Track guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Paparoa National Park",
+          "note": "Check the official visitor information for Punakaiki before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Paparoa Track",
-              "detail": "The track was created as a memorial for the 29 miners who lost their lives in the Pike River Mine disaster.",
-              "placePath": "/destinations/nz/west-coast/paparoa-track",
-              "routingName": "Paparoa Track"
+              "name": "Pororari Lagoon",
+              "detail": "The settlement sits to the south, by the Pororari Lagoon at the mouth of the Porarari River.",
+              "stop_id": "punakaiki--s3"
+            },
+            {
+              "name": "Perpendicular Point",
+              "detail": "To the north is the sheer bluff Perpendicular Point, known as Te Miko.",
+              "stop_id": "punakaiki--s4"
+            },
+            {
+              "name": "Post Office",
+              "detail": "A dry limestone overhang on the north side of the lagoon was a convenient place to wait, and became known as the \"Post Office\", because diggers would leave messages and carve their names into the walls.",
+              "stop_id": "punakaiki--s6"
             }
           ],
-          "title": "Day trip: Paparoa Track",
-          "driving": "About 14 km from Paparoa National Park in a straight line; road distance is longer, so check the route before departure."
+          "title": "Northern Bluffs and Lagoons",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         }
       ],
       "intel": [
@@ -253,34 +258,17 @@
         }
       ],
       "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Punakaiki. Check the official visitor information before departure.",
-      "markers": [
-        {
-          "lat": -42.08333333,
-          "lng": 171.5,
-          "name": "Paparoa National Park",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/west-coast/paparoa-national-park"
-        },
-        {
-          "lat": -42.2138,
-          "lng": 171.4383,
-          "name": "Paparoa Track",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/west-coast/paparoa-track"
-        }
-      ],
+      "markers": [],
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Punakaiki",
           "label": "Wikipedia · CC BY-SA"
-        },
-        {
-          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/west-coast/places/paparoa-national-park/things-to-do/tracks/punakaiki-cavern/",
-          "label": "Official visitor information"
         }
       ],
       "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Punakaiki. Check the official visitor information before departure.",
       "version": 1,
       "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Punakaiki. Check the official visitor information before departure.",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-29T12:26:48.224776+00:00"
     },
     "permit_headline": "Check visitor access before departure",
     "permit_note": "Check the official visitor information for Punakaiki before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",

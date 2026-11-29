@@ -99,7 +99,9 @@ def main():
     REPORT = ROOT / ('multiday-result-' + '-'.join(countries) + '.json')
     prepare = module('md_prepare', 'prepare-wave.py')
     rows = json.loads(prepare.q("select coalesce(json_agg(t),'[]') from (select slug,name,region_slug as region,country_code from destinations where status='published' and country_code in ("
-        + ','.join(f"'{c}'" for c in countries) + ") and jsonb_array_length(travel_plan->'days')<=3 order by slug) t"))
+        + ','.join(f"'{c}'" for c in countries) + ") and (jsonb_array_length(travel_plan->'days')<=3 or %s) order by slug) t" % ('true' if os.environ.get('MULTIDAY_SLUGS') else 'false')))
+    if os.environ.get('MULTIDAY_SLUGS'):  # explicit regeneration list (e.g. NZ plans that reused neighbour stop text)
+        wanted = set(Path(os.environ['MULTIDAY_SLUGS']).read_text().split()); rows = [r for r in rows if r['slug'] in wanted]
     results = json.loads(REPORT.read_text())['results'] if REPORT.exists() else []
     done = {r['slug'] for r in results}
     key = os.environ['SUPABASE_SERVICE_ROLE_KEY']; H = {'apikey': key, 'Authorization': 'Bearer ' + key, 'Prefer': 'return=representation'}

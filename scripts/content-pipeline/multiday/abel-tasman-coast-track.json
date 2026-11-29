@@ -1,0 +1,88 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Mārahau",
+      "quote": "Mārahau is generally considered the starting point of the Abel Tasman Coast Track and is the only settlement along the track."
+    },
+    {
+      "id": "s2",
+      "name": "Cleopatra's Pool",
+      "quote": "A popular short side track from Anchorage leads to the Cleopatra's Pool, a natural rock pool with a moss-lined waterslide."
+    },
+    {
+      "id": "s3",
+      "name": "Anchorage Bay",
+      "quote": "The hut and campsite at Anchorage is the largest along the track and like the other locations with huts provides filtered drinking water."
+    },
+    {
+      "id": "s4",
+      "name": "Torrent Bay",
+      "quote": "At Torrent Bay, the track crosses the first of three estuaries."
+    },
+    {
+      "id": "s5",
+      "name": "Falls River",
+      "quote": "One of the most popular sections for walkers with limited time is from Bark Bay to Torrent Bay (or vice versa), a distance of 7.8 kilometres, which incorporates some steep paths, beautiful views over the two bays and a crossing of the Falls River by a 47 m swing bridge."
+    },
+    {
+      "id": "s6",
+      "name": "Bark Bay",
+      "quote": "Bark Bay contains another tidal estuary, however, the provided all-tide track around it only adds 15 minutes."
+    },
+    {
+      "id": "s7",
+      "name": "Onetahuti Bay",
+      "quote": "At the halfway point, the Abel Tasman Coast Track briefly returns to the coast and runs along the wide sandy beach of Onetahuti Bay, with views out to Tonga Island."
+    },
+    {
+      "id": "s8",
+      "name": "Awaroa Inlet",
+      "quote": "Awaroa Bay extends for over 2 km into Awaroa Inlet, which has a large tidal range and can only be crossed between about 1.5 hours before low tide and 2 hours after low tide."
+    },
+    {
+      "id": "s9",
+      "name": "Tōtaranui",
+      "quote": "The only road access other than the start and end points, is at Tōtaranui."
+    },
+    {
+      "id": "s10",
+      "name": "Separation Point",
+      "quote": "A lighthouse at Separation Point overlooks the cliffs and a seal colony at this northernmost point of the track."
+    },
+    {
+      "id": "s11",
+      "name": "Whariwharangi Bay",
+      "quote": "Both the main track and the track via Separation Point continue to climb inland over the forested hills to the north-facing Whariwharangi Bay, where a restored farm homestead has been repurposed as the DOC hut, and additional campsites are provided."
+    }
+  ],
+  "days": [
+    {
+      "title": "Mārahau to Torrent Bay Estuaries",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "title": "Falls River and the Central Inlets",
+      "stop_ids": [
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "title": "Northern Bays and Separation Point",
+      "stop_ids": [
+        "s9",
+        "s10",
+        "s11"
+      ]
+    }
+  ],
+  "_text_sha": "e29a01e5c181e190c3bef4120b59977d5af579daf7b048c0f1f20d8c65c50a80"
+}

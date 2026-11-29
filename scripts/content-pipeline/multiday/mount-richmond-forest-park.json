@@ -1,0 +1,47 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Mount Richmond",
+      "quote": "Der Park erhielt seinen Namen in Anlehnung an den Mount Richmond, der mit seinen 1760 m Höhe die höchste Erhebung im Park darstellt.",
+      "english": "The park was named after Mount Richmond, which at 1760 m is the highest elevation in the park."
+    },
+    {
+      "id": "s2",
+      "name": "Richmond Range",
+      "quote": "Der 165,946 Hektar große Mount Richmond Forest Park befindet sich südöstlich von Nelson in den Bergen der Richmond Range, der Bryant Range und der Bull Range, im nördlichen Teil der Südinsel.",
+      "english": "The 165,946-hectare Mount Richmond Forest Park is located southeast of Nelson in the mountains of the Richmond Range, the Bryant Range and the Bull Range, in the northern part of the South Island."
+    },
+    {
+      "id": "s3",
+      "name": "Bryant Range",
+      "quote": "Der Park besteht aus sieben Teilen, wobei der größte Teil des Parks sich über eine Länge von rund 85 km über die Richmond Range und mit einem Nebenzweig über die Bryant Range erstreckt.",
+      "english": "The park consists of seven parts, with the largest part of the park extending over a length of around 85 km over the Richmond Range and with a secondary branch over the Bryant Range."
+    },
+    {
+      "id": "s4",
+      "name": "Bull Range",
+      "quote": "Der 165,946 Hektar große Mount Richmond Forest Park befindet sich südöstlich von Nelson in den Bergen der Richmond Range, der Bryant Range und der Bull Range, im nördlichen Teil der Südinsel.",
+      "english": "The 165,946-hectare Mount Richmond Forest Park is located southeast of Nelson in the mountains of the Richmond Range, the Bryant Range and the Bull Range, in the northern part of the South Island."
+    },
+    {
+      "id": "s5",
+      "name": "Lake Chalice",
+      "quote": "Einziger See im Park ist der vor rund 2000 Jahren, vermutlich durch ein Erdbeben aufgestaute See Lake Chalice.",
+      "english": "The only lake in the park is Lake Chalice, which was dammed around 2000 years ago, presumably by an earthquake."
+    }
+  ],
+  "days": [
+    {
+      "title": "Mountains and Lakes of the Richmond Forest",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    }
+  ],
+  "_text_sha": "a6ec38b49506e824a1ae87c02ef65f19f22db780d5a837124c89df677c8591f1"
+}

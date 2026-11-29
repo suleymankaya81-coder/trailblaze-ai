@@ -158,8 +158,8 @@
     "best_seasons": [],
     "scenic_score": null,
     "camping_score": null,
-    "trip_duration_days": "3 days",
-    "recommended_duration": "3 days",
+    "trip_duration_days": "2 visit days",
+    "recommended_duration": "2 visit days",
     "permit_level": "moderate",
     "gateway_cities": [],
     "seo_title": "Tarawera Falls Visit Guide",
@@ -185,44 +185,44 @@
       "days": [
         {
           "note": "Check the official visitor information for Tarawera Falls before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
-          "start": "Suggested: choose a daytime visit after checking official access hours",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
               "name": "Tarawera Falls",
-              "detail": "Tarawera Falls is a 65 m high waterfall on the Tarawera River in the Bay of Plenty region in New Zealand's North Island.",
-              "stop_id": "tarawera-falls"
+              "detail": "Tarawera Falls is a 65 m (213 ft) high waterfall on the Tarawera River in the Bay of Plenty region in New Zealand's North Island.",
+              "stop_id": "tarawera-falls--s1"
+            },
+            {
+              "name": "Tarawera River",
+              "detail": "The Tarawera River flows out of Lake Tarawera and across a rhyolitic lava flow that erupted from Mt Tarawera about 14,000 years ago.",
+              "stop_id": "tarawera-falls--s2"
+            },
+            {
+              "name": "flooded caves",
+              "detail": "The river disappears about 30 metres (98 feet) back from the clifftop into flooded caves in the lava and pours out halfway up the cliff on the far side of the flow.",
+              "stop_id": "tarawera-falls--s5"
             }
           ],
-          "title": "Visit highlights: Tarawera Falls",
-          "driving": "Choose one local visit; travel time and onward transfers are not verified."
+          "title": "Riverside Exploration",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Whirinaki Te Pua-a-Tāne Conservation Park guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Tarawera Falls",
+          "note": "Check the official visitor information for Tarawera Falls before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Whirinaki Te Pua-a-Tāne Conservation Park",
-              "detail": "Forest walks from River Road near Minginui on New Zealand’s North Island.",
-              "placePath": "/destinations/nz/bay-of-plenty/whirinaki-te-pua-a-tane-conservation-park",
-              "routingName": "Whirinaki Te Pua-a-Tāne Conservation Park"
-            }
-          ],
-          "title": "Day trip: Whirinaki Te Pua-a-Tāne Conservation Park",
-          "driving": "About 60 km from Tarawera Falls in a straight line; road distance is longer, so check the route before departure."
-        },
-        {
-          "note": "Open the Huka Falls guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Whirinaki Te Pua-a-Tāne Conservation Park",
-          "stops": [
+              "name": "amphitheatre",
+              "detail": "It is postulated that plunge-pool undercutting rather than kolking created the amphitheatre.",
+              "stop_id": "tarawera-falls--s6"
+            },
             {
-              "name": "Huka Falls",
-              "detail": "Waikato River waterfalls and lookout walks near Taupō.",
-              "placePath": "/destinations/nz/waikato/huka-falls",
-              "routingName": "Huka Falls"
+              "name": "Information Centre",
+              "detail": "A forestry access permit is required, available from the Information Centre in Kawerau.",
+              "stop_id": "tarawera-falls--s7"
             }
           ],
-          "title": "Day trip: Huka Falls",
-          "driving": "About 66 km from Whirinaki Te Pua-a-Tāne Conservation Park in a straight line; road distance is longer, so check the route before departure."
+          "title": "Local Access and Landscapes",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         }
       ],
       "intel": [
@@ -253,34 +253,17 @@
         }
       ],
       "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Tarawera Falls. Check the official visitor information before departure.",
-      "markers": [
-        {
-          "lat": -38.68333333,
-          "lng": 176.68333333,
-          "name": "Whirinaki Te Pua-a-Tāne Conservation Park",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/bay-of-plenty/whirinaki-te-pua-a-tane-conservation-park"
-        },
-        {
-          "lat": -38.650917,
-          "lng": 176.089972,
-          "name": "Huka Falls",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/waikato/huka-falls"
-        }
-      ],
+      "markers": [],
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Tarawera_Falls",
           "label": "Wikipedia · CC BY-SA"
-        },
-        {
-          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/bay-of-plenty/places/lake-tarawera-scenic-reserve/things-to-do/tarawera-falls-track/",
-          "label": "Official visitor information"
         }
       ],
       "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Tarawera Falls. Check the official visitor information before departure.",
       "version": 1,
       "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Tarawera Falls. Check the official visitor information before departure.",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-29T12:27:11.928594+00:00"
     },
     "permit_headline": "Check visitor access before departure",
     "permit_note": "Check the official visitor information for Tarawera Falls before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",

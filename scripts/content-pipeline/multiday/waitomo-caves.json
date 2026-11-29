@@ -1,0 +1,88 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Waitomo Caves Hotel",
+      "quote": "The historic Waitomo Caves Hotel is located in Waitomo Caves village."
+    },
+    {
+      "id": "s2",
+      "name": "Waitomo Caves Museum",
+      "quote": "The Waitomo Caves Museum provides information about the karst landscape, caves and caving and the history of the area."
+    },
+    {
+      "id": "s3",
+      "name": "Waitomo Glowworm Cave",
+      "quote": "Waitomo Glowworm Cave: first explored in 1887, and famous for its Glowworm Grotto, where tourists glide through the dark on a boat under a canopy of glowworms."
+    },
+    {
+      "id": "s4",
+      "name": "Ruakuri Cave",
+      "quote": "Ruakuri Cave is accessed via a spiral ramp and is wheelchair-accessible."
+    },
+    {
+      "id": "s5",
+      "name": "Aranui Cave",
+      "quote": "Aranui Cave has no stream through it and no glowworms, but it is notable for its delicate stalactites and stalagmites in many colours."
+    },
+    {
+      "id": "s6",
+      "name": "Mangawhitikau Cave",
+      "quote": "Mangawhitikau Cave is noted for its glowworms, while the Spirit Cave has interesting speleothems and fossil moa bones."
+    },
+    {
+      "id": "s7",
+      "name": "Spirit Cave (Te Ana o te Atua)",
+      "quote": "Both caves were opened to tourists in 1994, but access to Spirit Cave was temporarily lost around 1999 when the land it was on was sold."
+    },
+    {
+      "id": "s8",
+      "name": "Piripiri Cave",
+      "quote": "Piripiri Cave: a publicly accessible cave that is free to visit, 29 km west of Waitomo Caves in a Department of Conservation Scenic Reserve."
+    },
+    {
+      "id": "s9",
+      "name": "Waitomo Walkway",
+      "quote": "The Waitomo Walkway runs through the valley of the Waitomo Stream (a tributary of the Waipā River) for 3.3 km (2.1 mi) from the village to the Ruakuri Scenic Reserve."
+    },
+    {
+      "id": "s10",
+      "name": "Ruakuri Natural Bridge",
+      "quote": "At the reserve the Ruakuri Walk leads through short caves to the Ruakuri Natural Bridge."
+    },
+    {
+      "id": "s11",
+      "name": "Mangapohue Natural Bridge",
+      "quote": "The Mangapohue Natural Bridge is located 26 km to the west of Waitomo Caves."
+    }
+  ],
+  "days": [
+    {
+      "title": "Village Landmarks and Glowworms",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s9"
+      ]
+    },
+    {
+      "title": "Ruakuri Reserve and Geological Wonders",
+      "stop_ids": [
+        "s4",
+        "s5",
+        "s10",
+        "s11"
+      ]
+    },
+    {
+      "title": "Outlying Caverns and Fossil Sites",
+      "stop_ids": [
+        "s6",
+        "s7",
+        "s8"
+      ]
+    }
+  ],
+  "_text_sha": "c8cb3928288b972470d064264cec17416e1c077791a52b401de883b1851e5bb1"
+}

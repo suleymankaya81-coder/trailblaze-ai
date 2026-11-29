@@ -1,0 +1,76 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Ruapehu",
+      "quote": "The active volcanic mountains Ruapehu, Ngauruhoe, and Tongariro are located in the centre of the park."
+    },
+    {
+      "id": "s2",
+      "name": "Ngauruhoe",
+      "quote": "John Bidwill is thought to be the first European to climb Mount Ngauruhoe, in March 1839."
+    },
+    {
+      "id": "s3",
+      "name": "Tongariro",
+      "quote": "The peaks of Mount Tongariro, Mount Ngauruhoe and parts of Mount Ruapehu were conveyed to the Crown on 23 September 1887, on condition that a protected area was established there."
+    },
+    {
+      "id": "s4",
+      "name": "Tongariro Alpine Crossing",
+      "quote": "Tongariro National Park is home to the famed Tongariro Alpine Crossing, widely regarded as one of the world's best one-day hikes."
+    },
+    {
+      "id": "s5",
+      "name": "Tama Lakes",
+      "quote": "The Tama Lakes (Māori: Ngā puna a Tama), two crater lakes between Mount Ruapehu and Mount Ngauruhoe, are said to represent the gap left when Taranaki departed."
+    },
+    {
+      "id": "s6",
+      "name": "Blue Lake",
+      "quote": "The Māori name for Blue Lake, near the Tongariro Alpine Crossing, is Te Wai-whakaata-o-te-Rangihiroa, which can be translated as 'Rangihiroa's mirror'."
+    },
+    {
+      "id": "s7",
+      "name": "Te Maari craters",
+      "quote": "Te Rangihiroa's sister was Te Maari, whose name was given to the Te Maari craters on Tongariro."
+    },
+    {
+      "id": "s8",
+      "name": "Whakapapa Village",
+      "quote": "A sculpture and plaque at the visitor centre in Whakapapa Village commemorate Te Heuheu's gift to New Zealand."
+    },
+    {
+      "id": "s9",
+      "name": "Chateau Tongariro",
+      "quote": "The hotel Chateau Tongariro at Whakapapa opened in 1929 with 95 rooms."
+    }
+  ],
+  "days": [
+    {
+      "title": "The Three Volcanic Peaks",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "title": "The Alpine Crossing and Lakes",
+      "stop_ids": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "title": "Whakapapa Village Sights",
+      "stop_ids": [
+        "s8",
+        "s9"
+      ]
+    }
+  ],
+  "_text_sha": "9ad7ec78936584123259acc38b333164a49db4a12ea97aae2f7be65a1f1db2ad"
+}

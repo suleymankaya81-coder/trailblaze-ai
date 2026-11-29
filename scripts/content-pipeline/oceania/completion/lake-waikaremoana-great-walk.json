@@ -158,8 +158,8 @@
     "best_seasons": [],
     "scenic_score": null,
     "camping_score": null,
-    "trip_duration_days": "3 days",
-    "recommended_duration": "3 days",
+    "trip_duration_days": "2 visit days",
+    "recommended_duration": "2 visit days",
     "permit_level": "moderate",
     "gateway_cities": [],
     "seo_title": "Lake Waikaremoana Great Walk Visit Guide",
@@ -185,44 +185,49 @@
       "days": [
         {
           "note": "Check the official visitor information for Lake Waikaremoana Great Walk before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
-          "start": "Suggested: choose a daytime visit after checking official access hours",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Lake Waikaremoana Great Walk",
-              "detail": "The Lake Waikaremoana Great Walk is a 44-kilometre tramping track which follows the southern and western coast of Lake Waikaremoana in the North Island of New Zealand. Passing through several types of forest, and grassland, the track often provides views over the lake. It is classified as one of New Zealand's Great Walks, and is located in the former Te Urewera National Park.",
-              "stop_id": "lake-waikaremoana-great-walk"
+              "name": "Lake Waikaremoana",
+              "detail": "The Lake Waikaremoana Great Walk is a 44-kilometre (27 mi) tramping track which follows the southern and western coast of Lake Waikaremoana in the North Island of New Zealand.",
+              "stop_id": "lake-waikaremoana-great-walk--s1"
+            },
+            {
+              "name": "Onepoto",
+              "detail": "The trailheads are at Onepoto, and Hopuruahine, on the southern and northern edges of the lake respectively.",
+              "stop_id": "lake-waikaremoana-great-walk--s2"
+            },
+            {
+              "name": "Puketukutuku Peninsula Kiwi Refuge",
+              "detail": "The trail passes through several areas of private land, and touches the edge of the Puketukutuku Peninsula Kiwi Refuge.",
+              "stop_id": "lake-waikaremoana-great-walk--s3"
+            },
+            {
+              "name": "Panekire Hut",
+              "detail": "All the huts/campsites are also accessible by boat, except for Panekire Hut, and there are several boat-ramps along State Highway 38.",
+              "stop_id": "lake-waikaremoana-great-walk--s4"
             }
           ],
-          "title": "Visit highlights: Lake Waikaremoana Great Walk",
-          "driving": "Choose one local visit; travel time and onward transfers are not verified."
+          "title": "Southern Shores and Ridges",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Te Urewera guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Lake Waikaremoana Great Walk",
+          "note": "Check the official visitor information for Lake Waikaremoana Great Walk before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Te Urewera",
-              "detail": "Forested, rugged hill country between the Bay of Plenty and Hawke Bay, managed by Te Urewera Board.",
-              "placePath": "/destinations/nz/hawkes-bay/te-urewera",
-              "routingName": "Te Urewera"
-            }
-          ],
-          "title": "Day trip: Te Urewera",
-          "driving": "About 6 km from Lake Waikaremoana Great Walk in a straight line; road distance is longer, so check the route before departure."
-        },
-        {
-          "note": "Open the Whirinaki Te Pua-a-Tāne Conservation Park guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Te Urewera",
-          "stops": [
+              "name": "Home Bay",
+              "detail": "There is a motor camp at Home Bay (Whanganui o parua Inlet), near the Āniwaniwa Visitor Centre.",
+              "stop_id": "lake-waikaremoana-great-walk--s5"
+            },
             {
-              "name": "Whirinaki Te Pua-a-Tāne Conservation Park",
-              "detail": "Forest walks from River Road near Minginui on New Zealand’s North Island.",
-              "placePath": "/destinations/nz/bay-of-plenty/whirinaki-te-pua-a-tane-conservation-park",
-              "routingName": "Whirinaki Te Pua-a-Tāne Conservation Park"
+              "name": "Āniwaniwa Visitor Centre",
+              "detail": "State Highway 38 links Wairoa and the East Coast with the central North Island and passes the lake and the Āniwaniwa Visitor Centre.",
+              "stop_id": "lake-waikaremoana-great-walk--s6"
             }
           ],
-          "title": "Day trip: Whirinaki Te Pua-a-Tāne Conservation Park",
-          "driving": "About 36 km from Te Urewera in a straight line; road distance is longer, so check the route before departure."
+          "title": "Visitor Hubs and Northern End",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         }
       ],
       "intel": [
@@ -253,34 +258,17 @@
         }
       ],
       "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Lake Waikaremoana Great Walk. Check the official visitor information before departure.",
-      "markers": [
-        {
-          "lat": -38.75,
-          "lng": 177.15,
-          "name": "Te Urewera",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/hawkes-bay/te-urewera"
-        },
-        {
-          "lat": -38.68333333,
-          "lng": 176.68333333,
-          "name": "Whirinaki Te Pua-a-Tāne Conservation Park",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/bay-of-plenty/whirinaki-te-pua-a-tane-conservation-park"
-        }
-      ],
+      "markers": [],
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Lake_Waikaremoana_Great_Walk",
           "label": "Wikipedia · CC BY-SA"
-        },
-        {
-          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/east-coast/places/te-urewera/things-to-do/tracks/lake-waikaremoana-great-walk/",
-          "label": "Official visitor information"
         }
       ],
       "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Lake Waikaremoana Great Walk. Check the official visitor information before departure.",
       "version": 1,
       "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Lake Waikaremoana Great Walk. Check the official visitor information before departure.",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-29T12:26:13.762109+00:00"
     },
     "permit_headline": "Check visitor access before departure",
     "permit_note": "Check the official visitor information for Lake Waikaremoana Great Walk before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",

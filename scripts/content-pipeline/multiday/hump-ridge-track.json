@@ -1,0 +1,64 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Okaka Lodge",
+      "quote": "When walked anticlockwise, the first day begins with a section that closely follows the coastline, after which it climbs almost 1000 metres over 12 kilometers before reaching Okaka Lodge."
+    },
+    {
+      "id": "s2",
+      "name": "Percy Burn Viaduct",
+      "quote": "The largest, the Percy Burn Viaduct, is registered as a Category One Historic Place by Heritage NZ Pouhere Taonga and it is one of the world's largest wooden mill tramway viaducts."
+    },
+    {
+      "id": "s3",
+      "name": "Edwin Burn",
+      "quote": "However it can get very boggy near the viaducts between Port Craig and Edwin Burn; this area also has many hundreds of railway sleepers left over from the logging."
+    },
+    {
+      "id": "s4",
+      "name": "Port Craig Lodge",
+      "quote": "The second day follows a ridgeline south, then turns east and crosses three historic viaducts before reaching Port Craig Lodge at Port Craig."
+    },
+    {
+      "id": "s5",
+      "name": "Port Craig school",
+      "quote": "Old wharf piles remain, along with old building materials and the Port Craig school, which has been converted into a hut for trampers."
+    },
+    {
+      "id": "s6",
+      "name": "Sandhill Point",
+      "quote": "Tracks led along the terraces and beaches, probably very close to the track of today, providing access to Sandhill Point, the Wairaurāhiri River, and beyond."
+    },
+    {
+      "id": "s7",
+      "name": "Wairaurāhiri River",
+      "quote": "Tracks led along the terraces and beaches, probably very close to the track of today, providing access to Sandhill Point, the Wairaurāhiri River, and beyond."
+    }
+  ],
+  "days": [
+    {
+      "title": "Sub-alpine Ascent to Okaka",
+      "stop_ids": [
+        "s1"
+      ]
+    },
+    {
+      "title": "Historic Viaducts and Port Craig",
+      "stop_ids": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "title": "Coastal Reaches and Wild Rivers",
+      "stop_ids": [
+        "s6",
+        "s7"
+      ]
+    }
+  ],
+  "_text_sha": "a955503ada091e4bf67d77074bc0c8d521eb6c830ddf48d31a0dcf04529a70d7"
+}

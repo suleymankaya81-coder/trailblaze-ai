@@ -1,0 +1,70 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Paparoa National Park",
+      "quote": "Punakaiki is immediately adjacent to Paparoa National Park, and is also the access point for a popular visitor attraction, the Pancake Rocks and Blowholes."
+    },
+    {
+      "id": "s2",
+      "name": "Pancake Rocks",
+      "quote": "To the south of the village is Dolomite Point, site of the Pancake Rocks, and Razorback Point at the mouth of the Punakaiki River."
+    },
+    {
+      "id": "s3",
+      "name": "Pororari Lagoon",
+      "quote": "The settlement sits to the south, by the Pororari Lagoon at the mouth of the Porarari River."
+    },
+    {
+      "id": "s4",
+      "name": "Perpendicular Point",
+      "quote": "To the north is the sheer bluff Perpendicular Point, known as Te Miko."
+    },
+    {
+      "id": "s5",
+      "name": "Inland Pack Track",
+      "quote": "In 1867, under-employed \"diggers\"(prospectors) were used to cut the \"Razorback Road\", now known as the Inland Pack Track, to avoid the coast completely, heading up the Fox River, south through rough hill country, and emerging at the mouth of the Punakaiki River."
+    },
+    {
+      "id": "s6",
+      "name": "Post Office",
+      "quote": "A dry limestone overhang on the north side of the lagoon was a convenient place to wait, and became known as the \"Post Office\", because diggers would leave messages and carve their names into the walls."
+    },
+    {
+      "id": "s7",
+      "name": "Paparoa Track",
+      "quote": "In January 2022, the campground operators reported that they had been fully booked over the Christmas holiday season, with most of the visitors from the South Island, and many coming to do the Paparoa Track."
+    },
+    {
+      "id": "s8",
+      "name": "Paparoa National Park visitor centre",
+      "quote": "The Paparoa National Park visitor centre is located at Dolomite Point, opposite the entrance to the Pancake Rocks & Blowholes."
+    }
+  ],
+  "days": [
+    {
+      "title": "Dolomite Point and Park Basics",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s8"
+      ]
+    },
+    {
+      "title": "Northern Bluffs and Lagoons",
+      "stop_ids": [
+        "s3",
+        "s4",
+        "s6"
+      ]
+    },
+    {
+      "title": "Inland Forest Trails",
+      "stop_ids": [
+        "s5",
+        "s7"
+      ]
+    }
+  ],
+  "_text_sha": "208317d3906728e96a4c289f7c02d712bad593f8d3cda7fb577b3bb8429d3e4b"
+}

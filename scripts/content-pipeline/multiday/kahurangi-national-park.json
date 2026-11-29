@@ -1,0 +1,70 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Heaphy Track",
+      "quote": "The park includes the Heaphy Track, a popular tramping and mountain biking track that is classified as one of New Zealand's Great Walks."
+    },
+    {
+      "id": "s2",
+      "name": "Wangapeka Track",
+      "quote": "Another multi-day tramping track in the park is the Wangapeka Track."
+    },
+    {
+      "id": "s3",
+      "name": "Kahurangi Point",
+      "quote": "Kahurangi Point, regarded as the boundary between the West Coast and Tasman Regions, is located in the park, as is Mount Owen."
+    },
+    {
+      "id": "s4",
+      "name": "Mount Owen",
+      "quote": "Kahurangi Point, regarded as the boundary between the West Coast and Tasman Regions, is located in the park, as is Mount Owen."
+    },
+    {
+      "id": "s5",
+      "name": "Gouland Downs",
+      "quote": "One particular example is the Gouland Downs, an area with unusual geology and vegetation, situated at around 600 m (2,000 ft) elevation to the west of Mt Perry."
+    },
+    {
+      "id": "s6",
+      "name": "Mt Perry",
+      "quote": "One particular example is the Gouland Downs, an area with unusual geology and vegetation, situated at around 600 m (2,000 ft) elevation to the west of Mt Perry."
+    },
+    {
+      "id": "s7",
+      "name": "Mt Arthur Tableland",
+      "quote": "For the official opening, a ministerial party led by the prime minister, Jim Bolger, Denis Marshall, and Nick Smith (MP for the Tasman electorate) tramped along the Mt Arthur Tableland to stay in Balloon Hut, south of the Cobb Reservoir."
+    },
+    {
+      "id": "s8",
+      "name": "Balloon Hut",
+      "quote": "For the official opening, a ministerial party led by the prime minister, Jim Bolger, Denis Marshall, and Nick Smith (MP for the Tasman electorate) tramped along the Mt Arthur Tableland to stay in Balloon Hut, south of the Cobb Reservoir."
+    }
+  ],
+  "days": [
+    {
+      "title": "Great Walks and Scenic Points",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "title": "High Country Peaks and Downs",
+      "stop_ids": [
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "title": "Tableland Exploration",
+      "stop_ids": [
+        "s7",
+        "s8"
+      ]
+    }
+  ],
+  "_text_sha": "58520da4fb86c8880f0566f1eb5b5cd3338ef54ac5d4b6c6e0bb059b6dd65a26"
+}

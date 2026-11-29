@@ -1,0 +1,82 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Smoke-ho car park",
+      "quote": "The first 10.3 kilometres (6.4 mi) section of the track from the southern end begins at the Smoke-ho car park around 4 km north of Blackball."
+    },
+    {
+      "id": "s2",
+      "name": "Croesus Track",
+      "quote": "The first section of the Paparoa Track, starting from the Blackball end, follows the Croesus Track to top of the Paparoa Range."
+    },
+    {
+      "id": "s3",
+      "name": "Ces Clark Hut",
+      "quote": "A new hut on the bush edge is named in honour of Ces Clark."
+    },
+    {
+      "id": "s4",
+      "name": "Garden Gully hut",
+      "quote": "From near the top of the climb, there is a side track to Garden Gully hut and the remains of a quartz stamping battery."
+    },
+    {
+      "id": "s5",
+      "name": "Moonlight Tops Hut",
+      "quote": "Two 20-bunk huts—Moonlight Tops Hut and Pororari River Hut—were part of the proposal."
+    },
+    {
+      "id": "s6",
+      "name": "Pike29 Memorial Track",
+      "quote": "The side track to the Pike River Mine—named Pike29 Memorial Track—was to be 9 km (5.6 mi) long and at the time, it was expected for the tracks to open at the end of 2018."
+    },
+    {
+      "id": "s7",
+      "name": "Pike River Mine Portal",
+      "quote": "The Pike29 Memorial Track is an additional 10.8 km (6.7 mi) side track that leads down from the Paparoa Track to the Pike River Mine Portal."
+    },
+    {
+      "id": "s8",
+      "name": "Pororari Hut",
+      "quote": "From a point below Mt Hawera, the track turns north-west and descends ridges above Tindale Creek to reach Pororari Hut."
+    },
+    {
+      "id": "s9",
+      "name": "Pororari River Track",
+      "quote": "Walkers completing the Paparoa Track walk down the Pororari River track from the junction, passing through the river gorge with its limestone escarpments and dense forest."
+    },
+    {
+      "id": "s10",
+      "name": "Inland Pack Track",
+      "quote": "The final 16 kilometres (9.9 mi) of the track follows a route along the Pororari River to a junction where the Inland Pack Track turns left."
+    }
+  ],
+  "days": [
+    {
+      "title": "Southern Gateway and Mining Heritage",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "title": "Alpine Ridges and Mine Memorial",
+      "stop_ids": [
+        "s5",
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "title": "River Gorges and Coastal Descent",
+      "stop_ids": [
+        "s8",
+        "s9",
+        "s10"
+      ]
+    }
+  ],
+  "_text_sha": "58f2a0d796b6e81420ef5b958d325631d34d9f5512046661ed87d76ce78699f9"
+}

@@ -1,0 +1,66 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Cathedral Cave",
+      "quote": "Der Name schließt im Allgemeinen die Cathedral Cave (Kathedralen-Höhle) mit ein.",
+      "english": "The name generally includes the Cathedral Cave."
+    },
+    {
+      "id": "s2",
+      "name": "Motueka",
+      "quote": "Dabei bestimmte er die Motueka Insel wenige Kilometer vor der Küste als Te Kuraetanga-o-taku-Ihu (sinngemäß Die äußere Kurve meiner Nase) in dieses Gebiet eingeschlossen.",
+      "english": "In doing so, he designated the Motueka Island a few kilometers off the coast as Te Kuraetanga-o-taku-Ihu (meaning the outer curve of my nose) included in this area."
+    },
+    {
+      "id": "s3",
+      "name": "Mahurangi Islands",
+      "quote": "Das Gebiet wurde unter dem Namen Te Whanganui-A-Hei, dem Maori-Namen für die Bucht, 1993 das erste Küstenschutzgebiet der Coromandel Peninsula unter der Aufsicht des Department of Conservation im Waikato District und soll dem Schutz des Lebensraumes der Tier- und Pflanzenwelt rund um Mozukoure, Moturoa, Motueka und den Mahurangi Islands dienen.",
+      "english": "The area was named Te Whanganui-A-Hei, the Maori name for the bay, in 1993 as the first coastal protection area of the Coromandel Peninsula under the supervision of the Department of Conservation in the Waikato District and is intended to protect the habitat of the flora and fauna around Mozukoure, Moturoa, Motueka and the Mahurangi Islands."
+    },
+    {
+      "id": "s4",
+      "name": "Mare’s Leg Cove",
+      "quote": "Vom Parkplatz nahe Hahei und der Gemstone Bay sind rund 45 Minuten Fußweg und ein Abstieg über die Treppe bis zum Strand der Mare’s Leg Cove zurückzulegen.",
+      "english": "From the parking lot near Hahei and Gemstone Bay, it is about a 45-minute walk and a descent down the stairs to the beach at Mare's Leg Cove."
+    },
+    {
+      "id": "s5",
+      "name": "Gemstone Bay",
+      "quote": "Vom Parkplatz nahe Hahei und der Gemstone Bay sind rund 45 Minuten Fußweg und ein Abstieg über die Treppe bis zum Strand der Mare’s Leg Cove zurückzulegen.",
+      "english": "From the parking lot near Hahei and Gemstone Bay, it is about a 45-minute walk and a descent down the stairs to the beach at Mare's Leg Cove."
+    },
+    {
+      "id": "s6",
+      "name": "Hahei Beach",
+      "quote": "Von Hahei Beach kann man auch mit einem kleinen Boot bis zur Cathedral Cove gebracht werden.",
+      "english": "From Hahei Beach you can also be taken by small boat to Cathedral Cove."
+    },
+    {
+      "id": "s7",
+      "name": "Hot Water Beach",
+      "quote": "Wenige Kilometer südlich von Hahei liegt der touristisch ebenfalls sehr interessante Hot Water Beach.",
+      "english": "A few kilometers south of Hahei lies the Hot Water Beach, which is also very interesting for tourists."
+    }
+  ],
+  "days": [
+    {
+      "title": "Coves and Coastal Formations",
+      "stop_ids": [
+        "s1",
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "title": "Islands and Surrounding Beaches",
+      "stop_ids": [
+        "s2",
+        "s3",
+        "s6",
+        "s7"
+      ]
+    }
+  ],
+  "_text_sha": "ee77aa20c7b6103ad112a01d2456aa30db94833e94b75e4704e6b3c82389bc6b"
+}

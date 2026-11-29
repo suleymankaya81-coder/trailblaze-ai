@@ -1,0 +1,64 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Catchpool Valley",
+      "quote": "The park covers 220 square kilometres (85 sq mi), encompassing the Catchpool Valley and the Ōrongorongo Valley at the southern end of the Remutaka Range."
+    },
+    {
+      "id": "s2",
+      "name": "Ōrongorongo Valley",
+      "quote": "The Ōrongorongo Valley is one of two known areas that host the endangered fungus Boletopsis nothofagi."
+    },
+    {
+      "id": "s3",
+      "name": "Remutaka Rail Trail",
+      "quote": "The park includes the Remutaka Rail Trail, a dis-established rail line that operated from 1878 to 1955 that is now used for mountain biking and walking."
+    },
+    {
+      "id": "s4",
+      "name": "Turere catchment kiwi zone",
+      "quote": "A population of North Island brown kiwi has been established in the northern part of the Remutaka Forest Park, called the Turere catchment kiwi zone."
+    },
+    {
+      "id": "s5",
+      "name": "Rimutaka Incline",
+      "quote": "The Rimutaka Incline is on the eastern side of the summit and can also be accessed by road, south of Featherston at Cross Creek."
+    },
+    {
+      "id": "s6",
+      "name": "Cross Creek",
+      "quote": "The Rimutaka Incline is on the eastern side of the summit and can also be accessed by road, south of Featherston at Cross Creek."
+    },
+    {
+      "id": "s7",
+      "name": "Catchpool entrance",
+      "quote": "At the Catchpool entrance, south of Lower Hutt, there are two camping areas as well as outdoor BBQs and flushing toilets."
+    }
+  ],
+  "days": [
+    {
+      "title": "Southern Valleys and Conservation",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s7"
+      ]
+    },
+    {
+      "title": "Railway History and Northern Slopes",
+      "stop_ids": [
+        "s3",
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "title": "Wildlife Habitats",
+      "stop_ids": [
+        "s4"
+      ]
+    }
+  ],
+  "_text_sha": "60de42775d3f7e2a0dc1816d87325a0ae126b5e1cb9f824e3cb5102eb74a3642"
+}

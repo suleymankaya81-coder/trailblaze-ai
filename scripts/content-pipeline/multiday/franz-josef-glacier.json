@@ -1,0 +1,59 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Franz Josef Glacier",
+      "quote": "The Franz Josef Glacier (Māori: Kā Roimata o Hine Hukatere; officially Franz Josef Glacier / Kā Roimata o Hine Hukatere) is a 12-kilometre-long (7.5 mi) temperate maritime glacier in Westland Tai Poutini National Park on the West Coast of New Zealand's South Island."
+    },
+    {
+      "id": "s2",
+      "name": "Westland Tai Poutini National Park",
+      "quote": "Westland Tai Poutini National Park is one of the few places in New Zealand with a full sequence of pristine landscape from mountain peaks to the sea."
+    },
+    {
+      "id": "s3",
+      "name": "Waiho River",
+      "quote": "The Waiho River emerges from the glacier terminal of Franz Josef."
+    },
+    {
+      "id": "s4",
+      "name": "Lake Wombat",
+      "quote": "Lake Wombat is a kettle lake created by ice left in a moraine 9000 years ago, while Peters Pool close to the glacier's face was created in the same way around 1805."
+    },
+    {
+      "id": "s5",
+      "name": "Peters Pool",
+      "quote": "Lake Wombat is a kettle lake created by ice left in a moraine 9000 years ago, while Peters Pool close to the glacier's face was created in the same way around 1805."
+    },
+    {
+      "id": "s6",
+      "name": "Waiho Loop",
+      "quote": "The Waiho Loop 4 km north of the settlement of Franz Josef is the terminal moraine of Franz Josef Glacier, deposited by the retreating glacier about 12,000–3,000 years ago."
+    },
+    {
+      "id": "s7",
+      "name": "St James Anglican Church",
+      "quote": "This cyclic behaviour is illustrated by a postage stamp issued in 1946, depicting the view from St James Anglican Church."
+    }
+  ],
+  "days": [
+    {
+      "title": "Glacier Exploration and River Views",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "title": "Moraine Lakes and Historic Sights",
+      "stop_ids": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ]
+    }
+  ],
+  "_text_sha": "348c23a41cd25aa6c3b4c2f843ea522e875983966c5b04fdb681fd44bebcde9d"
+}

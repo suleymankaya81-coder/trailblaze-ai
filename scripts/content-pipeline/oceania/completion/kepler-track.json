@@ -158,8 +158,8 @@
     "best_seasons": [],
     "scenic_score": null,
     "camping_score": null,
-    "trip_duration_days": "3 days",
-    "recommended_duration": "3 days",
+    "trip_duration_days": "2 visit days",
+    "recommended_duration": "2 visit days",
     "permit_level": "moderate",
     "gateway_cities": [],
     "seo_title": "Kepler Track Visit Guide",
@@ -185,44 +185,54 @@
       "days": [
         {
           "note": "Check the official visitor information for Kepler Track before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
-          "start": "Suggested: choose a daytime visit after checking official access hours",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Kepler Track",
-              "detail": "The Kepler Track is a 60 km circular hiking track which travels through the landscape of the South Island of New Zealand and is situated near the town of Te Anau. The track passes through many landscapes of the Fiordland National Park such as rocky mountain ridges, tall mossy forests, lake shores, deep gorges, rare wetlands, tussock grasslands, and rivers. Like the mountains it traverses, the track is named after Johannes Kepler. The track is one of the New Zealand Great Walks and is administered by the Department of Conservation .",
-              "stop_id": "kepler-track"
+              "name": "Lake Te Anau Control Gates",
+              "detail": "The track is usually recommended to be walked in this route from the Lake Te Anau Control Gates but it can be walked in either direction.",
+              "stop_id": "kepler-track--s1"
+            },
+            {
+              "name": "Mount Luxmore",
+              "detail": "Early tracks up onto Mount Luxmore were cut by Jack Beer to provide summer grazing for his sheep.",
+              "stop_id": "kepler-track--s3"
+            },
+            {
+              "name": "Luxmore Hut",
+              "detail": "A much easier option is to stay at Luxmore Hut on the first night, then continue on to Iris Burn campsite for the second night, completing the track to Rainbow Reach on day three.",
+              "stop_id": "kepler-track--s4"
             }
           ],
-          "title": "Visit highlights: Kepler Track",
-          "driving": "Choose one local visit; travel time and onward transfers are not verified."
+          "title": "Lake Shores and Alpine Ascent",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Fiordland National Park guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Kepler Track",
+          "note": "Check the official visitor information for Kepler Track before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Fiordland National Park",
-              "detail": "Fiordland National Park is a national park in the south-west corner of South Island of New Zealand.",
-              "placePath": "/destinations/nz/southland/fiordland-national-park",
-              "routingName": "Fiordland National Park"
-            }
-          ],
-          "title": "Day trip: Fiordland National Park",
-          "driving": "About 16 km from Kepler Track in a straight line; road distance is longer, so check the route before departure."
-        },
-        {
-          "note": "Open the Lake Te Anau guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Fiordland National Park",
-          "stops": [
+              "name": "Luxmore Caves",
+              "detail": "The Luxmore Caves, an extensive cave system are located nearby.",
+              "stop_id": "kepler-track--s5"
+            },
             {
-              "name": "Lake Te Anau",
-              "detail": "Lake Te Anau is in the southwestern corner of the South Island of New Zealand.",
-              "placePath": "/destinations/nz/southland/lake-te-anau",
-              "routingName": "Lake Te Anau"
+              "name": "Iris Burn Valley",
+              "detail": "The track would join two existing tracks, going from Te Anau Lake control structure joining with the track to the Luxmore Mountain Meadows and skirt northern face of Luxmore and take a zig-zag down to the Iris Burn Valley.",
+              "stop_id": "kepler-track--s6"
+            },
+            {
+              "name": "Mount Raleigh",
+              "detail": "The caves at Mt Luxmore were also mapped and Mount Raleigh was named above the Iris Burn.",
+              "stop_id": "kepler-track--s7"
+            },
+            {
+              "name": "Iris Burn Waterfall",
+              "detail": "About a 20-minute walk from the hut is the Iris Burn Waterfall where swimming is possible.",
+              "stop_id": "kepler-track--s8"
             }
           ],
-          "title": "Day trip: Lake Te Anau",
-          "driving": "About 34 km from Fiordland National Park in a straight line; road distance is longer, so check the route before departure."
+          "title": "Caves and the Iris Burn Valley",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         }
       ],
       "intel": [
@@ -253,34 +263,17 @@
         }
       ],
       "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Kepler Track. Check the official visitor information before departure.",
-      "markers": [
-        {
-          "lat": -45.41666667,
-          "lng": 167.71666667,
-          "name": "Fiordland National Park",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/southland/fiordland-national-park"
-        },
-        {
-          "lat": -45.2,
-          "lng": 167.8,
-          "name": "Lake Te Anau",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/southland/lake-te-anau"
-        }
-      ],
+      "markers": [],
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Kepler_Track",
           "label": "Wikipedia · CC BY-SA"
-        },
-        {
-          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/kepler-track/",
-          "label": "Official visitor information"
         }
       ],
       "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Kepler Track. Check the official visitor information before departure.",
       "version": 1,
       "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Kepler Track. Check the official visitor information before departure.",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-29T12:24:18.834651+00:00"
     },
     "permit_headline": "Check visitor access before departure",
     "permit_note": "Check the official visitor information for Kepler Track before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",

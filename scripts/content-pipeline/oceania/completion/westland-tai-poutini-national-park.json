@@ -158,8 +158,8 @@
     "best_seasons": [],
     "scenic_score": null,
     "camping_score": null,
-    "trip_duration_days": "3 days",
-    "recommended_duration": "3 days",
+    "trip_duration_days": "3 visit days",
+    "recommended_duration": "3 visit days",
     "permit_level": "moderate",
     "gateway_cities": [],
     "seo_title": "Westland Tai Poutini National Park Visit Guide",
@@ -185,44 +185,67 @@
       "days": [
         {
           "note": "Check the official visitor information for Westland Tai Poutini National Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
-          "start": "Suggested: choose a daytime visit after checking official access hours",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Westland Tai Poutini National Park",
-              "detail": "Westland Tai Poutini National Park is a national park located on the western coast of New Zealand's South Island. Established in 1960 as Westland National Park to commemorate the centenary of the European settlement of Westland District, it covers 1,320 square kilometres of largely mountainous terrain and forest. The park borders the Aoraki / Mount Cook National Park along the Main Divide of the Southern Alps, and includes many of the West Coast's glaciers, most notably including the Fox / Te Moeka o Tuawe and Franz Josef / Kā Roimata o Hine Hukatere glaciers.",
-              "stop_id": "westland-tai-poutini-national-park"
+              "name": "Fox / Te Moeka o Tuawe",
+              "detail": "The park borders the Aoraki / Mount Cook National Park along the Main Divide of the Southern Alps, and includes many of the West Coast's glaciers, most notably including the Fox / Te Moeka o Tuawe and Franz Josef / Kā Roimata o Hine Hukatere glaciers.",
+              "stop_id": "westland-tai-poutini-national-park--s1"
+            },
+            {
+              "name": "Fox Glacier",
+              "detail": "The small tourist towns of Fox Glacier and Franz Josef / Waiau are the main settlements within the park, while remnants of old gold mining towns can be found along the coast.",
+              "stop_id": "westland-tai-poutini-national-park--s3"
+            },
+            {
+              "name": "Mount Tasman",
+              "detail": "This contributes to a large variation in elevation within the park, which extends from sea level to 3,498 metres (11,476 ft) at Mount Tasman.",
+              "stop_id": "westland-tai-poutini-national-park--s9"
             }
           ],
-          "title": "Visit highlights: Westland Tai Poutini National Park",
-          "driving": "Choose one local visit; travel time and onward transfers are not verified."
+          "title": "Glaciers and Mountain Peaks",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Franz Josef Glacier guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Westland Tai Poutini National Park",
+          "note": "Check the official visitor information for Westland Tai Poutini National Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Franz Josef Glacier",
-              "detail": "Franz Josef Glacier: natural attraction in New Zealand.",
-              "placePath": "/destinations/nz/west-coast/franz-josef-glacier",
-              "routingName": "Franz Josef Glacier"
+              "name": "Gillespies Beach",
+              "detail": "As a result of the gold rush, settlements at Gillespies Beach, Ōkārito, Three Mile beach and Five Mile beach were created or expanded.",
+              "stop_id": "westland-tai-poutini-national-park--s7"
+            },
+            {
+              "name": "Ōkārito Lagoon",
+              "detail": "The park covers a wide variety of environments, ranging from high alpine tundra near the park's border with Aoraki / Mount Cook National Park to coastal wetlands around Ōkārito Lagoon.",
+              "stop_id": "westland-tai-poutini-national-park--s8"
+            },
+            {
+              "name": "Lake Māpōurika",
+              "detail": "Lake Māpōurika is home to the threatened Kāmana / Pūteketeke, while Ōkārito Lagoon is known for the presence of kōtuku.",
+              "stop_id": "westland-tai-poutini-national-park--s10"
             }
           ],
-          "title": "Day trip: Franz Josef Glacier",
-          "driving": "About 14 km from Westland Tai Poutini National Park in a straight line; road distance is longer, so check the route before departure."
+          "title": "Coastal Wetlands and Historic Gold Beaches",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Hooker Valley Track guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Franz Josef Glacier",
+          "note": "Check the official visitor information for Westland Tai Poutini National Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Hooker Valley Track",
-              "detail": "Hooker Valley Track: walking route in New Zealand.",
-              "placePath": "/destinations/nz/canterbury/hooker-valley-track",
-              "routingName": "Hooker Valley Track"
+              "name": "Copland Track",
+              "detail": "The popular Copland Track runs upstream from the Karangarua River bridge.",
+              "stop_id": "westland-tai-poutini-national-park--s5"
+            },
+            {
+              "name": "Welcome Flat Hut",
+              "detail": "Along with the mountain scenery visible from the track, there are hot springs at Welcome Flat Hut.",
+              "stop_id": "westland-tai-poutini-national-park--s6"
             }
           ],
-          "title": "Day trip: Hooker Valley Track",
-          "driving": "About 14 km from Franz Josef Glacier in a straight line; road distance is longer, so check the route before departure."
+          "title": "Southern Valley Trails and Springs",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         }
       ],
       "intel": [
@@ -253,34 +276,17 @@
         }
       ],
       "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Westland Tai Poutini National Park. Check the official visitor information before departure.",
-      "markers": [
-        {
-          "lat": -43.46694444,
-          "lng": 170.19166667,
-          "name": "Franz Josef Glacier",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/west-coast/franz-josef-glacier"
-        },
-        {
-          "lat": -43.6949,
-          "lng": 170.0968,
-          "name": "Hooker Valley Track",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/canterbury/hooker-valley-track"
-        }
-      ],
+      "markers": [],
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Westland_Tai_Poutini_National_Park",
           "label": "Wikipedia · CC BY-SA"
-        },
-        {
-          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/west-coast/places/westland-tai-poutini-national-park/",
-          "label": "Official visitor information"
         }
       ],
       "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Westland Tai Poutini National Park. Check the official visitor information before departure.",
       "version": 1,
       "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Westland Tai Poutini National Park. Check the official visitor information before departure.",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-29T12:27:26.363721+00:00"
     },
     "permit_headline": "Check visitor access before departure",
     "permit_note": "Check the official visitor information for Westland Tai Poutini National Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",

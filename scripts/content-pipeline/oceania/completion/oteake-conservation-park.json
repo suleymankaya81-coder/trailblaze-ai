@@ -158,8 +158,8 @@
     "best_seasons": [],
     "scenic_score": null,
     "camping_score": null,
-    "trip_duration_days": "3 days",
-    "recommended_duration": "3 days",
+    "trip_duration_days": "2 visit days",
+    "recommended_duration": "2 visit days",
     "permit_level": "moderate",
     "gateway_cities": [],
     "seo_title": "Oteake Conservation Park Visit Guide",
@@ -185,44 +185,39 @@
       "days": [
         {
           "note": "Check the official visitor information for Oteake Conservation Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
-          "start": "Suggested: choose a daytime visit after checking official access hours",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Oteake Conservation Park",
-              "detail": "Oteake Conservation Park is a protected area in the Waitaki District and the Canterbury and Otago regions of New Zealand's South Island. The Kāi Tahu iwi believe that Oteake is named for the akeake, a shrub daisy found throughout the park. The park is managed by the New Zealand Department of Conservation.",
-              "stop_id": "oteake-conservation-park"
+              "name": "Saint Bathans Range",
+              "detail": "The Conservation Park is divided into three of the aforementioned mountain ranges, with the longer part, which extends across the Hawkdun Range, having a connection in the north to the western part of the park in the Saint Bathans Range.",
+              "stop_id": "oteake-conservation-park--s2"
+            },
+            {
+              "name": "Hawkdun Range",
+              "detail": "A very small separate area is located at the foot of the Hawkdun Range towards the Manuherikia River.",
+              "stop_id": "oteake-conservation-park--s3"
             }
           ],
-          "title": "Visit highlights: Oteake Conservation Park",
-          "driving": "Choose one local visit; travel time and onward transfers are not verified."
+          "title": "Western Ranges and River Plains",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Lake Ōhau guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Oteake Conservation Park",
+          "note": "Check the official visitor information for Oteake Conservation Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Lake Ōhau",
-              "detail": "Lake Ōhau is a lake in the Mackenzie Basin in the South Island of New Zealand.",
-              "placePath": "/destinations/nz/canterbury/lake-ohau",
-              "routingName": "Lake Ōhau"
-            }
-          ],
-          "title": "Day trip: Lake Ōhau",
-          "driving": "About 41 km from Oteake Conservation Park in a straight line; road distance is longer, so check the route before departure."
-        },
-        {
-          "note": "Open the Ahuriri Conservation Park guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Lake Ōhau",
-          "stops": [
+              "name": "Wether Range",
+              "detail": "The 67,000-hectare Otaeke Conservation Park is located southwest of Lake Benmore and Lake Aviemore, in parts of the Wether Range, Saint Bathans Range, Hawkdun Range, Ida Range and Saint Marys Range mountain ranges.",
+              "stop_id": "oteake-conservation-park--s1"
+            },
             {
-              "name": "Ahuriri Conservation Park",
-              "detail": "Ahuriri Conservation Park: nature park in New Zealand.",
-              "placePath": "/destinations/nz/otago/ahuriri-conservation-park",
-              "routingName": "Ahuriri Conservation Park"
+              "name": "Saint Marys Range",
+              "detail": "The eastern part in the Saint Marys Range has no connection to the area lying to the west.",
+              "stop_id": "oteake-conservation-park--s4"
             }
           ],
-          "title": "Day trip: Ahuriri Conservation Park",
-          "driving": "About 43 km from Lake Ōhau in a straight line; road distance is longer, so check the route before departure."
+          "title": "Eastern and Northern Highlands",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         }
       ],
       "intel": [
@@ -253,34 +248,17 @@
         }
       ],
       "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Oteake Conservation Park. Check the official visitor information before departure.",
-      "markers": [
-        {
-          "lat": -44.25,
-          "lng": 169.85,
-          "name": "Lake Ōhau",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/canterbury/lake-ohau"
-        },
-        {
-          "lat": -44.33333333,
-          "lng": 169.66666667,
-          "name": "Ahuriri Conservation Park",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/otago/ahuriri-conservation-park"
-        }
-      ],
+      "markers": [],
       "sources": [
         {
-          "url": "https://en.wikipedia.org/wiki/Oteake_Conservation_Park",
+          "url": "https://de.wikipedia.org/wiki/Oteake_Conservation_Park",
           "label": "Wikipedia · CC BY-SA"
-        },
-        {
-          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/otago/places/oteake-conservation-park/",
-          "label": "Official visitor information"
         }
       ],
       "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Oteake Conservation Park. Check the official visitor information before departure.",
       "version": 1,
       "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Oteake Conservation Park. Check the official visitor information before departure.",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-29T12:26:34.751741+00:00"
     },
     "permit_headline": "Check visitor access before departure",
     "permit_note": "Check the official visitor information for Oteake Conservation Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",

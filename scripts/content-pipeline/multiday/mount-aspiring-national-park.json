@@ -1,0 +1,71 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Landsborough River valley",
+      "quote": "In April 2005 the Nature Heritage Fund purchased private land in the Landsborough River valley as an addition to the park.",
+      "english": "In April 2005 the Nature Heritage Fund purchased private land in the Landsborough River valley as an addition to the park."
+    },
+    {
+      "id": "s2",
+      "name": "Red Hill Range",
+      "quote": "Around 20% of the total area of the park, mainly in the western portions around the Red Hill Range, and the north eastern parts, could be removed from the park and mined.",
+      "english": "Around 20% of the total area of the park, mainly in the western portions around the Red Hill Range, and the north eastern parts, could be removed from the park and mined."
+    },
+    {
+      "id": "s3",
+      "name": "Mount Aspiring / Tititea",
+      "quote": "Mount Aspiring / Tititea, elevation 3,033 metres (9,951 ft) above sea level, gives the park its name.",
+      "english": "Mount Aspiring / Tititea, elevation 3,033 metres (9,951 ft) above sea level, gives the park its name."
+    },
+    {
+      "id": "s4",
+      "name": "Mount Pollux",
+      "quote": "Other prominent peaks within the park include Mount Pollux, elevation 2,542 metres (8,340 ft), and Mount Brewster, elevation 2,519 metres (8,264 ft).",
+      "english": "Other prominent peaks within the park include Mount Pollux, elevation 2,542 metres (8,340 ft), and Mount Brewster, elevation 2,519 metres (8,264 ft)."
+    },
+    {
+      "id": "s5",
+      "name": "Mount Brewster",
+      "quote": "Other prominent peaks within the park include Mount Pollux, elevation 2,542 metres (8,340 ft), and Mount Brewster, elevation 2,519 metres (8,264 ft).",
+      "english": "Other prominent peaks within the park include Mount Pollux, elevation 2,542 metres (8,340 ft), and Mount Brewster, elevation 2,519 metres (8,264 ft)."
+    },
+    {
+      "id": "s6",
+      "name": "Haast Pass",
+      "quote": "The Haast Pass, one of the three principal road routes over the Southern Alps, crosses the north-eastern corner of the park.",
+      "english": "The Haast Pass, one of the three principal road routes over the Southern Alps, crosses the north-eastern corner of the park."
+    },
+    {
+      "id": "s7",
+      "name": "Mount Aspiring National Park visitor centre",
+      "quote": "The Mount Aspiring National Park visitor centre is located in Wānaka on the Corner of Ardmore St and Ballentyne Rd.",
+      "english": "The Mount Aspiring National Park visitor centre is located in Wānaka on the Corner of Ardmore St and Ballentyne Rd."
+    }
+  ],
+  "days": [
+    {
+      "title": "Northern Peaks and the Haast Pass",
+      "stop_ids": [
+        "s1",
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "title": "Central Mountains and Main Access",
+      "stop_ids": [
+        "s3",
+        "s4",
+        "s7"
+      ]
+    },
+    {
+      "title": "Western Ranges and Exploration",
+      "stop_ids": [
+        "s2"
+      ]
+    }
+  ],
+  "_text_sha": "bcf54be78558320dbc8f11d059d973655749a3b7af37cfd52bf6129438c9ee19"
+}

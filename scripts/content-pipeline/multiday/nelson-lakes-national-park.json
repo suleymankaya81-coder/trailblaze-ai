@@ -1,0 +1,78 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Lake Rotoiti",
+      "quote": "The park is centered at two large lakes, Rotoiti and Rotoroa, and their surrounding valleys and catchment areas (including Travers, Sabine and D'Urville rivers).",
+      "english": "The park is centered at two large lakes, Rotoiti and Rotoroa, and their surrounding valleys and catchment areas (including Travers, Sabine and D'Urville rivers)."
+    },
+    {
+      "id": "s2",
+      "name": "St. Arnaud",
+      "quote": "The park management plan divides the park into four management areas: St Arnaud, Travers Valley, Rotoroa and Marakitaki-Glenroy.",
+      "english": "The park management plan divides the park into four management areas: St Arnaud, Travers Valley, Rotoroa and Marakitaki-Glenroy."
+    },
+    {
+      "id": "s3",
+      "name": "Mount Robert",
+      "quote": "Mountain ranges intersecting the park include: the Travers Range, which includes Mount Travers at 2,338 metres (7,671 ft), Mount Hopeless at 2,278 metres (7,474 ft), Angelus Peak at 2,075 metres (6,808 ft) and Mount Robert at 1,411 metres (4,629 ft)",
+      "english": "Mountain ranges intersecting the park include: the Travers Range, which includes Mount Travers at 2,338 metres (7,671 ft), Mount Hopeless at 2,278 metres (7,474 ft), Angelus Peak at 2,075 metres (6,808 ft) and Mount Robert at 1,411 metres (4,629 ft)"
+    },
+    {
+      "id": "s4",
+      "name": "Lake Rotoroa",
+      "quote": "There is a population of kererū at Lake Rotoroa which is considered stable.",
+      "english": "There is a population of kererū at Lake Rotoroa which is considered stable."
+    },
+    {
+      "id": "s5",
+      "name": "Sabine Valley",
+      "quote": "Then, in 2021, four examples were found in the Sabine Valley.",
+      "english": "Then, in 2021, four examples were found in the Sabine Valley."
+    },
+    {
+      "id": "s6",
+      "name": "Mount Ella",
+      "quote": "Two permanent snowfields are located on Mount Ella and Mount Hopeless, and are the northernmost of this feature on the South Island.",
+      "english": "Two permanent snowfields are located on Mount Ella and Mount Hopeless, and are the northernmost of this feature on the South Island."
+    },
+    {
+      "id": "s7",
+      "name": "Mount Franklin",
+      "quote": "Mount Franklin, at 2,340 metres (7,680 ft), is the highest point in the park.",
+      "english": "Mount Franklin, at 2,340 metres (7,680 ft), is the highest point in the park."
+    },
+    {
+      "id": "s8",
+      "name": "Travers Valley",
+      "quote": "The park management plan divides the park into four management areas: St Arnaud, Travers Valley, Rotoroa and Marakitaki-Glenroy.",
+      "english": "The park management plan divides the park into four management areas: St Arnaud, Travers Valley, Rotoroa and Marakitaki-Glenroy."
+    }
+  ],
+  "days": [
+    {
+      "title": "Lake Rotoiti and St Arnaud Northern Hub",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "title": "Lake Rotoroa and Western Valleys",
+      "stop_ids": [
+        "s4",
+        "s5",
+        "s8"
+      ]
+    },
+    {
+      "title": "High Alpine Peaks and Ranges",
+      "stop_ids": [
+        "s6",
+        "s7"
+      ]
+    }
+  ],
+  "_text_sha": "d47ed01a88036a85ccb8839abca65cf8dd6789f71d3c3cae6b1fcefa083b536c"
+}

@@ -158,8 +158,8 @@
     "best_seasons": [],
     "scenic_score": null,
     "camping_score": null,
-    "trip_duration_days": "3 days",
-    "recommended_duration": "3 days",
+    "trip_duration_days": "2 visit days",
+    "recommended_duration": "2 visit days",
     "permit_level": "moderate",
     "gateway_cities": [],
     "seo_title": "Heaphy Track Visit Guide",
@@ -185,44 +185,39 @@
       "days": [
         {
           "note": "Check the official visitor information for Heaphy Track before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
-          "start": "Suggested: choose a daytime visit after checking official access hours",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Heaphy Track",
-              "detail": "The Heaphy Track is a popular tramping and mountain biking track in the north west of the South Island of New Zealand. It is located within the Kahurangi National Park and classified as one of New Zealand's ten Great Walks by the Department of Conservation. Named after Charles Heaphy, the track is 78.4 kilometres long and is usually walked in four or five days. The track is open for shared use with mountain bikers in the winter season from 1 May to 30 September each year. The southern end of the track is at Kōhaihai, north of Karamea on the northern West Coast, and the northern end is in the upper valley of the Aorere River, Golden Bay.",
-              "stop_id": "heaphy-track"
+              "name": "Brown Hut",
+              "detail": "Brown Hut is located only five minutes walk from the carpark at the end of Aorere Valley road.",
+              "stop_id": "heaphy-track--s1"
+            },
+            {
+              "name": "Shakespeare Flat",
+              "detail": "This leads down to Shakespeare Flat on the Aorere River.",
+              "stop_id": "heaphy-track--s2"
             }
           ],
-          "title": "Visit highlights: Heaphy Track",
-          "driving": "Choose one local visit; travel time and onward transfers are not verified."
+          "title": "Aorere Valley and Lower Forest",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Kahurangi National Park guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Heaphy Track",
+          "note": "Check the official visitor information for Heaphy Track before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Kahurangi National Park",
-              "detail": "Kahurangi National Park is a national park in the northwest of the South Island of New Zealand.",
-              "placePath": "/destinations/nz/tasman/kahurangi-national-park",
-              "routingName": "Kahurangi National Park"
-            }
-          ],
-          "title": "Day trip: Kahurangi National Park",
-          "driving": "About 34 km from Heaphy Track in a straight line; road distance is longer, so check the route before departure."
-        },
-        {
-          "note": "Open the Wharariki Beach guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Kahurangi National Park",
-          "stops": [
+              "name": "Gouland Downs",
+              "detail": "They found a large scrub-covered area that was later named the Gouland Downs, but did not travel across it or mark out a route to the West Coast at that time.",
+              "stop_id": "heaphy-track--s5"
+            },
             {
-              "name": "Wharariki Beach",
-              "detail": "Tasman Sea coastline west of Cape Farewell, reached on foot from Wharariki Road.",
-              "placePath": "/destinations/nz/tasman/wharariki-beach",
-              "routingName": "Wharariki Beach"
+              "name": "Cave Brook",
+              "detail": "The route then descends gradually to the Cave Brook and then reaches the historic Gouland Downs Hut.",
+              "stop_id": "heaphy-track--s6"
             }
           ],
-          "title": "Day trip: Wharariki Beach",
-          "driving": "About 43 km from Kahurangi National Park in a straight line; road distance is longer, so check the route before departure."
+          "title": "Gouland Downs Tussock and Streams",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         }
       ],
       "intel": [
@@ -253,34 +248,17 @@
         }
       ],
       "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Heaphy Track. Check the official visitor information before departure.",
-      "markers": [
-        {
-          "lat": -41.13,
-          "lng": 172.61,
-          "name": "Kahurangi National Park",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/tasman/kahurangi-national-park"
-        },
-        {
-          "lat": -40.5,
-          "lng": 172.66666667,
-          "name": "Wharariki Beach",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/tasman/wharariki-beach"
-        }
-      ],
+      "markers": [],
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Heaphy_Track",
           "label": "Wikipedia · CC BY-SA"
-        },
-        {
-          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/nelson-tasman/places/kahurangi-national-park/things-to-do/tracks/heaphy-track/",
-          "label": "Official visitor information"
         }
       ],
       "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Heaphy Track. Check the official visitor information before departure.",
       "version": 1,
       "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Heaphy Track. Check the official visitor information before departure.",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-29T12:25:35.106711+00:00"
     },
     "permit_headline": "Check visitor access before departure",
     "permit_note": "Check the official visitor information for Heaphy Track before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",

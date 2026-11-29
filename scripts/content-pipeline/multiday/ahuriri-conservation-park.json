@@ -1,0 +1,52 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Ahuriri River",
+      "quote": "Die Māori nutzten das Tal des Ahuriri River als Route zur Westküste, zum Sammeln von Pounamu.",
+      "english": "The Māori used the Ahuriri River valley as a route to the West Coast to collect Pounamu."
+    },
+    {
+      "id": "s2",
+      "name": "Huxley Range",
+      "quote": "Der über 49.000 Hektar große Ahuriri Conservation Park befindet sich westlich des Lake Ōhau, im östlichen Teil der Huxley Range und im südlichen sowie westlichen Teil der Barrier Range.",
+      "english": "The over 49,000-hectare Ahuriri Conservation Park is located west of Lake Ōhau, in the eastern part of the Huxley Range and in the southern and western parts of the Barrier Range."
+    },
+    {
+      "id": "s3",
+      "name": "Barrier Range",
+      "quote": "Der Ahuriri River teilt die beiden Gebirgszüge und ist mit seinem Oberlauf Teil des Conservation Parks.",
+      "english": "The Ahuriri River divides the two mountain ranges and its upper reaches are part of the Conservation Park."
+    },
+    {
+      "id": "s4",
+      "name": "Ben Avon",
+      "quote": "Am südlichen Ende des Parks befindet sich noch ein kleines separates Gebiet rund um den 1713 m hohen Ben Avon, das mit zum Ahuriri Conservation Park zählt.",
+      "english": "At the southern end of the park, there is still a small separate area around the 1,713 m high Ben Avon, which is part of the Ahuriri Conservation Park."
+    },
+    {
+      "id": "s5",
+      "name": "Mount Huxley",
+      "quote": "Höchster Gipfel im Park ist der 2505 m hohe Mount Huxley, der sich an der nördlichen Grenze des Parks befindet.",
+      "english": "The highest peak in the park is the 2,505 m high Mount Huxley, which is located on the northern border of the park."
+    }
+  ],
+  "days": [
+    {
+      "title": "Rivers and Southern Peaks",
+      "stop_ids": [
+        "s1",
+        "s4"
+      ]
+    },
+    {
+      "title": "Northern Ranges and High Summits",
+      "stop_ids": [
+        "s2",
+        "s3",
+        "s5"
+      ]
+    }
+  ],
+  "_text_sha": "86ad0a6578de86ca00cab86174e2f535b66f511575c95f1a4dd6a90a700a2bcf"
+}

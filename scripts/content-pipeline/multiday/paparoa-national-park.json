@@ -1,0 +1,78 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Paparoa Range",
+      "quote": "The park ranges from or near the coastline to the peaks of the Paparoa Range.",
+      "english": "The park ranges from or near the coastline to the peaks of the Paparoa Range."
+    },
+    {
+      "id": "s2",
+      "name": "Metro Cave / Te Ananui Cave",
+      "quote": "The park contains several caves, of which Metro Cave / Te Ananui Cave is a commercial tourist attraction.",
+      "english": "The park contains several caves, of which Metro Cave / Te Ananui Cave is a commercial tourist attraction."
+    },
+    {
+      "id": "s3",
+      "name": "Paparoa Track",
+      "quote": "The Paparoa Track, one of New Zealand's Great Walks, runs through the park.",
+      "english": "The Paparoa Track, one of New Zealand's Great Walks, runs through the park."
+    },
+    {
+      "id": "s4",
+      "name": "Punakaiki",
+      "quote": "The small settlement of Punakaiki, adjacent to the Pancake Rocks and Blowholes tourist attraction, lies on the edge of the park.",
+      "english": "The small settlement of Punakaiki, adjacent to the Pancake Rocks and Blowholes tourist attraction, lies on the edge of the park."
+    },
+    {
+      "id": "s5",
+      "name": "Pancake Rocks and Blowholes",
+      "quote": "The most well-known feature of the coastal region is the Pancake Rocks and Blowholes at Dolomite Point, near Punakaiki, where evenly layered stacks of platey limestone have been eroded in places to form surge pools and blowholes.",
+      "english": "The most well-known feature of the coastal region is the Pancake Rocks and Blowholes at Dolomite Point, near Punakaiki, where evenly layered stacks of platey limestone have been eroded in places to form surge pools and blowholes."
+    },
+    {
+      "id": "s6",
+      "name": "Mt Lodge",
+      "quote": "Mt Lodge, the highest mountain in the park at 1,447 metres (4,747 ft), has rocks that are the oldest in New Zealand.",
+      "english": "Mt Lodge, the highest mountain in the park at 1,447 metres (4,747 ft), has rocks that are the oldest in New Zealand."
+    },
+    {
+      "id": "s7",
+      "name": "Cave Creek",
+      "quote": "A complex cave system feeds Cave Creek.",
+      "english": "A complex cave system feeds Cave Creek."
+    },
+    {
+      "id": "s8",
+      "name": "Bullock Creek",
+      "quote": "Upstream of the Xanadu and Taurus Major sinkholes, on Bullock Creek (the most northerly on the west coast, others being near Ross and Fox Glacier), a polje of up to about 1 km (0.62 mi) square and 1 m (3 ft 3 in) deep can form after heavy rain.",
+      "english": "Upstream of the Xanadu and Taurus Major sinkholes, on Bullock Creek (the most northerly on the west coast, others being near Ross and Fox Glacier), a polje of up to about 1 km (0.62 mi) square and 1 m (3 ft 3 in) deep can form after heavy rain."
+    }
+  ],
+  "days": [
+    {
+      "title": "Coastal Landmarks and Limestone Caves",
+      "stop_ids": [
+        "s4",
+        "s5",
+        "s2"
+      ]
+    },
+    {
+      "title": "Mountain Peaks and Wilderness Trails",
+      "stop_ids": [
+        "s1",
+        "s6",
+        "s3"
+      ]
+    },
+    {
+      "title": "Creeks and Interior Karst",
+      "stop_ids": [
+        "s7",
+        "s8"
+      ]
+    }
+  ],
+  "_text_sha": "43d712b0ae9f94448a5876fb782c9fb7fbd3b66543276b799849f6852dcdf341"
+}

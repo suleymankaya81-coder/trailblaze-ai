@@ -158,8 +158,8 @@
     "best_seasons": [],
     "scenic_score": null,
     "camping_score": null,
-    "trip_duration_days": "3 days",
-    "recommended_duration": "3 days",
+    "trip_duration_days": "3 visit days",
+    "recommended_duration": "3 visit days",
     "permit_level": "moderate",
     "gateway_cities": [],
     "seo_title": "Paparoa Track Visit Guide",
@@ -185,44 +185,67 @@
       "days": [
         {
           "note": "Check the official visitor information for Paparoa Track before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
-          "start": "Suggested: choose a daytime visit after checking official access hours",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Paparoa Track",
-              "detail": "The Paparoa Track is a 55.7 km shared hiking and mountain biking track in Paparoa National Park on the South Island of New Zealand. The track was created as a memorial for the 29 miners who lost their lives in the Pike River Mine disaster. It was the first addition to the Great Walks in 25 years.",
-              "stop_id": "paparoa-track"
+              "name": "Smoke-ho car park",
+              "detail": "The first 10.3 kilometres (6.4 mi) section of the track from the southern end begins at the Smoke-ho car park around 4 km north of Blackball.",
+              "stop_id": "paparoa-track--s1"
+            },
+            {
+              "name": "Croesus Track",
+              "detail": "The first section of the Paparoa Track, starting from the Blackball end, follows the Croesus Track to top of the Paparoa Range.",
+              "stop_id": "paparoa-track--s2"
+            },
+            {
+              "name": "Garden Gully hut",
+              "detail": "From near the top of the climb, there is a side track to Garden Gully hut and the remains of a quartz stamping battery.",
+              "stop_id": "paparoa-track--s4"
             }
           ],
-          "title": "Visit highlights: Paparoa Track",
-          "driving": "Choose one local visit; travel time and onward transfers are not verified."
+          "title": "Southern Gateway and Mining Heritage",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Punakaiki guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Paparoa Track",
+          "note": "Check the official visitor information for Paparoa Track before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Punakaiki",
-              "detail": "Punakaiki is a small village on the West Coast of the South Island of New Zealand.",
-              "placePath": "/destinations/nz/west-coast/punakaiki",
-              "routingName": "Punakaiki"
+              "name": "Moonlight Tops Hut",
+              "detail": "Two 20-bunk huts—Moonlight Tops Hut and Pororari River Hut—were part of the proposal.",
+              "stop_id": "paparoa-track--s5"
+            },
+            {
+              "name": "Pike River Mine Portal",
+              "detail": "The Pike29 Memorial Track is an additional 10.8 km (6.7 mi) side track that leads down from the Paparoa Track to the Pike River Mine Portal.",
+              "stop_id": "paparoa-track--s7"
             }
           ],
-          "title": "Day trip: Punakaiki",
-          "driving": "About 14 km from Paparoa Track in a straight line; road distance is longer, so check the route before departure."
+          "title": "Alpine Ridges and Mine Memorial",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Paparoa National Park guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Punakaiki",
+          "note": "Check the official visitor information for Paparoa Track before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Paparoa National Park",
-              "detail": "The park was established in 1987 and encompasses 430 km2 .",
-              "placePath": "/destinations/nz/west-coast/paparoa-national-park",
-              "routingName": "Paparoa National Park"
+              "name": "Pororari Hut",
+              "detail": "From a point below Mt Hawera, the track turns north-west and descends ridges above Tindale Creek to reach Pororari Hut.",
+              "stop_id": "paparoa-track--s8"
+            },
+            {
+              "name": "Pororari River Track",
+              "detail": "Walkers completing the Paparoa Track walk down the Pororari River track from the junction, passing through the river gorge with its limestone escarpments and dense forest.",
+              "stop_id": "paparoa-track--s9"
+            },
+            {
+              "name": "Inland Pack Track",
+              "detail": "The final 16 kilometres (9.9 mi) of the track follows a route along the Pororari River to a junction where the Inland Pack Track turns left.",
+              "stop_id": "paparoa-track--s10"
             }
           ],
-          "title": "Day trip: Paparoa National Park",
-          "driving": "About 15 km from Punakaiki in a straight line; road distance is longer, so check the route before departure."
+          "title": "River Gorges and Coastal Descent",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         }
       ],
       "intel": [
@@ -253,34 +276,17 @@
         }
       ],
       "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Paparoa Track. Check the official visitor information before departure.",
-      "markers": [
-        {
-          "lat": -42.10833333,
-          "lng": 171.33611111,
-          "name": "Punakaiki",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/west-coast/punakaiki"
-        },
-        {
-          "lat": -42.08333333,
-          "lng": 171.5,
-          "name": "Paparoa National Park",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/west-coast/paparoa-national-park"
-        }
-      ],
+      "markers": [],
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Paparoa_Track",
           "label": "Wikipedia · CC BY-SA"
-        },
-        {
-          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/west-coast/places/paparoa-national-park/things-to-do/tracks/paparoa-track/",
-          "label": "Official visitor information"
         }
       ],
       "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Paparoa Track. Check the official visitor information before departure.",
       "version": 1,
       "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Paparoa Track. Check the official visitor information before departure.",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-29T12:26:44.233208+00:00"
     },
     "permit_headline": "Check visitor access before departure",
     "permit_note": "Check the official visitor information for Paparoa Track before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",

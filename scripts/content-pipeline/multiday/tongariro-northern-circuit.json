@@ -1,0 +1,78 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Whakapapa Village",
+      "quote": "Ausgangspunkt und Ziel der Tour ist üblicherweise das Visitors Centre in Whakapapa Village.",
+      "english": "The starting and ending point of the tour is usually the Visitors Centre in Whakapapa Village."
+    },
+    {
+      "id": "s2",
+      "name": "Mount Ngauruhoe",
+      "quote": "Auf einer Strecke von insgesamt 48 Kilometern wird dabei der Vulkan Mount Ngauruhoe umrundet.",
+      "english": "On a route of a total of 48 kilometers, the volcano Mount Ngauruhoe is circumnavigated."
+    },
+    {
+      "id": "s3",
+      "name": "Mangatepopo Valley",
+      "quote": "Der stark zerklüftete Gipfel des Mount Tongariro und der klassische Vulkankegel des Mount Ngauruhoe liegen voraus, bevor nach Umgehung des Vulkanschlotes Pukekaikiore schließlich das Mangatepopo Valley erreicht wird.",
+      "english": "The heavily jagged peak of Mount Tongariro and the classic volcanic cone of Mount Ngauruhoe lie ahead before the Mangatepopo Valley is finally reached after bypassing the volcanic vent Pukekaikiore."
+    },
+    {
+      "id": "s4",
+      "name": "South Crater",
+      "quote": "Nach Durchschreiten des South Crater folgt ein weiterer Anstieg zum Red Crater, dem höchsten Punkt dieser Tagestour.",
+      "english": "After passing through the South Crater, another ascent follows to the Red Crater, the highest point of this day tour."
+    },
+    {
+      "id": "s5",
+      "name": "Emerald Lakes",
+      "quote": "Nach einem Abstieg zu den türkisfarbenen Emerald Lakes folgt ein relativ steiler Abstieg vorbei an bizarren Lavaformationen zur Oturere-Hütte.",
+      "english": "After a descent to the turquoise Emerald Lakes, a relatively steep descent follows past bizarre lava formations to the Oturere Hut."
+    },
+    {
+      "id": "s6",
+      "name": "Waihohonu Stream",
+      "quote": "Der Weg schlängelt sich weiter am Fuß des Mount Ngauruhoe entlang und fällt in das Tal des Waihohonu Stream ab.",
+      "english": "The path continues to wind along the foot of Mount Ngauruhoe and drops into the valley of the Waihohonu Stream."
+    },
+    {
+      "id": "s7",
+      "name": "Tama Lakes",
+      "quote": "Von dort aus zweigen Seitenwege zu den Tama Lakes ab.",
+      "english": "From there, side paths branch off to the Tama Lakes."
+    },
+    {
+      "id": "s8",
+      "name": "Taranaki Falls",
+      "quote": "Dem Hauptweg weiter folgend bietet sich unmittelbar vor dem Erreichen von Whakapapa Village ein Besuch der Taranaki Falls an.",
+      "english": "Following the main path further, a visit to the Taranaki Falls is recommended immediately before reaching Whakapapa Village."
+    }
+  ],
+  "days": [
+    {
+      "title": "Village to Volcanic Craters",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "title": "High Peaks and Emerald Waters",
+      "stop_ids": [
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "title": "River Valleys and Falls",
+      "stop_ids": [
+        "s6",
+        "s7",
+        "s8"
+      ]
+    }
+  ],
+  "_text_sha": "a7179ddccead1a1be3706a1b899512855c1792d1f7a2c82a67921eda8bc7410f"
+}

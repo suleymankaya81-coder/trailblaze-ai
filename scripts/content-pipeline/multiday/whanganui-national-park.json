@@ -1,0 +1,39 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Bridge to Nowhere",
+      "quote": "Today the bridge is used by park visitors and maintained by the Department of Conservation."
+    },
+    {
+      "id": "s2",
+      "name": "Mangapurua",
+      "quote": "At the most populous point there were 30 farms in Mangapurua and 16 in Kaiwhakauka, however by 1942 only three farmers remained, and two years later the area was unpopulated.",
+      "english": "At the most populous point there were 30 farms in Mangapurua and 16 in Kaiwhakauka, however by 1942 only three farmers remained, and two years later the area was unpopulated."
+    },
+    {
+      "id": "s3",
+      "name": "Kaiwhakauka",
+      "quote": "This included land within the Mangapurua and Kaiwhakauka valleys within what is now the park.",
+      "english": "This included land within the Mangapurua and Kaiwhakauka valleys within what is now the park."
+    },
+    {
+      "id": "s4",
+      "name": "Tīeke Marae/Kāinga",
+      "quote": "The Tīeke Marae/Kāinga is a Department of Conservation hut and marae on the Whanganui Journey Great Walk.",
+      "english": "The Tīeke Marae/Kāinga is a Department of Conservation hut and marae on the Whanganui Journey Great Walk."
+    }
+  ],
+  "days": [
+    {
+      "title": "Historical Landmarks and Valleys",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    }
+  ],
+  "_text_sha": "66d37d1500a3089f1ae07718591c087cff8f1b82db5294bdc366862d6fa7fce3"
+}

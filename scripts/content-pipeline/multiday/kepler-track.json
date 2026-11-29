@@ -1,0 +1,88 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Lake Te Anau Control Gates",
+      "quote": "The track is usually recommended to be walked in this route from the Lake Te Anau Control Gates but it can be walked in either direction."
+    },
+    {
+      "id": "s2",
+      "name": "Brod Bay campsite",
+      "quote": "This campsite is situated on Lake Te Anau and is the first campsite for hikers who started the trek from the control gates."
+    },
+    {
+      "id": "s3",
+      "name": "Mount Luxmore",
+      "quote": "Early tracks up onto Mount Luxmore were cut by Jack Beer to provide summer grazing for his sheep."
+    },
+    {
+      "id": "s4",
+      "name": "Luxmore Hut",
+      "quote": "A much easier option is to stay at Luxmore Hut on the first night, then continue on to Iris Burn campsite for the second night, completing the track to Rainbow Reach on day three."
+    },
+    {
+      "id": "s5",
+      "name": "Luxmore Caves",
+      "quote": "The Luxmore Caves, an extensive cave system are located nearby."
+    },
+    {
+      "id": "s6",
+      "name": "Iris Burn Valley",
+      "quote": "The track would join two existing tracks, going from Te Anau Lake control structure joining with the track to the Luxmore Mountain Meadows and skirt northern face of Luxmore and take a zig-zag down to the Iris Burn Valley."
+    },
+    {
+      "id": "s7",
+      "name": "Mount Raleigh",
+      "quote": "The caves at Mt Luxmore were also mapped and Mount Raleigh was named above the Iris Burn."
+    },
+    {
+      "id": "s8",
+      "name": "Iris Burn Waterfall",
+      "quote": "About a 20-minute walk from the hut is the Iris Burn Waterfall where swimming is possible."
+    },
+    {
+      "id": "s9",
+      "name": "Iris Burn Hut",
+      "quote": "This hut sleeps 50 in 3 separate bunk rooms with mattresses and provides the same amenities as the Luxmore."
+    },
+    {
+      "id": "s10",
+      "name": "Moturau Hut",
+      "quote": "Situated on Lake Manapouri, this hut sleeps 40 in bunk beds with mattresses."
+    },
+    {
+      "id": "s11",
+      "name": "Rainbow Reach swing bridge",
+      "quote": "If time is short, the track can be shortened to three days by exiting or entering at the Rainbow Reach swing bridge using a car or bus."
+    }
+  ],
+  "days": [
+    {
+      "title": "Lake Shores and Alpine Ascent",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "title": "Caves and the Iris Burn Valley",
+      "stop_ids": [
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "title": "Riverside Forest and Lake Manapouri",
+      "stop_ids": [
+        "s9",
+        "s10",
+        "s11"
+      ]
+    }
+  ],
+  "_text_sha": "b055a69bfc81fd4fc9a83d63edc3edc6bfb54860ae552adbe1ee96ea35607289"
+}

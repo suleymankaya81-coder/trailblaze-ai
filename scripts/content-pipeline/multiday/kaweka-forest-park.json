@@ -1,0 +1,40 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Kaweka Range",
+      "quote": "Der Kaweka Forest Park befindet sich rund 35 km nordwestlich von Napier in den Bergen der Kaweka Range.",
+      "english": "The Kaweka Forest Park is located about 35 km northwest of Napier in the mountains of the Kaweka Range."
+    },
+    {
+      "id": "s2",
+      "name": "Kaweka",
+      "quote": "Die höchste Erhebung im Park stellt der Kaweka mit einer Höhe von 1724 m dar.",
+      "english": "The highest elevation in the park is the Kaweka with a height of 1724 m."
+    },
+    {
+      "id": "s3",
+      "name": "Kaimanawa Forest Park",
+      "quote": "Der rund 59.000 Hektar große Park erstreckt sich von Norden, wo er an den Kaimanawa Forest Park angrenzt, zunächst in südsüdöstliche Richtung und schwenkt dann mit seinem südlichen Teil nach Südsüdwest.",
+      "english": "The approximately 59,000-hectare park extends from the north, where it borders the Kaimanawa Forest Park, initially in a south-southeasterly direction and then swings to the south-southwest with its southern part."
+    },
+    {
+      "id": "s4",
+      "name": "Puketitiri Reserves",
+      "quote": "Kaweka Forest Park & Puketitiri Reserves.",
+      "english": "Kaweka Forest Park & Puketitiri Reserves."
+    }
+  ],
+  "days": [
+    {
+      "title": "Mountain Peaks and Forest Borders",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    }
+  ],
+  "_text_sha": "71cfbdea83b3aebbd1f04f57ac7efd688ece793fbbd2d30facfc41af8b317f89"
+}

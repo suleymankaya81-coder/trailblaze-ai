@@ -1,0 +1,85 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Meretoto / Ship Cove",
+      "quote": "It extends from Meretoto / Ship Cove in the north to Anakiwa in the south.",
+      "english": "It extends from Meretoto / Ship Cove in the north to Anakiwa in the south."
+    },
+    {
+      "id": "s2",
+      "name": "Resolution Bay",
+      "quote": "Queen Charlotte Track is also popular for day walks, with boat transfer access at Meretoto / Ship Cove, Resolution Bay, Panaruawhiti / Endeavour Inlet, Camp Bay, Tōrea Moua / Tōrea Bay, Mistletoe Bay, and Anakiwa.",
+      "english": "Queen Charlotte Track is also popular for day walks, with boat transfer access at Meretoto / Ship Cove, Resolution Bay, Panaruawhiti / Endeavour Inlet, Camp Bay, Tōrea Moua / Tōrea Bay, Mistletoe Bay, and Anakiwa."
+    },
+    {
+      "id": "s3",
+      "name": "Panaruawhiti / Endeavour Inlet",
+      "quote": "Queen Charlotte Track is also popular for day walks, with boat transfer access at Meretoto / Ship Cove, Resolution Bay, Panaruawhiti / Endeavour Inlet, Camp Bay, Tōrea Moua / Tōrea Bay, Mistletoe Bay, and Anakiwa.",
+      "english": "Queen Charlotte Track is also popular for day walks, with boat transfer access at Meretoto / Ship Cove, Resolution Bay, Panaruawhiti / Endeavour Inlet, Camp Bay, Tōrea Moua / Tōrea Bay, Mistletoe Bay, and Anakiwa."
+    },
+    {
+      "id": "s4",
+      "name": "Camp Bay",
+      "quote": "It is not a difficult track, however, it is a long track, with the section between Camp Bay and Torea Saddle over 23 km long.",
+      "english": "It is not a difficult track, however, it is a long track, with the section between Camp Bay and Torea Saddle over 23 km long."
+    },
+    {
+      "id": "s5",
+      "name": "Torea Saddle",
+      "quote": "Road access was previously possible until August 2022 storms damaged the road with access points at Camp Bay, Torea Saddle, Te Mahia Saddle, and Anakiwa.",
+      "english": "Road access was previously possible until August 2022 storms damaged the road with access points at Camp Bay, Torea Saddle, Te Mahia Saddle, and Anakiwa."
+    },
+    {
+      "id": "s6",
+      "name": "Miritū Bay / Bay of Many Coves",
+      "quote": "Side tracks lead to Miritū Bay / Bay of Many Coves and Lochmara Bay.",
+      "english": "Side tracks lead to Miritū Bay / Bay of Many Coves and Lochmara Bay."
+    },
+    {
+      "id": "s7",
+      "name": "Lochmara Bay",
+      "quote": "Side tracks lead to Miritū Bay / Bay of Many Coves and Lochmara Bay.",
+      "english": "Side tracks lead to Miritū Bay / Bay of Many Coves and Lochmara Bay."
+    },
+    {
+      "id": "s8",
+      "name": "Mistletoe Bay",
+      "quote": "Adults walking or biking the track require a Queen Charlotte Track Land Cooperative (Q.C.T.L.C.) Pass on Q.C.T.L.C. private land between Kenepuru Saddle and just past Mistletoe Bay.",
+      "english": "Adults walking or biking the track require a Queen Charlotte Track Land Cooperative (Q.C.T.L.C.) Pass on Q.C.T.L.C. private land between Kenepuru Saddle and just past Mistletoe Bay."
+    },
+    {
+      "id": "s9",
+      "name": "Anakiwa",
+      "quote": "Queen Charlotte Track is also popular for day walks, with boat transfer access at Meretoto / Ship Cove, Resolution Bay, Panaruawhiti / Endeavour Inlet, Camp Bay, Tōrea Moua / Tōrea Bay, Mistletoe Bay, and Anakiwa.",
+      "english": "Queen Charlotte Track is also popular for day walks, with boat transfer access at Meretoto / Ship Cove, Resolution Bay, Panaruawhiti / Endeavour Inlet, Camp Bay, Tōrea Moua / Tōrea Bay, Mistletoe Bay, and Anakiwa."
+    }
+  ],
+  "days": [
+    {
+      "title": "Northern Bays and Coves",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "title": "Central Saddles and Side Tracks",
+      "stop_ids": [
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "title": "Southern Bays and Terminus",
+      "stop_ids": [
+        "s7",
+        "s8",
+        "s9"
+      ]
+    }
+  ],
+  "_text_sha": "55b41446a9e4428f2627257603e845de9f261288442aeee090c8f640cf5b11c7"
+}

@@ -1,0 +1,59 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Lake Waikaremoana",
+      "quote": "The Lake Waikaremoana Great Walk is a 44-kilometre (27 mi) tramping track which follows the southern and western coast of Lake Waikaremoana in the North Island of New Zealand."
+    },
+    {
+      "id": "s2",
+      "name": "Onepoto",
+      "quote": "The trailheads are at Onepoto, and Hopuruahine, on the southern and northern edges of the lake respectively."
+    },
+    {
+      "id": "s3",
+      "name": "Puketukutuku Peninsula Kiwi Refuge",
+      "quote": "The trail passes through several areas of private land, and touches the edge of the Puketukutuku Peninsula Kiwi Refuge."
+    },
+    {
+      "id": "s4",
+      "name": "Panekire Hut",
+      "quote": "All the huts/campsites are also accessible by boat, except for Panekire Hut, and there are several boat-ramps along State Highway 38."
+    },
+    {
+      "id": "s5",
+      "name": "Home Bay",
+      "quote": "There is a motor camp at Home Bay (Whanganui o parua Inlet), near the Āniwaniwa Visitor Centre."
+    },
+    {
+      "id": "s6",
+      "name": "Āniwaniwa Visitor Centre",
+      "quote": "State Highway 38 links Wairoa and the East Coast with the central North Island and passes the lake and the Āniwaniwa Visitor Centre."
+    },
+    {
+      "id": "s7",
+      "name": "Hopuruahine",
+      "quote": "The trailheads are at Onepoto, and Hopuruahine, on the southern and northern edges of the lake respectively."
+    }
+  ],
+  "days": [
+    {
+      "title": "Southern Shores and Ridges",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "title": "Visitor Hubs and Northern End",
+      "stop_ids": [
+        "s5",
+        "s6",
+        "s7"
+      ]
+    }
+  ],
+  "_text_sha": "15bc3300adf8719de031b492b8536093e967fa12db0164351aeecf6ce069d646"
+}

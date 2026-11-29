@@ -158,8 +158,8 @@
     "best_seasons": [],
     "scenic_score": null,
     "camping_score": null,
-    "trip_duration_days": "3 days",
-    "recommended_duration": "3 days",
+    "trip_duration_days": "2 visit days",
+    "recommended_duration": "2 visit days",
     "permit_level": "moderate",
     "gateway_cities": [],
     "seo_title": "Abel Tasman National Park Visit Guide",
@@ -185,44 +185,39 @@
       "days": [
         {
           "note": "Check the official visitor information for Abel Tasman National Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
-          "start": "Suggested: choose a daytime visit after checking official access hours",
-          "stops": [
-            {
-              "name": "Abel Tasman National Park",
-              "detail": "Abel Tasman National Park is a national park at the north end of New Zealand's South Island. It covers 237.1 km2 of land between Golden Bay / Mohua and Tasman Bay / Te Tai-o-Aorere, making it the smallest of New Zealand's national parks. Despite this, the park is one of the most visited, partially due to the popularity of the Abel Tasman Coast Track which spans 60 km along the eastern and northern coastal areas of the park.",
-              "stop_id": "abel-tasman-national-park"
-            }
-          ],
-          "title": "Visit highlights: Abel Tasman National Park",
-          "driving": "Choose one local visit; travel time and onward transfers are not verified."
-        },
-        {
-          "note": "Open the Abel Tasman Coast Track guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Abel Tasman National Park",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
               "name": "Abel Tasman Coast Track",
-              "detail": "It extends from Mārahau in the south to Wainui in the north, with many side tracks.",
-              "placePath": "/destinations/nz/tasman/abel-tasman-coast-track",
-              "routingName": "Abel Tasman Coast Track"
+              "detail": "Despite this, the park is one of the most visited, partially due to the popularity of the Abel Tasman Coast Track which spans 60 km (37 mi) along the eastern and northern coastal areas of the park.",
+              "stop_id": "abel-tasman-national-park--s1"
+            },
+            {
+              "name": "Abel Tasman Monument",
+              "detail": "The Abel Tasman Monument, located in an exclave of the main park, commemorates the first contact between Europeans and Māori and is located near the northern end of the park.",
+              "stop_id": "abel-tasman-national-park--s3"
             }
           ],
-          "title": "Day trip: Abel Tasman Coast Track",
-          "driving": "About 7 km from Abel Tasman National Park in a straight line; road distance is longer, so check the route before departure."
+          "title": "Northern Coastal Trails and Monuments",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Kahurangi National Park guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Abel Tasman Coast Track",
+          "note": "Check the official visitor information for Abel Tasman National Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Kahurangi National Park",
-              "detail": "Kahurangi National Park is a national park in the northwest of the South Island of New Zealand.",
-              "placePath": "/destinations/nz/tasman/kahurangi-national-park",
-              "routingName": "Kahurangi National Park"
+              "name": "Abel Tasman Inland Track",
+              "detail": "The Abel Tasman Coast Track is a popular tramping track that follows the coastline and is one of the Department of Conservation's Great Walks; the Abel Tasman Inland Track is less frequented.",
+              "stop_id": "abel-tasman-national-park--s6"
+            },
+            {
+              "name": "Wainui Falls Track",
+              "detail": "Other walks in the park, such as the Wainui Falls Track are considered \"short walks\".",
+              "stop_id": "abel-tasman-national-park--s7"
             }
           ],
-          "title": "Day trip: Kahurangi National Park",
-          "driving": "About 40 km from Abel Tasman Coast Track in a straight line; road distance is longer, so check the route before departure."
+          "title": "Inland Tracks and Falls",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         }
       ],
       "intel": [
@@ -253,34 +248,17 @@
         }
       ],
       "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Abel Tasman National Park. Check the official visitor information before departure.",
-      "markers": [
-        {
-          "lat": -40.9288,
-          "lng": 173.0486,
-          "name": "Abel Tasman Coast Track",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/tasman/abel-tasman-coast-track"
-        },
-        {
-          "lat": -41.13,
-          "lng": 172.61,
-          "name": "Kahurangi National Park",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/tasman/kahurangi-national-park"
-        }
-      ],
+      "markers": [],
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Abel_Tasman_National_Park",
           "label": "Wikipedia · CC BY-SA"
-        },
-        {
-          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/nelson-tasman/places/abel-tasman-national-park/",
-          "label": "Official visitor information"
         }
       ],
       "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Abel Tasman National Park. Check the official visitor information before departure.",
       "version": 1,
       "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Abel Tasman National Park. Check the official visitor information before departure.",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-29T12:24:51.193233+00:00"
     },
     "permit_headline": "Check visitor access before departure",
     "permit_note": "Check the official visitor information for Abel Tasman National Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",

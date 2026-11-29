@@ -1,0 +1,71 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "town of Kaikōura",
+      "quote": "The town of Kaikōura is located on the north shore of the peninsula.",
+      "english": "The town of Kaikōura is located on the north shore of the peninsula."
+    },
+    {
+      "id": "s2",
+      "name": "high terraces",
+      "quote": "Strategic positions on the high terraces were fortified and those fortifications can still be seen in lidar imagery of the peninsula.",
+      "english": "Strategic positions on the high terraces were fortified and those fortifications can still be seen in lidar imagery of the peninsula."
+    },
+    {
+      "id": "s3",
+      "name": "karst sinkholes",
+      "quote": "In some spots on the peninsula the limestone has weathered down to form karst sinkholes.",
+      "english": "In some spots on the peninsula the limestone has weathered down to form karst sinkholes."
+    },
+    {
+      "id": "s4",
+      "name": "Gooch's Beach",
+      "quote": "After the 2016 Kaikōura earthquake uplifted the shoreline, spherical concretions of dolomite (and eroded partial spheres) became visible at low tide at Gooch's Beach and South Beach on the southern side of the peninsula.",
+      "english": "After the 2016 Kaikōura earthquake uplifted the shoreline, spherical concretions of dolomite (and eroded partial spheres) became visible at low tide at Gooch's Beach and South Beach on the southern side of the peninsula."
+    },
+    {
+      "id": "s5",
+      "name": "South Beach",
+      "quote": "The largest sphere at South Beach is about 4 m in diameter.",
+      "english": "The largest sphere at South Beach is about 4 m in diameter."
+    },
+    {
+      "id": "s6",
+      "name": "Te Rae o Atiu",
+      "quote": "As a conservation measure for the species, a new breeding colony (Te Rae o Atiu) was established on the Kaikōura Peninsula in 2005.",
+      "english": "As a conservation measure for the species, a new breeding colony (Te Rae o Atiu) was established on the Kaikōura Peninsula in 2005."
+    },
+    {
+      "id": "s7",
+      "name": "red-billed gull colony",
+      "quote": "Kaikōura Peninsula is home to New Zealand's largest breeding colony of red-billed gulls / tarāpunga (Chroicocephalus novaehollandiae scopulinus), with an estimated population of 3210 breeding pairs in 2014–2016.",
+      "english": "Kaikōura Peninsula is home to New Zealand's largest breeding colony of red-billed gulls / tarāpunga (Chroicocephalus novaehollandiae scopulinus), with an estimated population of 3210 breeding pairs in 2014–2016."
+    }
+  ],
+  "days": [
+    {
+      "title": "Town and Northern Heights",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "title": "Southern Shore Concretions",
+      "stop_ids": [
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "title": "Peninsula Bird Sanctuaries",
+      "stop_ids": [
+        "s6",
+        "s7"
+      ]
+    }
+  ],
+  "_text_sha": "b71aac9311a81461e47382623becded82ee14824f89dbaa4ee1a927382f9fffe"
+}

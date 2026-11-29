@@ -1,0 +1,59 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Wether Range",
+      "quote": "Der 67.000 Hektar große Otaeke Conservation Park befindet sich südwestlich von Lake Benmore und Lake Aviemore, in Teilen der Gebirgszüge der Wether Range, der Saint Bathans Range, der Hawkdun Range, der Ida Range und der Saint Marys Range.",
+      "english": "The 67,000-hectare Otaeke Conservation Park is located southwest of Lake Benmore and Lake Aviemore, in parts of the Wether Range, Saint Bathans Range, Hawkdun Range, Ida Range and Saint Marys Range mountain ranges."
+    },
+    {
+      "id": "s2",
+      "name": "Saint Bathans Range",
+      "quote": "Der Conservation Park teilt sich in drei über die zuvor genannten Gebirgszüge auf, wobei der längere Teil, der sich über die Hawkdun Range erstreckt, im Norden über eine Verbindung zum westlichen Teil des Parks in den Saint Bathans Range verfügt.",
+      "english": "The Conservation Park is divided into three of the aforementioned mountain ranges, with the longer part, which extends across the Hawkdun Range, having a connection in the north to the western part of the park in the Saint Bathans Range."
+    },
+    {
+      "id": "s3",
+      "name": "Hawkdun Range",
+      "quote": "Eine sehr klein Einzelfläche befindet sich am Fuße der Hawkdun Range zum Manuherikia River hin.",
+      "english": "A very small separate area is located at the foot of the Hawkdun Range towards the Manuherikia River."
+    },
+    {
+      "id": "s4",
+      "name": "Saint Marys Range",
+      "quote": "Der östliche Teil in den Saint Marys Range besitzt keine Verbindung zu dem westlich liegenden Gebiet.",
+      "english": "The eastern part in the Saint Marys Range has no connection to the area lying to the west."
+    },
+    {
+      "id": "s5",
+      "name": "Manuherikia River",
+      "quote": "Eine sehr klein Einzelfläche befindet sich am Fuße der Hawkdun Range zum Manuherikia River hin.",
+      "english": "A very small separate area is located at the foot of the Hawkdun Range towards the Manuherikia River."
+    },
+    {
+      "id": "s6",
+      "name": "Ida Range",
+      "quote": "Der 67.000 Hektar große Otaeke Conservation Park befindet sich südwestlich von Lake Benmore und Lake Aviemore, in Teilen der Gebirgszüge der Wether Range, der Saint Bathans Range, der Hawkdun Range, der Ida Range und der Saint Marys Range.",
+      "english": "The 67,000-hectare Otaeke Conservation Park is located southwest of Lake Benmore and Lake Aviemore, in parts of the Wether Range, Saint Bathans Range, Hawkdun Range, Ida Range and Saint Marys Range mountain ranges."
+    }
+  ],
+  "days": [
+    {
+      "title": "Western Ranges and River Plains",
+      "stop_ids": [
+        "s2",
+        "s3",
+        "s5"
+      ]
+    },
+    {
+      "title": "Eastern and Northern Highlands",
+      "stop_ids": [
+        "s1",
+        "s4",
+        "s6"
+      ]
+    }
+  ],
+  "_text_sha": "4ae8be6c1ad76adfac93952136c0057db7459a234ce79b741b93bbdfb1ba7d12"
+}

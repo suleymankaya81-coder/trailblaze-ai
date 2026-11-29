@@ -158,8 +158,8 @@
     "best_seasons": [],
     "scenic_score": null,
     "camping_score": null,
-    "trip_duration_days": "3 days",
-    "recommended_duration": "3 days",
+    "trip_duration_days": "3 visit days",
+    "recommended_duration": "3 visit days",
     "permit_level": "moderate",
     "gateway_cities": [],
     "seo_title": "Waitomo Caves Visit Guide",
@@ -185,44 +185,72 @@
       "days": [
         {
           "note": "Check the official visitor information for Waitomo Caves before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
-          "start": "Suggested: choose a daytime visit after checking official access hours",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Waitomo",
-              "detail": "Waitomo, officially Waitomo Caves, is a rural community in the King Country region of New Zealand's North Island. There are several solutional cave systems in the area around the village, which are popular tourist attractions. Restaurants and accommodation are centred in the village to serve visiting tourists.",
-              "stop_id": "waitomo-caves"
+              "name": "Waitomo Caves Hotel",
+              "detail": "The historic Waitomo Caves Hotel is located in Waitomo Caves village.",
+              "stop_id": "waitomo-caves--s1"
+            },
+            {
+              "name": "Waitomo Caves Museum",
+              "detail": "The Waitomo Caves Museum provides information about the karst landscape, caves and caving and the history of the area.",
+              "stop_id": "waitomo-caves--s2"
+            },
+            {
+              "name": "Waitomo Walkway",
+              "detail": "The Waitomo Walkway runs through the valley of the Waitomo Stream (a tributary of the Waipā River) for 3.3 km (2.1 mi) from the village to the Ruakuri Scenic Reserve.",
+              "stop_id": "waitomo-caves--s9"
             }
           ],
-          "title": "Visit highlights: Waitomo Caves",
-          "driving": "Choose one local visit; travel time and onward transfers are not verified."
+          "title": "Village Landmarks and Glowworms",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Pureora Forest Park guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Waitomo Caves",
+          "note": "Check the official visitor information for Waitomo Caves before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Pureora Forest Park",
-              "detail": "Pureora Forest Park is a 760-square-kilometre protected area in the North Island of New Zealand.",
-              "placePath": "/destinations/nz/waikato/pureora-forest-park",
-              "routingName": "Pureora Forest Park"
+              "name": "Ruakuri Cave",
+              "detail": "Ruakuri Cave is accessed via a spiral ramp and is wheelchair-accessible.",
+              "stop_id": "waitomo-caves--s4"
+            },
+            {
+              "name": "Aranui Cave",
+              "detail": "Aranui Cave has no stream through it and no glowworms, but it is notable for its delicate stalactites and stalagmites in many colours.",
+              "stop_id": "waitomo-caves--s5"
+            },
+            {
+              "name": "Ruakuri Natural Bridge",
+              "detail": "At the reserve the Ruakuri Walk leads through short caves to the Ruakuri Natural Bridge.",
+              "stop_id": "waitomo-caves--s10"
+            },
+            {
+              "name": "Mangapohue Natural Bridge",
+              "detail": "The Mangapohue Natural Bridge is located 26 km to the west of Waitomo Caves.",
+              "stop_id": "waitomo-caves--s11"
             }
           ],
-          "title": "Day trip: Pureora Forest Park",
-          "driving": "About 54 km from Waitomo Caves in a straight line; road distance is longer, so check the route before departure."
+          "title": "Ruakuri Reserve and Geological Wonders",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         },
         {
-          "note": "Open the Huka Falls guide for its sourced access notes, opening rules and photos.",
-          "start": "Suggested: morning departure from Pureora Forest Park",
+          "note": "Check the official visitor information for Waitomo Caves before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: 9 AM start, after checking official access hours",
           "stops": [
             {
-              "name": "Huka Falls",
-              "detail": "Waikato River waterfalls and lookout walks near Taupō.",
-              "placePath": "/destinations/nz/waikato/huka-falls",
-              "routingName": "Huka Falls"
+              "name": "Mangawhitikau Cave",
+              "detail": "Mangawhitikau Cave is noted for its glowworms, while the Spirit Cave has interesting speleothems and fossil moa bones.",
+              "stop_id": "waitomo-caves--s6"
+            },
+            {
+              "name": "Piripiri Cave",
+              "detail": "Piripiri Cave: a publicly accessible cave that is free to visit, 29 km west of Waitomo Caves in a Department of Conservation Scenic Reserve.",
+              "stop_id": "waitomo-caves--s8"
             }
           ],
-          "title": "Day trip: Huka Falls",
-          "driving": "About 96 km from Pureora Forest Park in a straight line; road distance is longer, so check the route before departure."
+          "title": "Outlying Caverns and Fossil Sites",
+          "driving": "Allow time between these sights; local travel times are not verified and conditions vary."
         }
       ],
       "intel": [
@@ -253,34 +281,17 @@
         }
       ],
       "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Waitomo Caves. Check the official visitor information before departure.",
-      "markers": [
-        {
-          "lat": -38.61666667,
-          "lng": 175.53333333,
-          "name": "Pureora Forest Park",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/waikato/pureora-forest-park"
-        },
-        {
-          "lat": -38.650917,
-          "lng": 176.089972,
-          "name": "Huka Falls",
-          "sourceUrl": "https://wildparkroutes.com/destinations/nz/waikato/huka-falls"
-        }
-      ],
+      "markers": [],
       "sources": [
         {
           "url": "https://en.wikipedia.org/wiki/Waitomo",
           "label": "Wikipedia · CC BY-SA"
-        },
-        {
-          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/waikato/places/waitomo-area/tracks/opapaka-pa-walk/",
-          "label": "Official visitor information"
         }
       ],
       "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Waitomo Caves. Check the official visitor information before departure.",
       "version": 1,
       "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Waitomo Caves. Check the official visitor information before departure.",
-      "reviewedAt": "2026-11-20"
+      "reviewedAt": "2026-11-29T12:27:20.088921+00:00"
     },
     "permit_headline": "Check visitor access before departure",
     "permit_note": "Check the official visitor information for Waitomo Caves before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",

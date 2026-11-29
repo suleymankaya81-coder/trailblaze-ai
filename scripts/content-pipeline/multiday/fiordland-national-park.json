@@ -1,0 +1,82 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Milford Sound",
+      "quote": "But habitation in Fiordland has always been thin, although Māori made seasonal visits here to fish, hunt, and collect greenstone from Milford Sound."
+    },
+    {
+      "id": "s2",
+      "name": "Dusky Sound",
+      "quote": "They managed to shelter at Dusky Sound during their second voyage aboard HMS Resolution, and Cook met some Māori families while they were sheltered here."
+    },
+    {
+      "id": "s3",
+      "name": "Lake Te Anau",
+      "quote": "The area had already become a destination for trampers, following the opening up of the Milford Track from Lake Te Anau to Milford Sound in 1889 by New Zealand explorers Quintin McKinnon and Donald Sutherland, which received significant publicity from a 1908 article in the London Spectator describing it as the \"Finest Walk in the World\"."
+    },
+    {
+      "id": "s4",
+      "name": "Milford Track",
+      "quote": "The Sutherland Falls, to the southwest of the Sound on the Milford Track, are among the world's highest waterfalls."
+    },
+    {
+      "id": "s5",
+      "name": "Homer Tunnel",
+      "quote": "Fiordland National Park's establishment in the early 1950s occurred at the same time with the opening of the Homer Tunnel for public use, which provided road access to Milford Sound."
+    },
+    {
+      "id": "s6",
+      "name": "Doubtful Sound / Patea",
+      "quote": "Other notable fiords include Doubtful Sound / Patea and Tamatea / Dusky Sound."
+    },
+    {
+      "id": "s7",
+      "name": "Darran Mountains",
+      "quote": "At the northern end of the park, the Darran Mountains contain several peaks rising to over 2,500 metres (8,200 ft), with views of Mount Aspiring / Tititea to the north in the neighbouring Mount Aspiring National Park."
+    },
+    {
+      "id": "s8",
+      "name": "Lake Manapouri",
+      "quote": "Several large lakes lie wholly or partly within the park's boundaries, notably Lake Te Anau and Lake Manapouri, both on the western boundary of the national park, as well as the southern lakes Lake Monowai, Lake Hauroko, and Lake Poteriteri."
+    },
+    {
+      "id": "s9",
+      "name": "Murchison Mountains",
+      "quote": "After the rediscovery of the takahē in the Murchison Mountains in 1948, a special area of 500 square kilometres (190 sq mi) was set aside in Fiordland National Park for its conservation, and the population reached 300 birds in 2016."
+    },
+    {
+      "id": "s10",
+      "name": "Caroline Peak",
+      "quote": "Although these glaciers are long-gone, a few small glaciers and permanent snow fields remain, with the southernmost glacier situated below Caroline Peak."
+    }
+  ],
+  "days": [
+    {
+      "title": "Northern Fiords and Alpine Peaks",
+      "stop_ids": [
+        "s1",
+        "s5",
+        "s7",
+        "s4"
+      ]
+    },
+    {
+      "title": "Eastern Lakes and Conservation Peaks",
+      "stop_ids": [
+        "s3",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "title": "Southern Sounds and Glacial Peaks",
+      "stop_ids": [
+        "s2",
+        "s6",
+        "s10"
+      ]
+    }
+  ],
+  "_text_sha": "d54a17789cf318291f3139e6a5b3a0269f678f311d0b4bc9479e2adf8068fe96"
+}

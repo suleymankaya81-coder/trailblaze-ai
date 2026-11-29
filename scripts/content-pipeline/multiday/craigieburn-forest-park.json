@@ -1,0 +1,134 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Broken River Ski Area",
+      "quote": "The park is administered by the Department of Conservation, and features the Broken River Ski Area and the Craigieburn Valley Ski Area.",
+      "english": "The park is administered by the Department of Conservation, and features the Broken River Ski Area and the Craigieburn Valley Ski Area."
+    },
+    {
+      "id": "s2",
+      "name": "Craigieburn Valley Ski Area",
+      "quote": "The park is popular for a range of recreational activities, particularly for people from Christchurch.",
+      "english": "The park is popular for a range of recreational activities, particularly for people from Christchurch."
+    },
+    {
+      "id": "s3",
+      "name": "Mount Bruce",
+      "quote": "At Mount Bruce, chainsaws were used to cut down 30 hectares of mature Douglas Fir and helicopters were used to fly the wood out.",
+      "english": "At Mount Bruce, chainsaws were used to cut down 30 hectares of mature Douglas Fir and helicopters were used to fly the wood out."
+    },
+    {
+      "id": "s4",
+      "name": "Craigieburn Valley Track",
+      "quote": "Craigieburn Valley Track begins beside the Craigieburn Valley ski field road, 1.5 km from State Highway 73, and passes through mountain beech forest until it reaches alpine tussocks near the ski field huts and car park.",
+      "english": "Craigieburn Valley Track begins beside the Craigieburn Valley ski field road, 1.5 km from State Highway 73, and passes through mountain beech forest until it reaches alpine tussocks near the ski field huts and car park."
+    },
+    {
+      "id": "s5",
+      "name": "Nature Trail",
+      "quote": "Nature Trail (20 min return), a short walk through a mountain beech forest.",
+      "english": "Nature Trail (20 min return), a short walk through a mountain beech forest."
+    },
+    {
+      "id": "s6",
+      "name": "Bridge Hill Walk",
+      "quote": "Bridge Hill Walk (10 min one way) a walk from the lookout carpark to a carpark with panoramic views.",
+      "english": "Bridge Hill Walk (10 min one way) a walk from the lookout carpark to a carpark with panoramic views."
+    },
+    {
+      "id": "s7",
+      "name": "Hut Creek Walk",
+      "quote": "Hut Creek Walk (60 min return, 1.2 km), a walk from the between the Nature Trail and Bridge Hut Walk, following the trial planting area.",
+      "english": "Hut Creek Walk (60 min return, 1.2 km), a walk from the between the Nature Trail and Bridge Hut Walk, following the trial planting area."
+    },
+    {
+      "id": "s8",
+      "name": "Dracophyllum Flat Track",
+      "quote": "Dracophyllum Flat Track (45 min one way, 1840 m), a walk to a picnic site covered by Dracophyllum, native tussock and small herbs.",
+      "english": "Dracophyllum Flat Track (45 min one way, 1840 m), a walk to a picnic site covered by Dracophyllum, native tussock and small herbs."
+    },
+    {
+      "id": "s9",
+      "name": "Lyndon Saddle",
+      "quote": "Lyndon Saddle (90 min one way, 2.3 km), a track from the picnic area, across Cave Stream, through grassy terrace and down through mountain beech forest to Lyndon Saddle.",
+      "english": "Lyndon Saddle (90 min one way, 2.3 km), a track from the picnic area, across Cave Stream, through grassy terrace and down through mountain beech forest to Lyndon Saddle."
+    },
+    {
+      "id": "s10",
+      "name": "Helicopter Hill",
+      "quote": "Lyndon Saddle to Helicopter Hill summit (30 min one way, 500 m), a track up a steep ridge with open screes between the mountain beech forest.",
+      "english": "Lyndon Saddle to Helicopter Hill summit (30 min one way, 500 m), a track up a steep ridge with open screes between the mountain beech forest."
+    },
+    {
+      "id": "s11",
+      "name": "Cass saddle",
+      "quote": "This tramp crosses the Cass saddle (1326 meters high) before descending to the comfortable 20 bunk Hamilton Hut.",
+      "english": "This tramp crosses the Cass saddle (1326 meters high) before descending to the comfortable 20 bunk Hamilton Hut."
+    },
+    {
+      "id": "s12",
+      "name": "Hamilton Hut",
+      "quote": "On the second day, after crossing over the Hamilton Creek (via a three-wire bridge) and the Harper river (via a swing bridge), the track meanders up the Harper river passing the Harper Hut before crossing the Lagoon saddle.",
+      "english": "On the second day, after crossing over the Hamilton Creek (via a three-wire bridge) and the Harper river (via a swing bridge), the track meanders up the Harper river passing the Harper Hut before crossing the Lagoon saddle."
+    },
+    {
+      "id": "s13",
+      "name": "Lagoon Saddle shelter",
+      "quote": "Near the top of the saddle stands the Lagoon Saddle shelter, built in an A frame style.",
+      "english": "Near the top of the saddle stands the Lagoon Saddle shelter, built in an A frame style."
+    },
+    {
+      "id": "s14",
+      "name": "Camp Saddle",
+      "quote": "Broken River Skifield Road to Camp Saddle (1-2 hr one way), the easiest way to Camp Sadde.",
+      "english": "Broken River Skifield Road to Camp Saddle (1-2 hr one way), the easiest way to Camp Sadde."
+    },
+    {
+      "id": "s15",
+      "name": "Nervous Knob",
+      "quote": "Broken River Skifield Basin ridge (4-5 hr return), a road to the tussock basin with further obvious routes up to the main ridge and onto Nervous Knob.",
+      "english": "Broken River Skifield Basin ridge (4-5 hr return), a road to the tussock basin with further obvious routes up to the main ridge and onto Nervous Knob."
+    },
+    {
+      "id": "s16",
+      "name": "Hamilton Peak",
+      "quote": "Craigieburn Skifield Basin (5-6 hr return to the main ridge), an access road up the steep valley to the 1923 metre Hamilton Peak.",
+      "english": "Craigieburn Skifield Basin (5-6 hr return to the main ridge), an access road up the steep valley to the 1923 metre Hamilton Peak."
+    }
+  ],
+  "days": [
+    {
+      "title": "Lowland Beech Forest and Picnic Trails",
+      "stop_ids": [
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "title": "High Ridges and Alpine Ski Basins",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s4",
+        "s9",
+        "s10",
+        "s14",
+        "s15",
+        "s16"
+      ]
+    },
+    {
+      "title": "Cass-Lagoon Backcountry Tramp",
+      "stop_ids": [
+        "s3",
+        "s11",
+        "s12",
+        "s13"
+      ]
+    }
+  ],
+  "_text_sha": "d6cc53e9882eb23fbe25ccaf550a7fbc660f96ee028eed28813800b19eb3b07a"
+}

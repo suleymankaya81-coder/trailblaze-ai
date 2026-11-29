@@ -1,0 +1,82 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Lyttelton Harbour",
+      "quote": "It includes two large deep-water harbours – Lyttelton Harbour and Akaroa Harbour – and many smaller bays and coves."
+    },
+    {
+      "id": "s2",
+      "name": "Akaroa Harbour",
+      "quote": "The French colonists arrived in Akaroa Harbour on 18 August and established a settlement centred on the present-day site of Akaroa."
+    },
+    {
+      "id": "s3",
+      "name": "Takapūneke",
+      "quote": "In 1830, the Māori settlement at Takapūneke was sacked and the local Ngāi Tahu chief, Tama-i-hara-nui, captured by Ngāti Toa war chief Te Rauparaha, with the assistance of the captain of the British brig Elizabeth, John Stewart."
+    },
+    {
+      "id": "s4",
+      "name": "Ōnawe Pā",
+      "quote": "Ngāti Toa returned in 1832 to sack Kaiapoi Pā and Ōnawe Pā."
+    },
+    {
+      "id": "s5",
+      "name": "Pigeon Bay",
+      "quote": "While Langlois and his colonists sheltered from unfavourable winds at Pigeon Bay on the other side of the peninsula, the British raised their flag at Greens Point between Akaroa and Takapūneke and courts of law convened to assert British sovereignty over the South Island."
+    },
+    {
+      "id": "s6",
+      "name": "Greens Point",
+      "quote": "While Langlois and his colonists sheltered from unfavourable winds at Pigeon Bay on the other side of the peninsula, the British raised their flag at Greens Point between Akaroa and Takapūneke and courts of law convened to assert British sovereignty over the South Island."
+    },
+    {
+      "id": "s7",
+      "name": "Duvauchelle",
+      "quote": "In 1880 new offices were opened at Duvauchelle."
+    },
+    {
+      "id": "s8",
+      "name": "Port Hills",
+      "quote": "The portion of crater rim lying between Lyttelton Harbour / Whakaraupō and Christchurch city forms the Port Hills."
+    },
+    {
+      "id": "s9",
+      "name": "Lyttelton",
+      "quote": "Lyttelton is an historic port town in Lyttelton Harbour."
+    },
+    {
+      "id": "s10",
+      "name": "Akaroa",
+      "quote": "Akaroa is a main township of Akaroa harbour."
+    }
+  ],
+  "days": [
+    {
+      "title": "Lyttelton and the Northern Rim",
+      "stop_ids": [
+        "s1",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "title": "Akaroa Village and Historic Points",
+      "stop_ids": [
+        "s2",
+        "s3",
+        "s6",
+        "s10"
+      ]
+    },
+    {
+      "title": "Outer Bays and Interior Heights",
+      "stop_ids": [
+        "s4",
+        "s5",
+        "s7"
+      ]
+    }
+  ],
+  "_text_sha": "6f760065b3b8db42c9fed39236fb06b2fe2fc509898261dad24da30c920f7871"
+}

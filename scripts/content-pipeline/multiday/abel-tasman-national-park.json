@@ -1,0 +1,70 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Abel Tasman Coast Track",
+      "quote": "Despite this, the park is one of the most visited, partially due to the popularity of the Abel Tasman Coast Track which spans 60 km (37 mi) along the eastern and northern coastal areas of the park."
+    },
+    {
+      "id": "s2",
+      "name": "Awaroa Inlet",
+      "quote": "In 2016, a further 7 hectares (17 acres) in Awaroa Inlet was purchased by New Zealanders in a crowdfunding campaign.",
+      "english": "In 2016, a further 7 hectares (17 acres) in Awaroa Inlet was purchased by New Zealanders in a crowdfunding campaign."
+    },
+    {
+      "id": "s3",
+      "name": "Abel Tasman Monument",
+      "quote": "The Abel Tasman Monument, located in an exclave of the main park, commemorates the first contact between Europeans and Māori and is located near the northern end of the park.",
+      "english": "The Abel Tasman Monument, located in an exclave of the main park, commemorates the first contact between Europeans and Māori and is located near the northern end of the park."
+    },
+    {
+      "id": "s4",
+      "name": "Tonga Island",
+      "quote": "The park contains some of the islands off the coast including the Tata Islands in Golden Bay / Mohua, and Tonga Island, Motuareronui / Adele Island, and Fisherman Island in Tasman Bay.",
+      "english": "The park contains some of the islands off the coast including the Tata Islands in Golden Bay / Mohua, and Tonga Island, Motuareronui / Adele Island, and Fisherman Island in Tasman Bay."
+    },
+    {
+      "id": "s5",
+      "name": "Hadfields Clearing",
+      "quote": "In 2008 an extra 7.9 km2 (790 ha; 3.1 sq mi), including the formerly private land known as Hadfields Clearing, were added to the park.",
+      "english": "In 2008 an extra 7.9 km2 (790 ha; 3.1 sq mi), including the formerly private land known as Hadfields Clearing, were added to the park."
+    },
+    {
+      "id": "s6",
+      "name": "Abel Tasman Inland Track",
+      "quote": "The Abel Tasman Coast Track is a popular tramping track that follows the coastline and is one of the Department of Conservation's Great Walks; the Abel Tasman Inland Track is less frequented.",
+      "english": "The Abel Tasman Coast Track is a popular tramping track that follows the coastline and is one of the Department of Conservation's Great Walks; the Abel Tasman Inland Track is less frequented."
+    },
+    {
+      "id": "s7",
+      "name": "Wainui Falls Track",
+      "quote": "Other walks in the park, such as the Wainui Falls Track are considered \"short walks\".",
+      "english": "Other walks in the park, such as the Wainui Falls Track are considered \"short walks\"."
+    }
+  ],
+  "days": [
+    {
+      "title": "Northern Coastal Trails and Monuments",
+      "stop_ids": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "title": "Islands and Interior Clearings",
+      "stop_ids": [
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "title": "Inland Tracks and Falls",
+      "stop_ids": [
+        "s6",
+        "s7"
+      ]
+    }
+  ],
+  "_text_sha": "33ac7f5c0a0ad6bc4bf5e2f0247a8ff9745727a2f3bae9ce0e0b31c56efc8cc2"
+}

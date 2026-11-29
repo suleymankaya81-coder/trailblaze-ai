@@ -1,0 +1,71 @@
+{
+  "stops": [
+    {
+      "id": "s1",
+      "name": "Brown Hut",
+      "quote": "Brown Hut is located only five minutes walk from the carpark at the end of Aorere Valley road.",
+      "english": "Brown Hut is located only five minutes walk from the carpark at the end of Aorere Valley road."
+    },
+    {
+      "id": "s2",
+      "name": "Shakespeare Flat",
+      "quote": "This leads down to Shakespeare Flat on the Aorere River.",
+      "english": "This leads down to Shakespeare Flat on the Aorere River."
+    },
+    {
+      "id": "s3",
+      "name": "Perry Saddle Hut",
+      "quote": "The hut has 28 bunks.",
+      "english": "The hut has 28 bunks."
+    },
+    {
+      "id": "s4",
+      "name": "Mount Perry",
+      "quote": "There is a side-trip route up to the peak of Mount Perry, at 1,238 m (4,062 ft) elevation that in suitable conditions provides panoramic views over the Aorere Valley and Golden Bay towards the North Island, and inland over the Gouland Downs and the rest of the Kahurangi National Park.",
+      "english": "There is a side-trip route up to the peak of Mount Perry, at 1,238 m (4,062 ft) elevation that in suitable conditions provides panoramic views over the Aorere Valley and Golden Bay towards the North Island, and inland over the Gouland Downs and the rest of the Kahurangi National Park."
+    },
+    {
+      "id": "s5",
+      "name": "Gouland Downs",
+      "quote": "They found a large scrub-covered area that was later named the Gouland Downs, but did not travel across it or mark out a route to the West Coast at that time.",
+      "english": "They found a large scrub-covered area that was later named the Gouland Downs, but did not travel across it or mark out a route to the West Coast at that time."
+    },
+    {
+      "id": "s6",
+      "name": "Cave Brook",
+      "quote": "The route then descends gradually to the Cave Brook and then reaches the historic Gouland Downs Hut.",
+      "english": "The route then descends gradually to the Cave Brook and then reaches the historic Gouland Downs Hut."
+    },
+    {
+      "id": "s7",
+      "name": "Gouland Downs Hut",
+      "quote": "The existing hut was built by the Collingwood County Council in 1936.",
+      "english": "The existing hut was built by the Collingwood County Council in 1936."
+    }
+  ],
+  "days": [
+    {
+      "title": "Aorere Valley and Lower Forest",
+      "stop_ids": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "title": "Perry Saddle and Peaks",
+      "stop_ids": [
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "title": "Gouland Downs Tussock and Streams",
+      "stop_ids": [
+        "s5",
+        "s6",
+        "s7"
+      ]
+    }
+  ],
+  "_text_sha": "42f7c55c37a34718c2d665f7d2b63ca87903915a1fe35ce84c90c1c575e7283a"
+}
