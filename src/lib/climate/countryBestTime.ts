@@ -35,7 +35,7 @@ const quantile = (xs: number[], q: number) => {
 const argBy = (xs: number[], pick: (a: number, b: number) => boolean) => xs.reduce((best, v, i) => (pick(v, xs[best]) ? i : best), 0);
 
 /** Places of the area with a valid (non-excluded) climate record, and their distinct grid cells. */
-function areaPlaces(geo: Record<string, string>, climate: Record<string, ClimatePlace>, country: string, region: string | null) {
+export function areaPlaces(geo: Record<string, string>, climate: Record<string, ClimatePlace>, country: string, region: string | null) {
   const slugs = Object.keys(geo).filter((s) => { const [c, r] = geo[s].split("/"); return c === country && (!region || r === region) && !climateExclusion(s, climate[s]); }).sort();
   const cells = new Map<string, ClimatePlace>();
   for (const s of slugs) { const p = climate[s]; const key = JSON.stringify(p.months); if (!cells.has(key)) cells.set(key, p); }

@@ -5,6 +5,8 @@ import { flyDriveSlug, type FlyDriveInput } from "./flyDrive";
 import { isRvEligible, noReservationIndexing, type GuideDest } from "./guides";
 import { guideTypeAllowed } from "./guidePolicy";
 import { canonicalPath, destinationPath, guideByPageType, guidePath } from "@/lib/routes/paths";
+import { hasTranslatedDirectoryPage } from "@/lib/i18n/localPath";
+import bestTimeAreas from "@/data/best-time-areas.json";
 
 export type FamilyDecision = {
   /** The route answers 200. */
@@ -30,6 +32,30 @@ const present = (path: string, indexable: boolean, reason: string | null = null)
 export function placePageFamily(d: { slug: string; tagline: string | null | undefined; heroImage: string | null | undefined }): FamilyDecision {
   const indexable = !!d.tagline?.trim() && !!d.heroImage?.trim();
   return present(destinationPath(d.slug), indexable, indexable ? null : "no tagline or hero image yet");
+}
+
+/**
+ * Safety valve for the country/region "Best time to visit … : climate averages" pages. TRUE: qualifying pages are
+ * indexable and in the sitemap. FALSE: they still answer 200 but are "noindex, follow", out of the sitemap and out
+ * of hreflang clusters.
+ */
+export const COUNTRY_BEST_TIME_INDEXABLE = true;
+const BEST_TIME_COUNTRIES = new Set(bestTimeAreas.countries);
+const BEST_TIME_REGIONS = new Set(bestTimeAreas.regions);
+
+/**
+ * Country/region best-time pages: exist only for areas in src/data/best-time-areas.json (≥ 10 distinct grid cells
+ * and ≥ 250 unique data-derived words, built by scripts/climate/build_best_time_areas.ts). German/French versions
+ * exist only where the localized country (and region) hub exists.
+ */
+export function areaBestTimeFamily(a: { country: string; region?: string | null }, locale: "en" | "de" | "fr" = "en", indexableSwitch: boolean = COUNTRY_BEST_TIME_INDEXABLE): FamilyDecision {
+  const region = a.region ?? null;
+  const ok = region ? BEST_TIME_REGIONS.has(`${a.country}/${region}`) : BEST_TIME_COUNTRIES.has(a.country);
+  if (!ok) return absent(region ? "region below the climate rule" : "country below the climate rule");
+  const parts = region ? ["destinations", a.country, region] : ["destinations", a.country];
+  if (locale !== "en" && !hasTranslatedDirectoryPage(parts, locale)) return absent("no localized hub for this area");
+  const base = region ? `/destinations/${a.country}/${region}/best-time` : `/destinations/${a.country}/best-time`;
+  return present(locale === "en" ? base : `/${locale}${base}`, indexableSwitch, indexableSwitch ? null : "COUNTRY_BEST_TIME_INDEXABLE is off");
 }
 
 export function flyDriveFamily(d: FlyDriveInput): FamilyDecision {

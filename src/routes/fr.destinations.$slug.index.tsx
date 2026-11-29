@@ -1,3 +1,5 @@
+import { areaBestTimeFamily } from "@/lib/seo/families";
+import { countryLabel } from "@/lib/data/countryDirectory";
 import { directoryLocales } from "@/lib/i18n/geoLocales";
 import type { Locale } from "@/lib/i18n/locales";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
@@ -62,6 +64,7 @@ function Page() {
   const { country, regions, places , hub } = Route.useLoaderData();
   return (
     <GeoDirectory
+      climateLink={(() => { const f = areaBestTimeFamily({ country }, "fr"); return f.linkable && f.path ? { to: f.path, label: `Best time to visit ${countryLabel(country, "fr")}: climate averages` } : null; })()}
       lead={hubLead(COUNTRIES[country].nameFr, hub.stats, "fr", hub.intro)}
       facts={hubFacts(hub.stats, "fr")}
       factsHeading="En bref"

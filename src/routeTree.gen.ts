@@ -57,16 +57,22 @@ import { Route as DeRvCampingIndexRouteImport } from './routes/de.rv-camping.ind
 import { Route as DeRvCampingSlugRouteImport } from './routes/de.rv-camping.$slug'
 import { Route as DeTripBuilderSlugRouteImport } from './routes/de.trip-builder.$slug'
 import { Route as DestinationsSlugIndexRouteImport } from './routes/destinations.$slug.index'
+import { Route as DestinationsSlugBestTimeRouteImport } from './routes/destinations.$slug.best-time'
 import { Route as ExperiencesPlaceSlugRouteImport } from './routes/experiences.place.$slug'
 import { Route as FrDestinationsIndexRouteImport } from './routes/fr.destinations.index'
 import { Route as GearCategoryKeyRouteImport } from './routes/gear.category.$key'
 import { Route as DeDestinationsSlugIndexRouteImport } from './routes/de.destinations.$slug.index'
+import { Route as DeDestinationsSlugBestTimeRouteImport } from './routes/de.destinations.$slug.best-time'
 import { Route as DestinationsSlugRegionIndexRouteImport } from './routes/destinations.$slug.$region.index'
+import { Route as DestinationsSlugRegionBestTimeRouteImport } from './routes/destinations.$slug.$region.best-time'
 import { Route as FrDestinationsSlugIndexRouteImport } from './routes/fr.destinations.$slug.index'
+import { Route as FrDestinationsSlugBestTimeRouteImport } from './routes/fr.destinations.$slug.best-time'
 import { Route as DeDestinationsSlugRegionIndexRouteImport } from './routes/de.destinations.$slug.$region.index'
+import { Route as DeDestinationsSlugRegionBestTimeRouteImport } from './routes/de.destinations.$slug.$region.best-time'
 import { Route as DestinationsSlugRegionPlaceIndexRouteImport } from './routes/destinations.$slug.$region.$place.index'
 import { Route as DestinationsSlugRegionPlaceGuideRouteImport } from './routes/destinations.$slug.$region.$place.$guide'
 import { Route as FrDestinationsSlugRegionIndexRouteImport } from './routes/fr.destinations.$slug.$region.index'
+import { Route as FrDestinationsSlugRegionBestTimeRouteImport } from './routes/fr.destinations.$slug.$region.best-time'
 import { Route as DeDestinationsSlugRegionPlaceIndexRouteImport } from './routes/de.destinations.$slug.$region.$place.index'
 import { Route as FrDestinationsSlugRegionPlaceIndexRouteImport } from './routes/fr.destinations.$slug.$region.$place.index'
 
@@ -313,6 +319,12 @@ const DestinationsSlugIndexRoute = DestinationsSlugIndexRouteImport.update({
   path: '/destinations/$slug/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DestinationsSlugBestTimeRoute =
+  DestinationsSlugBestTimeRouteImport.update({
+    id: '/destinations/$slug/best-time',
+    path: '/destinations/$slug/best-time',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ExperiencesPlaceSlugRoute = ExperiencesPlaceSlugRouteImport.update({
   id: '/experiences/place/$slug',
   path: '/experiences/place/$slug',
@@ -333,10 +345,22 @@ const DeDestinationsSlugIndexRoute = DeDestinationsSlugIndexRouteImport.update({
   path: '/destinations/$slug/',
   getParentRoute: () => DeRoute,
 } as any)
+const DeDestinationsSlugBestTimeRoute =
+  DeDestinationsSlugBestTimeRouteImport.update({
+    id: '/destinations/$slug/best-time',
+    path: '/destinations/$slug/best-time',
+    getParentRoute: () => DeRoute,
+  } as any)
 const DestinationsSlugRegionIndexRoute =
   DestinationsSlugRegionIndexRouteImport.update({
     id: '/destinations/$slug/$region/',
     path: '/destinations/$slug/$region/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const DestinationsSlugRegionBestTimeRoute =
+  DestinationsSlugRegionBestTimeRouteImport.update({
+    id: '/destinations/$slug/$region/best-time',
+    path: '/destinations/$slug/$region/best-time',
     getParentRoute: () => rootRouteImport,
   } as any)
 const FrDestinationsSlugIndexRoute = FrDestinationsSlugIndexRouteImport.update({
@@ -344,10 +368,22 @@ const FrDestinationsSlugIndexRoute = FrDestinationsSlugIndexRouteImport.update({
   path: '/destinations/$slug/',
   getParentRoute: () => FrRoute,
 } as any)
+const FrDestinationsSlugBestTimeRoute =
+  FrDestinationsSlugBestTimeRouteImport.update({
+    id: '/destinations/$slug/best-time',
+    path: '/destinations/$slug/best-time',
+    getParentRoute: () => FrRoute,
+  } as any)
 const DeDestinationsSlugRegionIndexRoute =
   DeDestinationsSlugRegionIndexRouteImport.update({
     id: '/destinations/$slug/$region/',
     path: '/destinations/$slug/$region/',
+    getParentRoute: () => DeRoute,
+  } as any)
+const DeDestinationsSlugRegionBestTimeRoute =
+  DeDestinationsSlugRegionBestTimeRouteImport.update({
+    id: '/destinations/$slug/$region/best-time',
+    path: '/destinations/$slug/$region/best-time',
     getParentRoute: () => DeRoute,
   } as any)
 const DestinationsSlugRegionPlaceIndexRoute =
@@ -366,6 +402,12 @@ const FrDestinationsSlugRegionIndexRoute =
   FrDestinationsSlugRegionIndexRouteImport.update({
     id: '/destinations/$slug/$region/',
     path: '/destinations/$slug/$region/',
+    getParentRoute: () => FrRoute,
+  } as any)
+const FrDestinationsSlugRegionBestTimeRoute =
+  FrDestinationsSlugRegionBestTimeRouteImport.update({
+    id: '/destinations/$slug/$region/best-time',
+    path: '/destinations/$slug/$region/best-time',
     getParentRoute: () => FrRoute,
   } as any)
 const DeDestinationsSlugRegionPlaceIndexRoute =
@@ -422,6 +464,7 @@ export interface FileRoutesByFullPath {
   '/de/road-trips/$slug': typeof DeRoadTripsSlugRoute
   '/de/rv-camping/$slug': typeof DeRvCampingSlugRoute
   '/de/trip-builder/$slug': typeof DeTripBuilderSlugRoute
+  '/destinations/$slug/best-time': typeof DestinationsSlugBestTimeRoute
   '/experiences/place/$slug': typeof ExperiencesPlaceSlugRoute
   '/gear/category/$key': typeof GearCategoryKeyRoute
   '/de/corridors/': typeof DeCorridorsIndexRoute
@@ -433,10 +476,15 @@ export interface FileRoutesByFullPath {
   '/de/rv-camping/': typeof DeRvCampingIndexRoute
   '/destinations/$slug/': typeof DestinationsSlugIndexRoute
   '/fr/destinations/': typeof FrDestinationsIndexRoute
+  '/de/destinations/$slug/best-time': typeof DeDestinationsSlugBestTimeRoute
+  '/destinations/$slug/$region/best-time': typeof DestinationsSlugRegionBestTimeRoute
+  '/fr/destinations/$slug/best-time': typeof FrDestinationsSlugBestTimeRoute
   '/de/destinations/$slug/': typeof DeDestinationsSlugIndexRoute
   '/destinations/$slug/$region/': typeof DestinationsSlugRegionIndexRoute
   '/fr/destinations/$slug/': typeof FrDestinationsSlugIndexRoute
+  '/de/destinations/$slug/$region/best-time': typeof DeDestinationsSlugRegionBestTimeRoute
   '/destinations/$slug/$region/$place/$guide': typeof DestinationsSlugRegionPlaceGuideRoute
+  '/fr/destinations/$slug/$region/best-time': typeof FrDestinationsSlugRegionBestTimeRoute
   '/de/destinations/$slug/$region/': typeof DeDestinationsSlugRegionIndexRoute
   '/destinations/$slug/$region/$place/': typeof DestinationsSlugRegionPlaceIndexRoute
   '/fr/destinations/$slug/$region/': typeof FrDestinationsSlugRegionIndexRoute
@@ -482,6 +530,7 @@ export interface FileRoutesByTo {
   '/de/road-trips/$slug': typeof DeRoadTripsSlugRoute
   '/de/rv-camping/$slug': typeof DeRvCampingSlugRoute
   '/de/trip-builder/$slug': typeof DeTripBuilderSlugRoute
+  '/destinations/$slug/best-time': typeof DestinationsSlugBestTimeRoute
   '/experiences/place/$slug': typeof ExperiencesPlaceSlugRoute
   '/gear/category/$key': typeof GearCategoryKeyRoute
   '/de/corridors': typeof DeCorridorsIndexRoute
@@ -493,10 +542,15 @@ export interface FileRoutesByTo {
   '/de/rv-camping': typeof DeRvCampingIndexRoute
   '/destinations/$slug': typeof DestinationsSlugIndexRoute
   '/fr/destinations': typeof FrDestinationsIndexRoute
+  '/de/destinations/$slug/best-time': typeof DeDestinationsSlugBestTimeRoute
+  '/destinations/$slug/$region/best-time': typeof DestinationsSlugRegionBestTimeRoute
+  '/fr/destinations/$slug/best-time': typeof FrDestinationsSlugBestTimeRoute
   '/de/destinations/$slug': typeof DeDestinationsSlugIndexRoute
   '/destinations/$slug/$region': typeof DestinationsSlugRegionIndexRoute
   '/fr/destinations/$slug': typeof FrDestinationsSlugIndexRoute
+  '/de/destinations/$slug/$region/best-time': typeof DeDestinationsSlugRegionBestTimeRoute
   '/destinations/$slug/$region/$place/$guide': typeof DestinationsSlugRegionPlaceGuideRoute
+  '/fr/destinations/$slug/$region/best-time': typeof FrDestinationsSlugRegionBestTimeRoute
   '/de/destinations/$slug/$region': typeof DeDestinationsSlugRegionIndexRoute
   '/destinations/$slug/$region/$place': typeof DestinationsSlugRegionPlaceIndexRoute
   '/fr/destinations/$slug/$region': typeof FrDestinationsSlugRegionIndexRoute
@@ -545,6 +599,7 @@ export interface FileRoutesById {
   '/de/road-trips/$slug': typeof DeRoadTripsSlugRoute
   '/de/rv-camping/$slug': typeof DeRvCampingSlugRoute
   '/de/trip-builder/$slug': typeof DeTripBuilderSlugRoute
+  '/destinations/$slug/best-time': typeof DestinationsSlugBestTimeRoute
   '/experiences/place/$slug': typeof ExperiencesPlaceSlugRoute
   '/gear/category/$key': typeof GearCategoryKeyRoute
   '/de/corridors/': typeof DeCorridorsIndexRoute
@@ -556,10 +611,15 @@ export interface FileRoutesById {
   '/de/rv-camping/': typeof DeRvCampingIndexRoute
   '/destinations/$slug/': typeof DestinationsSlugIndexRoute
   '/fr/destinations/': typeof FrDestinationsIndexRoute
+  '/de/destinations/$slug/best-time': typeof DeDestinationsSlugBestTimeRoute
+  '/destinations/$slug/$region/best-time': typeof DestinationsSlugRegionBestTimeRoute
+  '/fr/destinations/$slug/best-time': typeof FrDestinationsSlugBestTimeRoute
   '/de/destinations/$slug/': typeof DeDestinationsSlugIndexRoute
   '/destinations/$slug/$region/': typeof DestinationsSlugRegionIndexRoute
   '/fr/destinations/$slug/': typeof FrDestinationsSlugIndexRoute
+  '/de/destinations/$slug/$region/best-time': typeof DeDestinationsSlugRegionBestTimeRoute
   '/destinations/$slug/$region/$place/$guide': typeof DestinationsSlugRegionPlaceGuideRoute
+  '/fr/destinations/$slug/$region/best-time': typeof FrDestinationsSlugRegionBestTimeRoute
   '/de/destinations/$slug/$region/': typeof DeDestinationsSlugRegionIndexRoute
   '/destinations/$slug/$region/$place/': typeof DestinationsSlugRegionPlaceIndexRoute
   '/fr/destinations/$slug/$region/': typeof FrDestinationsSlugRegionIndexRoute
@@ -609,6 +669,7 @@ export interface FileRouteTypes {
     | '/de/road-trips/$slug'
     | '/de/rv-camping/$slug'
     | '/de/trip-builder/$slug'
+    | '/destinations/$slug/best-time'
     | '/experiences/place/$slug'
     | '/gear/category/$key'
     | '/de/corridors/'
@@ -620,10 +681,15 @@ export interface FileRouteTypes {
     | '/de/rv-camping/'
     | '/destinations/$slug/'
     | '/fr/destinations/'
+    | '/de/destinations/$slug/best-time'
+    | '/destinations/$slug/$region/best-time'
+    | '/fr/destinations/$slug/best-time'
     | '/de/destinations/$slug/'
     | '/destinations/$slug/$region/'
     | '/fr/destinations/$slug/'
+    | '/de/destinations/$slug/$region/best-time'
     | '/destinations/$slug/$region/$place/$guide'
+    | '/fr/destinations/$slug/$region/best-time'
     | '/de/destinations/$slug/$region/'
     | '/destinations/$slug/$region/$place/'
     | '/fr/destinations/$slug/$region/'
@@ -669,6 +735,7 @@ export interface FileRouteTypes {
     | '/de/road-trips/$slug'
     | '/de/rv-camping/$slug'
     | '/de/trip-builder/$slug'
+    | '/destinations/$slug/best-time'
     | '/experiences/place/$slug'
     | '/gear/category/$key'
     | '/de/corridors'
@@ -680,10 +747,15 @@ export interface FileRouteTypes {
     | '/de/rv-camping'
     | '/destinations/$slug'
     | '/fr/destinations'
+    | '/de/destinations/$slug/best-time'
+    | '/destinations/$slug/$region/best-time'
+    | '/fr/destinations/$slug/best-time'
     | '/de/destinations/$slug'
     | '/destinations/$slug/$region'
     | '/fr/destinations/$slug'
+    | '/de/destinations/$slug/$region/best-time'
     | '/destinations/$slug/$region/$place/$guide'
+    | '/fr/destinations/$slug/$region/best-time'
     | '/de/destinations/$slug/$region'
     | '/destinations/$slug/$region/$place'
     | '/fr/destinations/$slug/$region'
@@ -731,6 +803,7 @@ export interface FileRouteTypes {
     | '/de/road-trips/$slug'
     | '/de/rv-camping/$slug'
     | '/de/trip-builder/$slug'
+    | '/destinations/$slug/best-time'
     | '/experiences/place/$slug'
     | '/gear/category/$key'
     | '/de/corridors/'
@@ -742,10 +815,15 @@ export interface FileRouteTypes {
     | '/de/rv-camping/'
     | '/destinations/$slug/'
     | '/fr/destinations/'
+    | '/de/destinations/$slug/best-time'
+    | '/destinations/$slug/$region/best-time'
+    | '/fr/destinations/$slug/best-time'
     | '/de/destinations/$slug/'
     | '/destinations/$slug/$region/'
     | '/fr/destinations/$slug/'
+    | '/de/destinations/$slug/$region/best-time'
     | '/destinations/$slug/$region/$place/$guide'
+    | '/fr/destinations/$slug/$region/best-time'
     | '/de/destinations/$slug/$region/'
     | '/destinations/$slug/$region/$place/'
     | '/fr/destinations/$slug/$region/'
@@ -784,9 +862,11 @@ export interface RootRouteChildren {
   NoReservationIndexRoute: typeof NoReservationIndexRoute
   RoadTripsIndexRoute: typeof RoadTripsIndexRoute
   RvCampingIndexRoute: typeof RvCampingIndexRoute
+  DestinationsSlugBestTimeRoute: typeof DestinationsSlugBestTimeRoute
   ExperiencesPlaceSlugRoute: typeof ExperiencesPlaceSlugRoute
   GearCategoryKeyRoute: typeof GearCategoryKeyRoute
   DestinationsSlugIndexRoute: typeof DestinationsSlugIndexRoute
+  DestinationsSlugRegionBestTimeRoute: typeof DestinationsSlugRegionBestTimeRoute
   DestinationsSlugRegionIndexRoute: typeof DestinationsSlugRegionIndexRoute
   DestinationsSlugRegionPlaceGuideRoute: typeof DestinationsSlugRegionPlaceGuideRoute
   DestinationsSlugRegionPlaceIndexRoute: typeof DestinationsSlugRegionPlaceIndexRoute
@@ -1130,6 +1210,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DestinationsSlugIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/destinations/$slug/best-time': {
+      id: '/destinations/$slug/best-time'
+      path: '/destinations/$slug/best-time'
+      fullPath: '/destinations/$slug/best-time'
+      preLoaderRoute: typeof DestinationsSlugBestTimeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/experiences/place/$slug': {
       id: '/experiences/place/$slug'
       path: '/experiences/place/$slug'
@@ -1158,11 +1245,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DeDestinationsSlugIndexRouteImport
       parentRoute: typeof DeRoute
     }
+    '/de/destinations/$slug/best-time': {
+      id: '/de/destinations/$slug/best-time'
+      path: '/destinations/$slug/best-time'
+      fullPath: '/de/destinations/$slug/best-time'
+      preLoaderRoute: typeof DeDestinationsSlugBestTimeRouteImport
+      parentRoute: typeof DeRoute
+    }
     '/destinations/$slug/$region/': {
       id: '/destinations/$slug/$region/'
       path: '/destinations/$slug/$region'
       fullPath: '/destinations/$slug/$region/'
       preLoaderRoute: typeof DestinationsSlugRegionIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/destinations/$slug/$region/best-time': {
+      id: '/destinations/$slug/$region/best-time'
+      path: '/destinations/$slug/$region/best-time'
+      fullPath: '/destinations/$slug/$region/best-time'
+      preLoaderRoute: typeof DestinationsSlugRegionBestTimeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fr/destinations/$slug/': {
@@ -1172,11 +1273,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FrDestinationsSlugIndexRouteImport
       parentRoute: typeof FrRoute
     }
+    '/fr/destinations/$slug/best-time': {
+      id: '/fr/destinations/$slug/best-time'
+      path: '/destinations/$slug/best-time'
+      fullPath: '/fr/destinations/$slug/best-time'
+      preLoaderRoute: typeof FrDestinationsSlugBestTimeRouteImport
+      parentRoute: typeof FrRoute
+    }
     '/de/destinations/$slug/$region/': {
       id: '/de/destinations/$slug/$region/'
       path: '/destinations/$slug/$region'
       fullPath: '/de/destinations/$slug/$region/'
       preLoaderRoute: typeof DeDestinationsSlugRegionIndexRouteImport
+      parentRoute: typeof DeRoute
+    }
+    '/de/destinations/$slug/$region/best-time': {
+      id: '/de/destinations/$slug/$region/best-time'
+      path: '/destinations/$slug/$region/best-time'
+      fullPath: '/de/destinations/$slug/$region/best-time'
+      preLoaderRoute: typeof DeDestinationsSlugRegionBestTimeRouteImport
       parentRoute: typeof DeRoute
     }
     '/destinations/$slug/$region/$place/': {
@@ -1198,6 +1313,13 @@ declare module '@tanstack/react-router' {
       path: '/destinations/$slug/$region'
       fullPath: '/fr/destinations/$slug/$region/'
       preLoaderRoute: typeof FrDestinationsSlugRegionIndexRouteImport
+      parentRoute: typeof FrRoute
+    }
+    '/fr/destinations/$slug/$region/best-time': {
+      id: '/fr/destinations/$slug/$region/best-time'
+      path: '/destinations/$slug/$region/best-time'
+      fullPath: '/fr/destinations/$slug/$region/best-time'
+      preLoaderRoute: typeof FrDestinationsSlugRegionBestTimeRouteImport
       parentRoute: typeof FrRoute
     }
     '/de/destinations/$slug/$region/$place/': {
@@ -1234,7 +1356,9 @@ interface DeRouteChildren {
   DeNoReservationIndexRoute: typeof DeNoReservationIndexRoute
   DeRoadTripsIndexRoute: typeof DeRoadTripsIndexRoute
   DeRvCampingIndexRoute: typeof DeRvCampingIndexRoute
+  DeDestinationsSlugBestTimeRoute: typeof DeDestinationsSlugBestTimeRoute
   DeDestinationsSlugIndexRoute: typeof DeDestinationsSlugIndexRoute
+  DeDestinationsSlugRegionBestTimeRoute: typeof DeDestinationsSlugRegionBestTimeRoute
   DeDestinationsSlugRegionIndexRoute: typeof DeDestinationsSlugRegionIndexRoute
   DeDestinationsSlugRegionPlaceIndexRoute: typeof DeDestinationsSlugRegionPlaceIndexRoute
 }
@@ -1256,7 +1380,9 @@ const DeRouteChildren: DeRouteChildren = {
   DeNoReservationIndexRoute: DeNoReservationIndexRoute,
   DeRoadTripsIndexRoute: DeRoadTripsIndexRoute,
   DeRvCampingIndexRoute: DeRvCampingIndexRoute,
+  DeDestinationsSlugBestTimeRoute: DeDestinationsSlugBestTimeRoute,
   DeDestinationsSlugIndexRoute: DeDestinationsSlugIndexRoute,
+  DeDestinationsSlugRegionBestTimeRoute: DeDestinationsSlugRegionBestTimeRoute,
   DeDestinationsSlugRegionIndexRoute: DeDestinationsSlugRegionIndexRoute,
   DeDestinationsSlugRegionPlaceIndexRoute:
     DeDestinationsSlugRegionPlaceIndexRoute,
@@ -1267,7 +1393,9 @@ const DeRouteWithChildren = DeRoute._addFileChildren(DeRouteChildren)
 interface FrRouteChildren {
   FrIndexRoute: typeof FrIndexRoute
   FrDestinationsIndexRoute: typeof FrDestinationsIndexRoute
+  FrDestinationsSlugBestTimeRoute: typeof FrDestinationsSlugBestTimeRoute
   FrDestinationsSlugIndexRoute: typeof FrDestinationsSlugIndexRoute
+  FrDestinationsSlugRegionBestTimeRoute: typeof FrDestinationsSlugRegionBestTimeRoute
   FrDestinationsSlugRegionIndexRoute: typeof FrDestinationsSlugRegionIndexRoute
   FrDestinationsSlugRegionPlaceIndexRoute: typeof FrDestinationsSlugRegionPlaceIndexRoute
 }
@@ -1275,7 +1403,9 @@ interface FrRouteChildren {
 const FrRouteChildren: FrRouteChildren = {
   FrIndexRoute: FrIndexRoute,
   FrDestinationsIndexRoute: FrDestinationsIndexRoute,
+  FrDestinationsSlugBestTimeRoute: FrDestinationsSlugBestTimeRoute,
   FrDestinationsSlugIndexRoute: FrDestinationsSlugIndexRoute,
+  FrDestinationsSlugRegionBestTimeRoute: FrDestinationsSlugRegionBestTimeRoute,
   FrDestinationsSlugRegionIndexRoute: FrDestinationsSlugRegionIndexRoute,
   FrDestinationsSlugRegionPlaceIndexRoute:
     FrDestinationsSlugRegionPlaceIndexRoute,
@@ -1314,9 +1444,11 @@ const rootRouteChildren: RootRouteChildren = {
   NoReservationIndexRoute: NoReservationIndexRoute,
   RoadTripsIndexRoute: RoadTripsIndexRoute,
   RvCampingIndexRoute: RvCampingIndexRoute,
+  DestinationsSlugBestTimeRoute: DestinationsSlugBestTimeRoute,
   ExperiencesPlaceSlugRoute: ExperiencesPlaceSlugRoute,
   GearCategoryKeyRoute: GearCategoryKeyRoute,
   DestinationsSlugIndexRoute: DestinationsSlugIndexRoute,
+  DestinationsSlugRegionBestTimeRoute: DestinationsSlugRegionBestTimeRoute,
   DestinationsSlugRegionIndexRoute: DestinationsSlugRegionIndexRoute,
   DestinationsSlugRegionPlaceGuideRoute: DestinationsSlugRegionPlaceGuideRoute,
   DestinationsSlugRegionPlaceIndexRoute: DestinationsSlugRegionPlaceIndexRoute,

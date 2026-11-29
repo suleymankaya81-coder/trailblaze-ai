@@ -8,7 +8,8 @@ import { landingCoverAssets } from "@/lib/data/landingCoverAssets";
 import { toAbsoluteImageUrl } from "./imageCredit";
 import { LOOPS, guideDestFromRow } from "./guides";
 import { hreflangLocales, localeIndexing } from "./localeGate";
-import { flyDriveFamily, noReservationFamily, placeGuideFamily, placePageFamily, rvCampingFamily } from "./families";
+import { areaBestTimeFamily, flyDriveFamily, noReservationFamily, placeGuideFamily, placePageFamily, rvCampingFamily } from "./families";
+import bestTimeAreas from "@/data/best-time-areas.json";
 
 const STATIC_PATHS = ["/", "/destinations", "/about", "/contact", "/privacy", "/terms", "/affiliate-disclosure", "/road-trips", "/corridors", "/trip-guides", "/fly-and-drive", "/rv-camping", "/no-reservation", ...CORRIDORS.filter((c) => !c.pilot).map((c) => `/corridors/${c.slug}`), "/gear", "/gear/7-bikepacking-essentials", "/gear/best-cycling-accessories", "/gear/bike-repair-kit-essentials", ...["camping", "hiking", "cycling", "lights", "apparel", "eyewear", "bags"].map((k) => `/gear/category/${k}`)];
 const BASE_URL = SITE_ORIGIN;
@@ -167,7 +168,7 @@ export async function buildChangeLogResponse(): Promise<Response> {
 
 // Destination and guide sitemaps are split per country (us-destinations, de-us-destinations, us-guides-glamping, ...).
 const PER_COUNTRY = ["destinations", "de-destinations", "fr-destinations", ...GUIDE_TYPES.map((t) => `guides-${t}`)];
-export const CHILDREN = ["pages", "fly-and-drive", "no-reservation", "rv-camping", "road-trips", ...Object.keys(COUNTRIES).flatMap((c) => PER_COUNTRY.map((n) => (/^(de|fr)-/.test(n) ? `${n.slice(0, 2)}-${c}-${n.slice(3)}` : `${c}-${n}`)))];
+export const CHILDREN = ["pages", "fly-and-drive", "no-reservation", "rv-camping", "road-trips", "best-time", ...Object.keys(COUNTRIES).flatMap((c) => PER_COUNTRY.map((n) => (/^(de|fr)-/.test(n) ? `${n.slice(0, 2)}-${c}-${n.slice(3)}` : `${c}-${n}`)))];
 // Pre-split names stay answerable for crawlers that cached them; they are no longer listed.
 const ALIASES: Record<string, string> = { de: "de-destinations", destinations: "destinations", ...Object.fromEntries(GUIDE_TYPES.map((t) => [`guides-${t}`, `guides-${t}`])) };
 
@@ -175,7 +176,7 @@ const ALIASES: Record<string, string> = { de: "de-destinations", destinations: "
 export function parseChild(name: string): { country: string | null; kind: string } | null {
   if (name in ALIASES) return { country: null, kind: ALIASES[name] };
   if (!CHILDREN.includes(name)) return null;
-  if (["pages", "fly-and-drive", "no-reservation", "rv-camping", "road-trips"].includes(name)) return { country: null, kind: name };
+  if (["pages", "fly-and-drive", "no-reservation", "rv-camping", "road-trips", "best-time"].includes(name)) return { country: null, kind: name };
   const locale = /^(de|fr)-[a-z]{2}-/.test(name) ? name.slice(0, 2) : null;
   const rest = locale ? name.slice(3) : name;
   const country = rest.split("-")[0];
@@ -204,6 +205,18 @@ export async function buildSitemapResponse(_origin?: string): Promise<Response> 
   );
 }
 
+/** Country/region climate-average pages in every language they exist in, with hreflang; no lastmod (no per-page content date). */
+export function bestTimeSitemapUrls(): Url[] {
+  const areas = [...bestTimeAreas.countries.map((c) => ({ country: c, region: null as string | null })), ...bestTimeAreas.regions.map((g) => ({ country: g.split("/")[0], region: g.split("/")[1] }))];
+  const out: Url[] = [];
+  for (const a of areas) {
+    const langs = (["en", "de", "fr"] as const).map((l) => [l, areaBestTimeFamily(a, l)] as const).filter(([, f]) => f.inSitemap && f.path);
+    const alternates = langs.length > 1 ? [...langs.map(([l, f]) => ({ lang: l, href: `${BASE_URL}${f.path}` })), { lang: "x-default", href: `${BASE_URL}${langs.find(([l]) => l === "en")?.[1].path ?? langs[0][1].path}` }] : undefined;
+    for (const [, f] of langs) out.push({ loc: `${BASE_URL}${f.path}`, alternates });
+  }
+  return out;
+}
+
 // Returns null for unknown child names (caller falls through to 404).
 export async function buildChildSitemap(name: string): Promise<Response | null> {
   const parsed = parseChild(name);
@@ -211,6 +224,7 @@ export async function buildChildSitemap(name: string): Promise<Response | null> 
   const { country } = parsed;
   name = parsed.kind;
   if (name === "pages") return urlset([...STATIC_PATHS, "/de", "/de/destinations", "/fr", "/fr/destinations"].map((p) => ({ loc: `${BASE_URL}${p}`, ...(["/", "/destinations", "/de", "/de/destinations", "/fr", "/fr/destinations"].includes(p) ? { alternates: ["en", "de", "fr", "x-default"].map(lang => ({ lang, href: `${BASE_URL}${lang === "en" || lang === "x-default" ? (p.endsWith("destinations") ? "/destinations" : "/") : `/${lang}${p.endsWith("destinations") ? "/destinations" : ""}`}` })) } : {}) })));
+  if (name === "best-time") return urlset(bestTimeSitemapUrls());
   try {
     if (name === "de-destinations" || name === "fr-destinations") {
       const locale = name === "fr-destinations" ? "fr" : "de";
