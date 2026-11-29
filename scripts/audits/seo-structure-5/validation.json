@@ -1,0 +1,60 @@
+{
+ "checks": [
+  {
+   "check": "43 rows",
+   "ok": true,
+   "detail": "43"
+  },
+  {
+   "check": "unique slugs",
+   "ok": true,
+   "detail": "43"
+  },
+  {
+   "check": "all slugs listed in nz-missing-fields.csv",
+   "ok": true,
+   "detail": "all 43"
+  },
+  {
+   "check": "csv has no slug missing from the export",
+   "ok": true,
+   "detail": "none"
+  },
+  {
+   "check": "all slugs published in destination-geo.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "region_slug matches destination-geo.json",
+   "ok": true,
+   "detail": "all match"
+  },
+  {
+   "check": "coordinates within 0.01° of the catalog",
+   "ok": true,
+   "detail": "all 43 within 0.01°"
+  },
+  {
+   "check": "no secrets or credentials",
+   "ok": true,
+   "detail": "none found"
+  },
+  {
+   "check": "status published",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "country nz",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "travel_plan present",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "coordinate_mismatches": []
+}

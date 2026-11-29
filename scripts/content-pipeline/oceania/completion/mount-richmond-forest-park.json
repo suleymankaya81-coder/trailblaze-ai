@@ -1,0 +1,292 @@
+{
+  "slug": "mount-richmond-forest-park",
+  "country": "nz",
+  "status": "published-export",
+  "lang": "en",
+  "name": "Mount Richmond Forest Park",
+  "lat": -41.47,
+  "lng": 173.35,
+  "coordinate_source": "database export 2026-11-29 (read-only, scripts/audits/seo-structure-5/nz-43-export.json)",
+  "region": "marlborough",
+  "airport": {
+    "code": "BHE",
+    "name": "Woodbourne Airport",
+    "lat": -41.5183,
+    "lng": 173.87
+  },
+  "route": {
+    "minutes": 102,
+    "miles": 33.8
+  },
+  "bundle": {
+    "summary": {
+      "region": "Marlborough",
+      "tagline": "Mount Richmond Forest Park is a forest park in New Zealand, administered by the Department of Conservation.",
+      "best_season": "No verified visitor-season recommendation is available for Mount Richmond Forest Park; consult the park authority for your travel dates.",
+      "best_seasons": [],
+      "scenic_score": null,
+      "camping_score": null,
+      "trip_duration_days": "3 days",
+      "recommended_duration": "3 days",
+      "permit_level": "moderate",
+      "gateway_cities": [],
+      "seo_title": "Mount Richmond Forest Park Visit Guide",
+      "seo_description": "Mount Richmond Forest Park is a forest park in New Zealand, administered by the Department of Conservation.",
+      "aliases": [],
+      "similar_slugs": [],
+      "trip_tags": [],
+      "avg_daily_budget": null,
+      "activities": [
+        "Mount Richmond Forest Park",
+        "Nelson Lakes National Park",
+        "Abel Tasman Coast Track"
+      ]
+    },
+    "travel": {
+      "slug": "mount-richmond-forest-park",
+      "overview_name": "Mount Richmond Forest Park",
+      "headline": "Check visitor access before departure",
+      "reservation": "Check the official visitor information for Mount Richmond Forest Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+      "source_url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/mount-richmond-forest-park/?tab-id=50578",
+      "plan": {
+        "days": [
+          {
+            "note": "Check the official visitor information for Mount Richmond Forest Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+            "start": "Suggested: choose a daytime visit after checking official access hours",
+            "stops": [
+              {
+                "name": "Mount Richmond Forest Park",
+                "detail": "Mount Richmond Forest Park is a forest park in New Zealand, administered by the Department of Conservation.",
+                "stop_id": "mount-richmond-forest-park"
+              }
+            ],
+            "title": "Visit highlights: Mount Richmond Forest Park",
+            "driving": "Choose one local visit; travel time and onward transfers are not verified."
+          },
+          {
+            "note": "Open the Nelson Lakes National Park guide for its sourced access notes, opening rules and photos.",
+            "start": "Suggested: morning departure from Mount Richmond Forest Park",
+            "stops": [
+              {
+                "name": "Nelson Lakes National Park",
+                "detail": "Nelson Lakes National Park is in the South Island of New Zealand, at the northern end of the Southern Alps.",
+                "placePath": "/destinations/nz/tasman/nelson-lakes-national-park",
+                "routingName": "Nelson Lakes National Park"
+              }
+            ],
+            "title": "Day trip: Nelson Lakes National Park",
+            "driving": "About 58 km from Mount Richmond Forest Park in a straight line; road distance is longer, so check the route before departure."
+          },
+          {
+            "note": "Open the Abel Tasman Coast Track guide for its sourced access notes, opening rules and photos.",
+            "start": "Suggested: morning departure from Nelson Lakes National Park",
+            "stops": [
+              {
+                "name": "Abel Tasman Coast Track",
+                "detail": "It extends from Mārahau in the south to Wainui in the north, with many side tracks.",
+                "placePath": "/destinations/nz/tasman/abel-tasman-coast-track",
+                "routingName": "Abel Tasman Coast Track"
+              }
+            ],
+            "title": "Day trip: Abel Tasman Coast Track",
+            "driving": "About 65 km from Nelson Lakes National Park in a straight line; road distance is longer, so check the route before departure."
+          }
+        ],
+        "intel": [
+          {
+            "kind": "parking",
+            "text": "The reviewed sources do not establish current parking conditions for Mount Richmond Forest Park. Check the official visitor information before departure.",
+            "title": "Parking check"
+          },
+          {
+            "kind": "signal",
+            "text": "The reviewed sources do not establish mobile coverage for Mount Richmond Forest Park. Check the official visitor information before departure.",
+            "title": "Signal check"
+          },
+          {
+            "kind": "fuel",
+            "text": "The reviewed sources do not establish fuel availability for Mount Richmond Forest Park. Check the official visitor information before departure.",
+            "title": "Fuel check"
+          },
+          {
+            "kind": "timing",
+            "text": "The reviewed sources do not establish a best-season recommendation for Mount Richmond Forest Park. Check the official visitor information before departure.",
+            "title": "Timing check"
+          },
+          {
+            "kind": "access",
+            "text": "The reviewed sources do not establish all current access restrictions for Mount Richmond Forest Park. Check the official visitor information before departure.",
+            "title": "Access check"
+          }
+        ],
+        "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Mount Richmond Forest Park. Check the official visitor information before departure.",
+        "markers": [
+          {
+            "lat": -41.81916667,
+            "lng": 172.8375,
+            "name": "Nelson Lakes National Park",
+            "sourceUrl": "https://wildparkroutes.com/destinations/nz/tasman/nelson-lakes-national-park"
+          },
+          {
+            "lat": -40.9288,
+            "lng": 173.0486,
+            "name": "Abel Tasman Coast Track",
+            "sourceUrl": "https://wildparkroutes.com/destinations/nz/tasman/abel-tasman-coast-track"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Mount_Richmond_Forest_Park",
+            "label": "Wikipedia · CC BY-SA"
+          },
+          {
+            "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/mount-richmond-forest-park/?tab-id=50578",
+            "label": "Official visitor information"
+          }
+        ],
+        "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Mount Richmond Forest Park. Check the official visitor information before departure.",
+        "version": 1,
+        "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Mount Richmond Forest Park. Check the official visitor information before departure.",
+        "reviewedAt": "2026-11-20"
+      }
+    }
+  },
+  "payload": {
+    "region": "Marlborough",
+    "tagline": "Mount Richmond Forest Park is a forest park in New Zealand, administered by the Department of Conservation.",
+    "best_season": "No verified visitor-season recommendation is available for Mount Richmond Forest Park; consult the park authority for your travel dates.",
+    "best_seasons": [],
+    "scenic_score": null,
+    "camping_score": null,
+    "trip_duration_days": "3 days",
+    "recommended_duration": "3 days",
+    "permit_level": "moderate",
+    "gateway_cities": [],
+    "seo_title": "Mount Richmond Forest Park Visit Guide",
+    "seo_description": "Mount Richmond Forest Park is a forest park in New Zealand, administered by the Department of Conservation.",
+    "aliases": [],
+    "similar_slugs": [],
+    "trip_tags": [],
+    "avg_daily_budget": null,
+    "activities": [
+      "Mount Richmond Forest Park",
+      "Nelson Lakes National Park",
+      "Abel Tasman Coast Track"
+    ],
+    "lat": -41.47,
+    "lng": 173.35,
+    "nearest_airport_code": "BHE",
+    "nearest_airport_name": "Woodbourne Airport",
+    "airport_lat": -41.5183,
+    "airport_lng": 173.87,
+    "drive_minutes": 102,
+    "drive_miles": 33.8,
+    "travel_plan": {
+      "days": [
+        {
+          "note": "Check the official visitor information for Mount Richmond Forest Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: choose a daytime visit after checking official access hours",
+          "stops": [
+            {
+              "name": "Mount Richmond Forest Park",
+              "detail": "Mount Richmond Forest Park is a forest park in New Zealand, administered by the Department of Conservation.",
+              "stop_id": "mount-richmond-forest-park"
+            }
+          ],
+          "title": "Visit highlights: Mount Richmond Forest Park",
+          "driving": "Choose one local visit; travel time and onward transfers are not verified."
+        },
+        {
+          "note": "Open the Nelson Lakes National Park guide for its sourced access notes, opening rules and photos.",
+          "start": "Suggested: morning departure from Mount Richmond Forest Park",
+          "stops": [
+            {
+              "name": "Nelson Lakes National Park",
+              "detail": "Nelson Lakes National Park is in the South Island of New Zealand, at the northern end of the Southern Alps.",
+              "placePath": "/destinations/nz/tasman/nelson-lakes-national-park",
+              "routingName": "Nelson Lakes National Park"
+            }
+          ],
+          "title": "Day trip: Nelson Lakes National Park",
+          "driving": "About 58 km from Mount Richmond Forest Park in a straight line; road distance is longer, so check the route before departure."
+        },
+        {
+          "note": "Open the Abel Tasman Coast Track guide for its sourced access notes, opening rules and photos.",
+          "start": "Suggested: morning departure from Nelson Lakes National Park",
+          "stops": [
+            {
+              "name": "Abel Tasman Coast Track",
+              "detail": "It extends from Mārahau in the south to Wainui in the north, with many side tracks.",
+              "placePath": "/destinations/nz/tasman/abel-tasman-coast-track",
+              "routingName": "Abel Tasman Coast Track"
+            }
+          ],
+          "title": "Day trip: Abel Tasman Coast Track",
+          "driving": "About 65 km from Nelson Lakes National Park in a straight line; road distance is longer, so check the route before departure."
+        }
+      ],
+      "intel": [
+        {
+          "kind": "parking",
+          "text": "The reviewed sources do not establish current parking conditions for Mount Richmond Forest Park. Check the official visitor information before departure.",
+          "title": "Parking check"
+        },
+        {
+          "kind": "signal",
+          "text": "The reviewed sources do not establish mobile coverage for Mount Richmond Forest Park. Check the official visitor information before departure.",
+          "title": "Signal check"
+        },
+        {
+          "kind": "fuel",
+          "text": "The reviewed sources do not establish fuel availability for Mount Richmond Forest Park. Check the official visitor information before departure.",
+          "title": "Fuel check"
+        },
+        {
+          "kind": "timing",
+          "text": "The reviewed sources do not establish a best-season recommendation for Mount Richmond Forest Park. Check the official visitor information before departure.",
+          "title": "Timing check"
+        },
+        {
+          "kind": "access",
+          "text": "The reviewed sources do not establish all current access restrictions for Mount Richmond Forest Park. Check the official visitor information before departure.",
+          "title": "Access check"
+        }
+      ],
+      "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Mount Richmond Forest Park. Check the official visitor information before departure.",
+      "markers": [
+        {
+          "lat": -41.81916667,
+          "lng": 172.8375,
+          "name": "Nelson Lakes National Park",
+          "sourceUrl": "https://wildparkroutes.com/destinations/nz/tasman/nelson-lakes-national-park"
+        },
+        {
+          "lat": -40.9288,
+          "lng": 173.0486,
+          "name": "Abel Tasman Coast Track",
+          "sourceUrl": "https://wildparkroutes.com/destinations/nz/tasman/abel-tasman-coast-track"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Mount_Richmond_Forest_Park",
+          "label": "Wikipedia · CC BY-SA"
+        },
+        {
+          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/mount-richmond-forest-park/?tab-id=50578",
+          "label": "Official visitor information"
+        }
+      ],
+      "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Mount Richmond Forest Park. Check the official visitor information before departure.",
+      "version": 1,
+      "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Mount Richmond Forest Park. Check the official visitor information before departure.",
+      "reviewedAt": "2026-11-20"
+    },
+    "permit_headline": "Check visitor access before departure",
+    "permit_note": "Check the official visitor information for Mount Richmond Forest Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+    "permit_source_url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/mount-richmond-forest-park/?tab-id=50578",
+    "access_type": "road",
+    "destination_type": "nature_park"
+  },
+  "source": "database export 2026-11-29 (read-only, scripts/audits/seo-structure-5/nz-43-export.json)"
+}

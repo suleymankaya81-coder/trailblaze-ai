@@ -49,6 +49,7 @@ export function repoRows(): RepoRow[] {
       camping_score: s.camping_score ?? facts[slug]?.camping_score ?? null,
       best_season: s.best_season ?? facts[slug]?.best_season ?? null,
       tagline: s.tagline ?? facts[slug]?.tagline ?? null,
+      access_type: s.access_type ?? facts[slug]?.access_type ?? null,
     };
   }
   cached = Object.entries(GEO).map(([slug, g]) => {
@@ -62,7 +63,8 @@ export function repoRows(): RepoRow[] {
       permit_level: (f.permit_level as RepoRow["permit_level"]) ?? null, permit_note: f.permit_note ?? null, permit_headline: f.permit_headline ?? null,
       camping_score: f.camping_score ?? null, best_season: f.best_season ?? null, tagline: f.tagline ?? null,
       lat: ROUTE_END[slug]?.[1] ?? null, lng: ROUTE_END[slug]?.[0] ?? null,
-      access_type: REVIEWED_ACCESS[slug] ?? ACCESS_MAP[access[slug] ?? ""] ?? "road",
+      // Reviewed list first, then the stored column (bundles/exports), then the catalog access word.
+      access_type: REVIEWED_ACCESS[slug] ?? f.access_type ?? ACCESS_MAP[access[slug] ?? ""] ?? "road",
     };
   });
   return cached;

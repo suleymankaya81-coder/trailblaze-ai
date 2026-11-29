@@ -1,0 +1,292 @@
+{
+  "slug": "kaikoura-peninsula",
+  "country": "nz",
+  "status": "published-export",
+  "lang": "en",
+  "name": "Kaikōura Peninsula",
+  "lat": -42.423,
+  "lng": 173.7,
+  "coordinate_source": "database export 2026-11-29 (read-only, scripts/audits/seo-structure-5/nz-43-export.json)",
+  "region": "canterbury",
+  "airport": {
+    "code": "BHE",
+    "name": "Woodbourne Airport",
+    "lat": -41.5183,
+    "lng": 173.87
+  },
+  "route": {
+    "minutes": 123,
+    "miles": 87.2
+  },
+  "bundle": {
+    "summary": {
+      "region": "Canterbury",
+      "tagline": "The Kaikōura Peninsula is located on the northeast of New Zealand's South Island.",
+      "best_season": "No verified visitor-season recommendation is available for Kaikōura Peninsula; consult the park authority for your travel dates.",
+      "best_seasons": [],
+      "scenic_score": null,
+      "camping_score": null,
+      "trip_duration_days": "3 days",
+      "recommended_duration": "3 days",
+      "permit_level": "moderate",
+      "gateway_cities": [],
+      "seo_title": "Kaikōura Peninsula Visit Guide",
+      "seo_description": "The Kaikōura Peninsula is located on the northeast of New Zealand's South Island.",
+      "aliases": [],
+      "similar_slugs": [],
+      "trip_tags": [],
+      "avg_daily_budget": null,
+      "activities": [
+        "Kaikōura Peninsula",
+        "Hanmer Conservation Park",
+        "Nelson Lakes National Park"
+      ]
+    },
+    "travel": {
+      "slug": "kaikoura-peninsula",
+      "overview_name": "Kaikōura Peninsula",
+      "headline": "Check visitor access before departure",
+      "reservation": "Check the official visitor information for Kaikōura Peninsula before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+      "source_url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/kaikoura-area/things-to-do/tracks/kaikoura-peninsula-walkway/",
+      "plan": {
+        "days": [
+          {
+            "note": "Check the official visitor information for Kaikōura Peninsula before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+            "start": "Suggested: choose a daytime visit after checking official access hours",
+            "stops": [
+              {
+                "name": "Kaikōura Peninsula",
+                "detail": "The Kaikōura Peninsula is located on the northeast of New Zealand's South Island. It protrudes 5 kilometres into the Pacific Ocean. The town of Kaikōura is located on the north shore of the peninsula. The peninsula has been settled by Māori for approximately 1000 years, and by Europeans since the 19th century, when whaling operations began off the Kaikōura coast. Since the end of whaling in 1922 whales have thrived and the region is now a popular whale watching destination.",
+                "stop_id": "kaikoura-peninsula"
+              }
+            ],
+            "title": "Visit highlights: Kaikōura Peninsula",
+            "driving": "Choose one local visit; travel time and onward transfers are not verified."
+          },
+          {
+            "note": "Open the Hanmer Conservation Park guide for its sourced access notes, opening rules and photos.",
+            "start": "Suggested: morning departure from Kaikōura Peninsula",
+            "stops": [
+              {
+                "name": "Hanmer Conservation Park",
+                "detail": "Hanmer Conservation Park: nature park in New Zealand.",
+                "placePath": "/destinations/nz/canterbury/hanmer-conservation-park",
+                "routingName": "Hanmer Conservation Park"
+              }
+            ],
+            "title": "Day trip: Hanmer Conservation Park",
+            "driving": "About 82 km from Kaikōura Peninsula in a straight line; road distance is longer, so check the route before departure."
+          },
+          {
+            "note": "Open the Nelson Lakes National Park guide for its sourced access notes, opening rules and photos.",
+            "start": "Suggested: morning departure from Hanmer Conservation Park",
+            "stops": [
+              {
+                "name": "Nelson Lakes National Park",
+                "detail": "Nelson Lakes National Park is in the South Island of New Zealand, at the northern end of the Southern Alps.",
+                "placePath": "/destinations/nz/tasman/nelson-lakes-national-park",
+                "routingName": "Nelson Lakes National Park"
+              }
+            ],
+            "title": "Day trip: Nelson Lakes National Park",
+            "driving": "About 98 km from Hanmer Conservation Park in a straight line; road distance is longer, so check the route before departure."
+          }
+        ],
+        "intel": [
+          {
+            "kind": "parking",
+            "text": "The reviewed sources do not establish current parking conditions for Kaikōura Peninsula. Check the official visitor information before departure.",
+            "title": "Parking check"
+          },
+          {
+            "kind": "signal",
+            "text": "The reviewed sources do not establish mobile coverage for Kaikōura Peninsula. Check the official visitor information before departure.",
+            "title": "Signal check"
+          },
+          {
+            "kind": "fuel",
+            "text": "The reviewed sources do not establish fuel availability for Kaikōura Peninsula. Check the official visitor information before departure.",
+            "title": "Fuel check"
+          },
+          {
+            "kind": "timing",
+            "text": "The reviewed sources do not establish a best-season recommendation for Kaikōura Peninsula. Check the official visitor information before departure.",
+            "title": "Timing check"
+          },
+          {
+            "kind": "access",
+            "text": "The reviewed sources do not establish all current access restrictions for Kaikōura Peninsula. Check the official visitor information before departure.",
+            "title": "Access check"
+          }
+        ],
+        "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Kaikōura Peninsula. Check the official visitor information before departure.",
+        "markers": [
+          {
+            "lat": -42.5545058,
+            "lng": 172.7099264,
+            "name": "Hanmer Conservation Park",
+            "sourceUrl": "https://wildparkroutes.com/destinations/nz/canterbury/hanmer-conservation-park"
+          },
+          {
+            "lat": -41.81916667,
+            "lng": 172.8375,
+            "name": "Nelson Lakes National Park",
+            "sourceUrl": "https://wildparkroutes.com/destinations/nz/tasman/nelson-lakes-national-park"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Kaik%C5%8Dura_Peninsula",
+            "label": "Wikipedia · CC BY-SA"
+          },
+          {
+            "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/kaikoura-area/things-to-do/tracks/kaikoura-peninsula-walkway/",
+            "label": "Official visitor information"
+          }
+        ],
+        "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Kaikōura Peninsula. Check the official visitor information before departure.",
+        "version": 1,
+        "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Kaikōura Peninsula. Check the official visitor information before departure.",
+        "reviewedAt": "2026-11-20"
+      }
+    }
+  },
+  "payload": {
+    "region": "Canterbury",
+    "tagline": "The Kaikōura Peninsula is located on the northeast of New Zealand's South Island.",
+    "best_season": "No verified visitor-season recommendation is available for Kaikōura Peninsula; consult the park authority for your travel dates.",
+    "best_seasons": [],
+    "scenic_score": null,
+    "camping_score": null,
+    "trip_duration_days": "3 days",
+    "recommended_duration": "3 days",
+    "permit_level": "moderate",
+    "gateway_cities": [],
+    "seo_title": "Kaikōura Peninsula Visit Guide",
+    "seo_description": "The Kaikōura Peninsula is located on the northeast of New Zealand's South Island.",
+    "aliases": [],
+    "similar_slugs": [],
+    "trip_tags": [],
+    "avg_daily_budget": null,
+    "activities": [
+      "Kaikōura Peninsula",
+      "Hanmer Conservation Park",
+      "Nelson Lakes National Park"
+    ],
+    "lat": -42.423,
+    "lng": 173.7,
+    "nearest_airport_code": "BHE",
+    "nearest_airport_name": "Woodbourne Airport",
+    "airport_lat": -41.5183,
+    "airport_lng": 173.87,
+    "drive_minutes": 123,
+    "drive_miles": 87.2,
+    "travel_plan": {
+      "days": [
+        {
+          "note": "Check the official visitor information for Kaikōura Peninsula before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: choose a daytime visit after checking official access hours",
+          "stops": [
+            {
+              "name": "Kaikōura Peninsula",
+              "detail": "The Kaikōura Peninsula is located on the northeast of New Zealand's South Island. It protrudes 5 kilometres into the Pacific Ocean. The town of Kaikōura is located on the north shore of the peninsula. The peninsula has been settled by Māori for approximately 1000 years, and by Europeans since the 19th century, when whaling operations began off the Kaikōura coast. Since the end of whaling in 1922 whales have thrived and the region is now a popular whale watching destination.",
+              "stop_id": "kaikoura-peninsula"
+            }
+          ],
+          "title": "Visit highlights: Kaikōura Peninsula",
+          "driving": "Choose one local visit; travel time and onward transfers are not verified."
+        },
+        {
+          "note": "Open the Hanmer Conservation Park guide for its sourced access notes, opening rules and photos.",
+          "start": "Suggested: morning departure from Kaikōura Peninsula",
+          "stops": [
+            {
+              "name": "Hanmer Conservation Park",
+              "detail": "Hanmer Conservation Park: nature park in New Zealand.",
+              "placePath": "/destinations/nz/canterbury/hanmer-conservation-park",
+              "routingName": "Hanmer Conservation Park"
+            }
+          ],
+          "title": "Day trip: Hanmer Conservation Park",
+          "driving": "About 82 km from Kaikōura Peninsula in a straight line; road distance is longer, so check the route before departure."
+        },
+        {
+          "note": "Open the Nelson Lakes National Park guide for its sourced access notes, opening rules and photos.",
+          "start": "Suggested: morning departure from Hanmer Conservation Park",
+          "stops": [
+            {
+              "name": "Nelson Lakes National Park",
+              "detail": "Nelson Lakes National Park is in the South Island of New Zealand, at the northern end of the Southern Alps.",
+              "placePath": "/destinations/nz/tasman/nelson-lakes-national-park",
+              "routingName": "Nelson Lakes National Park"
+            }
+          ],
+          "title": "Day trip: Nelson Lakes National Park",
+          "driving": "About 98 km from Hanmer Conservation Park in a straight line; road distance is longer, so check the route before departure."
+        }
+      ],
+      "intel": [
+        {
+          "kind": "parking",
+          "text": "The reviewed sources do not establish current parking conditions for Kaikōura Peninsula. Check the official visitor information before departure.",
+          "title": "Parking check"
+        },
+        {
+          "kind": "signal",
+          "text": "The reviewed sources do not establish mobile coverage for Kaikōura Peninsula. Check the official visitor information before departure.",
+          "title": "Signal check"
+        },
+        {
+          "kind": "fuel",
+          "text": "The reviewed sources do not establish fuel availability for Kaikōura Peninsula. Check the official visitor information before departure.",
+          "title": "Fuel check"
+        },
+        {
+          "kind": "timing",
+          "text": "The reviewed sources do not establish a best-season recommendation for Kaikōura Peninsula. Check the official visitor information before departure.",
+          "title": "Timing check"
+        },
+        {
+          "kind": "access",
+          "text": "The reviewed sources do not establish all current access restrictions for Kaikōura Peninsula. Check the official visitor information before departure.",
+          "title": "Access check"
+        }
+      ],
+      "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Kaikōura Peninsula. Check the official visitor information before departure.",
+      "markers": [
+        {
+          "lat": -42.5545058,
+          "lng": 172.7099264,
+          "name": "Hanmer Conservation Park",
+          "sourceUrl": "https://wildparkroutes.com/destinations/nz/canterbury/hanmer-conservation-park"
+        },
+        {
+          "lat": -41.81916667,
+          "lng": 172.8375,
+          "name": "Nelson Lakes National Park",
+          "sourceUrl": "https://wildparkroutes.com/destinations/nz/tasman/nelson-lakes-national-park"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Kaik%C5%8Dura_Peninsula",
+          "label": "Wikipedia · CC BY-SA"
+        },
+        {
+          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/kaikoura-area/things-to-do/tracks/kaikoura-peninsula-walkway/",
+          "label": "Official visitor information"
+        }
+      ],
+      "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Kaikōura Peninsula. Check the official visitor information before departure.",
+      "version": 1,
+      "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Kaikōura Peninsula. Check the official visitor information before departure.",
+      "reviewedAt": "2026-11-20"
+    },
+    "permit_headline": "Check visitor access before departure",
+    "permit_note": "Check the official visitor information for Kaikōura Peninsula before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+    "permit_source_url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/marlborough/places/kaikoura-area/things-to-do/tracks/kaikoura-peninsula-walkway/",
+    "access_type": "road",
+    "destination_type": "natural_attraction"
+  },
+  "source": "database export 2026-11-29 (read-only, scripts/audits/seo-structure-5/nz-43-export.json)"
+}

@@ -1,0 +1,292 @@
+{
+  "slug": "kaweka-forest-park",
+  "country": "nz",
+  "status": "published-export",
+  "lang": "en",
+  "name": "Kaweka Forest Park",
+  "lat": -39.26,
+  "lng": 176.38,
+  "coordinate_source": "database export 2026-11-29 (read-only, scripts/audits/seo-structure-5/nz-43-export.json)",
+  "region": "hawkes-bay",
+  "airport": {
+    "code": "NPE",
+    "name": "Hawke's Bay Airport",
+    "lat": -39.4658,
+    "lng": 176.87
+  },
+  "route": {
+    "minutes": 76,
+    "miles": 43.5
+  },
+  "bundle": {
+    "summary": {
+      "region": "Hawkes Bay",
+      "tagline": "Kaweka Forest Park is in the Hawke's Bay region of New Zealand, adjacent to Kaimanawa Forest Park.",
+      "best_season": "No verified visitor-season recommendation is available for Kaweka Forest Park; consult the park authority for your travel dates.",
+      "best_seasons": [],
+      "scenic_score": null,
+      "camping_score": null,
+      "trip_duration_days": "3 days",
+      "recommended_duration": "3 days",
+      "permit_level": "moderate",
+      "gateway_cities": [],
+      "seo_title": "Kaweka Forest Park Visit Guide",
+      "seo_description": "Kaweka Forest Park is in the Hawke's Bay region of New Zealand, adjacent to Kaimanawa Forest Park.",
+      "aliases": [],
+      "similar_slugs": [],
+      "trip_tags": [],
+      "avg_daily_budget": null,
+      "activities": [
+        "Kaweka Forest Park",
+        "Tongariro Northern Circuit",
+        "Whirinaki Te Pua-a-Tāne Conservation Park"
+      ]
+    },
+    "travel": {
+      "slug": "kaweka-forest-park",
+      "overview_name": "Kaweka Forest Park",
+      "headline": "Check visitor access before departure",
+      "reservation": "Check the official visitor information for Kaweka Forest Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+      "source_url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/",
+      "plan": {
+        "days": [
+          {
+            "note": "Check the official visitor information for Kaweka Forest Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+            "start": "Suggested: choose a daytime visit after checking official access hours",
+            "stops": [
+              {
+                "name": "Kaweka Forest Park",
+                "detail": "Kaweka Forest Park is in the Hawke's Bay region of New Zealand, adjacent to Kaimanawa Forest Park. This region of the central North Island contains large tracts of pine plantations, some of them also within the park, and as a consequence, invasive wilding conifers are present throughout the 594 km2 park.",
+                "stop_id": "kaweka-forest-park"
+              }
+            ],
+            "title": "Visit highlights: Kaweka Forest Park",
+            "driving": "Choose one local visit; travel time and onward transfers are not verified."
+          },
+          {
+            "note": "Open the Tongariro Northern Circuit guide for its sourced access notes, opening rules and photos.",
+            "start": "Suggested: morning departure from Kaweka Forest Park",
+            "stops": [
+              {
+                "name": "Tongariro Northern Circuit",
+                "detail": "Approximately 2,500 hikers completed the walk in the [dated source]/22 season.",
+                "placePath": "/destinations/nz/manawatu-whanganui/tongariro-northern-circuit",
+                "routingName": "Tongariro Northern Circuit"
+              }
+            ],
+            "title": "Day trip: Tongariro Northern Circuit",
+            "driving": "About 66 km from Kaweka Forest Park in a straight line; road distance is longer, so check the route before departure."
+          },
+          {
+            "note": "Open the Whirinaki Te Pua-a-Tāne Conservation Park guide for its sourced access notes, opening rules and photos.",
+            "start": "Suggested: morning departure from Tongariro Northern Circuit",
+            "stops": [
+              {
+                "name": "Whirinaki Te Pua-a-Tāne Conservation Park",
+                "detail": "Forest walks from River Road near Minginui on New Zealand’s North Island.",
+                "placePath": "/destinations/nz/bay-of-plenty/whirinaki-te-pua-a-tane-conservation-park",
+                "routingName": "Whirinaki Te Pua-a-Tāne Conservation Park"
+              }
+            ],
+            "title": "Day trip: Whirinaki Te Pua-a-Tāne Conservation Park",
+            "driving": "About 69 km from Tongariro Northern Circuit in a straight line; road distance is longer, so check the route before departure."
+          }
+        ],
+        "intel": [
+          {
+            "kind": "parking",
+            "text": "The reviewed sources do not establish current parking conditions for Kaweka Forest Park. Check the official visitor information before departure.",
+            "title": "Parking check"
+          },
+          {
+            "kind": "signal",
+            "text": "The reviewed sources do not establish mobile coverage for Kaweka Forest Park. Check the official visitor information before departure.",
+            "title": "Signal check"
+          },
+          {
+            "kind": "fuel",
+            "text": "The reviewed sources do not establish fuel availability for Kaweka Forest Park. Check the official visitor information before departure.",
+            "title": "Fuel check"
+          },
+          {
+            "kind": "timing",
+            "text": "The reviewed sources do not establish a best-season recommendation for Kaweka Forest Park. Check the official visitor information before departure.",
+            "title": "Timing check"
+          },
+          {
+            "kind": "access",
+            "text": "The reviewed sources do not establish all current access restrictions for Kaweka Forest Park. Check the official visitor information before departure.",
+            "title": "Access check"
+          }
+        ],
+        "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Kaweka Forest Park. Check the official visitor information before departure.",
+        "markers": [
+          {
+            "lat": -39.145667,
+            "lng": 175.624707,
+            "name": "Tongariro Northern Circuit",
+            "sourceUrl": "https://wildparkroutes.com/destinations/nz/manawatu-whanganui/tongariro-northern-circuit"
+          },
+          {
+            "lat": -38.68333333,
+            "lng": 176.68333333,
+            "name": "Whirinaki Te Pua-a-Tāne Conservation Park",
+            "sourceUrl": "https://wildparkroutes.com/destinations/nz/bay-of-plenty/whirinaki-te-pua-a-tane-conservation-park"
+          }
+        ],
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Kaweka_Forest_Park",
+            "label": "Wikipedia · CC BY-SA"
+          },
+          {
+            "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/",
+            "label": "Official visitor information"
+          }
+        ],
+        "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Kaweka Forest Park. Check the official visitor information before departure.",
+        "version": 1,
+        "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Kaweka Forest Park. Check the official visitor information before departure.",
+        "reviewedAt": "2026-11-20"
+      }
+    }
+  },
+  "payload": {
+    "region": "Hawkes Bay",
+    "tagline": "Kaweka Forest Park is in the Hawke's Bay region of New Zealand, adjacent to Kaimanawa Forest Park.",
+    "best_season": "No verified visitor-season recommendation is available for Kaweka Forest Park; consult the park authority for your travel dates.",
+    "best_seasons": [],
+    "scenic_score": null,
+    "camping_score": null,
+    "trip_duration_days": "3 days",
+    "recommended_duration": "3 days",
+    "permit_level": "moderate",
+    "gateway_cities": [],
+    "seo_title": "Kaweka Forest Park Visit Guide",
+    "seo_description": "Kaweka Forest Park is in the Hawke's Bay region of New Zealand, adjacent to Kaimanawa Forest Park.",
+    "aliases": [],
+    "similar_slugs": [],
+    "trip_tags": [],
+    "avg_daily_budget": null,
+    "activities": [
+      "Kaweka Forest Park",
+      "Tongariro Northern Circuit",
+      "Whirinaki Te Pua-a-Tāne Conservation Park"
+    ],
+    "lat": -39.26,
+    "lng": 176.38,
+    "nearest_airport_code": "NPE",
+    "nearest_airport_name": "Hawke's Bay Airport",
+    "airport_lat": -39.4658,
+    "airport_lng": 176.87,
+    "drive_minutes": 76,
+    "drive_miles": 43.5,
+    "travel_plan": {
+      "days": [
+        {
+          "note": "Check the official visitor information for Kaweka Forest Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+          "start": "Suggested: choose a daytime visit after checking official access hours",
+          "stops": [
+            {
+              "name": "Kaweka Forest Park",
+              "detail": "Kaweka Forest Park is in the Hawke's Bay region of New Zealand, adjacent to Kaimanawa Forest Park. This region of the central North Island contains large tracts of pine plantations, some of them also within the park, and as a consequence, invasive wilding conifers are present throughout the 594 km2 park.",
+              "stop_id": "kaweka-forest-park"
+            }
+          ],
+          "title": "Visit highlights: Kaweka Forest Park",
+          "driving": "Choose one local visit; travel time and onward transfers are not verified."
+        },
+        {
+          "note": "Open the Tongariro Northern Circuit guide for its sourced access notes, opening rules and photos.",
+          "start": "Suggested: morning departure from Kaweka Forest Park",
+          "stops": [
+            {
+              "name": "Tongariro Northern Circuit",
+              "detail": "Approximately 2,500 hikers completed the walk in the [dated source]/22 season.",
+              "placePath": "/destinations/nz/manawatu-whanganui/tongariro-northern-circuit",
+              "routingName": "Tongariro Northern Circuit"
+            }
+          ],
+          "title": "Day trip: Tongariro Northern Circuit",
+          "driving": "About 66 km from Kaweka Forest Park in a straight line; road distance is longer, so check the route before departure."
+        },
+        {
+          "note": "Open the Whirinaki Te Pua-a-Tāne Conservation Park guide for its sourced access notes, opening rules and photos.",
+          "start": "Suggested: morning departure from Tongariro Northern Circuit",
+          "stops": [
+            {
+              "name": "Whirinaki Te Pua-a-Tāne Conservation Park",
+              "detail": "Forest walks from River Road near Minginui on New Zealand’s North Island.",
+              "placePath": "/destinations/nz/bay-of-plenty/whirinaki-te-pua-a-tane-conservation-park",
+              "routingName": "Whirinaki Te Pua-a-Tāne Conservation Park"
+            }
+          ],
+          "title": "Day trip: Whirinaki Te Pua-a-Tāne Conservation Park",
+          "driving": "About 69 km from Tongariro Northern Circuit in a straight line; road distance is longer, so check the route before departure."
+        }
+      ],
+      "intel": [
+        {
+          "kind": "parking",
+          "text": "The reviewed sources do not establish current parking conditions for Kaweka Forest Park. Check the official visitor information before departure.",
+          "title": "Parking check"
+        },
+        {
+          "kind": "signal",
+          "text": "The reviewed sources do not establish mobile coverage for Kaweka Forest Park. Check the official visitor information before departure.",
+          "title": "Signal check"
+        },
+        {
+          "kind": "fuel",
+          "text": "The reviewed sources do not establish fuel availability for Kaweka Forest Park. Check the official visitor information before departure.",
+          "title": "Fuel check"
+        },
+        {
+          "kind": "timing",
+          "text": "The reviewed sources do not establish a best-season recommendation for Kaweka Forest Park. Check the official visitor information before departure.",
+          "title": "Timing check"
+        },
+        {
+          "kind": "access",
+          "text": "The reviewed sources do not establish all current access restrictions for Kaweka Forest Park. Check the official visitor information before departure.",
+          "title": "Access check"
+        }
+      ],
+      "arrival": "The reviewed sources do not establish a measured arrival schedule or supply stops for Kaweka Forest Park. Check the official visitor information before departure.",
+      "markers": [
+        {
+          "lat": -39.145667,
+          "lng": 175.624707,
+          "name": "Tongariro Northern Circuit",
+          "sourceUrl": "https://wildparkroutes.com/destinations/nz/manawatu-whanganui/tongariro-northern-circuit"
+        },
+        {
+          "lat": -38.68333333,
+          "lng": 176.68333333,
+          "name": "Whirinaki Te Pua-a-Tāne Conservation Park",
+          "sourceUrl": "https://wildparkroutes.com/destinations/nz/bay-of-plenty/whirinaki-te-pua-a-tane-conservation-park"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Kaweka_Forest_Park",
+          "label": "Wikipedia · CC BY-SA"
+        },
+        {
+          "url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/",
+          "label": "Official visitor information"
+        }
+      ],
+      "vehicle": "The reviewed sources do not establish vehicle size or rental restrictions; do not assume RV access for Kaweka Forest Park. Check the official visitor information before departure.",
+      "version": 1,
+      "goldenHour": "The reviewed sources do not establish a verified sunrise or sunset viewpoint for Kaweka Forest Park. Check the official visitor information before departure.",
+      "reviewedAt": "2026-11-20"
+    },
+    "permit_headline": "Check visitor access before departure",
+    "permit_note": "Check the official visitor information for Kaweka Forest Park before departure. Entry, activity permissions and overnight accommodation are separate checks; the source excerpts below do not establish availability for your dates.",
+    "permit_source_url": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/kaweka-forest-park/",
+    "access_type": "road",
+    "destination_type": "nature_park"
+  },
+  "source": "database export 2026-11-29 (read-only, scripts/audits/seo-structure-5/nz-43-export.json)"
+}
