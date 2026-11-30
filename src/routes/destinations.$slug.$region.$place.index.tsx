@@ -115,7 +115,8 @@ export const Route = createFileRoute("/destinations/$slug/$region/$place/")({
     const d = loaderData?.dest;
     if (!d) return { meta: [{ title: "Destination — WildParkRoutes" }] };
     const title = destinationSearchTitle(titleName(d.name, d.slug));
-    const description = travelDescription(d, "destination", destinationSearchDescription(d.name, d.tagline, d.bestSeason));
+    // A reviewed description written from the place's own plan wins over the fact-line template.
+    const description = d.metaDescription ?? travelDescription(d, "destination", destinationSearchDescription(d.name, d.tagline, d.bestSeason));
     const pageUrl = `${SITE_ORIGIN}${destinationPath(d.slug)}`;
     // FAQPage only for the reviewed answers rendered by <DestinationAnswers> on this page.
     const jsonLd = buildDestinationJsonLd(d, pageUrl, visibleAnswerFaqs(d.slug));

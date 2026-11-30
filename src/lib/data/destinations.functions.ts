@@ -17,6 +17,7 @@ import routesData from "@/data/routes.json";
 import { climateForPlace } from "@/lib/data/climate.functions";
 import { storedDayPoints } from "@/lib/routes/dayRoutePoints.server";
 import { placeCardPhotos } from "@/lib/data/cardPhotos.server";
+import { placeMetaDescription } from "@/lib/seo/placeMeta.server";
 import type { PlacePhotos } from "@/lib/data/destinationCardPhotos";
 import type { RoutePoint } from "@/lib/routes/dayRoute";
 import type { PlaceClimate } from "@/lib/climate/placeClimate";
@@ -86,6 +87,8 @@ export type DestinationView = {
   dayRoutePoints: RoutePoint[][] | null;
   /** Place-specific card photos (server-side lookup), or null for built-in/shared photos only. */
   cardPhotos: PlacePhotos | null;
+  /** Reviewed search description written from this place's own plan (server-side lookup), or null. */
+  metaDescription?: string | null;
   airportCode: string | null;
   countryCode: string;
   accessType: string;
@@ -236,6 +239,7 @@ export const getDestinationPageData = createServerFn({ method: "GET" })
       climate: climateForPlace(dest.slug),
       dayRoutePoints: storedDayPoints(dest.slug),
       cardPhotos: placeCardPhotos(dest.slug),
+      metaDescription: placeMetaDescription(dest.slug),
       airportCode: dest.nearest_airport_code,
       countryCode: dest.country_code ?? "us",
       accessType: dest.access_type ?? "road",

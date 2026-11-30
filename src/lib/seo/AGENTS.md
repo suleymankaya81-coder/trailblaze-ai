@@ -2,3 +2,4 @@
 - North Coast 500 is an official-source road-trip overview, listed separately from inferred multi-park loops. Why: a full regional route must not become a one-day attraction or guessed navigation circuit.
 - Authority redirects use archive-confirmed country codes and only target countries present in published destination geography; retain unknown park URLs as country fallbacks rather than inventing identities. Why: no dead country links or guessed historical park mappings.
 - Homepage share metadata uses a credited 1200×630 rendition only when its source matches the displayed first collage photo. Why: keep previews lightweight without substituting unrelated imagery.
+- Reviewed place search descriptions live in `src/data/place-meta-descriptions.json` (server-only via `placeMeta.server.ts`, returned as dest.metaDescription) and win over the fact-line template; they name only stops in that place's stored plan. Why: snippets must match the displayed plan.

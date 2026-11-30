@@ -25,6 +25,7 @@ import { Route as CorDe } from "@/routes/de.corridors.$slug";
 import { Route as LoopEn } from "@/routes/road-trips.$slug";
 import { Route as LoopDe } from "@/routes/de.road-trips.$slug";
 import { CHILDREN, buildChildSitemap } from "@/lib/seo/sitemap.server";
+import { placeMetaDescription } from "@/lib/seo/placeMeta.server";
 import { areaBestTimeFamily, flyDriveFamily, noReservationFamily, rvCampingFamily } from "@/lib/seo/families";
 import { buildAreaView } from "@/lib/climate/areaBestTimeInput";
 import { areaBestTimeHead } from "@/lib/seo/areaBestTimeSeo";
@@ -50,6 +51,7 @@ type Page = { family: string; locale: string; url: string; head: Head };
 function view(r: RepoRow): DestinationView {
   const g = guideDestFromRow(r);
   return {
+    metaDescription: placeMetaDescription(r.slug),
     id: r.slug, slug: r.slug, name: r.name, region: regionName(r.region_slug), state: r.region_slug, countryCode: r.country_code ?? "us",
     tagline: r.tagline ?? "", heroImage: r.hero_image ?? "", gallery: [], photoCredit: null, bestSeason: genuineSeason(r.best_season), tripDurationDays: null,
     recommendedDuration: null, airportCode: g.airportCode, airportName: g.airportName, driveMinutes: g.driveMinutes, driveMiles: r.drive_miles,
