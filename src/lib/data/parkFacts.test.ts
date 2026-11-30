@@ -1,0 +1,136 @@
+// facts-pilot-1: official park facts schema, storage, freshness and the Acadia snapshot.
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { allFacts, factDate, feesOneLine, isFact, reservationOneLine, seasonalAccess, sourceHosts, STALE_AFTER_DAYS, toView, validateParkFacts, type ParkFacts } from "./parkFacts";
+import { parkFactSlugs, parkFactsFor, staleParkFacts } from "./parkFacts.server";
+import geo from "@/data/destination-geo.json";
+
+const DIR = join(process.cwd(), "src/data/park-facts");
+const RAW: Record<string, ParkFacts> = Object.fromEntries(readdirSync(DIR).filter((f) => f.endsWith(".json")).map((f) => [f.replace(/\.json$/, ""), JSON.parse(readFileSync(join(DIR, f), "utf8"))]));
+const PILOT = ["acadia", "yellowstone", "grand-canyon", "yosemite", "zion", "glacier", "rocky-mountain", "great-smoky-mountains", "great-smoky-mountains-national-park", "grand-teton", "arches-national-park"];
+const DAY = new Date("2026-12-01T12:00:00Z");
+
+describe("A1/A2 schema and storage", () => {
+  it("every pilot park has a facts file named after the site slug it is used on", () => {
+    expect(Object.keys(RAW).sort()).toEqual([...PILOT].sort());
+    expect(parkFactSlugs()).toEqual([...PILOT].sort());
+    for (const s of PILOT) expect((geo as Record<string, string>)[s], s).toMatch(/^us\//);
+  });
+  it("every stored fact has an official source URL, an ISO retrieval date and an extraction marker; validation drops nothing", () => {
+    for (const [slug, raw] of Object.entries(RAW)) {
+      const v = validateParkFacts(raw)!;
+      expect(v, slug).not.toBeNull();
+      expect(allFacts(v).length, slug).toBe(allFacts(raw).length);
+      expect(v.reservations.length, slug).toBe(raw.reservations.length);
+      expect(v.campgrounds.length, slug).toBe(raw.campgrounds.length);
+      for (const f of allFacts(raw)) {
+        expect(isFact(f), `${slug} ${JSON.stringify(f).slice(0, 120)}`).toBe(true);
+        expect(new URL(f.source_url).host).toMatch(/^www\.(nps|recreation)\.gov$/);
+      }
+    }
+  });
+  it("A fact without a source URL or retrieval date is never shown", () => {
+    const base = structuredClone(RAW.acadia);
+    const r = base.reservations[0];
+    delete (r.price as Partial<typeof r.price>)!.source_url;
+    (r.season as { retrieved_on: string }).retrieved_on = "";
+    (base.campgrounds[0].season as { source_url: string }).source_url = "https://example.com/camping";
+    const v = validateParkFacts(base)!;
+    expect(v.reservations[0].price).toBeUndefined();
+    expect(v.reservations[0].season).toBeUndefined();
+    expect(v.reservations[0].name?.value).toBe("Cadillac Summit Road Vehicle Reservations");
+    expect(v.campgrounds[0].season).toBeUndefined();
+    // a reservation without what it covers is dropped as a whole, so no empty row renders
+    const noCovers = structuredClone(RAW.acadia);
+    delete noCovers.reservations[0].covers;
+    expect(validateParkFacts(noCovers)!.reservations).toHaveLength(0);
+    // a campground with only a name is not shown
+    const bare = structuredClone(RAW.acadia);
+    bare.campgrounds = [{ id: "x", name: bare.campgrounds[0].name }];
+    expect(validateParkFacts(bare)!.campgrounds).toHaveLength(0);
+    expect(validateParkFacts({ schema_version: 2 })).toBeNull();
+  });
+  it("places without facts get null", () => {
+    expect(parkFactsFor("aare-gorge", DAY)).toBeNull();
+    expect(parkFactsFor("yosemite-valley", DAY)).toBeNull();
+  });
+});
+
+describe("C5 freshness", () => {
+  it(`facts older than ${STALE_AFTER_DAYS} days are stale; younger are not`, () => {
+    const f = validateParkFacts(RAW.acadia)!;
+    const checked = Date.parse(toView(f, DAY)!.checkedOn);
+    expect(toView(f, new Date(checked + STALE_AFTER_DAYS * 86_400_000))!.stale).toBe(false);
+    expect(toView(f, new Date(checked + (STALE_AFTER_DAYS + 1) * 86_400_000))!.stale).toBe(true);
+    expect(staleParkFacts(DAY)).toEqual([]);
+    expect(staleParkFacts(new Date(checked + 400 * 86_400_000)).map((s) => s.slug)).toEqual([...PILOT].sort());
+  });
+  it("the checked date is the oldest shown fact's retrieval date", () => {
+    const f = structuredClone(RAW.acadia);
+    f.campgrounds[1].season!.retrieved_on = "2026-01-02";
+    expect(toView(validateParkFacts(f)!, DAY)!.checkedOn).toBe("2026-01-02");
+    expect(factDate("2026-11-30")).toBe("Nov 30, 2026");
+    expect(sourceHosts(["https://www.recreation.gov/a", "https://www.nps.gov/b"])).toBe("nps.gov / recreation.gov");
+  });
+});
+
+describe("D2 Acadia snapshot (exactly as extracted from nps.gov / recreation.gov)", () => {
+  const v = parkFactsFor("acadia", DAY)!;
+  it("Cadillac Summit Road vehicle reservation", () => {
+    const r = v.reservations.find((x) => x.id === "cadillac-summit-road")!;
+    const val = Object.fromEntries(Object.entries(r).filter(([k]) => k !== "id").map(([k, f]) => [k, (f as { value: unknown }).value]));
+    expect(val).toEqual({
+      name: "Cadillac Summit Road Vehicle Reservations",
+      covers: "Required to drive Cadillac Summit Road",
+      season: "Vehicle reservations are required for Cadillac Summit Road from Wed May 20 through Sun Oct 25, 2026.",
+      price: "$6.00",
+      price_note: "Vehicle reservations are per vehicle, not per person.",
+      release: [
+        "30 percent of the Cadillac Summit Road Sunrise and Daytime vehicle reservations will be available for purchase at 10 am (ET) 90 days in advance of the reservation date.",
+        "70 percent of the Cadillac Summit Road Sunrise and Daytime vehicle reservations will be available for purchase at 10 am (ET) two days in advance of the reservation date.",
+      ],
+      where_to_book: "https://www.recreation.gov/timed-entry/400000",
+      booking_note: "They are not available for purchase at the park.",
+      official_url: "https://www.nps.gov/acad/planyourvisit/vehicle_reservations.htm",
+      without_reservation: "Vehicle reservations are not required for any other areas of the park, or for visitors who enter the area by foot, bike, or taxi.",
+      vehicle_limit: "Vehicles over 21 feet long (including bike racks and hitch attachments), recreation vehicles, and trailers are prohibited on Cadillac Summit Road.",
+    });
+    expect(r.season!.source_url).toBe("https://www.nps.gov/acad/planyourvisit/vehicle_reservations.htm");
+    expect(r.season!.extraction).toBe("verbatim");
+    expect(r.price!.source_url).toBe("https://www.nps.gov/acad/planyourvisit/fees.htm");
+    expect(r.price!.extraction).toBe("parsed");
+  });
+  it("Acadia campgrounds", () => {
+    const rows = v.campgrounds.map((c) => [c.name.value, c.season?.value ?? null, c.reservation_system?.value ?? null, c.sites?.value ?? null, c.hookups?.value ?? null, c.dump_station?.value ?? null, c.rv_limit?.value ?? null]);
+    expect(rows).toEqual([
+      ["Blackwoods Campground", "May 1 to Oct 19 @ 10 am (2026)", "Recreation.gov", 281, "No electric sites among the 281 listed sites", "Dump station listed", null],
+      ["Duck Harbor Campground", "June 17 to Oct 5 (2026)", null, 5, "No electric sites among the 5 listed sites", null, null],
+      ["Seawall Campground", "May 20 to Oct 12 @ 10 am (2026)", "Recreation.gov", 178, "No electric sites among the 178 listed sites", "Dump station listed", "The majority of this family-oriented campground's sites are for small and large tents; some sites can accommodate RVs up to 35 ft. in length."],
+      ["Schoodic Woods Campground", "May 20 to Oct 12 @ 10 am (2026)", "Recreation.gov", 90, "79 of 90 listed sites are electric sites", "Dump station listed", null],
+    ]);
+    expect(v.campgrounds[0].reservation_window!.value).toBe("For Blackwoods campsites, 90 percent of campsites are released six months in advance on the first of each month at 10 am EST.");
+    expect(v.campgrounds[0].season!.source_url).toBe("https://www.nps.gov/acad/planyourvisit/hours.htm");
+    expect(v.campgrounds[0].official_url!.value).toBe("https://www.recreation.gov/camping/campgrounds/232508");
+  });
+  it("Acadia fees, access and one-liners", () => {
+    expect(feesOneLine(v)).toEqual({ text: "Private Vehicle $35.00 · Motorcycle $30.00 · Per Person $20.00", annual: "$70.00", source: "https://www.nps.gov/acad/planyourvisit/fees.htm" });
+    expect(reservationOneLine(v)!.text).toBe("Cadillac Summit Road Vehicle Reservations: Required to drive Cadillac Summit Road");
+    expect(seasonalAccess(v).map((a) => a.text.value)).toEqual([
+      "Park Loop Road & Paved Roads: open Apr 15, close Dec 1",
+      "Free, wheelchair-accessible Island Explorer shuttle buses make regular stops at campgrounds, carriage road entrances and many trailheads. Shuttle service is available from late June to mid-October.",
+    ]);
+  });
+});
+
+describe("A2 no client-bundle leakage", () => {
+  const src = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
+  const walk = (d: string): string[] => readdirSync(join(process.cwd(), d), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(`${d}/${e.name}`) : /\.(ts|tsx)$/.test(e.name) ? [`${d}/${e.name}`] : []);
+  it("only parkFacts.server.ts reads src/data/park-facts, and only server function modules import it", () => {
+    const files = walk("src").filter((f) => !f.endsWith(".test.ts") && !f.endsWith(".test.tsx"));
+    const readers = files.filter((f) => /data\/park-facts/.test(src(f)) && !/^\s*\/\//.test(src(f)));
+    expect(readers.filter((f) => /import\.meta\.glob\(["'][^"']*park-facts|from ["'][^"']*park-facts\//.test(src(f)))).toEqual(["src/lib/data/parkFacts.server.ts"]);
+    const importers = files.filter((f) => /from ["']@\/lib\/data\/parkFacts\.server["']/.test(src(f)));
+    expect(importers).toEqual(["src/lib/data/destinations.functions.ts"]);
+  });
+});

@@ -1,4 +1,5 @@
 import { T, useLocale } from "@/lib/i18n";
+import { ReservationFactsLine } from "@/components/guides/ParkFacts";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { placeGuideCrumbs } from "@/lib/seo/breadcrumbs";
 import { PhotoCredit } from "@/components/shared/PhotoCredit";
@@ -221,11 +222,15 @@ export function BeforeYouLand({ dest }: { dest: DestinationView }) {
   const locale = useLocale();
   const note = reviewed?.note ?? dest.permitNote ?? (dest.permitLevel ? permitFallback(dest.name, dest.permitLevel, season, locale) : null);
   const sourceUrl = reviewed?.sourceUrl ?? dest.permitSourceUrl;
-  if (!note && !season) return null;
+  if (!note && !season && !dest.parkFacts?.reservations.length) return null;
   return (
     <div className="grid gap-4 md:grid-cols-3">
       {/* One line + link: the full reservation callout lives on the place's no-reservation guide (D3). */}
-      {note && (
+      {dest.parkFacts && dest.parkFacts.reservations.length > 0 ? (
+        <div className="md:col-span-2">
+          <ReservationFactsLine view={dest.parkFacts} guidePath={noReservationFamily(dest).linkable ? noReservationFamily(dest).path : null} />
+        </div>
+      ) : note && (
         <div className="md:col-span-2">
           <ReservationLine text={oneLine(reviewed?.headline ?? dest.permitHeadline ?? planningHeadline(dest.name, locale), note) ?? note} guidePath={noReservationFamily(dest).linkable ? noReservationFamily(dest).path : null} sourceUrl={sourceUrl} />
         </div>

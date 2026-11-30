@@ -1,0 +1,114 @@
+{
+  "note": "Official pages read by fetch.py/extract.py. Only nps.gov and recreation.gov. Campground pages are discovered from each park's recreation.gov gateway page (campground links whose names pass CAMPGROUND_INCLUDE in extract.py).",
+  "parks": {
+    "acad": {
+      "name": "Acadia National Park",
+      "slugs": ["acadia"],
+      "gateway": "https://www.recreation.gov/camping/gateways/2554",
+      "pages": [
+        {"role": "fees", "url": "https://www.nps.gov/acad/planyourvisit/fees.htm"},
+        {"role": "reservation", "url": "https://www.nps.gov/acad/planyourvisit/vehicle_reservations.htm"},
+        {"role": "access", "url": "https://www.nps.gov/acad/planyourvisit/hours.htm"},
+        {"role": "campground", "url": "https://www.nps.gov/acad/planyourvisit/blackwoods-campground.htm"},
+        {"role": "campground", "url": "https://www.nps.gov/acad/planyourvisit/seawall-campground.htm"},
+        {"role": "campground", "url": "https://www.nps.gov/acad/planyourvisit/schoodic-woods-campground.htm"}
+      ]
+    },
+    "yell": {
+      "name": "Yellowstone National Park",
+      "slugs": ["yellowstone"],
+      "gateway": "https://www.recreation.gov/camping/gateways/2988",
+      "pages": [
+        {"role": "fees", "url": "https://www.nps.gov/yell/planyourvisit/fees.htm"},
+        {"role": "entry", "url": "https://www.nps.gov/yell/planyourvisit/permitsandreservations.htm"},
+        {"role": "campgrounds", "url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm"},
+        {"role": "access", "url": "https://www.nps.gov/yell/planyourvisit/parkroads.htm"}
+      ]
+    },
+    "grca": {
+      "name": "Grand Canyon National Park",
+      "slugs": ["grand-canyon"],
+      "gateway": "https://www.recreation.gov/camping/gateways/2733",
+      "pages": [
+        {"role": "fees", "url": "https://www.nps.gov/grca/planyourvisit/fees.htm"},
+        {"role": "entry", "url": "https://www.nps.gov/grca/planyourvisit/permitsandreservations.htm"},
+        {"role": "campgrounds", "url": "https://www.nps.gov/grca/planyourvisit/camping.htm"},
+        {"role": "access", "url": "https://www.nps.gov/grca/planyourvisit/shuttle-buses.htm"},
+        {"role": "access", "url": "https://www.nps.gov/grca/planyourvisit/hours.htm"}
+      ]
+    },
+    "yose": {
+      "name": "Yosemite National Park",
+      "slugs": ["yosemite"],
+      "gateway": "https://www.recreation.gov/camping/gateways/2991",
+      "pages": [
+        {"role": "fees", "url": "https://www.nps.gov/yose/planyourvisit/fees.htm"},
+        {"role": "entry", "url": "https://www.nps.gov/yose/planyourvisit/reservations.htm"},
+        {"role": "campgrounds", "url": "https://www.nps.gov/yose/planyourvisit/campgrounds.htm"},
+        {"role": "access", "url": "https://www.nps.gov/yose/planyourvisit/tioga.htm"}
+      ]
+    },
+    "zion": {
+      "name": "Zion National Park",
+      "slugs": ["zion"],
+      "gateway": "https://www.recreation.gov/camping/gateways/2994",
+      "pages": [
+        {"role": "fees", "url": "https://www.nps.gov/zion/planyourvisit/fees.htm"},
+        {"role": "entry", "url": "https://www.nps.gov/zion/planyourvisit/permitsandreservations.htm"},
+        {"role": "reservation", "url": "https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.htm"},
+        {"role": "access", "url": "https://www.nps.gov/zion/planyourvisit/zion-canyon-shuttle-system.htm"}
+      ]
+    },
+    "glac": {
+      "name": "Glacier National Park",
+      "slugs": ["glacier"],
+      "gateway": "https://www.recreation.gov/camping/gateways/2725",
+      "pages": [
+        {"role": "fees", "url": "https://www.nps.gov/glac/planyourvisit/fees.htm"},
+        {"role": "entry", "url": "https://www.nps.gov/glac/planyourvisit/vehicle-reservations.htm"},
+        {"role": "access", "url": "https://www.nps.gov/glac/planyourvisit/gtsrinfo.htm"}
+      ]
+    },
+    "romo": {
+      "name": "Rocky Mountain National Park",
+      "slugs": ["rocky-mountain"],
+      "gateway": "https://www.recreation.gov/camping/gateways/2907",
+      "pages": [
+        {"role": "fees", "url": "https://www.nps.gov/romo/planyourvisit/fees.htm"},
+        {"role": "reservation", "url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm"},
+        {"role": "access", "url": "https://www.nps.gov/romo/planyourvisit/hours.htm"}
+      ]
+    },
+    "grsm": {
+      "name": "Great Smoky Mountains National Park",
+      "slugs": ["great-smoky-mountains", "great-smoky-mountains-national-park"],
+      "gateway": "https://www.recreation.gov/camping/gateways/2739",
+      "pages": [
+        {"role": "fees", "url": "https://www.nps.gov/grsm/planyourvisit/fees.htm"},
+        {"role": "access", "url": "https://www.nps.gov/grsm/planyourvisit/seasonalroads.htm"}
+      ]
+    },
+    "grte": {
+      "name": "Grand Teton National Park",
+      "slugs": ["grand-teton"],
+      "gateway": "https://www.recreation.gov/camping/gateways/13525",
+      "pages": [
+        {"role": "fees", "url": "https://www.nps.gov/grte/planyourvisit/fees.htm"},
+        {"role": "entry", "url": "https://www.nps.gov/grte/planyourvisit/permitsandreservations.htm"},
+        {"role": "campgrounds", "url": "https://www.nps.gov/grte/planyourvisit/camping.htm"},
+        {"role": "access", "url": "https://www.nps.gov/grte/planyourvisit/roads.htm"}
+      ]
+    },
+    "arch": {
+      "name": "Arches National Park",
+      "slugs": ["arches-national-park"],
+      "gateway": "https://www.recreation.gov/camping/gateways/2573",
+      "pages": [
+        {"role": "fees", "url": "https://www.nps.gov/arch/planyourvisit/fees.htm"},
+        {"role": "reservation", "url": "https://www.nps.gov/arch/planyourvisit/fiery-furnace-permit.htm"},
+        {"role": "campgrounds", "url": "https://www.nps.gov/arch/planyourvisit/camping.htm"},
+        {"role": "access", "url": "https://www.nps.gov/arch/planyourvisit/hours.htm"}
+      ]
+    }
+  }
+}

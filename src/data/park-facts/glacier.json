@@ -1,0 +1,544 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "glac",
+  "name": "Glacier National Park",
+  "nps_url": "https://www.nps.gov/glac/"
+ },
+ "slugs": [
+  "glacier"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/glac/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/glac/planyourvisit/fees.htm",
+   "retrieved_on": "2026-11-30",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/glac/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$35.00",
+     "source_url": "https://www.nps.gov/glac/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "(Winter Rate - $25.00, November 1 to April 30) This is an entrance fee for all persons traveling in a single, private, non-commercial vehicle (car/truck/van). The pass is good for seven days and is non-transferable. Visitors can enter the park at any time, if the entrance station is not staffed, a self-registration area is available for purchasing a 7-day park pass.",
+     "source_url": "https://www.nps.gov/glac/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/glac/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/glac/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "(Winter Rate - $20.00, November 1 to April 30) Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/glac/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/glac/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$20.00",
+     "source_url": "https://www.nps.gov/glac/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "(Winter Rate - $15.00, November 1 to April 30) This is a per person entrance fee for a visitor traveling on foot, bicycle, or for individuals traveling together in a vehicle as a non-commercial, organized group. The pass is good for seven days and is non-transferable.",
+     "source_url": "https://www.nps.gov/glac/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$70.00",
+    "source_url": "https://www.nps.gov/glac/planyourvisit/fees.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "New in 2024, all passes will have one signature line for a single passholder.",
+    "source_url": "https://www.nps.gov/glac/planyourvisit/fees.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "entry": {
+  "statement": {
+   "value": "Vehicle reservations will not be required in 2026.",
+   "source_url": "https://www.nps.gov/glac/planyourvisit/vehicle-reservations.htm",
+   "retrieved_on": "2026-11-30",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "10171274",
+   "name": {
+    "value": "Apgar Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10171274",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10171274",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Peak season 2027 campground dates are posted and available on a 6-month rolling basis.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10171274",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 184,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10171274",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 184 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10171274",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10171274",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10171274",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10171274",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "258796",
+   "name": {
+    "value": "Avalanche Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258796",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258796",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Peak season 2027 campground dates are posted and available on a 6-month rolling basis.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258796",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 86,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258796",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 86 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258796",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/258796",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258796",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "232493",
+   "name": {
+    "value": "Fish Creek Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232493",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232493",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Peak season 2027 campground dates are posted and available on a 6-month rolling basis.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232493",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 170,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232493",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 170 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232493",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232493",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/232493",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232493",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "251869",
+   "name": {
+    "value": "Many Glacier Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251869",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251869",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Peak season 2027 campground dates are posted and available on a 6-month rolling basis.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251869",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 103,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251869",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 103 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251869",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "Most campsites and driveways are very small and will not accommodate towed units over 21 feet.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251869",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/251869",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251869",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "10363618",
+   "name": {
+    "value": "Rising Sun Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10363618",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10363618",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Peak season 2027 campground dates are posted and available on a 6-month rolling basis.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10363618",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 80,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10363618",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 80 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10363618",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10363618",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10363618",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10363618",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "232492",
+   "name": {
+    "value": "St. Mary Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232492",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Peak season 2027 campground dates are posted and available on a 6-month rolling basis.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232492",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 138,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232492",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 138 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232492",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232492",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/232492",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232492",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "258795",
+   "name": {
+    "value": "Sprague Creek Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258795",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258795",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Peak season 2027 campground dates are posted and available on a 6-month rolling basis.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258795",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 22,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258795",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 22 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258795",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258795",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "The maximum size limit allowed for all vehicles as well as combinations of vehicles and towed units in Sprague Creek Campground is 21 feet in length (including bumpers) and/or 8 feet in width (including mirrors).",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258795",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/258795",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258795",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "258799",
+   "name": {
+    "value": "Two Medicine Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258799",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258799",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Peak season 2027 campground dates are posted and available on a 6-month rolling basis.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258799",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 94,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258799",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 94 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258799",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258799",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/258799",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258799",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [
+  {
+   "topic": "road",
+   "text": {
+    "value": "The lower elevation sections of Going-to-the-Sun Road remain open all year and provide access to many locations and activities. The summer opening date of the alpine portion varies from year to year, based on snowfall and plowing progress.",
+    "source_url": "https://www.nps.gov/glac/planyourvisit/gtsrinfo.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/glac/planyourvisit/gtsrinfo.htm",
+    "source_url": "https://www.nps.gov/glac/planyourvisit/gtsrinfo.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/glac/planyourvisit/fees.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "232ee41488b6b3a32e5d5e29eb7fb3470d5a0a378314329ddae920ec3e696d7f",
+   "page_last_updated": "February 24, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/glac/planyourvisit/gtsrinfo.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "a6e99f4987f48b0deb317fd4d2b9958ca23d523e73d75a8d99481b0698a7e221",
+   "page_last_updated": "April 19, 2024"
+  },
+  {
+   "url": "https://www.nps.gov/glac/planyourvisit/vehicle-reservations.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "a614436e3547a53eafc6f27f8b06f5939d994dea674500b4ad303b1d1dada5b5",
+   "page_last_updated": "June 22, 2026"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10171274",
+   "retrieved_on": "2026-11-30",
+   "sha256": "6da5461812e27689a0073c85d261d1393a2d19fdf033f0eff6342246e232c25d"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10363618",
+   "retrieved_on": "2026-11-30",
+   "sha256": "d062476bc0548e9930b9bc5d5a708323c2793eef321e47f02f5ae31e75b844ea"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/232492",
+   "retrieved_on": "2026-11-30",
+   "sha256": "9ebca1b8f11a0da1bd30db6774392125902836e221318143edee18669fb9df1b"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/232493",
+   "retrieved_on": "2026-11-30",
+   "sha256": "029f2735db924888127ee9fa204415deae35633a0be35d74cf8f239fa06ea345"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/251869",
+   "retrieved_on": "2026-11-30",
+   "sha256": "64c811d65cec74a617bc69ac9dc20f7ba377349c6f1cd66d5a47fd127266331b"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/258795",
+   "retrieved_on": "2026-11-30",
+   "sha256": "8674e6aa62fd7fc5ec164ed4c19b942f49b771cb3d2dcdb837c7d3be1d42f976"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/258796",
+   "retrieved_on": "2026-11-30",
+   "sha256": "ec23416a4e7fa04cf9d6b46753059065fb8c1ac7558b4309934d34e60076225b"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/258799",
+   "retrieved_on": "2026-11-30",
+   "sha256": "cdd24c0063dd8ea1943a607c200be37531232215a31074dd981c9e3ab281d0cb"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2725",
+   "retrieved_on": "2026-11-30",
+   "sha256": "53834496bac715047255b0fdffd0ae4e6932ff7c2430321833a0ef799762305b"
+  }
+ ],
+ "retrieved_on": "2026-11-30",
+ "slug": "glacier"
+}

@@ -11,6 +11,8 @@ import { TripSnapshot, TripQuickNav } from "@/components/destination/TripSnapsho
 import { familySnapshot } from "@/lib/data/familySnapshot";
 import { ClimateAverages } from "@/components/destination/ClimateAverages";
 import { ContextLinks } from "@/components/guides/GuideSections";
+import { FeesFactsLine, ReservationFactsLine, SeasonalAccessLine } from "@/components/guides/ParkFacts";
+import { noReservationFamily } from "@/lib/seo/families";
 import { sectionReservationLink } from "@/lib/data/contextLinks";
 import { GlampingStays } from "@/components/guides/GlampingStays";
 import { TripEssentials } from "@/components/destination/TripEssentials";
@@ -226,6 +228,14 @@ function LandingPage() {
         {/* The place's own monthly climate averages (NASA POWER): in full right after the answer on best-time guides. */}
         {page.pageType === "best_time" && dest?.climate && <div className="container-page pt-4"><ContextLinks links={[{ to: "#climate", label: `Monthly climate averages for ${destination.name}` }]} /></div>}
         {page.pageType === "best_time" && dest?.climate && <div className="container-page pt-8"><ClimateAverages name={destination.name} climate={dest.climate} country={dest.countryCode ?? null} /></div>}
+        {/* Official park facts (scripts/park-facts): seasonal closures on best-time; reservation + fee lines on itinerary / things-to-do. */}
+        {dest?.parkFacts && page.pageType === "best_time" && <div className="container-page pt-6"><SeasonalAccessLine view={dest.parkFacts} /></div>}
+        {dest?.parkFacts && (page.pageType === "trip_planner" || page.pageType === "things_to_do") && (
+          <div data-park-facts-lines className="container-page space-y-3 pt-6">
+            <ReservationFactsLine view={dest.parkFacts} guidePath={noReservationFamily(dest).linkable ? noReservationFamily(dest).path : null} />
+            {page.pageType === "things_to_do" && <FeesFactsLine view={dest.parkFacts} />}
+          </div>
+        )}
         <div id="trip-booking" className="container-page pt-4"><BookingStepsStrip slug={destination.slug} name={destination.name} airportCode={facts.airport} compact /></div>
         <TripSnapshot trip={{ airportCode: facts.airport, driveMinutes: facts.driveMinutes, tripDurationDays: facts.tripDays, bestSeason: facts.bestSeason, permitLevel: facts.permitLevel }} items={page.pageType === "trip_planner" && dest ? familySnapshot("itinerary", dest) : page.pageType === "best_time" && dest ? familySnapshot("best_time", dest) : undefined} compact /><TripQuickNav />
 

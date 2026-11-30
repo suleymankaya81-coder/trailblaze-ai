@@ -1,0 +1,243 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "arch",
+  "name": "Arches National Park",
+  "nps_url": "https://www.nps.gov/arch/"
+ },
+ "slugs": [
+  "arches-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/arch/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/arch/planyourvisit/fees.htm",
+   "retrieved_on": "2026-11-30",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/arch/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/arch/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Admits one private, non-commercial vehicle (15 passenger capacity or less) and all its occupants.",
+     "source_url": "https://www.nps.gov/arch/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/arch/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/arch/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/arch/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/arch/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/arch/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Admits one individual with no car. Typically used for bicyclists, hikers, and pedestrians. Youth 15 and under are admitted free.",
+     "source_url": "https://www.nps.gov/arch/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$55.00",
+    "source_url": "https://www.nps.gov/arch/planyourvisit/fees.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "Valid for one year through the month of purchase.",
+    "source_url": "https://www.nps.gov/arch/planyourvisit/fees.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [
+  {
+   "id": "fiery-furnace",
+   "name": {
+    "value": "Fiery Furnace self-guided exploration permit",
+    "source_url": "https://www.nps.gov/arch/planyourvisit/fiery-furnace-permit.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "covers": {
+    "value": "If you want to enter the Fiery Furnace on your own, you must obtain the permit online in advance.",
+    "source_url": "https://www.nps.gov/arch/planyourvisit/fiery-furnace-permit.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "price": {
+    "value": "$10 per person.",
+    "source_url": "https://www.nps.gov/arch/planyourvisit/fiery-furnace-permit.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "release": {
+    "value": [
+     "Permits must be reserved online at least two days prior to the trip date, with a max of seven days in advance."
+    ],
+    "source_url": "https://www.nps.gov/arch/planyourvisit/fiery-furnace-permit.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "where_to_book": {
+    "value": "https://www.recreation.gov/ticket/234668/ticket/10087108",
+    "source_url": "https://www.nps.gov/arch/planyourvisit/fiery-furnace-permit.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "booking_note": {
+    "value": "You must reserve a Self-Guided Fiery Furnace Exploration Permit online from Recreation.gov or by calling Recreation.gov at 1-877-444-6777.",
+    "source_url": "https://www.nps.gov/arch/planyourvisit/fiery-furnace-permit.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/arch/planyourvisit/fiery-furnace-permit.htm",
+    "source_url": "https://www.nps.gov/arch/planyourvisit/fiery-furnace-permit.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "campgrounds": [
+  {
+   "id": "234059",
+   "name": {
+    "value": "Devils Garden Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234059",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234059",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 51,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234059",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 51 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234059",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/234059",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234059",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [
+  {
+   "topic": "hours",
+   "text": {
+    "value": "Arches National Park is normally open year-round, 24 hours a day.",
+    "source_url": "https://www.nps.gov/arch/planyourvisit/hours.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/arch/planyourvisit/hours.htm",
+    "source_url": "https://www.nps.gov/arch/planyourvisit/hours.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "topic": "hours",
+   "text": {
+    "value": "The park is very busy between March and October. To avoid traffic, we recommend entering the park before 8 am or after 3 pm.",
+    "source_url": "https://www.nps.gov/arch/planyourvisit/hours.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/arch/planyourvisit/hours.htm",
+    "source_url": "https://www.nps.gov/arch/planyourvisit/hours.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/arch/planyourvisit/fees.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "a4b8ea68d0ddd189773838f958cd7ff6c641996f0b623e7648f8d37b424a17c9",
+   "page_last_updated": "April 18, 2025"
+  },
+  {
+   "url": "https://www.nps.gov/arch/planyourvisit/fiery-furnace-permit.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "5ea868adef5cc50f4c7158190652a1066e9e75e1a9b67b2e8ecefea1b8899d4d",
+   "page_last_updated": "November 1, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/arch/planyourvisit/hours.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "4b5feff0a921782938b82e2a0a9c314d68c23b22b0655613fc18e470dec432a3",
+   "page_last_updated": "April 18, 2025"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/234059",
+   "retrieved_on": "2026-11-30",
+   "sha256": "e43b6e4445d5a1b736343643b27ee04d1dcbf2b7abea9ee816c6527cc34ad034"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2573",
+   "retrieved_on": "2026-11-30",
+   "sha256": "7ba72139d8e05eebdff10acd26b8d1194fd7cb72e8355b586b1a98bb7e9e5da2"
+  }
+ ],
+ "retrieved_on": "2026-11-30",
+ "slug": "arches-national-park"
+}

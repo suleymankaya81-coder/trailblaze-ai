@@ -1,0 +1,743 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "yell",
+  "name": "Yellowstone National Park",
+  "nps_url": "https://www.nps.gov/yell/"
+ },
+ "slugs": [
+  "yellowstone"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/yell/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/yell/planyourvisit/fees.htm",
+   "retrieved_on": "2026-11-30",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/yell/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$35.00",
+     "source_url": "https://www.nps.gov/yell/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Unlimited entry for one vehicle and all passengers for seven consecutive days, beginning on the day of purchase. Vehicles must be private, non-commercial, and with a seating capacity of 15 or less.",
+     "source_url": "https://www.nps.gov/yell/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/yell/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/yell/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/yell/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/yell/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$20.00",
+     "source_url": "https://www.nps.gov/yell/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Entry for visitors on foot, bicycle, ski, etc., when 16 years of age or older.",
+     "source_url": "https://www.nps.gov/yell/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$70.00",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/fees.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "Provides unlimited entry for one year (valid through the month of purchase) to the pass holder and passengers in the same vehicle, or pass holder and up to three persons where per person fees are charged.",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/fees.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "entry": {
+  "statement": {
+   "value": "Visiting Yellowstone does not require a reservation to enter, but planning ahead is essential for overnight accommodations, as lodging and campground reservations are required and often fill months in advance due to high demand.",
+   "source_url": "https://www.nps.gov/yell/planyourvisit/permitsandreservations.htm",
+   "retrieved_on": "2026-11-30",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "10399775",
+   "name": {
+    "value": "Bridge Bay Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10399775",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10399775",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 436,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10399775",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 436 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10399775",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10399775",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10399775",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "5/7 – 9/12 (2027 dates)",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "RV + vehicle max length 60 ft",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Reservations open on a rolling basis, meaning you can book your site exactly six months before the date of your stay, as long as reservations are available for that time.",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "10400226",
+   "name": {
+    "value": "Canyon Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10400226",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10400226",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 278,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10400226",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 278 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10400226",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10400226",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10400226",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "5/28 – 9/18 (2027 dates)",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "RV + vehicle max length 40 ft",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Reservations open on a rolling basis, meaning you can book your site exactly six months before the date of your stay, as long as reservations are available for that time.",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "10400505",
+   "name": {
+    "value": "Fishing Bridge Recreational Vehicle Park",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10400505",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10400505",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 310,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10400505",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "Full hookups",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10400505",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10400505",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "5/14 – 10/16 (2027 dates)",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "RV + vehicle max length 95 ft",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Reservations open on a rolling basis, meaning you can book your site exactly six months before the date of your stay, as long as reservations are available for that time.",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "10400828",
+   "name": {
+    "value": "Grant Village Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10400828",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10400828",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 438,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10400828",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 438 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10400828",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10400828",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10400828",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "6/18 – 9/25 (2027 dates)",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "RV + vehicle max length 50 ft",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Reservations open on a rolling basis, meaning you can book your site exactly six months before the date of your stay, as long as reservations are available for that time.",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "259304",
+   "name": {
+    "value": "Indian Creek Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259304",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 68,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259304",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 68 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259304",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/259304",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259304",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "RV + vehicle max length 35 ft",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Reservations open on a rolling basis, meaning you can book your site exactly six months before the date of your stay, as long as reservations are available for that time.",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "259309",
+   "name": {
+    "value": "Lewis Lake Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259309",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259309",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 81,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259309",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 81 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259309",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "RV + vehicle max length 25 ft",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/259309",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259309",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "6/15 – 10/10 (2027 dates)",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Reservations open on a rolling basis, meaning you can book your site exactly six months before the date of your stay, as long as reservations are available for that time.",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "10399482",
+   "name": {
+    "value": "Madison Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10399482",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10399482",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 290,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10399482",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 290 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10399482",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10399482",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10399482",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "5/7 – 10/16 (2027 dates)",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "RV + vehicle max length 60 ft",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Reservations open on a rolling basis, meaning you can book your site exactly six months before the date of your stay, as long as reservations are available for that time.",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "247571",
+   "name": {
+    "value": "Mammoth Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247571",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247571",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 81,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247571",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 81 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247571",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/247571",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247571",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "RV + vehicle max length 30 ft",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Reservations open on a rolling basis, meaning you can book your site exactly six months before the date of your stay, as long as reservations are available for that time.",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "259310",
+   "name": {
+    "value": "Slough Creek Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259310",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259310",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 16,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259310",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 16 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259310",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "RV + vehicle max length 30 ft",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/259310",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259310",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "6/15 – 10/11 (2027 dates)",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Reservations open on a rolling basis, meaning you can book your site exactly six months before the date of your stay, as long as reservations are available for that time.",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "259308",
+   "name": {
+    "value": "Tower Fall Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259308",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259308",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 30,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259308",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 30 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259308",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/259308",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259308",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "5/28 – 9/26 (2027 dates)",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "RV + vehicle max length 30 ft",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Reservations open on a rolling basis, meaning you can book your site exactly six months before the date of your stay, as long as reservations are available for that time.",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   }
+  }
+ ],
+ "access": [
+  {
+   "topic": "road",
+   "text": {
+    "value": "The only road generally open year-round to regular vehicles is from the North Entrance at Gardiner, Montana, through the park to Cooke City, Montana (via Tower Junction).",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/parkroads.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/yell/planyourvisit/parkroads.htm",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/parkroads.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "topic": "road",
+   "text": {
+    "value": "Most park roads are closed to regular vehicles from early November to late-April, and are open to limited oversnow travel (commercially-guided snowmobiles and snowcoaches) from mid-December to mid-March.",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/parkroads.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/yell/planyourvisit/parkroads.htm",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/parkroads.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "47e92887528fb82b0ed81b9daa01b426561c737a27229f172884ea660fb15169",
+   "page_last_updated": "November 3, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/yell/planyourvisit/fees.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "2d0e9db5491d4f0ac2c8117b682a3f32ff9a6352c8f298b822993425b5b77d5f",
+   "page_last_updated": "June 16, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/yell/planyourvisit/parkroads.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "fd99931d62606b57dcb11bdc86566a7cb61c0828a4b724941178ea22871a69ca",
+   "page_last_updated": "November 23, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/yell/planyourvisit/permitsandreservations.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "e827bfb9bd17aab6633c9286fa966c7d2a2c9a897756e68789bfe4d7642230de",
+   "page_last_updated": "May 16, 2025"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10399482",
+   "retrieved_on": "2026-11-30",
+   "sha256": "1b6b8830962f12e0ef8ec582099340b3a5d84faadf60c0d69d48417f85307609"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10399775",
+   "retrieved_on": "2026-11-30",
+   "sha256": "eeb86f0dced2e5daf3e4b1ec974047e2929789f8eb3a6caccd5d1de3cd1ed1d9"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10400226",
+   "retrieved_on": "2026-11-30",
+   "sha256": "0e9867990109980e3f886bf2d7b25cf44d5787d0a716d56207dc45a2d9c4ed54"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10400505",
+   "retrieved_on": "2026-11-30",
+   "sha256": "64a3f22e0f01aabe9f99d468285d93760a16c2b1f38c7300a45a4f9bc4cf79c8"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10400828",
+   "retrieved_on": "2026-11-30",
+   "sha256": "85e717ef84edd09e9358f5473837fda560ab8c751b55f48aaef83eae75efd07b"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/247571",
+   "retrieved_on": "2026-11-30",
+   "sha256": "1d4704309502975d543849d91e33dde9016626152b3128c3e6ec5d1f9d8516fd"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/259304",
+   "retrieved_on": "2026-11-30",
+   "sha256": "66c6692b46014469ed443897e1ab3189869a26d9c322ed71695c930579096720"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/259308",
+   "retrieved_on": "2026-11-30",
+   "sha256": "0dc403bdffbd8204b9235399a0517b6b1d39de20c0633d005eed3f7cda0b3021"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/259309",
+   "retrieved_on": "2026-11-30",
+   "sha256": "964bc7457e55f19768471ea551b81ec65d9a9a1a449cef215894bc2bb1b48afd"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/259310",
+   "retrieved_on": "2026-11-30",
+   "sha256": "9af16f28db5b91cf40ac334928e13dd5fd48f517866e000934fca62268c3a55a"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2988",
+   "retrieved_on": "2026-11-30",
+   "sha256": "4cbab5be8a7e6fae54961d9f434072784d0071d84798afaa732296c1040691d0"
+  }
+ ],
+ "retrieved_on": "2026-11-30",
+ "slug": "yellowstone"
+}
