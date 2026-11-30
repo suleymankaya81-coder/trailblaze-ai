@@ -152,7 +152,7 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
 
         <TripEssentials context={{ slug: dest.slug, name: dest.name, places: [dest] }} climate={dest.climate} access={accessKind(dest.slug, dest.accessType)} />
 
-        <PlanDeeper dest={dest} landingLinks={landingLinks} current="destination" />
+        <PlanDeeper dest={dest} landingLinks={landingLinks} current="destination" climateOnPage={!!dest.climate} />
 
         <NearbyPlaces name={dest.name} places={dest.similar} />
         <FinalCta dest={dest} />

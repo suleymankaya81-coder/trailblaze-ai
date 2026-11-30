@@ -9,12 +9,18 @@ import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { PlaceCard, Thumb } from "@/components/ui-kit";
 import planImg from "@/assets/thumbs/plan.jpg";
 import { SafeImage } from "@/components/shared/SafeImage";
+import { PhotoCredit } from "@/components/shared/PhotoCredit";
+import type { ImageCredit } from "@/lib/seo/imageCredit";
 
-export function GuideHero({ image, kicker, title, crumbs, children }: { image: string; kicker: string; title: string; crumbs: Crumb[]; children?: ReactNode }) {
+/** credit: the shown photo's stored credit. placePhoto: when the banner is a gallery image, the place's own hero
+ *  stays visible as a small thumbnail (it is the image the page's structured data names). */
+export function GuideHero({ image, kicker, title, crumbs, children, credit, placePhoto }: { image: string; kicker: string; title: string; crumbs: Crumb[]; children?: ReactNode; credit?: ImageCredit | null; placePhoto?: { url: string; alt: string } }) {
   return (
-    <section className="relative isolate overflow-hidden">
+    <section className={`relative isolate overflow-hidden ${image ? "" : "bg-forest"}`}>
       {image && <SafeImage src={image} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />}
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/85 via-ink/45 to-ink/20" />
+      {image && credit && <PhotoCredit photo={{ source: credit.sourceUrl ?? image, credit: credit.creator, license: credit.license }} />}
+      {placePhoto && <img src={placePhoto.url} alt={placePhoto.alt} loading="lazy" data-place-photo className="absolute right-4 top-4 h-16 w-16 rounded-full border-2 border-off-white/80 object-cover md:h-20 md:w-20" />}
       <div className="container-page py-12 md:py-20">
         <Breadcrumbs crumbs={crumbs} className="mb-6 text-off-white/80" />
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-off-white/80"><T>{kicker}</T></p>
@@ -41,6 +47,30 @@ export function GuideSection({ title, intro, children }: { title: string; intro?
       {intro && <p className="mt-2 max-w-2xl text-sm text-muted-foreground"><T>{intro}</T></p>}
       <div className="mt-6">{children}</div>
     </section>
+  );
+}
+
+/** Small inline "related" links inside the reading flow (context links between a place's guides). */
+export function ContextLinks({ links, className = "" }: { links: ({ to: string; label: string } | null | undefined)[]; className?: string }) {
+  const list = links.filter((l): l is { to: string; label: string } => !!l);
+  if (!list.length) return null;
+  return (
+    <p data-context-links className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-sm ${className}`}>
+      {list.map((l) => l.to.startsWith("#")
+        ? <a key={l.to} href={l.to} className="font-semibold text-primary underline underline-offset-4"><T>{l.label}</T> →</a>
+        : <Link key={l.to} to={l.to} className="font-semibold text-primary underline underline-offset-4"><T>{l.label}</T> →</Link>)}
+    </p>
+  );
+}
+
+/** One-line reservation note with a link to the place's no-reservation guide (full callout lives there). */
+export function ReservationLine({ text, guidePath, sourceUrl }: { text: string; guidePath: string | null; sourceUrl?: string | null }) {
+  return (
+    <p data-reservation-line className="flex flex-wrap items-center gap-x-2 gap-y-1 border-l-2 border-primary bg-sand/30 px-4 py-3 text-sm text-foreground/85">
+      <span className="font-semibold"><T>Reservations:</T></span> <span>{text}</span>
+      {guidePath ? <Link to={guidePath} className="font-semibold text-primary underline underline-offset-4"><T>Full reservation guide</T></Link>
+        : sourceUrl ? <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-4"><T>Official source</T></a> : null}
+    </p>
   );
 }
 

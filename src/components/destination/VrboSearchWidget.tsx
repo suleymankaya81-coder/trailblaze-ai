@@ -56,13 +56,14 @@ function StayCard({
 }
 
 /** Vrbo (cabins) + Expedia (hotels) as bare grid items, listed in the same row as the other stay cards. */
-export function VrboExpediaItems({ destinationName, destinationSlug }: { destinationName: string; destinationSlug?: string }) {
+/** glamping: titles say what the partner search covers ("search results"), never that a glamping stay is available. */
+export function VrboExpediaItems({ destinationName, destinationSlug, glamping = false }: { destinationName: string; destinationSlug?: string; glamping?: boolean }) {
   return (
     <>
       <StayCard
         brand="Vrbo"
         destinationSlug={destinationSlug}
-        title={`Cabins & vacation rentals near ${destinationName}`}
+        title={glamping ? `Cabins & glamping stays near ${destinationName} · search results` : `Cabins & vacation rentals near ${destinationName}`}
         href={buildVrboSearchUrl(destinationName)}
         cta="Search cabins on Vrbo"
         icon={Home}
@@ -74,7 +75,7 @@ export function VrboExpediaItems({ destinationName, destinationSlug }: { destina
       <StayCard
         brand="Expedia"
         destinationSlug={destinationSlug}
-        title={`Hotels & lodges near ${destinationName}`}
+        title={glamping ? `Lodges & hotels near ${destinationName} · search results` : `Hotels & lodges near ${destinationName}`}
         href={buildExpediaHotelSearchUrl(destinationName)}
         cta="Search hotels on Expedia"
         icon={BedDouble}

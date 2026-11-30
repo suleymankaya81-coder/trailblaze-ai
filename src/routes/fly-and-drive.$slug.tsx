@@ -5,6 +5,7 @@ import { T, useLocale } from "@/lib/i18n";
 import { deAlternates } from "@/lib/i18n/deTemplate";
 import { TripSnapshot, TripQuickNav } from "@/components/destination/TripSnapshot";
 import { ArrivalAlternatives } from "@/components/destination/ArrivalAlternatives";
+import { familySnapshot } from "@/lib/data/familySnapshot";
 import { TripEssentials } from "@/components/destination/TripEssentials";
 import { accessKind } from "@/lib/data/placeChrome";
 import { createFileRoute, notFound, redirect, useLoaderData } from "@tanstack/react-router";
@@ -87,7 +88,7 @@ export function FlyDrivePage(): React.ReactElement {
       <main>
         <FlyDriveHero dest={dest} />
         <AnswerLead lines={flyDriveAnswer(dest, lang)} disclosure />
-        <TripSnapshot trip={dest} /><TripQuickNav />
+        <TripSnapshot trip={dest} items={familySnapshot("fly_and_drive", dest)} /><TripQuickNav />
         <section id="trip-plan" className="container-page py-6">
           <RouteCard dest={dest} />
           <div className="mt-4"><ArrivalAlternatives arrival={dest.arrival} /></div>

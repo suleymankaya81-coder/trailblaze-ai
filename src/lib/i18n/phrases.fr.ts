@@ -11,6 +11,14 @@ export const FR_PHRASES: Record<string, string> = {
 
 export const FR_PATTERNS: [RegExp, string][] = [
   [/^More tours near (.+)$/, "Autres excursions près de $1"],
+  [/^Reservations and entry rules for (.+)$/, "Réservations et règles d'entrée : $1"],
+  [/^Best time to visit (.+)$/, "Quand partir : $1"],
+  [/^Climate averages for (.+)$/, "Moyennes climatiques pour $1"],
+  [/^Regional climate averages: (.+)$/, "Moyennes climatiques régionales : $1"],
+  [/^National climate overview: (.+)$/, "Aperçu climatique national : $1"],
+  [/^About (\d+) km straight-line distance between the stops$/, "Environ $1 km à vol d'oiseau entre les étapes"],
+  [/^Picks for (.+)$/, "Sélection pour $1"],
+  [/^(.+) by car \(stored estimate\)$/, "$1 en voiture (estimation enregistrée)"],
   [/^Car rental at ([A-Z]{3}): for mainland travel only, not the crossing$/, "Location de voiture à l'aéroport $1 : uniquement pour le continent, pas pour la traversée"],
   [new RegExp("^All (\\d+) guides A–Z$", ""), "Les $1 guides de A à Z"],
   [new RegExp("^Places near (.+)$", ""), "Lieux à proximité : $1"],

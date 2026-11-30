@@ -3,7 +3,8 @@ import { climateSummary, fmtNumber, gridNotes, monthName, toF, type PlaceClimate
 
 // "Climate averages" (NASA POWER) for one place: summary, monthly table and the NASA referencing text.
 // Rendered only when the server passed this place's rows; no structured data for the table.
-export function ClimateAverages({ name, climate, country }: { name: string; climate: PlaceClimate | null; country: string | null }) {
+/** compact (itinerary, things-to-do and glamping guides): highs, lows and rainfall only; same NASA referencing text. */
+export function ClimateAverages({ name, climate, country, compact = false }: { name: string; climate: PlaceClimate | null; country: string | null; compact?: boolean }) {
   const locale = useLocale();
   if (!climate || climate.months.length !== 12) return null;
   const fahrenheit = (country ?? "") === "us";
@@ -14,13 +15,13 @@ export function ClimateAverages({ name, climate, country }: { name: string; clim
     { label: "Average low", cells: climate.months.map((m) => t(m.low)) },
     { label: "Rainfall (mm)", cells: climate.months.map((m) => fmtNumber(m.precipMm, locale, 0)) },
     { label: "Daylight (hours)", cells: climate.months.map((m) => fmtNumber(m.daylightH, locale)) },
-  ];
+  ].slice(0, compact ? 3 : 4);
   return (
-    <section id="climate" aria-labelledby="climate-title" className="scroll-mt-40">
-      <h2 id="climate-title" className="font-display text-2xl text-foreground md:text-3xl"><T>Climate averages</T></h2>
-      <p className="mt-3 max-w-3xl text-base leading-relaxed text-foreground">{climateSummary(name, climate, locale, fahrenheit).join(" ")}</p>
+    <section id="climate" aria-labelledby="climate-title" data-compact={compact || undefined} className="scroll-mt-40">
+      <h2 id="climate-title" className={`font-display text-foreground ${compact ? "text-xl md:text-2xl" : "text-2xl md:text-3xl"}`}><T>Climate averages</T></h2>
+      {!compact && <p className="mt-3 max-w-3xl text-base leading-relaxed text-foreground">{climateSummary(name, climate, locale, fahrenheit).join(" ")}</p>}
       <div className="mt-5 overflow-x-auto rounded-xl border border-border bg-card">
-        <table className="w-full min-w-[720px] border-collapse text-sm">
+        <table className={`w-full border-collapse ${compact ? "min-w-[640px] text-xs" : "min-w-[720px] text-sm"}`}>
           <caption className="sr-only"><T>{`Monthly climate averages for ${name}`}</T></caption>
           <thead>
             <tr className="border-b border-border text-left text-muted-foreground">

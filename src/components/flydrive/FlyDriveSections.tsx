@@ -5,6 +5,10 @@ import { PhotoCredit } from "@/components/shared/PhotoCredit";
 import { estimatedFrom } from "@/lib/data/servicePhotos";
 import { accessKind } from "@/lib/data/placeChrome";
 import { PhotoBand } from "@/components/ui-kit";
+import { guideHeroPhoto } from "@/lib/data/guidePhotos";
+import { oneLine } from "@/lib/data/reservationText";
+import { noReservationFamily } from "@/lib/seo/families";
+import { ReservationLine } from "@/components/guides/GuideSections";
 import { Link } from "@/components/site/LocalLink";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight, BedDouble, Car, Clock, Luggage, MapPin, Plane, Route as RouteIcon, ShieldAlert } from "lucide-react";
@@ -33,11 +37,15 @@ import { genuineSeason } from "@/lib/seo/season";
 const PERMIT_LABEL = { high: "Reservations: high demand", moderate: "Reservations: moderate", none: "No entry permit" } as const;
 
 export function FlyDriveHero({ dest }: { dest: DestinationView }) {
+  // A stable gallery image for this guide family; the place's own hero stays visible as a thumbnail.
+  const hero = guideHeroPhoto(dest, "fly_and_drive");
   return (
-    <section className="relative isolate overflow-hidden">
-      {dest.heroImage && (
-        <img src={dest.heroImage} alt={`${dest.name} scenery`} className="absolute inset-0 -z-10 h-full w-full object-cover" />
+    <section className={`relative isolate overflow-hidden ${hero ? "" : "bg-forest"}`}>
+      {hero && (
+        <img src={hero.url} alt={`${dest.name} scenery`} className="absolute inset-0 -z-10 h-full w-full object-cover" />
       )}
+      {hero?.credit && <PhotoCredit photo={{ source: hero.credit.sourceUrl ?? hero.url, credit: hero.credit.creator, license: hero.credit.license }} />}
+      {hero && !hero.isPlaceHero && <img src={dest.heroImage} alt={dest.name} loading="lazy" data-place-photo className="absolute right-4 top-4 h-16 w-16 rounded-full border-2 border-off-white/80 object-cover md:h-20 md:w-20" />}
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/85 via-ink/45 to-ink/20" />
       <div className="container-page py-12 md:py-20">
         <Breadcrumbs crumbs={placeGuideCrumbs(dest, "Fly & Drive", flyDriveFamily(dest).path ?? `/fly-and-drive/${dest.slug}`)} className="mb-6 text-off-white/80" />
@@ -216,16 +224,10 @@ export function BeforeYouLand({ dest }: { dest: DestinationView }) {
   if (!note && !season) return null;
   return (
     <div className="grid gap-4 md:grid-cols-3">
+      {/* One line + link: the full reservation callout lives on the place's no-reservation guide (D3). */}
       {note && (
-        <div className="rounded-lg border border-border bg-sand/40 p-6 md:col-span-2 md:p-8">
-          <p className="text-xs uppercase tracking-wider text-muted-foreground"><T>Reservations</T></p>
-          <p className="mt-2 font-display text-xl font-semibold text-foreground">{reviewed?.headline ?? dest.permitHeadline ?? planningHeadline(dest.name, locale)}</p>
-          <p className="mt-3 leading-relaxed text-foreground/80">{note}</p>
-          {sourceUrl && (
-            <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
-              <T>Official reservation info</T> <ArrowUpRight className="h-4 w-4" />
-            </a>
-          )}
+        <div className="md:col-span-2">
+          <ReservationLine text={oneLine(reviewed?.headline ?? dest.permitHeadline ?? planningHeadline(dest.name, locale), note) ?? note} guidePath={noReservationFamily(dest).linkable ? noReservationFamily(dest).path : null} sourceUrl={sourceUrl} />
         </div>
       )}
       {season && (

@@ -11,6 +11,8 @@ import carImg from "@/assets/thumbs/car.jpg";
 import { BookingStepsStrip } from "@/components/guides/BookingStepsStrip";
 import { TripSnapshot, TripQuickNav } from "@/components/destination/TripSnapshot";
 import { ArrivalAlternatives } from "@/components/destination/ArrivalAlternatives";
+import { guideHeroPhoto } from "@/lib/data/guidePhotos";
+import { familySnapshot } from "@/lib/data/familySnapshot";
 import { TripEssentials } from "@/components/destination/TripEssentials";
 import { accessKind } from "@/lib/data/placeChrome";
 import { Link } from "@/components/site/LocalLink";
@@ -77,6 +79,7 @@ export const Route = createFileRoute("/no-reservation/$slug")({
 export function Page(): React.ReactElement {
   const { dest, alts, faqs, landingLinks } = (useLoaderData({ strict: false }) as Awaited<ReturnType<typeof loadPage>>);
   const reviewed = getDestinationAnswers(dest.slug)?.reservation;
+  const hero = guideHeroPhoto(dest, "no_reservation");
   const lang = useLocale() === "de" ? "de" : "en";
   const tips = dest.travelPlan?.intel.filter((t) => t.text && (t.kind === "timing" || t.kind === "access" || t.kind === "parking")) ?? [];
   return (
@@ -84,7 +87,7 @@ export function Page(): React.ReactElement {
       <Header />
       <main>
         <GuideHero
-          image={dest.heroImage}
+          image={hero?.url ?? ""} credit={hero?.credit} placePhoto={hero && !hero.isPlaceHero ? { url: dest.heroImage, alt: dest.name } : undefined}
           kicker="No-reservation guide"
           title={`${dest.name} without a reservation`}
           crumbs={placeGuideCrumbs(dest, "No reservation", `/no-reservation/${dest.slug}`)}
@@ -93,7 +96,7 @@ export function Page(): React.ReactElement {
           {dest.driveMinutes != null && <HeroChip image={roadImg}>{formatDriveShort(dest.driveMinutes)} from {dest.airportCode}</HeroChip>}
         </GuideHero>
         <AnswerLead lines={noReservationAnswer(dest, reservationNote(dest), lang)} disclosure />
-        <TripSnapshot trip={dest} /><TripQuickNav />
+        <TripSnapshot trip={dest} items={familySnapshot("no_reservation", dest)} /><TripQuickNav />
         <div id="trip-booking" className="container-page py-6"><BookingStepsStrip slug={dest.slug} name={dest.name} airportCode={dest.airportCode} /></div>
         <div id="trip-plan" />
 
