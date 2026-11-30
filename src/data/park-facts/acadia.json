@@ -1,0 +1,448 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "acad",
+  "name": "Acadia National Park",
+  "nps_url": "https://www.nps.gov/acad/"
+ },
+ "slugs": [
+  "acadia"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/acad/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/acad/planyourvisit/fees.htm",
+   "retrieved_on": "2026-11-30",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/acad/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$35.00",
+     "source_url": "https://www.nps.gov/acad/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for seven days. Admits private, non-commercial vehicle (15 passenger capacity or less) and all occupants. This includes rental cars, RVs, and vans with fewer than 16 passengers. If the vehicle pass is purchased, no other pass is necessary.",
+     "source_url": "https://www.nps.gov/acad/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/acad/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/acad/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/acad/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/acad/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$20.00",
+     "source_url": "https://www.nps.gov/acad/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for seven days. Admits one individual with no car (bicyclist, hiker, pedestrian). Youth 15 and under are admitted free of charge.",
+     "source_url": "https://www.nps.gov/acad/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$70.00",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/fees.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "The Acadia Annual Pass is valid only at Acadia and may be purchased online or in person.",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/fees.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [
+  {
+   "id": "cadillac-summit-road",
+   "name": {
+    "value": "Cadillac Summit Road Vehicle Reservations",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/fees.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "covers": {
+    "value": "Required to drive Cadillac Summit Road",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/fees.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "Vehicle reservations are required for Cadillac Summit Road from Wed May 20 through Sun Oct 25, 2026.",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/vehicle_reservations.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "price": {
+    "value": "$6.00",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/fees.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "price_note": {
+    "value": "Vehicle reservations are per vehicle, not per person.",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/vehicle_reservations.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "release": {
+    "value": [
+     "30 percent of the Cadillac Summit Road Sunrise and Daytime vehicle reservations will be available for purchase at 10 am (ET) 90 days in advance of the reservation date.",
+     "70 percent of the Cadillac Summit Road Sunrise and Daytime vehicle reservations will be available for purchase at 10 am (ET) two days in advance of the reservation date."
+    ],
+    "source_url": "https://www.nps.gov/acad/planyourvisit/vehicle_reservations.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "where_to_book": {
+    "value": "https://www.recreation.gov/timed-entry/400000",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/fees.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "booking_note": {
+    "value": "They are not available for purchase at the park.",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/vehicle_reservations.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/acad/planyourvisit/vehicle_reservations.htm",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/fees.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "without_reservation": {
+    "value": "Vehicle reservations are not required for any other areas of the park, or for visitors who enter the area by foot, bike, or taxi.",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/vehicle_reservations.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "vehicle_limit": {
+    "value": "Vehicles over 21 feet long (including bike racks and hitch attachments), recreation vehicles, and trailers are prohibited on Cadillac Summit Road.",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/vehicle_reservations.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   }
+  }
+ ],
+ "campgrounds": [
+  {
+   "id": "232508",
+   "name": {
+    "value": "Blackwoods Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232508",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232508",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "For Blackwoods campsites, 90 percent of campsites are released six months in advance on the first of each month at 10 am EST.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232508",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 281,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232508",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 281 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232508",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232508",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/232508",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232508",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "May 1 to Oct 19 @ 10 am (2026)",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/hours.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "264293",
+   "name": {
+    "value": "Duck Harbor Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/264293",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 5,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/264293",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 5 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/264293",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/264293",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/264293",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "June 17 to Oct 5 (2026)",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/hours.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "234674",
+   "name": {
+    "value": "Seawall Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234674",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234674",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "For Seawall campsites, 90 percent of campsites are released six months in advance on the first of each month at 10 am EST.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234674",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 178,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234674",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 178 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234674",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234674",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "The majority of this family-oriented campground's sites are for small and large tents; some sites can accommodate RVs up to 35 ft. in length.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234674",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/234674",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234674",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "May 20 to Oct 12 @ 10 am (2026)",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/hours.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "251833",
+   "name": {
+    "value": "Schoodic Woods Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251833",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251833",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "For Schoodic Woods campsites, 90 percent of campsites are released six months in advance on the first of each month at 10 am EST.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251833",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 90,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251833",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "79 of 90 listed sites are electric sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251833",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251833",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/251833",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251833",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "May 20 to Oct 12 @ 10 am (2026)",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/hours.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [
+  {
+   "topic": "road",
+   "text": {
+    "value": "Park Loop Road & Paved Roads: open Apr 15, close Dec 1",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/hours.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/acad/planyourvisit/hours.htm",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/hours.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "topic": "shuttle",
+   "text": {
+    "value": "Free, wheelchair-accessible Island Explorer shuttle buses make regular stops at campgrounds, carriage road entrances and many trailheads. Shuttle service is available from late June to mid-October.",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/blackwoods-campground.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/acad/planyourvisit/blackwoods-campground.htm",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/blackwoods-campground.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/acad/planyourvisit/blackwoods-campground.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "7027bb44921737ea45c4b73bee3be1a31c5707aadf52b4ca8c76473a3fc25e95",
+   "page_last_updated": "November 18, 2024"
+  },
+  {
+   "url": "https://www.nps.gov/acad/planyourvisit/fees.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "791e6fc5d08c7522719010dcdfe8f9cd2d5c38f6643cefb903669ad28fa1bc6c",
+   "page_last_updated": "November 17, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/acad/planyourvisit/hours.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "d113b8504c2cb1ebdd82b64606c999089126555ec9039217e29c2a0bccb04bcc",
+   "page_last_updated": "October 31, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/acad/planyourvisit/vehicle_reservations.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "34a6d45db89680eb62deb43df8f1d774de6a619c78adffdec926d09da317c55b",
+   "page_last_updated": "November 25, 2025"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/232508",
+   "retrieved_on": "2026-11-30",
+   "sha256": "b37a52a99c38d2ada49626c63a5bce9ab6194ed91a68bd3fb5185aebb05e2906"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/234674",
+   "retrieved_on": "2026-11-30",
+   "sha256": "5a06b5a8efd655e76f4482b8bfed3babbefb911c1d7abdd3fb511f7cab0184ed"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/251833",
+   "retrieved_on": "2026-11-30",
+   "sha256": "4470e525a76ab37c125fb7dc51e7c2146640592a581f233262dde425bed06b82"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/264293",
+   "retrieved_on": "2026-11-30",
+   "sha256": "96dcc6817e03fa469476667212153ded17386ac64f6f73163e33a9c0bb1b5271"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2554",
+   "retrieved_on": "2026-11-30",
+   "sha256": "608c47571f5b4024fa44cc4951eae08d8d35478e5e93b75363cfaa7fa155031b"
+  }
+ ],
+ "retrieved_on": "2026-11-30",
+ "slug": "acadia"
+}
