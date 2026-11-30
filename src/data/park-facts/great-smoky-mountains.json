@@ -1,0 +1,560 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "grsm",
+  "name": "Great Smoky Mountains National Park",
+  "nps_url": "https://www.nps.gov/grsm/"
+ },
+ "slugs": [
+  "great-smoky-mountains",
+  "great-smoky-mountains-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/grsm/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/grsm/planyourvisit/fees.htm",
+   "retrieved_on": "2026-11-30",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Parking tag (daily)",
+     "source_url": "https://www.nps.gov/grsm/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$5",
+     "source_url": "https://www.nps.gov/grsm/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    }
+   },
+   {
+    "label": {
+     "value": "Parking tag (weekly)",
+     "source_url": "https://www.nps.gov/grsm/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15",
+     "source_url": "https://www.nps.gov/grsm/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    }
+   },
+   {
+    "label": {
+     "value": "Parking tag (annual)",
+     "source_url": "https://www.nps.gov/grsm/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$40",
+     "source_url": "https://www.nps.gov/grsm/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    }
+   }
+  ],
+  "requirement": {
+   "value": "A parking tag is required to park anywhere within the boundaries of the Smokies.",
+   "source_url": "https://www.nps.gov/grsm/planyourvisit/fees.htm",
+   "retrieved_on": "2026-11-30",
+   "extraction": "verbatim"
+  },
+  "pass_note": {
+   "value": "America the Beautiful entrances passes (e.g., Senior Pass, Access Pass, Military Pass) are not accepted in place of a parking tag.",
+   "source_url": "https://www.nps.gov/grsm/planyourvisit/fees.htm",
+   "retrieved_on": "2026-11-30",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "273847",
+   "name": {
+    "value": "Abrams Creek Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/273847",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/273847",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 16,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/273847",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 16 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/273847",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/273847",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/273847",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "273848",
+   "name": {
+    "value": "Balsam Mountain Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/273848",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/273848",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 43,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/273848",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 43 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/273848",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/273848",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/273848",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "273821",
+   "name": {
+    "value": "Big Creek Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/273821",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/273821",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 12,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/273821",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 12 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/273821",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/273821",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/273821",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "232488",
+   "name": {
+    "value": "Cades Cove Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232488",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232488",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Reservations may be made up to 6 months in advance.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232488",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 161,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232488",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 161 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232488",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232488",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "Cades Cove Campground is open year round and combines the feel of primitive camping with the modern convenience of flush toilets and drinking water.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232488",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/232488",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232488",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "233284",
+   "name": {
+    "value": "Cataloochee Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/233284",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/233284",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 27,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/233284",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 27 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/233284",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/233284",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/233284",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "232479",
+   "name": {
+    "value": "Cosby Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232479",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232479",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 157,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232479",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 157 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232479",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232479",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/232479",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232479",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "10041304",
+   "name": {
+    "value": "Deep Creek Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10041304",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10041304",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 92,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10041304",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 92 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10041304",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10041304",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10041304",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "232487",
+   "name": {
+    "value": "Elkmont Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232487",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232487",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 211,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232487",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 211 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232487",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/232487",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232487",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "10207636",
+   "name": {
+    "value": "Look Rock Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10207636",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10207636",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 68,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10207636",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "10 of 68 listed sites are electric sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10207636",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10207636",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10207636",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10207636",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "232486",
+   "name": {
+    "value": "Smokemont Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232486",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232486",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Reservations may be made up to 6 months in advance.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232486",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 142,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232486",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 142 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232486",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232486",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "Cades Cove and Smokemont campgrounds are the only campgrounds open year round and require a reservation.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232486",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/232486",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232486",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [
+  {
+   "topic": "road",
+   "text": {
+    "value": "Primary roads such as Newfound Gap Road (US 441), Little River Road, and the Cades Cove Loop Road are open year-round, weather permitting.",
+    "source_url": "https://www.nps.gov/grsm/planyourvisit/seasonalroads.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/grsm/planyourvisit/seasonalroads.htm",
+    "source_url": "https://www.nps.gov/grsm/planyourvisit/seasonalroads.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "topic": "road",
+   "text": {
+    "value": "Cades Cove Loop Road: Cades Cove Loop Road is open sunrise to sunset each day, but closed to vehicles each Wednesday typically from May through September.",
+    "source_url": "https://www.nps.gov/grsm/planyourvisit/seasonalroads.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/grsm/planyourvisit/seasonalroads.htm",
+    "source_url": "https://www.nps.gov/grsm/planyourvisit/seasonalroads.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/grsm/planyourvisit/fees.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "88925dd97e13ba26aa672e040ad237889c6cd26cf4da85d1c56f6b1479b42eca",
+   "page_last_updated": "November 19, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/grsm/planyourvisit/seasonalroads.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "1033c168567aadf3e8854454556b650a9d573313cee3dfa430437ba6cd8c6cfd",
+   "page_last_updated": "April 20, 2026"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10041304",
+   "retrieved_on": "2026-11-30",
+   "sha256": "af7de797b43010c52e077f02bd0c31ff5dab10f4887650b9eb77cdc4566ea0a8"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10207636",
+   "retrieved_on": "2026-11-30",
+   "sha256": "212bfe90de1fa5db43dd39122591a4bd8498adc0bb563920be791bd7de4c3c8c"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/232479",
+   "retrieved_on": "2026-11-30",
+   "sha256": "49d602ad9e9cfd0cb3b4223d5605116ec48f5ec87864a36b7fc998ccbadceea6"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/232486",
+   "retrieved_on": "2026-11-30",
+   "sha256": "2be512388499c57c48df8a1a02cf154c52ac822bc81539539e82c883180be1cc"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/232487",
+   "retrieved_on": "2026-11-30",
+   "sha256": "17975556e05fe621cfb12cedbdd457f55e7b54e7d0282e6d92f93156a3283eec"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/232488",
+   "retrieved_on": "2026-11-30",
+   "sha256": "bfcaf09cf98a91e0bf9343da3ef3fc31ebccf8b55771a9fe52a6d065a67a02a0"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/233284",
+   "retrieved_on": "2026-11-30",
+   "sha256": "acdceda325789b6bcfcf5eff6b26dbe30cec46d427e07c7869eb3699b5abdd8b"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/273821",
+   "retrieved_on": "2026-11-30",
+   "sha256": "57961519bbf0dc4e34614f1a96e8f11c4f9c4e719047313f6da1cdb524f5f355"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/273847",
+   "retrieved_on": "2026-11-30",
+   "sha256": "aab103f8510d187cf2bf73d027101a2f3681b0fb1c1690ece5e131fa00411706"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/273848",
+   "retrieved_on": "2026-11-30",
+   "sha256": "71290ee4753a506b03fb6f3c5fd896cb7e7dcc676aafb41527eafa4c79c91925"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2739",
+   "retrieved_on": "2026-11-30",
+   "sha256": "77e8ea05d2b774af5931d05c49f6640f6c49260ed7f675a4a085bcb279d0943e"
+  }
+ ],
+ "retrieved_on": "2026-11-30",
+ "slug": "great-smoky-mountains"
+}

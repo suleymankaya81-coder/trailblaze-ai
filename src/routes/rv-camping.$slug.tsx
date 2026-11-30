@@ -29,6 +29,7 @@ import { PartnerPhotoCard } from "@/components/destination/PartnerPhotoCard";
 import { AirportRentalsCards } from "@/components/destination/AirportRentalsCards";
 import { ContextLinks, FullGuideLink, GuideFaq, GuideHero, GuideSection, HeroChip, ReservationLine, ReservationPanel } from "@/components/guides/GuideSections";
 import { campgroundSentences, isCampgroundNote, oneLine } from "@/lib/data/reservationText";
+import { CampgroundFactsTable, ReservationFactsLine } from "@/components/guides/ParkFacts";
 import { bestTimeGuideLink, noReservationLink } from "@/lib/data/contextLinks";
 import { noReservationFamily } from "@/lib/seo/families";
 import { getDestinationPageData } from "@/lib/data/destinations.functions";
@@ -131,7 +132,16 @@ export function Page(): React.ReactElement {
 
         {/* Only campground facts go under "Campground reservations"; any other reservation (e.g. a summit-road
             vehicle permit) is one line with a link to the place's no-reservation guide, never the full callout. */}
-        {note && isCampgroundNote(note) ? (
+        {/* Official campground facts (season, reservation system/window, RV limits, hookups) replace the stored note when
+            they exist; any non-campground reservation (e.g. a summit-road vehicle permit) stays a sourced one-liner. */}
+        {dest.parkFacts && dest.parkFacts.campgrounds.length > 0 ? (
+          <>
+            <GuideSection title="Campgrounds" intro="Campgrounds in the park as listed by the National Park Service and Recreation.gov.">
+              <CampgroundFactsTable view={dest.parkFacts} />
+            </GuideSection>
+            {dest.parkFacts.reservations.length > 0 && <section className="container-page pb-6"><ReservationFactsLine view={dest.parkFacts} guidePath={noReservationFamily(dest).linkable ? noReservationFamily(dest).path : null} /></section>}
+          </>
+        ) : note && isCampgroundNote(note) ? (
           <GuideSection title="Campground reservations">
             <ReservationPanel headline={null} note={campgroundSentences(note)} sourceUrl={reviewed?.sourceUrl ?? dest.permitSourceUrl} />
           </GuideSection>

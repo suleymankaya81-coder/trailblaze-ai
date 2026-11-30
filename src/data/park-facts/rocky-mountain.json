@@ -1,0 +1,579 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "romo",
+  "name": "Rocky Mountain National Park",
+  "nps_url": "https://www.nps.gov/romo/"
+ },
+ "slugs": [
+  "rocky-mountain"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+   "retrieved_on": "2026-11-30",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "1-Day Vehicle Entrance Pass. This pass is valid for one private vehicle to enter RMNP for one day only. All passengers inside the vehicle are covered. Park entrance passes may be purchased in person at any of the park's entrance stations or in advance online at www.recreation.gov.",
+     "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$35.00",
+     "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "7-Day Vehicle Entrance Pass. This vehicle entrance pass is valid for one vehicle to enter RMNP for 7 consecutive days. All passengers inside the vehicle are covered. Park entrance passes may be purchased in person at the any of the park's entrance stations or in advance online at www.recreation.gov.",
+     "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 1 day. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers. Park entrance passes may be purchased in person at the any of the park's entrance stations or in advance online at www.recreation.gov.",
+     "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers. Park entrance passes may be purchased in person at the any of the park's entrance stations or in advance online at www.recreation.gov.",
+     "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "1-Day Per Person Entrance Pass. This park entrance fee is for individuals, walk-ins, bicycles, and non-commercial groups to enter RMNP for 1-day only. Park entrance passes may be purchased in person at the any of the park's entrance stations or in advance online at www.recreation.gov.",
+     "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$20.00",
+     "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "7-Day Per Person Entrance Pass. This park entrance fee is for individuals, walk-ins, bicycles, and non-commercial groups to enter RMNP for 7 consecutive days. Park entrance passes may be purchased in person at the any of the park's entrance stations or in advance online at www.recreation.gov.",
+     "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$70.00",
+    "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "RMNP Park-specific Annual Pass.",
+    "source_url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [
+  {
+   "id": "timed-entry",
+   "name": {
+    "value": "Timed Entry (does not include access to Bear Lake Road)",
+    "source_url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "covers": {
+    "value": "Timed Entry reservations provide access to all areas in Rocky Mountain National Park, excluding areas within the Bear Lake Road Corridor.",
+    "source_url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "season": {
+    "value": "Timed Entry reservations are needed to enter Rocky Mountain National Park between the hours of 9 a.m. to 2 p.m. daily beginning on Friday, May 22 through Monday, October 12, 2026.",
+    "source_url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "price": {
+    "value": "The only cost associated with making a timed entry reservation is a non-refundable $2 Recreation.gov processing fee.",
+    "source_url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "release": {
+    "value": [
+     "May 1 at 8 a.m. MDT: May 22 - June 30",
+     "June 1 at 8 a.m. MDT: July 1 - July 31",
+     "July 1 at 8 a.m. MDT: August 1 - August 31",
+     "August 1 at 8 a.m. MDT: September 1 - September 30",
+     "September 1 at 8 a.m. MDT: October 1 - October 18"
+    ],
+    "source_url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "where_to_book": {
+    "value": "https://www.recreation.gov/timed-entry/10086910",
+    "source_url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "booking_note": {
+    "value": "Timed entry reservations can only be made on Recreation.gov.",
+    "source_url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "source_url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "without_reservation": {
+    "value": "Didn't get a timed entry reservation? That's ok. You can enter RMNP without a timed entry reservation and visit most areas if you enter the park before 9 a.m. or after 2 p.m.",
+    "source_url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "timed-entry-bear-lake-road",
+   "name": {
+    "value": "Timed Entry+ Bear Lake Road",
+    "source_url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "covers": {
+    "value": "Timed Entry + Bear Lake Road Reservations provide reservation holders access to RMNP's popular Bear Lake Road Corridor, located on the east side of the park near Beaver Meadows Entrance.",
+    "source_url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "season": {
+    "value": "Timed Entry+ Bear Lake Road Reservations are needed to enter the Bear Lake Road Corridor between the hours of 5 a.m. to 6 p.m. daily beginning on Friday, May 22 through Sunday, October 18, 2026.",
+    "source_url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "price": {
+    "value": "The only cost associated with making a timed entry reservation is a non-refundable $2 Recreation.gov processing fee.",
+    "source_url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "release": {
+    "value": [
+     "May 1 at 8 a.m. MDT: May 22 - June 30",
+     "June 1 at 8 a.m. MDT: July 1 - July 31",
+     "July 1 at 8 a.m. MDT: August 1 - August 31",
+     "August 1 at 8 a.m. MDT: September 1 - September 30",
+     "September 1 at 8 a.m. MDT: October 1 - October 18"
+    ],
+    "source_url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "where_to_book": {
+    "value": "https://www.recreation.gov/timed-entry/10086910",
+    "source_url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "booking_note": {
+    "value": "Timed entry reservations can only be made on Recreation.gov.",
+    "source_url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "source_url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "without_reservation": {
+    "value": "If you don't have a Timed Entry + Bear Lake Road Reservation and would like to visit destinaitons on Bear Lake Road, you can enter the Bear Lake Road Corridor before 5 a.m. or after 6 p.m.",
+    "source_url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   }
+  }
+ ],
+ "campgrounds": [
+  {
+   "id": "233187",
+   "name": {
+    "value": "Aspenglen Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/233187",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/233187",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "A number of campsites are available to be reserved up to 6-months in advance on a rolling window.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/233187",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 49,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/233187",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 49 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/233187",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "Maximum Vehicle + Trailer Length = Vehicle + Trailer + Hitch = 30 ft at Aspenglen campground.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/233187",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/233187",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/233187",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "232462",
+   "name": {
+    "value": "Glacier Basin Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232462",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232462",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "A number of campsites are available to be reserved up to 6-months in advance on a rolling window.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232462",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 150,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232462",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 150 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232462",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232462",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "Be Advised: Glacier Basin Campground has a maximum vehicle length of 35 feet.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232462",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/232462",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232462",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "10317461",
+   "name": {
+    "value": "Longs Peak Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10317461",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10317461",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 26,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10317461",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 26 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10317461",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10317461",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10317461",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "232463",
+   "name": {
+    "value": "Moraine Park Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232463",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232463",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 236,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232463",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "46 of 236 listed sites are electric sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232463",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232463",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "Moraine Park Campground can accommodate up to a 40-foot-long RV or a Trailer and Tow Vehicle.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232463",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/232463",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232463",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "260552",
+   "name": {
+    "value": "Timber Creek Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/260552",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/260552",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "For some campsites, reservations can be made up to 6 months in advance of a desired camping date.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/260552",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 93,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/260552",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 93 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/260552",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/260552",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "Please be advised, this campground has a total vehicle length limit of 30 feet (9 m).",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/260552",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/260552",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/260552",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [
+  {
+   "topic": "road",
+   "text": {
+    "value": "Trail Ridge Road is a seasonal road that is closed to through travel from mid-October to late May.",
+    "source_url": "https://www.nps.gov/romo/planyourvisit/hours.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/romo/planyourvisit/hours.htm",
+    "source_url": "https://www.nps.gov/romo/planyourvisit/hours.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/romo/planyourvisit/fees.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "ab3294306f7463f324d88746fc863917a50bfc4e51d1b4ee0a0aa2f5a5f22d65",
+   "page_last_updated": "December 9, 2025"
+  },
+  {
+   "url": "https://www.nps.gov/romo/planyourvisit/hours.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "863d47d4163f4fd79a0f33e2bad3bd03f470e3bc95c594d37dacb7cccc6ae77b",
+   "page_last_updated": "January 2, 2025"
+  },
+  {
+   "url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "a094461069bd3ef944d718887f192c4c651d9bd1ef2a2119553362e9ad557a22",
+   "page_last_updated": "May 14, 2026"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10317461",
+   "retrieved_on": "2026-11-30",
+   "sha256": "8709d71d286c310d8320f17be85d6ff71be4942e05326c964fc4484cbe3c9999"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/232462",
+   "retrieved_on": "2026-11-30",
+   "sha256": "c7d8d1bdcf6bf4c580a1d82929e6d46ef705a43590c85044f5eef385e5006062"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/232463",
+   "retrieved_on": "2026-11-30",
+   "sha256": "c5581fe03358f076e05e21aadf6b99a783caa1badda0670e47d633b1c47bd493"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/233187",
+   "retrieved_on": "2026-11-30",
+   "sha256": "c9c2c76c051b160ee3054373d209f419379314b693cdcfab449482a0aa056e21"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/260552",
+   "retrieved_on": "2026-11-30",
+   "sha256": "4656fcaf7e9b530b735edcdb978efcb0c7b63ea6ec6b65bf6c0cd76d3d7c1662"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2907",
+   "retrieved_on": "2026-11-30",
+   "sha256": "3e8c6454ae936939ba57dc02fe0b506c21cd6f81d1bae576e229e324be625334"
+  }
+ ],
+ "retrieved_on": "2026-11-30",
+ "slug": "rocky-mountain"
+}

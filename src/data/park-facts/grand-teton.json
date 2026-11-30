@@ -1,0 +1,509 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "grte",
+  "name": "Grand Teton National Park",
+  "nps_url": "https://www.nps.gov/grte/"
+ },
+ "slugs": [
+  "grand-teton"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/grte/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/grte/planyourvisit/fees.htm",
+   "retrieved_on": "2026-11-30",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/grte/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$35.00",
+     "source_url": "https://www.nps.gov/grte/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Park entrance fee for 7 days for a private, non-commercial vehicle.",
+     "source_url": "https://www.nps.gov/grte/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/grte/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/grte/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/grte/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/grte/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$20.00",
+     "source_url": "https://www.nps.gov/grte/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Park entrance fee for 7 days for each visitor 16 years and older entering by foot, bicycle, ski, etc.",
+     "source_url": "https://www.nps.gov/grte/planyourvisit/fees.htm",
+     "retrieved_on": "2026-11-30",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$70.00",
+    "source_url": "https://www.nps.gov/grte/planyourvisit/fees.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "Pass is valid for one year through the month of purchase.",
+    "source_url": "https://www.nps.gov/grte/planyourvisit/fees.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "entry": {
+  "statement": {
+   "value": "Grand Teton does not offer entrance reservations or timed entry, so you are welcome to enter the park at anytime.",
+   "source_url": "https://www.nps.gov/grte/planyourvisit/permitsandreservations.htm",
+   "retrieved_on": "2026-11-30",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "258830",
+   "name": {
+    "value": "Colter Bay Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258830",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258830",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 341,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258830",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "12 of 341 listed sites are electric sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258830",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258830",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/258830",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258830",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "258831",
+   "name": {
+    "value": "Colter Bay RV Park",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258831",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258831",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 109,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258831",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "Full hookup sites listed",
+    "source_url": "https://www.nps.gov/grte/planyourvisit/camping.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "45-foot length limit",
+    "source_url": "https://www.nps.gov/grte/planyourvisit/camping.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/258831",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258831",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.nps.gov/grte/planyourvisit/camping.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "247661",
+   "name": {
+    "value": "Gros Ventre Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247661",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247661",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 317,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247661",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "35 of 317 listed sites are electric sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247661",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.nps.gov/grte/planyourvisit/camping.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "45-foot length limit",
+    "source_url": "https://www.nps.gov/grte/planyourvisit/camping.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/247661",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247661",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "258832",
+   "name": {
+    "value": "Headwaters Campground at Flagg Ranch",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258832",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258832",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Availability will go live on Recreation.gov on a 6-month rolling basis for RV sites, Tent sites, and Camper Cabins.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258832",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 163,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258832",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "Full hookup sites listed",
+    "source_url": "https://www.nps.gov/grte/planyourvisit/camping.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "45-foot length limit",
+    "source_url": "https://www.nps.gov/grte/planyourvisit/camping.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/258832",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258832",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "247664",
+   "name": {
+    "value": "Jenny Lake Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247664",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247664",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 49,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247664",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 49 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247664",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/247664",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247664",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "247785",
+   "name": {
+    "value": "Lizard Creek Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247785",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247785",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "A maximum sliding window of up to 7 days can be reserved beyond the 6 month rolling window.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247785",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 60,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247785",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 60 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247785",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "30-foot length limit",
+    "source_url": "https://www.nps.gov/grte/planyourvisit/camping.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/247785",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247785",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "247663",
+   "name": {
+    "value": "Signal Mountain Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247663",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247663",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "A maximum sliding window of up to 7 days can be reserved beyond the 6 month rolling window.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247663",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 78,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247663",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "24 of 78 listed sites are electric sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247663",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.nps.gov/grte/planyourvisit/camping.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "30-foot length limit",
+    "source_url": "https://www.nps.gov/grte/planyourvisit/camping.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/247663",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247663",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [
+  {
+   "topic": "road",
+   "text": {
+    "value": "The Teton Park Road is closed November 1 to April 30 from Taggart Lake Trailhead to Signal Mountain Lodge.",
+    "source_url": "https://www.nps.gov/grte/planyourvisit/roads.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/grte/planyourvisit/roads.htm",
+    "source_url": "https://www.nps.gov/grte/planyourvisit/roads.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "topic": "road",
+   "text": {
+    "value": "The Moose-Wilson Road is closed November 1 until mid-May based on conditions and unplowed from Death Canyon Road to Granite Canyon Trailhead.",
+    "source_url": "https://www.nps.gov/grte/planyourvisit/roads.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/grte/planyourvisit/roads.htm",
+    "source_url": "https://www.nps.gov/grte/planyourvisit/roads.htm",
+    "retrieved_on": "2026-11-30",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/grte/planyourvisit/camping.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "85a1621ee28b587b39ad97439774d4b50c4c452cdc8065940cbf6b92da8df041",
+   "page_last_updated": "December 27, 2022"
+  },
+  {
+   "url": "https://www.nps.gov/grte/planyourvisit/fees.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "425bdac068ea789d5b2e760f1393edc94395a13fde673b148264c279d883bfe8",
+   "page_last_updated": "June 30, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/grte/planyourvisit/permitsandreservations.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "affa620de01f4c035cbd1684e0bc960a63ae9512eea27439d2f90bd7d75ab24c",
+   "page_last_updated": "June 24, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/grte/planyourvisit/roads.htm",
+   "retrieved_on": "2026-11-30",
+   "sha256": "c07b1e5ef2f562b05f1fc4b0276e996f027435145b18bd620eb3a396253c0c3f",
+   "page_last_updated": "October 9, 2026"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/247661",
+   "retrieved_on": "2026-11-30",
+   "sha256": "7cdd81b3da965cec43f8a2cfdb3b988e2c0e006b97444b214a392627dcc3e963"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/247663",
+   "retrieved_on": "2026-11-30",
+   "sha256": "b6f59bd39c65393c5a27f8fb8ad02d9f8b86b902515b5fdfa92da2cfd6b50ac2"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/247664",
+   "retrieved_on": "2026-11-30",
+   "sha256": "c228f8b7e434e636c1867cbdcedba6789fa0598b7a0ee2018e01d2cf2fd39e7c"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/247785",
+   "retrieved_on": "2026-11-30",
+   "sha256": "b869fb657ac1f73a31559dd9d2a1754d6ed62689d73aa25cb8106d4c2c87e71c"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/258830",
+   "retrieved_on": "2026-11-30",
+   "sha256": "c36e73ff5fa6895fe1cb4c64e0749413c1d67e0a33370ce30bac705b3f460d16"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/258831",
+   "retrieved_on": "2026-11-30",
+   "sha256": "7f4d15c558fac35fbf59bba15f5a83ff876a9ef18f7835e6087d2152ffffe0e7"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/258832",
+   "retrieved_on": "2026-11-30",
+   "sha256": "74ebba7c900d545717e37bc959bd15a980178175d9a9c65b2e4b8f99c9c84d32"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/13525",
+   "retrieved_on": "2026-11-30",
+   "sha256": "f23659d00875f298701507deec1ba84e103b13a3f068a30b22e693c9318a83b7"
+  }
+ ],
+ "retrieved_on": "2026-11-30",
+ "slug": "grand-teton"
+}

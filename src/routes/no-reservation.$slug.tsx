@@ -35,6 +35,7 @@ import { destGuideJsonLd, jsonLdScript, noReservationFaqs, reservationNote } fro
 import { noReservationFamily } from "@/lib/seo/families";
 import { noReservationDescription, noReservationTitle } from "@/lib/seo/guidesSeo";
 import { AnswerLead } from "@/components/guides/AnswerLead";
+import { ReservationFactsTable } from "@/components/guides/ParkFacts";
 import { noReservationAnswer } from "@/lib/seo/familyAnswers";
 
 const loadPage = async ({ params }: { params: { slug: string } }) => {
@@ -100,11 +101,17 @@ export function Page(): React.ReactElement {
         <div id="trip-booking" className="container-page py-6"><BookingStepsStrip slug={dest.slug} name={dest.name} airportCode={dest.airportCode} /></div>
         <div id="trip-plan" />
 
-        {(reservationNote(dest) || (!reviewed && dest.permitHeadline)) && <GuideSection title="What needs booking">
+        {/* The stored note is shown only where no official, dated facts exist (the facts table below supersedes it). */}
+        {!(dest.parkFacts && (dest.parkFacts.reservations.length > 0 || dest.parkFacts.entry)) && (reservationNote(dest) || (!reviewed && dest.permitHeadline)) && <GuideSection title="What needs booking">
           <ReservationPanel headline={reviewed ? null : dest.permitHeadline} note={reservationNote(dest) ?? ""} sourceUrl={reviewed?.sourceUrl ?? dest.permitSourceUrl} />
         </GuideSection>}
 
-        {tips.length > 0 && (
+        {/* Official, dated facts replace the generic access cards wherever they exist (scripts/park-facts). */}
+        {dest.parkFacts && (dest.parkFacts.reservations.length > 0 || dest.parkFacts.entry) ? (
+          <GuideSection title="Reservation facts" intro="What needs a reservation, when, what it costs, when bookings open and where to book, from the park's official pages.">
+            <ReservationFactsTable view={dest.parkFacts} />
+          </GuideSection>
+        ) : tips.length > 0 && (
           <GuideSection title="How to still get in" intro="Local timing and access notes for this place. Rules change; confirm on the official source before you go.">
             <div className="grid gap-4 md:grid-cols-3">
               {tips.map((t) => (
