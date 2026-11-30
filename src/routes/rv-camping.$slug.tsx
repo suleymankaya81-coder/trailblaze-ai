@@ -13,6 +13,8 @@ import { TripSnapshot, TripQuickNav } from "@/components/destination/TripSnapsho
 import { estimateFor } from "@/lib/data/servicePhotos";
 import { formatPrice, formatStoredPrice, priceUnit } from "@/lib/format/price";
 import { accessKind } from "@/lib/data/placeChrome";
+import { guideHeroPhoto } from "@/lib/data/guidePhotos";
+import { familySnapshot } from "@/lib/data/familySnapshot";
 import { TripEssentials } from "@/components/destination/TripEssentials";
 import { Link } from "@/components/site/LocalLink";
 import { createFileRoute, notFound, useLoaderData } from "@tanstack/react-router";
@@ -25,7 +27,10 @@ import { RouteCard } from "@/components/flydrive/FlyDriveSections";
 import { HarvestHostsCard } from "@/components/destination/HarvestHostsCard";
 import { PartnerPhotoCard } from "@/components/destination/PartnerPhotoCard";
 import { AirportRentalsCards } from "@/components/destination/AirportRentalsCards";
-import { FullGuideLink, GuideFaq, GuideHero, GuideSection, HeroChip, ReservationPanel } from "@/components/guides/GuideSections";
+import { ContextLinks, FullGuideLink, GuideFaq, GuideHero, GuideSection, HeroChip, ReservationLine, ReservationPanel } from "@/components/guides/GuideSections";
+import { campgroundSentences, isCampgroundNote, oneLine } from "@/lib/data/reservationText";
+import { bestTimeGuideLink, noReservationLink } from "@/lib/data/contextLinks";
+import { noReservationFamily } from "@/lib/seo/families";
 import { getDestinationPageData } from "@/lib/data/destinations.functions";
 import { getLandingLinksForDestination } from "@/lib/data/landingPages.functions";
 import { placeGuideCrumbs } from "@/lib/seo/breadcrumbs";
@@ -82,6 +87,7 @@ export function Page(): React.ReactElement {
   const rentals = dest.rentals.filter((o) => o.partner === "motorhome_republic" && o.externalUrl).slice(0, 3);
   const plan = dest.travelPlan;
   const locale = useLocale();
+  const hero = guideHeroPhoto(dest, "rv_camping");
   const lang = locale === "de" ? "de" : "en";
   const roadTips = plan?.intel.filter((t) => t.text && (t.kind === "fuel" || t.kind === "signal" || t.kind === "parking")) ?? [];
   const note = reservationNote(dest);
@@ -91,7 +97,7 @@ export function Page(): React.ReactElement {
       <Header />
       <main>
         <GuideHero
-          image={dest.heroImage}
+          image={hero?.url ?? ""} credit={hero?.credit} placePhoto={hero && !hero.isPlaceHero ? { url: dest.heroImage, alt: dest.name } : undefined}
           kicker="RV & camping guide"
           title={`${dest.name} by RV`}
           crumbs={placeGuideCrumbs(dest, "RV & camping", `/rv-camping/${dest.slug}`)}
@@ -100,7 +106,7 @@ export function Page(): React.ReactElement {
           <HeroChip image={roadImg}>Camping score {dest.campingScore}/10</HeroChip>
         </GuideHero>
         <AnswerLead lines={rvAnswer(dest, lang)} disclosure />
-        <TripSnapshot trip={dest} /><TripQuickNav />
+        <TripSnapshot trip={dest} items={familySnapshot("rv_camping", { ...dest, campgrounds: camps.length, rvRentals: rentals.length })} /><TripQuickNav />
         <div id="trip-booking" className="container-page py-6"><BookingStepsStrip slug={dest.slug} name={dest.name} airportCode={dest.airportCode} /></div>
         <div id="trip-plan" />
         <section className="container-page py-6"><RouteCard dest={dest} /></section>
@@ -123,11 +129,17 @@ export function Page(): React.ReactElement {
           </GuideSection>
         )}
 
-        {note && (
+        {/* Only campground facts go under "Campground reservations"; any other reservation (e.g. a summit-road
+            vehicle permit) is one line with a link to the place's no-reservation guide, never the full callout. */}
+        {note && isCampgroundNote(note) ? (
           <GuideSection title="Campground reservations">
-            <ReservationPanel headline={reviewed ? null : dest.permitHeadline} note={note} sourceUrl={reviewed?.sourceUrl ?? dest.permitSourceUrl} />
+            <ReservationPanel headline={null} note={campgroundSentences(note)} sourceUrl={reviewed?.sourceUrl ?? dest.permitSourceUrl} />
           </GuideSection>
-        )}
+        ) : note && oneLine(reviewed ? null : dest.permitHeadline, note) ? (
+          <section className="container-page pb-6"><ReservationLine text={oneLine(reviewed ? null : dest.permitHeadline, note)!} guidePath={noReservationFamily(dest).linkable ? noReservationFamily(dest).path : null} sourceUrl={reviewed?.sourceUrl ?? dest.permitSourceUrl} /></section>
+        ) : null}
+        {/* D5: RV planners also need the entry rules and the season. */}
+        <section className="container-page pb-6"><ContextLinks links={[noReservationLink(dest), bestTimeGuideLink(landingLinks, dest.name)]} /></section>
 
         {rentals.length > 0 && (
           <GuideSection title="2 · Choose a motorhome or campervan" intro="Fleet rentals from established depots. Compare pick-up cities against your flight.">
@@ -152,8 +164,8 @@ export function Page(): React.ReactElement {
         </GuideSection>
 
         <DailyRoutes dest={dest} />
-        <section className="container-page pb-6"><ViatorPlaceBlock slug={dest.slug} name={dest.name} /></section>
-        <section className="container-page py-10"><TripEssentials context={{ slug: `rv-${dest.slug}`, name: dest.name, places: [dest], mode: "camping" }} climate={dest.climate} access={accessKind(dest.slug, dest.accessType)} /></section>
+        <section className="container-page pb-6"><ViatorPlaceBlock slug={dest.slug} name={dest.name} topic="rv_camping" /></section>
+        <section className="container-page py-10"><TripEssentials context={{ slug: `rv-${dest.slug}`, name: dest.name, places: [dest], mode: "camping" }} climate={dest.climate} access={accessKind(dest.slug, dest.accessType)} topic="rv_camping" /></section>
         <GuideSection title="Quick answers"><GuideFaq faqs={faqs} /></GuideSection>
         <section className="container-page pb-16"><FullGuideLink slug={dest.slug} name={dest.name} /><div className="mt-8"><PlanDeeper dest={dest} landingLinks={landingLinks} current="rv-camping" /></div></section>
       </main>

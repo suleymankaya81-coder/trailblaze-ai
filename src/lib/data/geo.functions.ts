@@ -5,6 +5,7 @@ import { validMapCoordinate, type CountryMapPlace } from "@/lib/routes/countryMa
 import { toCurrentOrigin } from "@/lib/seo/originUrl";
 import { genuineSeason } from "@/lib/seo/season";
 import { computeHubStats, type HubStats } from "@/lib/seo/hubSummary";
+import { hasScheduledService } from "@/lib/data/airports.server";
 
 export type GeoPlace = { slug: string; name: string; heroImage: string; tagline: string | null; bestSeason: string | null };
 export type GeoRegion = { slug: string; name: string; count: number; heroImage: string };
@@ -94,7 +95,7 @@ export const getHubStats = createServerFn({ method: "GET" })
     const stats = computeHubStats((rows ?? []).filter((r) => !translated || translated.has(r.slug)).map((r) => ({
       slug: r.slug, name: translated?.get(r.slug) || r.name, destinationType: r.destination_type, tripDurationDays: r.trip_duration_days,
       airportCode: r.nearest_airport_code, airportName: r.nearest_airport_name, driveMinutes: r.drive_minutes, accessType: r.access_type, scenicScore: r.scenic_score,
-    })));
+    })), hasScheduledService);
     const intro = (regionRow.data as { intro: string | null } | null)?.intro?.trim() || null;
     return { stats, intro };
   });

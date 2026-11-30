@@ -24,11 +24,14 @@ export function PlanDeeper({
   landingLinks,
   current,
   currentPath,
+  climateOnPage = false,
 }: {
   dest: DestinationView;
   landingLinks: LandingLink[];
   current: GuideKind;
   currentPath?: string;
+  /** The page shows this place's own climate table (#climate): link to it first, then the wider area overview. */
+  climateOnPage?: boolean;
 }) {
   const shortName = dest.name.replace(" National Park", "");
   const fly = flyDriveFamily(dest);
@@ -59,9 +62,14 @@ export function PlanDeeper({
             <T>{`All places in ${regionName(geo.region)}`}</T> <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         )}
+        {climateOnPage && (
+          <a href="#climate" className={pill}>
+            <T>{`Climate averages for ${dest.name}`}</T> <ArrowRight className="h-3.5 w-3.5" />
+          </a>
+        )}
         {climate?.path && (
           <Link to={climate.path} className={pill}>
-            <T>{`Climate averages: ${climate.path.includes(`/${geo!.region}/`) ? regionName(geo!.region) : countryLabel(geo!.country)}`}</T> <ArrowRight className="h-3.5 w-3.5" />
+            <T>{climate.path.includes(`/${geo!.region}/`) ? `Regional climate averages: ${regionName(geo!.region)}` : `National climate overview: ${countryLabel(geo!.country)}`}</T> <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         )}
         {arrivalPath && (

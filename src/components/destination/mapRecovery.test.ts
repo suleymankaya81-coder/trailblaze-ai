@@ -13,8 +13,8 @@ describe("map provider recovery", () => {
     expect(style.sprite).toBeUndefined();
     expect(source.attribution).toContain("https://www.openstreetmap.org/copyright");
   });
-  it("bounds both loading attempts instead of leaving an empty map forever", () => {
-    expect(PRIMARY_MAP_TIMEOUT).toBe(4000);
-    expect(FALLBACK_MAP_TIMEOUT).toBe(12000);
+  it("bounds both loading attempts instead of leaving an empty map forever (raised for wide multi-stop loops)", () => {
+    expect(PRIMARY_MAP_TIMEOUT).toBe(8000);
+    expect(FALLBACK_MAP_TIMEOUT).toBe(15000);
   });
 });

@@ -16,13 +16,9 @@ describe("service photo matching", () => {
     expect(serviceCategory("Sprinter Adventure Van", "rental")).toBe("campervan");
     expect(serviceCategory("Mountain Bike Day Rental", "rental")).toBe("bike");
   });
-  it("chooses by service even when a car is the first rental", () => {
-    const photo = offerPhoto("grand-teton", "rental", 0, "Car rentals at JAC");
-    expect(library.car.map((p) => p.url)).toContain(photo?.url);
-  });
-  it("uses cabins rather than landscapes for cabin stays", () => {
-    const photo = offerPhoto("yosemite", "stay", 0, "Whole-home cabin");
-    expect(library.cabin.map((p) => p.url)).toContain(photo?.url);
+  it("place cards use only the place's own activity photos (stay/rental/gear cards use no shared photos)", () => {
+    expect(offerPhoto("acadia", "activity", 0)?.url).toMatch(/^\/images\/destination-cards\//);
+    expect(library.cabin.map((p) => p.url)).not.toContain(offerPhoto("yosemite", "activity", 0)?.url);
   });
   it("varies photos between destinations and adjacent same-service cards", () => {
     const choices = ["acadia", "yosemite", "moab", "grand-teton", "glacier", "zion", "big-sur", "sedona", "olympic"].map((slug) => servicePhoto("car", slug)?.url);

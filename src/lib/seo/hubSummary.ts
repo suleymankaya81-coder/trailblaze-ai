@@ -42,11 +42,14 @@ function mode<T>(values: T[]): T | null {
   return best;
 }
 
-export function computeHubStats(rows: HubPlaceRow[]): HubStats {
+/** scheduled: OurAirports scheduled-service check (server side); when at least one arrival airport has scheduled
+ *  service, only those are counted as arrival airports. */
+export function computeHubStats(rows: HubPlaceRow[], scheduled?: (code: string) => boolean | null): HubStats {
   const types = new Map<string, number>();
   for (const r of rows) if (r.destinationType) types.set(r.destinationType, (types.get(r.destinationType) ?? 0) + 1);
   const airports = new Map<string, { code: string; name: string | null; count: number }>();
-  for (const r of rows) if (r.airportCode) {
+  const anyScheduled = !!scheduled && rows.some((r) => r.airportCode && scheduled(r.airportCode) === true);
+  for (const r of rows) if (r.airportCode && (!anyScheduled || scheduled!(r.airportCode) === true)) {
     const a = airports.get(r.airportCode) ?? { code: r.airportCode, name: r.airportName ?? null, count: 0 };
     a.count++; airports.set(r.airportCode, a);
   }

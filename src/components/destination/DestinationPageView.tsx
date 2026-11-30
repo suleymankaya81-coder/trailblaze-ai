@@ -62,6 +62,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } 
 import { VehicleChooser, VEHICLE_PILOT_SLUGS, type VehiclePick } from "@/components/destination/VehicleChooser";
 import { ClientOnly } from "@tanstack/react-router";
 import { BookingStepsStrip } from "@/components/guides/BookingStepsStrip";
+import { ArrivalAlternatives } from "@/components/destination/ArrivalAlternatives";
 import { JumpBar, TripRadar, formatDrive } from "@/components/destination/TripRadar";
 import { TravelFlow, LocalIntel } from "@/components/destination/TravelFlow";
 import { TopShowcase } from "@/components/destination/TopShowcase";
@@ -124,7 +125,7 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
 
         <div id="trip-booking" className="scroll-mt-40"><BookingStepsStrip slug={dest.slug} name={dest.name} airportCode={dest.airportCode} anchors access={accessKind(dest.slug, dest.accessType)} /></div>
         {/* Full-size flight card (single instance); the booking path's Flights item scrolls here. */}
-        <div id="trip-flights" className="scroll-mt-40"><TripRadar dest={dest} /></div>
+        <div id="trip-flights" className="scroll-mt-40 space-y-4"><TripRadar dest={dest} /><ArrivalAlternatives arrival={dest.arrival} /></div>
 
         {!nonRoad && <RentBeforeYouGo dest={dest} />}
 
@@ -151,7 +152,7 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
 
         <TripEssentials context={{ slug: dest.slug, name: dest.name, places: [dest] }} climate={dest.climate} access={accessKind(dest.slug, dest.accessType)} />
 
-        <PlanDeeper dest={dest} landingLinks={landingLinks} current="destination" />
+        <PlanDeeper dest={dest} landingLinks={landingLinks} current="destination" climateOnPage={!!dest.climate} />
 
         <NearbyPlaces name={dest.name} places={dest.similar} />
         <FinalCta dest={dest} />
@@ -707,7 +708,9 @@ function RoadTrip({ dest }: { dest: DestinationView }) {
           {from && to ? (
             <ClientOnly fallback={<Skeleton className="h-[300px] w-full" />}>
               <Suspense fallback={<Skeleton className="h-[300px] w-full" />}>
-                <RoadTripMap route={route} from={from} to={to} stops={dest.travelPlan?.markers} />
+                <RoadTripMap route={route} from={from} to={to} stops={dest.travelPlan?.markers} page="destination"
+                  schematic={[{ name: dest.airportCode ?? dest.airportName ?? "Airport", lng: from[0], lat: from[1] }, { name: dest.name, lng: to[0], lat: to[1] }]}
+                  total={!nonRoad && dest.driveMinutes != null ? `${formatDrive(dest.driveMinutes)}${dest.driveMiles != null ? ` · about ${Math.round(dest.driveMiles)} mi` : ""} by car (stored estimate)` : null} />
               </Suspense>
             </ClientOnly>
           ) : (

@@ -10,6 +10,7 @@ import flightImg from "@/assets/thumbs/flight.jpg";
 import carImg from "@/assets/thumbs/car.jpg";
 import { BookingStepsStrip } from "@/components/guides/BookingStepsStrip";
 import { TripSnapshot, TripQuickNav } from "@/components/destination/TripSnapshot";
+import { isExcludedPhoto, routeHeroImage } from "@/lib/data/guidePhotos";
 import { TripEssentials } from "@/components/destination/TripEssentials";
 import { createFileRoute, notFound, ClientOnly, useLoaderData } from "@tanstack/react-router";
 import { Link } from "@/components/site/LocalLink";
@@ -82,7 +83,7 @@ export function Page(): React.ReactElement {
     <div className="min-h-screen bg-background">
       <Header />
       <main>
-        <GuideHero image={stops[1]?.heroImage ?? first.heroImage} kicker={`Gateway Road Trip · ${corridor.region}`} title={corridorSearchTitle(corridor)} crumbs={corridorCrumbs(corridor)}>
+        <GuideHero image={routeHeroImage(stops, true) ?? ""} kicker={`Gateway Road Trip · ${corridor.region}`} title={corridorSearchTitle(corridor)} crumbs={corridorCrumbs(corridor)}>
           <HeroChip image={roadImg}>{`Fly into ${corridor.gateway.code}`}</HeroChip>
           <HeroChip image={roadImg}><T>{corridor.idealDays}</T></HeroChip>
           <HeroChip image={roadImg}>~{miles} mi loop (straight-line)</HeroChip>
@@ -95,7 +96,7 @@ export function Page(): React.ReactElement {
           <div className="relative h-[360px] overflow-hidden rounded-lg border border-border bg-muted">
             <ClientOnly fallback={<Skeleton className="h-full w-full" />}>
               <Suspense fallback={<Skeleton className="h-full w-full" />}>
-                <RoadTripMap route={line} from={[first.lng, first.lat]} to={[first.lng, first.lat]} stops={markers} />
+                <RoadTripMap route={line} from={[first.lng, first.lat]} to={[first.lng, first.lat]} stops={markers} page="corridor" closed schematic={stops.map((s) => ({ name: s.name, lng: s.lng, lat: s.lat }))} />
               </Suspense>
             </ClientOnly>
           </div>
@@ -130,7 +131,7 @@ export function Page(): React.ReactElement {
                   {corridor.legNotes?.[s.slug] && <p className="mb-2 ml-6 text-xs text-muted-foreground">{corridor.legNotes[s.slug]}</p>}
                   <Link to="/destinations/$slug" params={{ slug: s.slug }} className="group grid min-h-12 grid-cols-[80px_minmax(0,1fr)] gap-4 border-b border-border py-4 transition sm:grid-cols-[120px_minmax(0,1fr)]">
                     <div className="relative aspect-square overflow-hidden rounded-lg bg-muted">
-                      {s.heroImage && <img src={s.heroImage} alt={s.name} loading="lazy" className="h-full w-full object-cover" />}
+                      {s.heroImage && !isExcludedPhoto(s.slug, s.heroImage) && <img src={s.heroImage} alt={s.name} loading="lazy" className="h-full w-full object-cover" />}
                       <span className="absolute left-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-card/90 font-display text-sm font-bold text-forest">{i + 1}</span>
                     </div>
                     <div className="py-1">
@@ -152,7 +153,7 @@ export function Page(): React.ReactElement {
         <div id="trip-tours" /><GuideSection title="Experiences worth planning ahead" intro="Guided tours along the loop: choose what fits your route and allow time for the meeting point.">
           <CorridorTourFrame slug={corridor.slug} title={corridor.title} />
         </GuideSection>
-        <section className="container-page py-10"><TripEssentials context={{ slug: corridor.slug, name: corridor.title, places: stops.slice(1), topic: corridor.intro }} /></section>
+        <section className="container-page py-10"><TripEssentials context={{ slug: corridor.slug, name: corridor.title, places: stops.slice(1), topic: corridor.intro }} access="road" topic="road_trip" /></section>
 
         <GuideSection title="Quick answers"><GuideFaq faqs={corridor.faqs} /></GuideSection>
         <MoreRoutes stops={corridor.stops} currentCorridor={corridor.slug} />

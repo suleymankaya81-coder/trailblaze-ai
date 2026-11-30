@@ -10,6 +10,7 @@ import flightImg from "@/assets/thumbs/flight.jpg";
 import carImg from "@/assets/thumbs/car.jpg";
 import { BookingStepsStrip } from "@/components/guides/BookingStepsStrip";
 import { TripSnapshot, TripQuickNav } from "@/components/destination/TripSnapshot";
+import { isExcludedPhoto, routeHeroImage } from "@/lib/data/guidePhotos";
 import { TripEssentials } from "@/components/destination/TripEssentials";
 import { createFileRoute, notFound, useLoaderData } from "@tanstack/react-router";
 import { Link } from "@/components/site/LocalLink";
@@ -83,7 +84,7 @@ export function Page(): React.ReactElement {
     <div className="min-h-screen bg-background">
       <Header />
       <main>
-        <GuideHero image={first.heroImage} kicker={`Road trip · ${loop.region}`} title={loop.title} crumbs={[HOME, ROAD_TRIPS, { name: loop.title, path: `/road-trips/${loop.slug}` }]}>
+        <GuideHero image={routeHeroImage(stops, false) ?? ""} kicker={`Road trip · ${loop.region}`} title={loop.title} crumbs={[HOME, ROAD_TRIPS, { name: loop.title, path: `/road-trips/${loop.slug}` }]}>
           <HeroChip image={roadImg}>{`${stops.length} stops`}</HeroChip>
           <HeroChip image={roadImg}>{`About ${totalDays} days`}</HeroChip>
         </GuideHero>
@@ -95,7 +96,7 @@ export function Page(): React.ReactElement {
           <div className="relative h-[340px] overflow-hidden rounded-lg border border-border bg-muted">
             <ClientOnly fallback={<Skeleton className="h-full w-full" />}>
               <Suspense fallback={<Skeleton className="h-full w-full" />}>
-                <RoadTripMap route={line} from={[first.lng, first.lat]} to={[last.lng, last.lat]} stops={markers} />
+                <RoadTripMap route={line} from={[first.lng, first.lat]} to={[last.lng, last.lat]} stops={markers} page="road-trip" schematic={stops.map((s) => ({ name: s.name, lng: s.lng, lat: s.lat }))} />
               </Suspense>
             </ClientOnly>
           </div>
@@ -118,7 +119,7 @@ export function Page(): React.ReactElement {
                   {leg != null && <p className="mb-2 ml-6 flex items-center gap-2 text-xs text-muted-foreground"><RouteIcon className="h-3.5 w-3.5" /> <T>{`~${leg} mi straight-line from ${stops[i - 1].name}`}</T></p>}
                   <Link to="/destinations/$slug" params={{ slug: s.slug }} className="group grid min-h-12 grid-cols-[80px_minmax(0,1fr)] gap-4 border-b border-border py-4 transition sm:grid-cols-[120px_minmax(0,1fr)]">
                     <div className="relative aspect-square overflow-hidden rounded-lg bg-muted">
-                      {s.heroImage && <img src={s.heroImage} alt={s.name} loading="lazy" className="h-full w-full object-cover" />}
+                      {s.heroImage && !isExcludedPhoto(s.slug, s.heroImage) && <img src={s.heroImage} alt={s.name} loading="lazy" className="h-full w-full object-cover" />}
                       <span className="absolute left-2 top-2 grid h-8 w-8 place-items-center rounded-full bg-card/90 font-display text-sm font-bold text-forest">{i + 1}</span>
                     </div>
                     <div className="py-1">
@@ -136,8 +137,8 @@ export function Page(): React.ReactElement {
         </GuideSection>
 
 
-        <section className="container-page pb-6"><ViatorPlaceBlock slug={first.slug} name={first.name} /></section>
-        <section className="container-page py-10"><TripEssentials context={{ slug: loop.slug, name: loop.title, places: stops, topic: loop.intro }} /></section>
+        <section className="container-page pb-6"><ViatorPlaceBlock slug={first.slug} name={first.name} topic="itinerary" terms={stops.map((s) => s.name)} /></section>
+        <section className="container-page py-10"><TripEssentials context={{ slug: loop.slug, name: loop.title, places: stops, topic: loop.intro }} access="road" topic="road_trip" /></section>
 
         <GuideSection title="Quick answers"><GuideFaq faqs={faqs} /></GuideSection>
         <MoreRoutes stops={loop.stops} currentLoop={loop.slug} />

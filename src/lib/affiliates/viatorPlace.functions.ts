@@ -69,7 +69,8 @@ export const getPlaceExperiences = createServerFn({ method: "GET" })
       const desc = (p.description ?? "").replace(/\s+/g, " ").trim();
       const summary = desc ? (desc.length > 160 ? `${desc.slice(0, 157).replace(/\s\S*$/, "")}…` : desc) : undefined;
       items.push({ code: p.productCode, title: p.title, url, image, price: p.pricing?.summary?.fromPrice ?? null, currency: p.pricing?.currency ?? "USD", rating: p.reviews?.combinedAverageRating ?? null, reviews: p.reviews?.totalReviews ?? 0, ...(summary ? { summary } : {}), relevanceText: desc, category: tourCategory(p.title), ...viatorAssurances(p.flags), ...(nearby || isViatorAreaAlias(dest.name) ? { nearby: true } : {}), ...(from ? { nearbyFrom: from } : {}) });
-      return items.length === 6;
+      // A pool of up to 12 relevant listings from the same single search, so guide topics can rank different tours.
+      return items.length === 12;
     };
     const headers = { "exp-api-key": key, Accept: "application/json;version=2.0", "Accept-Language": "en-US", "Content-Type": "application/json" };
     const search = async (term: string, nearby: boolean): Promise<boolean> => {

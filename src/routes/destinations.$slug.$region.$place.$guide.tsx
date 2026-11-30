@@ -8,9 +8,17 @@ import { Thumb, SwipeRow } from "@/components/ui-kit";
 import planImg from "@/assets/thumbs/plan.jpg";
 import { BookingStepsStrip } from "@/components/guides/BookingStepsStrip";
 import { TripSnapshot, TripQuickNav } from "@/components/destination/TripSnapshot";
+import { familySnapshot } from "@/lib/data/familySnapshot";
+import { ClimateAverages } from "@/components/destination/ClimateAverages";
+import { ContextLinks } from "@/components/guides/GuideSections";
+import { sectionReservationLink } from "@/lib/data/contextLinks";
+import { GlampingStays } from "@/components/guides/GlampingStays";
 import { TripEssentials } from "@/components/destination/TripEssentials";
 import { accessKind } from "@/lib/data/placeChrome";
 import { AffiliateNote } from "@/components/shared/AffiliateNote";
+import type { TourTopic } from "@/lib/affiliates/viatorTopics";
+import type { GearTopic } from "@/lib/data/tripGear";
+import { guideHeroPhoto, type GuideFamily } from "@/lib/data/guidePhotos";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { Link } from "@/components/site/LocalLink";
 import { canonicalPath, destinationPath, guideByPageType, guidePath, legacyGuidePath } from "@/lib/routes/paths";
@@ -157,6 +165,11 @@ function ctaLead(pageType: string, category: string) {
   return "Get around";
 }
 
+// Each guide ranks the place's tours for its own topic (B1); the place page keeps the plain order.
+const GUIDE_GEAR_TOPIC: Record<string, GearTopic> = { best_time: "best_time", things_to_do: "things_to_do", trip_planner: "itinerary", glamping: "glamping" };
+const GUIDE_PHOTO_FAMILY: Record<string, GuideFamily> = { best_time: "best_time", things_to_do: "things_to_do", trip_planner: "trip_planner", glamping: "glamping" };
+const GUIDE_TOUR_TOPIC: Record<string, TourTopic> = { best_time: "best_time", things_to_do: "things_to_do", trip_planner: "itinerary", glamping: "glamping" };
+
 function LandingPage() {
   const { bundle, offers, photos: loaderPhotos, facts, dest } = Route.useLoaderData() as {
     dest: Awaited<ReturnType<typeof getDestinationPageData>>;
@@ -169,14 +182,19 @@ function LandingPage() {
   const label = LANDING_TYPE_LABEL[page.pageType] ?? "Guide";
   // Same real database date as Article.dateModified; no line when the date is unknown.
   const updated = guideDates(page).dateModified;
-  const coverImage = landingCoverAssets[page.path] ?? page.coverImage ?? destination.heroImage;
   const usesDestinationPhoto = !landingCoverAssets[page.path] && !page.coverImage;
-  const destinationCredit = parsePhotoCredit(destination.photoCredit).hero;
+  // Without a cover of its own, each guide type opens with a different stored, credited photo of this place
+  // (gallery rotation, D1); the place's hero stays visible as a thumbnail because structured data names it.
+  const guidePhoto = usesDestinationPhoto && dest ? guideHeroPhoto({ ...dest, heroImage: destination.heroImage, photoCredit: destination.photoCredit }, (GUIDE_PHOTO_FAMILY[page.pageType] ?? "best_time")) : null;
+  const coverImage = landingCoverAssets[page.path] ?? page.coverImage ?? guidePhoto?.url ?? destination.heroImage;
+  const destinationCredit = guidePhoto ? guidePhoto.credit : parsePhotoCredit(destination.photoCredit).hero;
   const photoCredit = usesDestinationPhoto
     ? destinationCredit?.creator
     : page.coverPhotoCredit;
-  const photoSource = usesDestinationPhoto ? destinationCredit?.sourceUrl ?? destination.heroImage : page.coverPhotoSource;
+  const photoSource = usesDestinationPhoto ? destinationCredit?.sourceUrl ?? coverImage : page.coverPhotoSource;
   const photoLicense = usesDestinationPhoto ? destinationCredit?.license : page.coverPhotoLicense;
+  const placeThumb = guidePhoto && !guidePhoto.isPlaceHero ? destination.heroImage : null;
+  const reservationLink = dest ? sectionReservationLink(sections, dest) : null;
 
   return (
     <div className="bg-beige/40">
@@ -186,6 +204,7 @@ function LandingPage() {
           <SafeImage src={coverImage} alt={`${destination.name} landscape`} className={`absolute inset-0 h-full w-full object-cover ${usesDestinationPhoto && destination.slug === "sarasota" ? "object-bottom" : ""}`} />
         )}
         {coverImage && <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent" />}
+        {placeThumb && <img src={placeThumb} alt={destination.name} loading="lazy" data-place-photo className="absolute right-4 top-4 z-10 h-16 w-16 rounded-full border-2 border-off-white/80 object-cover md:h-20 md:w-20" />}
         <div className={`container-page relative ${coverImage ? "flex min-h-[340px] flex-col justify-end pb-8 md:min-h-[420px]" : ""}`}>
           <Breadcrumbs crumbs={placeGuideCrumbs(destination, label, page.path)} className="mb-3 text-off-white/80" />
           <h1 className="max-w-3xl font-display text-[34px] leading-tight text-off-white md:text-[56px]">{h1}</h1>
@@ -204,8 +223,11 @@ function LandingPage() {
             <AffiliateNote className="mt-3 max-w-3xl" />
           </section>
         )}
+        {/* The place's own monthly climate averages (NASA POWER): in full right after the answer on best-time guides. */}
+        {page.pageType === "best_time" && dest?.climate && <div className="container-page pt-4"><ContextLinks links={[{ to: "#climate", label: `Monthly climate averages for ${destination.name}` }]} /></div>}
+        {page.pageType === "best_time" && dest?.climate && <div className="container-page pt-8"><ClimateAverages name={destination.name} climate={dest.climate} country={dest.countryCode ?? null} /></div>}
         <div id="trip-booking" className="container-page pt-4"><BookingStepsStrip slug={destination.slug} name={destination.name} airportCode={facts.airport} compact /></div>
-        <TripSnapshot trip={{ airportCode: facts.airport, driveMinutes: facts.driveMinutes, tripDurationDays: facts.tripDays, bestSeason: facts.bestSeason, permitLevel: facts.permitLevel }} compact /><TripQuickNav />
+        <TripSnapshot trip={{ airportCode: facts.airport, driveMinutes: facts.driveMinutes, tripDurationDays: facts.tripDays, bestSeason: facts.bestSeason, permitLevel: facts.permitLevel }} items={page.pageType === "trip_planner" && dest ? familySnapshot("itinerary", dest) : page.pageType === "best_time" && dest ? familySnapshot("best_time", dest) : undefined} compact /><TripQuickNav />
 
       <div className="container-page grid grid-cols-[minmax(0,1fr)] gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_300px]">
         <article id="trip-plan" className="min-w-0 space-y-8 [overflow-wrap:anywhere]">
@@ -220,9 +242,17 @@ function LandingPage() {
                   index={i}
                   cta={o ? <InlineOfferCta offer={o} destinationSlug={destination.slug} photo={photos[i] ?? undefined} lead={ctaLead(page.pageType, o.category)} /> : undefined}
                 />
+                {/* D5: the first section that mentions booking ahead (reservations, permits, a summit road) links once to the no-reservation guide. */}
+                {reservationLink?.index === i && <ContextLinks links={[reservationLink.link]} className="mt-3" />}
               </div>
             );
           })}
+
+          {/* F1: the glamping guide shows real, configured stay partners as labelled search results. */}
+          {page.pageType === "glamping" && <GlampingStays name={destination.name} slug={destination.slug} />}
+
+          {/* Compact climate table on itinerary, things-to-do and glamping guides. */}
+          {page.pageType !== "best_time" && dest?.climate && <ClimateAverages name={destination.name} climate={dest.climate} country={dest.countryCode ?? null} compact />}
 
           {rest.length > 0 && (
             <section>
@@ -247,7 +277,7 @@ function LandingPage() {
             <h2 className="mb-4 font-display text-2xl text-foreground">Airport car & SUV rentals</h2>
             <div className="travel-card-row sm:grid-cols-2"><AirportRentalsCards slug={destination.slug} airportCode={facts.airport} /></div>
           </section>
-          <ViatorPlaceBlock slug={destination.slug} name={destination.name} />
+          <ViatorPlaceBlock slug={destination.slug} name={destination.name} topic={GUIDE_TOUR_TOPIC[page.pageType]} terms={page.pageType === "trip_planner" ? (dest?.travelPlan?.days.flatMap((d) => d.stops.map((s) => s.name)) ?? []) : undefined} />
         </article>
 
         <aside className="min-w-0 space-y-4 lg:sticky lg:top-24 lg:self-start">
@@ -290,9 +320,9 @@ function LandingPage() {
         </aside>
       </div>
       {/* Links to the place, its region hub, the place's other guides and the nearest places. */}
-      {dest && <div className="container-page pb-8"><PlanDeeper dest={dest} landingLinks={siblings} current="landing" currentPath={page.path} /></div>}
+      {dest && <div className="container-page pb-8"><PlanDeeper dest={dest} landingLinks={siblings} current="landing" currentPath={page.path} climateOnPage={!!dest.climate} /></div>}
       {dest && dest.similar.length > 0 && <div className="container-page pb-10"><NearbyPlaces name={destination.name} places={dest.similar} /></div>}
-      <div className="container-page pb-14"><TripEssentials context={{ slug: destination.slug, name: destination.name, places: [destination], topic: `${h1} ${page.introContent ?? ""} ${sections.map(s => s.heading).join(" ")}` }} climate={dest?.climate} access={dest ? accessKind(dest.slug, dest.accessType) : undefined} /></div>
+      <div className="container-page pb-14"><TripEssentials context={{ slug: destination.slug, name: destination.name, places: [destination], topic: `${h1} ${page.introContent ?? ""} ${sections.map(s => s.heading).join(" ")}` }} climate={dest?.climate} access={dest ? accessKind(dest.slug, dest.accessType) : undefined} topic={GUIDE_GEAR_TOPIC[page.pageType] ?? "place"} /></div>
       </main>
       <Footer />
     </div>

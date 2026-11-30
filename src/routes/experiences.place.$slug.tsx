@@ -8,6 +8,7 @@ import { getPlaceExperiences, tourCategory } from "@/lib/affiliates/viatorPlace.
 import { SafeImage } from "@/components/shared/SafeImage";
 import { hasViatorRating } from "@/lib/affiliates/viatorDisplay";
 import { formatPrice } from "@/lib/format/price";
+import { isTourTopic, topicListings } from "@/lib/affiliates/viatorTopics";
 
 // Noindexed frame: Viator provider content must stay out of indexable pages.
 export const Route = createFileRoute("/experiences/place/$slug")({
@@ -28,11 +29,16 @@ function Place({ slug }: { slug: string }) {
   // ?limit=1 renders the single top listing used in the destination showcase; ?skip=1 starts after it, so a
   // place page never shows the same listing twice.
   const params = new URLSearchParams(window.location.search);
-  const limit = params.get("limit") === "1" ? 1 : 3;
+  // ?topic=… (guide pages): topic-ranked listings in a carousel of up to six; ?terms=… adds the page's stop names.
+  const topicParam = params.get("topic");
+  const topic = isTourTopic(topicParam) ? topicParam : null;
+  const terms = (params.get("terms") ?? "").split(",").map((t) => t.trim()).filter(Boolean).slice(0, 12);
+  const limit = params.get("limit") === "1" ? 1 : topic ? 6 : 3;
   const skip = params.get("skip") === "1" ? 1 : 0;
   // Photo-led listings only; listings without a photo are skipped.
   const withPhoto = (data?.items ?? []).filter((item) => Boolean(item.image));
-  const items = withPhoto.slice(skip, skip + limit);
+  const items = topic ? topicListings(withPhoto, slug, topic, terms, limit).items : withPhoto.slice(skip, skip + limit);
+  const carousel = Boolean(topic) && limit > 1;
   const unavailable = isError || data?.unavailable === true;
   useEffect(() => {
     // "above": the only listing is already shown at full size higher on the page.
@@ -53,8 +59,8 @@ function Place({ slug }: { slug: string }) {
     {unavailable && <div className="p-4"><p className="text-sm text-muted-foreground">Viator tours could not be loaded. Please try again.</p><Button variant="outline" className="mt-3 min-h-12" onClick={() => refetch()}>Try again</Button></div>}
     {items.length === 0 && !(skip && withPhoto.length) && data?.searchUrl && <Button asChild variant="outline" className="min-h-12"><a href={data.searchUrl} target="_blank" rel="sponsored nofollow noopener noreferrer"><T>Search on Viator</T><ArrowUpRight /></a></Button>}
     {items.length > 0 && <>
-      <div className={`grid grid-cols-1 gap-4 ${limit === 1 ? "" : "sm:grid-cols-3"}`}>
-        {items.map((item) => <article key={item.code} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card">
+      <div className={carousel ? "flex snap-x gap-4 overflow-x-auto pb-2" : `grid grid-cols-1 gap-4 ${limit === 1 ? "" : "sm:grid-cols-3"}`} data-topic={topic ?? undefined}>
+        {items.map((item) => <article key={item.code} data-code={item.code} className={`flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card ${carousel ? "w-[280px] shrink-0 snap-start" : ""}`}>
           <SafeImage src={item.image} alt={item.title} loading="lazy" className={`${limit === 1 ? "aspect-[16/9]" : "aspect-[4/3]"} w-full object-cover`} />
           <div className="flex flex-1 flex-col p-4">
             <p className="text-[10px] uppercase tracking-wide text-muted-foreground">{item.nearbyFrom ? `From ${item.nearbyFrom} · ` : item.nearby ? "Nearby · " : ""}{item.category ?? tourCategory(item.title)}</p>
