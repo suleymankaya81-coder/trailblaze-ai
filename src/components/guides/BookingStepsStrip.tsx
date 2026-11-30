@@ -9,7 +9,7 @@ import { ArrowUpRight } from "lucide-react";
 import { corridorPartnerLinks } from "@/lib/affiliates/corridorPartners";
 import { buildVrboSearchUrl } from "@/lib/affiliates/vrbo";
 import { isNonRoadDestination } from "@/lib/data/destinationAccess";
-import { trackBookingPath } from "@/components/destination/BookingPath";
+import { trackBookingPath } from "@/lib/bookingPath";
 
 type Step = { number: number; label: string; brand: string; href: string; external: boolean; alternative?: string; partner?: string };
 function anchorSteps(name: string, airportCode: string | null, access: "road" | "ferry" | "fly-in"): Step[] {

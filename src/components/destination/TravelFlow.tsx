@@ -7,7 +7,7 @@ import { dayPoints, type RoutePoint } from "@/lib/routes/dayRoute";
 import { Link } from "@/components/site/LocalLink";
 import { SlidersHorizontal } from "lucide-react";
 import { isFerryDestination, isNonRoadDestination } from "@/lib/data/destinationAccess";
-import { oddLastSpan } from "@/lib/data/placeChrome";
+import { oddLastSpan } from "@/lib/ui/oddLastSpan";
 
 type Nudge = { href: string; label: string };
 /** One quiet booking link per day: arrival → vehicle, middle → tours, last → stays. */

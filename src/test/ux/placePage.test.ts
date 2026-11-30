@@ -18,7 +18,7 @@ import { SAMPLE_PAGES } from "./samples";
 import before from "../fixtures/ux/partner-targets.before.json";
 import servicePhotos from "@/data/servicePhotos.json";
 import { AFFILIATE_DISCLOSURE } from "@/components/shared/AffiliateNote";
-import { bookingPathItems } from "@/components/destination/BookingPath";
+import { bookingPathItems } from "@/lib/bookingPath";
 import { ISLAND_MAINLAND_CAR_CARD } from "@/components/destination/TopShowcase";
 
 const html = new Map<string, string>();

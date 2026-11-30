@@ -1,7 +1,7 @@
 // C4: the site already runs GA4 (gtag via src/lib/analytics.ts); each booking-path click sends exactly one
 // `booking_path_click` event with the block and partner, and nothing when gtag is absent (no new event layer).
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { trackBookingPath } from "@/components/destination/BookingPath";
+import { trackBookingPath } from "@/lib/bookingPath";
 
 afterEach(() => vi.unstubAllGlobals());
 describe("booking_path_click", () => {

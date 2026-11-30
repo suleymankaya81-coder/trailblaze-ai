@@ -2,7 +2,7 @@ import { T } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { validViatorHeight } from "@/lib/affiliates/viatorDisplay";
 import { Button } from "@/components/ui/button";
-import { ListingSkeleton } from "./TopShowcase";
+import { ListingSkeleton } from "./ListingSkeleton";
 
 /** Reserved first-paint height of the three-listing frame: the live frame measured 1,754–1,798 px on phones (one
  *  column) and 600–607 px from sm up (report B5). */

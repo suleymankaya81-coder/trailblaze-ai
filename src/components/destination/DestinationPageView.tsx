@@ -1,7 +1,8 @@
 import { T, tp as tpFor, useLocale, useTp } from "@/lib/i18n";
 import { destinationShortAnswer } from "@/lib/seo/destinationAnswer";
 import { TripSnapshot } from "@/components/destination/TripSnapshot";
-import { BookingPathNav, trackBookingPath } from "@/components/destination/BookingPath";
+import { BookingPathNav } from "@/components/destination/BookingPath";
+import { trackBookingPath } from "@/lib/bookingPath";
 import { AffiliateNote } from "@/components/shared/AffiliateNote";
 import { accessKind, answerChips, climateChips, heroSubtitle, oddLastSpan, planAndBookLabel } from "@/lib/data/placeChrome";
 import { formatPrice, priceUnit } from "@/lib/format/price";
