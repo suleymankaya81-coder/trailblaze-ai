@@ -112,6 +112,11 @@ Per-family counts are in `partners.md`.
 | Official / editorial (NPS, Recreation.gov, Parks Canada, Google Maps, Wikimedia, Wikipedia, Wikivoyage, OSM, NASA, OurAirports, paidforadvertising.com) | everywhere | not applicable | keep unchanged; not commercial. |
 | Partner sites without their tracking (campspot.com, roverpass.com, harvesthosts.com reached directly) | — | Awin programs exist | 0 found in fixtures and in the live sample. |
 
+Live sample (147 URLs, en/de/fr; see `partners.md`):
+- 0 class D links and 0 REI links on any sampled page.
+- The only commercial class C host is `northcoast500.com`, the North Coast 500 route's tourism site, an editorial link that is kept.
+- The "Park Pass" row links to nps.gov with `sponsored nofollow` (an official link wrongly marked sponsored). It is left unchanged, because the partner-coverage snapshot counts sponsored links.
+
 Noticed, not changed (they are class A links and the rules forbid changing them):
 - `OfferCta` gives non-Awin affiliate offers (database rows for Motorhome Republic / Airport Rentals with a non-Awin network) `rel="noopener noreferrer"` without `sponsored`.
 - Recommendation: add `sponsored nofollow` in a separate change; it does not alter the target or the tracking.
@@ -137,6 +142,7 @@ No partner was added.
 1. **Dormant adapters are kept, not deleted.** Default: keep them dormant, because stored offer rows may still name these partners. Deleting them is safe only after confirming no DB offer row has `partner` in (hipcamp, glamping_hub, arrive_outdoors). This audit did no database reads.
 2. **REI rel:** `nofollow` without `sponsored` (no paid relationship).
 3. **Kayak / GoRVRentals:** rel unchanged (they are citations).
+4. **Park Pass (nps.gov) link marked `sponsored`, and Motorhome Republic DB-row links without `sponsored`:** default is to leave both unchanged in this branch. Recommendation: one follow-up change that fixes both rel values and updates the coverage snapshot in the same commit.
 
 ## Limitations
 - The live sample is one URL per child sitemap plus fixed pages, read from server HTML. Client-only widgets and offers that appear only in other places' database rows may not be in it.

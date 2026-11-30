@@ -103,4 +103,63 @@ No fixture renders a class D link, and every tracked link maps to a class A/B re
 
 ## Live sample (read-only, 2026-11-30)
 
-LIVE_TABLE
+Pages sampled: 144 ok, 3 failed; languages: {'en': 61, 'de': 41, 'fr': 42}
+
+| Class | Partner / link type | Links | Pages | rel values |
+|---|---|---|---|---|
+| A | Motorhome Republic | 165 | 141 | `sponsored noopener` 144, `sponsored nofollow noopener noreferrer` 14, `noopener noreferrer` 6 |
+| A | ROCKBROS | 122 | 13 | `sponsored nofollow noopener noreferrer` 122 |
+| A | Airport Rentals | 31 | 11 | `sponsored nofollow noopener noreferrer` 30, `sponsored nofollow noopener` 1 |
+| A | WILDGUARDER | 17 | 13 | `sponsored nofollow noopener noreferrer` 17 |
+| A | Aviasales | 15 | 10 | `sponsored nofollow noopener noreferrer` 15 |
+| A | Vrbo | 14 | 11 | `sponsored nofollow noopener noreferrer` 9, `sponsored noopener noreferrer` 5 |
+| A | Campspot | 10 | 8 | `sponsored nofollow noopener noreferrer` 7, `sponsored nofollow noopener` 3 |
+| A | RoverPass | 10 | 8 | `sponsored nofollow noopener noreferrer` 7, `sponsored nofollow noopener` 3 |
+| A | Harvest Hosts | 10 | 8 | `sponsored nofollow noopener noreferrer` 7, `sponsored nofollow noopener` 3 |
+| A | Expedia | 7 | 7 | `sponsored noopener noreferrer` 5, `sponsored nofollow noopener noreferrer` 2 |
+| A | Viator | 6 | 2 | `sponsored nofollow noopener noreferrer` 6 |
+| A | Radical Storage | 5 | 5 | `sponsored nofollow noopener noreferrer` 5 |
+| A | Klook | 3 | 3 | `sponsored nofollow noopener noreferrer` 3 |
+| A | Tiqets | 3 | 3 | `sponsored nofollow noopener noreferrer` 3 |
+| A | EKTA | 3 | 3 | `sponsored nofollow noopener noreferrer` 3 |
+| A | Airalo | 3 | 3 | `sponsored nofollow noopener noreferrer` 3 |
+| B | Viator (API frame) | 16 | 13 | `(none)` 16 |
+| C | editorial: google.com | 9583 | 127 | `noopener noreferrer` 9552, `nofollow noopener noreferrer` 31 |
+| C | editorial: wikimedia.org | 26 | 13 | `noopener noreferrer` 26 |
+| C | editorial: nps.gov | 10 | 4 | `noopener noreferrer` 7, `sponsored nofollow noopener noreferrer` 3 |
+| C | other: northcoast500.com | 9 | 1 | `noopener noreferrer` 9 |
+| C | editorial: paidforadvertising.com | 1 | 1 | `noopener noreferrer` 1 |
+
+| Family | Pages | A | B | C | D | Partners (A/B) |
+|---|---|---|---|---|---|---|
+| area-best-time | 1 | 1 | 0 | 0 | 0 | Motorhome Republic |
+| country-hub | 119 | 119 | 0 | 9549 | 0 | Motorhome Republic |
+| experiences | 3 | 0 | 0 | 0 | 0 |  |
+| fly-and-drive | 1 | 22 | 1 | 5 | 0 | Airport Rentals, Aviasales, Expedia, Motorhome Republic, ROCKBROS, Radical Storage, Viator (API frame), Vrbo, WILDGUARDER |
+| guide-best-time | 1 | 23 | 1 | 2 | 0 | Airport Rentals, Aviasales, Campspot, Harvest Hosts, Motorhome Republic, ROCKBROS, RoverPass, Viator, Viator (API frame), Vrbo, WILDGUARDER |
+| guide-glamping | 1 | 23 | 1 | 1 | 0 | Airport Rentals, Aviasales, Campspot, Expedia, Harvest Hosts, Motorhome Republic, ROCKBROS, RoverPass, Viator (API frame), Vrbo, WILDGUARDER |
+| guide-itinerary | 1 | 23 | 1 | 1 | 0 | Airport Rentals, Aviasales, Campspot, Harvest Hosts, Motorhome Republic, ROCKBROS, RoverPass, Viator (API frame), Vrbo, WILDGUARDER |
+| guide-things-to-do | 1 | 21 | 1 | 1 | 0 | Airport Rentals, Aviasales, Motorhome Republic, ROCKBROS, Viator, Viator (API frame), Vrbo, WILDGUARDER |
+| home | 3 | 36 | 3 | 9 | 0 | Motorhome Republic, ROCKBROS, Viator (API frame), WILDGUARDER |
+| landing-or-static | 6 | 6 | 0 | 1 | 0 | Motorhome Republic |
+| no-reservation | 1 | 22 | 1 | 5 | 0 | Airport Rentals, Aviasales, Expedia, Motorhome Republic, ROCKBROS, Radical Storage, Viator (API frame), Vrbo, WILDGUARDER |
+| place | 3 | 90 | 6 | 36 | 0 | Airalo, Airport Rentals, Aviasales, Campspot, EKTA, Expedia, Harvest Hosts, Klook, Motorhome Republic, ROCKBROS, Radical Storage, RoverPass, Tiqets, Viator (API frame), Vrbo, WILDGUARDER |
+| road-trips | 1 | 3 | 0 | 10 | 0 | Expedia, Motorhome Republic, Vrbo |
+| rv-camping | 1 | 23 | 1 | 4 | 0 | Airport Rentals, Aviasales, Campspot, Harvest Hosts, Motorhome Republic, ROCKBROS, RoverPass, Viator (API frame), Vrbo, WILDGUARDER |
+| trip-builder | 1 | 12 | 0 | 5 | 0 | Airport Rentals, Campspot, Harvest Hosts, Motorhome Republic, RoverPass |
+
+Class C links per family (non-editorial commercial hosts only):
+- road-trips: other: northcoast500.com 9
+
+**Notes on the live sample**
+- 147 URLs: 1 per child sitemap plus fixed pages. Most sitemaps start with a country hub, so hubs dominate.
+- 3 URLs failed with 404: `/de/privacy`, `/fr/privacy` and `/gear-shop`. Those pages do not exist under these paths.
+- The 16 "Viator (API frame)" rows are the noindex `/experiences/place/...` frames, which load Viator Partner API listings.
+- **Class D: 0 links.** No hipcamp.com, glampinghub.com, arriveoutdoors.com or koa.com link appears on any sampled page.
+- **REI: 0 links.** No REI link appears in the sample. REI offers render only for places whose database rows carry `gear_purchase` REI offers.
+- Not seen in any sampled page, although their IDs are configured: Go City, BikesBooking, Jackery, Generali, BNESIM, Outdooractive (DB-driven), and EconomyBookings and QEEQ (retired, redirected).
+- **rel findings (reported, not changed):**
+  1. On the Acadia place page (en/de/fr), 2 Motorhome Republic links carry the affiliate code but `rel="noopener noreferrer"`, without `sponsored`. They come from database offer rows whose network is not `awin`.
+  2. The "Park Pass" service row (network `info`) links to `nps.gov/planyourvisit/passes.htm` with `sponsored nofollow`, although it is an official, untracked link.
+  3. The partner-coverage tests (`partner-targets.before.json`) count every `rel=sponsored` link as a partner target. Changing either rel would show up as a coverage change, so both are left for an owner decision.
+- `northcoast500.com` (9 links on the North Coast 500 road-trip page) is the route's own tourism site: an editorial class C link, kept.
