@@ -95,7 +95,7 @@ export function Page(): React.ReactElement {
           <div className="relative h-[360px] overflow-hidden rounded-lg border border-border bg-muted">
             <ClientOnly fallback={<Skeleton className="h-full w-full" />}>
               <Suspense fallback={<Skeleton className="h-full w-full" />}>
-                <RoadTripMap route={line} from={[first.lng, first.lat]} to={[first.lng, first.lat]} stops={markers} />
+                <RoadTripMap route={line} from={[first.lng, first.lat]} to={[first.lng, first.lat]} stops={markers} page="corridor" closed schematic={stops.map((s) => ({ name: s.name, lng: s.lng, lat: s.lat }))} />
               </Suspense>
             </ClientOnly>
           </div>

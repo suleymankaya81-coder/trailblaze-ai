@@ -707,7 +707,9 @@ function RoadTrip({ dest }: { dest: DestinationView }) {
           {from && to ? (
             <ClientOnly fallback={<Skeleton className="h-[300px] w-full" />}>
               <Suspense fallback={<Skeleton className="h-[300px] w-full" />}>
-                <RoadTripMap route={route} from={from} to={to} stops={dest.travelPlan?.markers} />
+                <RoadTripMap route={route} from={from} to={to} stops={dest.travelPlan?.markers} page="destination"
+                  schematic={[{ name: dest.airportCode ?? dest.airportName ?? "Airport", lng: from[0], lat: from[1] }, { name: dest.name, lng: to[0], lat: to[1] }]}
+                  total={!nonRoad && dest.driveMinutes != null ? `${formatDrive(dest.driveMinutes)}${dest.driveMiles != null ? ` · about ${Math.round(dest.driveMiles)} mi` : ""} by car (stored estimate)` : null} />
               </Suspense>
             </ClientOnly>
           ) : (
