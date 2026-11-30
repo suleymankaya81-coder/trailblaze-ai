@@ -95,10 +95,14 @@ function PrivacyPage() {
       <section>
         <h2>Third-party links and partners</h2>
         <p>
-          The Site links to third-party booking and retail partners (such as Motorhome Republic, Hipcamp,
-          Glamping Hub, Arrive Outdoors, REI, and Viator). Some of these links are managed through
+          The Site links to third-party booking and retail partners: Motorhome Republic and Airport Rentals
+          (Webjet Group programme), Vrbo and Expedia (Expedia Group Travel Creator Program), Viator, Campspot,
+          RoverPass, Harvest Hosts, ROCKBROS and WILDGUARDER (through Awin), and Aviasales, Airalo, EKTA,
+          Radical Storage, Klook and Tiqets (through Travelpayouts). Some of these links are managed through
           affiliate networks, including Awin, which may receive the click and referral
-          information described above in order to attribute a referral and pay a commission. Once you leave WildParkRoutes, that partner's
+          information described above in order to attribute a referral and pay a commission. Other links on
+          the Site, such as official park pages, maps, photo credits and sources, are links to third-party
+          sites without affiliate tracking. Once you leave WildParkRoutes, that partner's
           own privacy policy governs how they handle your information. We encourage you to review
           it before booking or purchasing.
         </p>

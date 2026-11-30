@@ -3,11 +3,12 @@ import { withTrackingParams } from "./util";
 
 const HOMEPAGE = "https://www.rei.com";
 
-// No affiliate program approved yet — aff_id/sub_id param names are
-// placeholders and should be swapped for REI's real partner-link spec
-// (e.g. an Impact/CJ network format) once the program is live.
+// DORMANT: no approved REI affiliate program exists (no agreement, no configured ID). getAffiliateAdapter
+// never returns this adapter, so it builds no link; stored offer URLs pass through untouched. Do not
+// enable it without a real, approved affiliate configuration and a test that proves it (see AGENTS.md).
 export const reiAdapter: AffiliateAdapter = {
   partner: "rei",
+  dormant: true,
   buildDeepLink(offer, context) {
     const base = offer.externalUrl || HOMEPAGE;
     const affId = process.env.REI_AFF_ID;
