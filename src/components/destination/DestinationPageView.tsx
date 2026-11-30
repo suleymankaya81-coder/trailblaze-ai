@@ -4,7 +4,7 @@ import { TripSnapshot } from "@/components/destination/TripSnapshot";
 import { BookingPathNav } from "@/components/destination/BookingPath";
 import { trackBookingPath } from "@/lib/bookingPath";
 import { AffiliateNote } from "@/components/shared/AffiliateNote";
-import { accessKind, answerChips, climateChips, heroSubtitle, oddLastSpan, planAndBookLabel } from "@/lib/data/placeChrome";
+import { accessKind, answerChips, climateChips, heroSubtitle, oddLastSpan, planAndBookLabel, vehicleBlocks } from "@/lib/data/placeChrome";
 import { formatPrice, priceUnit } from "@/lib/format/price";
 import { offerCtaLabel } from "@/lib/affiliates/ctaLabel";
 import { SafeImage } from "@/components/shared/SafeImage";
@@ -175,7 +175,7 @@ function Hero({ dest, crumbs }: { dest: DestinationView; crumbs?: Crumb[] }) {
   const season = genuineSeason(dest.bestSeason);
   if (season) stats.push({ label: "Best time", value: season });
   // No verified season: show the warmest and driest months from the climate averages (never a "best time").
-  else for (const c of climateChips(dest.climate, locale, (dest.countryCode ?? "us") === "us")) stats.push({ label: c.label, value: c.value, raw: true });
+  else for (const c of climateChips(dest.climate, locale, dest.countryCode === "us")) stats.push({ label: c.label, value: c.value, raw: true });
   if (dest.tripDurationDays) stats.push({ label: "Duration", value: dest.tripDurationDays });
   if (dest.avgDailyBudget != null)
     stats.push({ label: "Est. budget · USD", value: `US$${dest.avgDailyBudget} / day` });
@@ -200,7 +200,7 @@ function Hero({ dest, crumbs }: { dest: DestinationView; crumbs?: Crumb[] }) {
 
           <h1 className="mt-4 max-w-2xl font-display text-4xl leading-[1.05] md:text-5xl">
             <T>{dest.name}</T>
-            <span className="mt-2 block font-sans text-lg font-medium text-off-white/80 md:text-xl">{heroSubtitle(accessKind(dest.slug, dest.accessType), locale)}</span>
+            <span className="mt-2 block font-sans text-lg font-medium text-off-white/80 md:text-xl">{heroSubtitle(accessKind(dest.slug, dest.accessType), locale, vehicleBlocks(dest.slug, dest.accessType))}</span>
           </h1>
           <p className="mt-3 line-clamp-2 max-w-lg text-base text-off-white/85 md:line-clamp-none"><T>{dest.tagline}</T></p>
 

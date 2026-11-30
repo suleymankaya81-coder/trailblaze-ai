@@ -10,7 +10,7 @@ import { validViatorHeight } from "@/lib/affiliates/viatorDisplay";
 import bfArt from "@/assets/rv_black_friday_2026.png.asset.json";
 import { viatorPlaceSearchUrl } from "@/lib/affiliates/viatorSearch";
 import { airportRentalsLink } from "@/lib/affiliates/webjet";
-import { accessCard, accessKind, accessText } from "@/lib/data/placeChrome";
+import { accessCard, accessKind, accessText, vehicleBlocks } from "@/lib/data/placeChrome";
 import type { DestinationView, OfferView } from "@/lib/data/destinations.functions";
 import { useTrackedRedirect } from "./useTrackedRedirect";
 import { ListingSkeleton } from "./ListingSkeleton";
@@ -26,7 +26,7 @@ export const ISLAND_MAINLAND_CAR_CARD = false;
  *  585 px from md up (report B5), so loading does not shift the page. */
 export const TOP_TOUR_RESERVED = "h-[540px] md:h-[585px]";
 
-type ShowcaseDest = Pick<DestinationView, "slug" | "name" | "airportCode" | "airportName" | "countryCode" | "accessType" | "travelPlan" | "permitSourceUrl" | "activities">;
+type ShowcaseDest = Pick<DestinationView, "slug" | "name" | "aliases" | "airportCode" | "airportName" | "countryCode" | "accessType" | "travelPlan" | "permitSourceUrl" | "activities">;
 
 /** First-screen two-up showcase: vehicles (road) or "How to get there" (boat/fly-in) on the left, the top real Viator tour on the right. */
 export function TopShowcase({ dest }: { dest: ShowcaseDest }) {
@@ -37,7 +37,7 @@ export function TopShowcase({ dest }: { dest: ShowcaseDest }) {
   return (
     // items-start: the left card keeps its own height instead of stretching to the Viator column.
     <section id="trip-vehicles" aria-label={`Vehicles and tours for ${dest.name}`} className="scroll-mt-40 grid gap-5 md:grid-cols-2 md:items-start">
-      {!road ? <HowToGetThere dest={dest} /> : bf ? <BlackFridayShowcase slug={dest.slug} /> : <VehicleShowcase slug={dest.slug} airportCode={dest.airportCode} vehicleNote={dest.travelPlan?.vehicle} country={country} />}
+      {!road ? <HowToGetThere dest={dest} /> : bf ? <BlackFridayShowcase slug={dest.slug} /> : <VehicleShowcase slug={dest.slug} accessType={dest.accessType} airportCode={dest.airportCode} vehicleNote={dest.travelPlan?.vehicle} country={country} />}
       <TourShowcase slug={dest.slug} name={dest.name} country={country} />
     </section>
   );
@@ -103,15 +103,17 @@ function BlackFridayShowcase({ slug }: { slug: string }) {
   );
 }
 
-function VehicleShowcase({ slug, airportCode, vehicleNote, country = "us" }: { slug: string; airportCode: string | null; vehicleNote?: string | null; country?: string }) {
+function VehicleShowcase({ slug, accessType, airportCode, vehicleNote, country = "us" }: { slug: string; accessType?: string | null; airportCode: string | null; vehicleNote?: string | null; country?: string }) {
   const locale = useLocale();
   const l = corridorPartnerLinks(slug);
+  const blocks = vehicleBlocks(slug, accessType, l);
   const us = country === "us";
   const rows = [
     { icon: Car, label: "Standard car", price: formatPrice(estimateFor("standard car", slug), locale), brand: "Airport Rentals", href: l.car },
     { icon: Truck, label: "SUV", price: formatPrice(estimateFor("suv", slug), locale), brand: "Airport Rentals", href: l.car },
     { icon: Caravan, label: "RV / motorhome", price: formatPrice(estimateFor("rv", slug), locale), brand: "Motorhome Republic", href: l.motorhome },
-  ];
+  // Same decision as the hero subtitle (vehicleBlocks), so the subtitle never names a block that is not here.
+  ].filter((r) => (r.brand === "Motorhome Republic" ? blocks.rv : blocks.car));
   return (
     <div className="flex flex-col rounded-xl border border-border bg-card p-5 md:p-6">
       <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-sage-deep"><T>Vehicle & RV</T></p>

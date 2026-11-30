@@ -3,6 +3,7 @@
 import { isFerryDestination, isNonRoadDestination } from "./destinationAccess";
 import { formatDriveShort } from "@/lib/seo/flyDrive";
 import { fmtNumber, monthName, toF, type PlaceClimate } from "@/lib/climate/placeClimate";
+import { corridorPartnerLinks } from "@/lib/affiliates/corridorPartners";
 
 type L = "en" | "de" | "fr";
 export type AccessKind = "road" | "ferry" | "fly-in";
@@ -13,13 +14,29 @@ export function accessKind(slug: string, accessType?: string | null): AccessKind
   return isNonRoadDestination(slug, accessType) ? "fly-in" : "road";
 }
 
-const SUBTITLE: Record<AccessKind, Record<L, string>> = {
+/**
+ * Which vehicle blocks a place page renders: the vitrin's RV row and car rows (and their chips) use exactly this,
+ * so the hero subtitle can never promise a block that is not on the page. Non-road places render none.
+ */
+export function vehicleBlocks(slug: string, accessType?: string | null, links: { car?: string | null; motorhome?: string | null } = corridorPartnerLinks(slug)) {
+  const road = accessKind(slug, accessType) === "road";
+  return { rv: road && Boolean(links.motorhome), car: road && Boolean(links.car) };
+}
+
+export type SubtitleKind = AccessKind | "road-car" | "road-plain";
+const SUBTITLE: Record<SubtitleKind, Record<L, string>> = {
   road: { en: "Trip planner: map, stays & RV rentals", de: "Reiseplaner: Karte, Unterkünfte & Wohnmobile", fr: "Planificateur de voyage : carte, hébergements et camping-cars" },
+  "road-car": { en: "Trip planner: map, stays & car rentals", de: "Reiseplaner: Karte, Unterkünfte & Mietwagen", fr: "Planificateur de voyage : carte, hébergements et voitures de location" },
+  "road-plain": { en: "Trip planner: map & stays", de: "Reiseplaner: Karte & Unterkünfte", fr: "Planificateur de voyage : carte et hébergements" },
   ferry: { en: "Trip planner: map, ferry & stays", de: "Reiseplaner: Karte, Fähre & Unterkünfte", fr: "Planificateur de voyage : carte, ferry et hébergements" },
   "fly-in": { en: "Trip planner: map, transfers & stays", de: "Reiseplaner: Karte, Transfers & Unterkünfte", fr: "Planificateur de voyage : carte, transferts et hébergements" },
 };
-/** Hero subtitle under the place name (visible H1 only; titles and descriptions are unchanged). */
-export const heroSubtitle = (kind: AccessKind, locale: L = "en"): string => SUBTITLE[kind][locale];
+/** Hero subtitle under the place name (visible H1 only; titles and descriptions are unchanged). Road places say
+ *  "RV rentals" only when the RV block renders, "car rentals" when only the car block renders, else "map & stays". */
+export function heroSubtitle(kind: AccessKind, locale: L = "en", blocks?: { rv: boolean; car: boolean }): string {
+  if (kind !== "road" || !blocks) return SUBTITLE[kind][locale];
+  return SUBTITLE[blocks.rv ? "road" : blocks.car ? "road-car" : "road-plain"][locale];
+}
 
 /** Warmest month (highest mean high) and driest month (lowest precipitation) from the climate averages. */
 export function climateHighlights(c: PlaceClimate | null | undefined) {
@@ -64,7 +81,8 @@ export function answerChips(d: ChipInput, locale: L): FactChip[] {
   if (d.airportCode) chips.push({ key: "airport", label: chipLabel("airport", locale), value: d.airportCode });
   if (accessKind(d.slug, d.accessType) === "road" && d.driveMinutes != null && d.driveMinutes > 0) chips.push({ key: "drive", label: chipLabel("drive", locale), value: formatDriveShort(d.driveMinutes) });
   if (d.tripDurationDays?.trim()) chips.push({ key: "days", label: chipLabel("days", locale), value: d.tripDurationDays.trim(), translate: true });
-  chips.push(...climateChips(d.climate, locale, (d.countryCode ?? "us") === "us"));
+  // °F only when the place is known to be in the US (a missing country never defaults to US units).
+  chips.push(...climateChips(d.climate, locale, d.countryCode === "us"));
   return chips.slice(0, 4);
 }
 
@@ -73,15 +91,39 @@ export const planAndBookLabel = (locale: L) => CTA[locale];
 
 /* ---------- "How to get there" (non-road places): steps only from stored facts ---------- */
 type AccessFacts = {
-  slug: string; accessType?: string | null; airportCode: string | null; airportName: string | null; permitSourceUrl?: string | null;
+  slug: string; name?: string | null; aliases?: string[] | null; accessType?: string | null; airportCode: string | null; airportName: string | null; permitSourceUrl?: string | null;
   travelPlan?: { vehicle?: string | null; intel: { kind: string; text: string }[]; days: { start?: string | null; driving?: string | null; note?: string | null }[] } | null;
 };
-// "daily ferries from Naples" → "Naples": a departure point only when the stored text names one.
-const DEPARTURE = /\b(?:[Ff]err(?:y|ies)|[Bb]oats?|[Hh]ydrofoils?|[Ww]ater taxis?|[Ss]ailings?|[Cc]rossings?)\b[^.;"]{0,40}?\bfrom ((?:[A-Z][\p{L}'’.-]+)(?: (?:[A-Z][\p{L}'’.-]+|de|di|la|le|del)){0,3})/u;
-export function departurePoint(texts: (string | null | undefined)[]): string | null {
-  for (const t of texts) { const m = t && DEPARTURE.exec(t); if (m) return m[1].replace(/[.'’-]+$/, ""); }
+// "daily ferries from Naples" / "Fähren ab Neapel" / "ferries au départ de Naples" → the named port, only when the
+// stored text names one. Boat words and "from" in en/de/fr; the place itself is never its own departure point.
+const BOAT = "[Ff]err(?:y|ies)|[Bb]oats?|[Hh]ydrofoils?|[Ww]ater ?taxis?|[Ss]ailings?|[Cc]rossings?|[Ff]ähre[n]?|[Bb]oote?|[Ss]chiffe?|[Tt]ragflügelboote?|[Ww]assertaxis?|[Üü]berfahrt(?:en)?|[Bb]ateaux?|[Nn]avettes?|[Hh]ydroglisseurs?|[Tt]raversées?|[Vv]edettes?";
+const FROM = "from|ab|von|aus|depuis|au départ de|de";
+const PLACE = "((?:[A-Z\\u00C0-\\u00DE][\\p{L}'’.-]+)(?: (?:[A-Z\\u00C0-\\u00DE][\\p{L}'’.-]+|de|di|la|le|del)){0,3})";
+const DEPARTURE = new RegExp(`(?<![\\p{L}])(?:${BOAT})(?![\\p{L}])[^.;"]{0,40}?(?<![\\p{L}])(?:${FROM}) ${PLACE}`, "gu");
+const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+/** The place's own names: its name, its aliases and the parts of a combined name ("Capri and the Blue Grotto" → "Capri"). */
+export function ownNames(name?: string | null, aliases?: string[] | null): Set<string> {
+  const out = new Set<string>();
+  for (const n of [name ?? "", ...(aliases ?? [])]) {
+    if (!n.trim()) continue;
+    out.add(fold(n));
+    for (const part of n.split(/\s+(?:and|und|et|&)\s+|\s+[–-]\s+|\s*[/(),]\s*/)) if (part.trim()) out.add(fold(part.replace(/^the\s+/i, "")));
+  }
+  return out;
+}
+export function departurePoint(texts: (string | null | undefined)[], own: Set<string> = new Set()): string | null {
+  for (const t of texts) {
+    if (!t) continue;
+    for (const m of t.matchAll(DEPARTURE)) {
+      const point = m[1].replace(/[.'’-]+$/, "");
+      if (!own.has(fold(point))) return point;
+    }
+  }
   return null;
 }
+/** A note may sit under "Cross by boat" / "Arrange the final transfer" only when it is about a boat or transfer. */
+const CROSSING_WORD = /(?<![\p{L}])(?:boats?|ferr(?:y|ies)|hydrofoils?|crossings?|sailings?|transfers?|water[- ]?taxis?|boote?|fähren?|tragflügelboote?|überfahrt(?:en)?|transfers?|wassertaxis?|schiffe?|bateaux?|ferrys?|hydroglisseurs?|traversées?|transferts?|navettes?|bateaux?-taxis?|vedettes?)(?![\p{L}])/iu;
+export const isCrossingNote = (text: string | null | undefined): boolean => !!text && CROSSING_WORD.test(text);
 export type AccessStep = { n: number; title: string; detail?: string };
 const AT = {
   title: { en: "How to get there", de: "So kommen Sie hin", fr: "Comment s'y rendre" },
@@ -105,10 +147,11 @@ export function accessCard(d: AccessFacts, locale: L) {
   const plan = d.travelPlan;
   const accessNote = plan?.intel.find((i) => i.kind === "access")?.text?.trim() || null;
   const firstDay = plan?.days[0];
-  const note = accessNote || plan?.vehicle?.trim() || firstDay?.driving?.trim() || null;
+  // The first stored note that is actually about the crossing/transfer; a plain driving note is never shown here.
+  const note = [accessNote, plan?.vehicle?.trim(), firstDay?.driving?.trim()].find((t) => isCrossingNote(t)) ?? null;
   const steps: AccessStep[] = [];
   if (d.airportCode) steps.push({ n: 0, title: `${AT.fly[locale]} ${d.airportName ? `${d.airportName} (${d.airportCode})` : d.airportCode}` });
-  const dep = departurePoint([accessNote, firstDay?.note, firstDay?.driving, firstDay?.start]);
+  const dep = departurePoint([accessNote, firstDay?.note, firstDay?.driving, firstDay?.start], ownNames(d.name, d.aliases));
   if (dep) steps.push({ n: 0, title: `${(kind === "ferry" ? AT.port : AT.point)[locale]} ${dep}` });
   if (note) steps.push({ n: 0, title: (kind === "ferry" ? AT.boat : AT.transfer)[locale], detail: note });
   steps.forEach((s, i) => (s.n = i + 1));

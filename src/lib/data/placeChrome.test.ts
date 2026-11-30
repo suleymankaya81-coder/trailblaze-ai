@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import access from "@/data/destination-access.json";
 import { isFerryDestination, isNonRoadDestination } from "./destinationAccess";
-import { accessCard, accessKind, answerChips, climateChips, climateHighlights, departurePoint, heroSubtitle, oddLastSpan } from "./placeChrome";
+import { accessCard, accessKind, answerChips, climateChips, climateHighlights, departurePoint, heroSubtitle, isCrossingNote, oddLastSpan, ownNames, vehicleBlocks } from "./placeChrome";
 import capri from "@/test/fixtures/ux/capri.json";
 import capriDe from "@/test/fixtures/ux/capri-de.json";
 import dularcha from "@/test/fixtures/ux/dularcha.json";
@@ -104,5 +104,67 @@ describe("B4 odd last day card", () => {
     expect([0, 1, 2].map((i) => oddLastSpan(i, 3))).toEqual(["", "", "md:col-span-2"]);
     expect([0, 1].map((i) => oddLastSpan(i, 2))).toEqual(["", ""]);
     expect(oddLastSpan(0, 1)).toBe("");
+  });
+});
+
+describe("fix 1: a departure point is never the place itself (any locale)", () => {
+  const capriDest = D(capri);
+  it("'boats from Capri to Naples' on the Capri page does not yield Capri; the next named port is used", () => {
+    const own = ownNames(capriDest.name, capriDest.aliases);
+    expect(own.has("capri")).toBe(true);
+    expect(departurePoint(["Boats from Capri to Naples run daily."], own)).toBeNull();
+    expect(departurePoint(["Boats from Capri to Naples run daily. Ferries from Sorrento too."], own)).toBe("Sorrento");
+    const card = accessCard({ ...capriDest, travelPlan: { ...capriDest.travelPlan!, intel: [{ kind: "access", text: "Boats from Capri return in the evening." }] } }, "en");
+    expect(card.steps.map((s) => s.title).join(" | ")).not.toContain("departure port: Capri");
+  });
+  it("German and French phrasings, with the same guard (aliases, case and accents ignored)", () => {
+    const own = ownNames("Île d'Ouessant", ["Ushant"]);
+    expect(departurePoint(["Tägliche Fähren ab Neapel"])).toBe("Neapel");
+    expect(departurePoint(["Des bateaux au départ de Brest"])).toBe("Brest");
+    expect(departurePoint(["Fähren ab Ushant nach Brest"], own)).toBeNull();
+    expect(departurePoint(["Traversées depuis ÎLE D'OUESSANT"], ownNames("Île d'Ouessant"))).toBeNull();
+    expect(departurePoint(["Navettes depuis Le Conquet"], own)).toBe("Le Conquet");
+  });
+});
+
+describe("fix 2: the crossing/transfer step only shows a note about the crossing", () => {
+  it("a driving note without a boat/transfer word is not shown; the step is omitted", () => {
+    const c = accessCard({ slug: "x", name: "X Island", accessType: "ferry", airportCode: "NAP", airportName: "Naples International Airport", travelPlan: { vehicle: "", intel: [{ kind: "access", text: "" }], days: [{ driving: "Allow 2 hours; roads are narrow." }] } }, "en");
+    expect(c.steps.map((s) => s.title)).toEqual(["Fly to Naples International Airport (NAP)"]);
+  });
+  it("falls through to the first stored note that is about the crossing (en/de/fr words)", () => {
+    const c = accessCard({ slug: "x", accessType: "fly-in", airportCode: null, airportName: null, travelPlan: { vehicle: "Standard cars are fine.", intel: [], days: [{ driving: "Transfer by floatplane only." }] } }, "en");
+    expect(c.steps).toEqual([{ n: 1, title: "Arrange the final transfer", detail: "Transfer by floatplane only." }]);
+    for (const t of ["Überfahrt mit der Fähre", "Traversée en bateau", "water taxi daily", "Hydroglisseur l'été", "Wassertaxi ab Hafen"]) expect(isCrossingNote(t)).toBe(true);
+    for (const t of ["Allow 2.5 hours; conditions vary.", "Fahrt über die Küstenstraße", "Route côtière étroite", null]) expect(isCrossingNote(t)).toBe(false);
+  });
+});
+
+describe("fix 3: °F only when the country is known to be the US", () => {
+  const c = D(capri);
+  it("missing countryCode shows °C only", () => {
+    const val = (cc: string | null | undefined) => answerChips({ ...c, countryCode: cc as string }, "en").find((x) => x.key === "warmest")!.value;
+    expect(val(undefined)).not.toContain("°F");
+    expect(val(null)).not.toContain("°F");
+    expect(val("it")).not.toContain("°F");
+    expect(val("us")).toContain("°F");
+  });
+});
+
+describe("fix 4: road subtitle names only the vehicle blocks that render", () => {
+  it("RV wording only with the RV block, car wording with only the car block, else map & stays (en/de/fr)", () => {
+    expect(heroSubtitle("road", "en", { rv: true, car: true })).toBe("Trip planner: map, stays & RV rentals");
+    expect(heroSubtitle("road", "en", { rv: false, car: true })).toBe("Trip planner: map, stays & car rentals");
+    expect(heroSubtitle("road", "en", { rv: false, car: false })).toBe("Trip planner: map & stays");
+    expect(heroSubtitle("road", "de", { rv: false, car: true })).toBe("Reiseplaner: Karte, Unterkünfte & Mietwagen");
+    expect(heroSubtitle("road", "fr", { rv: false, car: false })).toBe("Planificateur de voyage : carte et hébergements");
+    expect(heroSubtitle("ferry", "en", { rv: true, car: true })).toBe("Trip planner: map, ferry & stays");
+  });
+  it("vehicleBlocks is the block's own condition: road + a partner link; never on non-road places", () => {
+    expect(vehicleBlocks("x", "road", { car: "https://car", motorhome: "https://rv" })).toEqual({ rv: true, car: true });
+    expect(vehicleBlocks("x", "road", { car: "https://car", motorhome: null })).toEqual({ rv: false, car: true });
+    expect(vehicleBlocks("x", "road", { car: "", motorhome: "" })).toEqual({ rv: false, car: false });
+    expect(vehicleBlocks("x", "ferry", { car: "https://car", motorhome: "https://rv" })).toEqual({ rv: false, car: false });
+    expect(vehicleBlocks(D(fundy).slug, D(fundy).accessType)).toEqual({ rv: true, car: true });
   });
 });
