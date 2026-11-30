@@ -36,3 +36,10 @@ scripts/output/
 
 # NASA POWER raw responses (re-fetchable; see scripts/climate/build_climate.py)
 scripts/climate/cache/
+
+# park facts raw page cache (fetch.py)
+scripts/park-facts/cache/
+
+# Python bytecode caches from local test runs
+__pycache__/
+*.pyc
