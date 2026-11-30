@@ -136,7 +136,7 @@ export function Page(): React.ReactElement {
         </GuideSection>
 
 
-        <section className="container-page pb-6"><ViatorPlaceBlock slug={first.slug} name={first.name} /></section>
+        <section className="container-page pb-6"><ViatorPlaceBlock slug={first.slug} name={first.name} topic="itinerary" terms={stops.map((s) => s.name)} /></section>
         <section className="container-page py-10"><TripEssentials context={{ slug: loop.slug, name: loop.title, places: stops, topic: loop.intro }} /></section>
 
         <GuideSection title="Quick answers"><GuideFaq faqs={faqs} /></GuideSection>

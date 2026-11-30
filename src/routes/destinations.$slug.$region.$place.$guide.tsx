@@ -11,6 +11,7 @@ import { TripSnapshot, TripQuickNav } from "@/components/destination/TripSnapsho
 import { TripEssentials } from "@/components/destination/TripEssentials";
 import { accessKind } from "@/lib/data/placeChrome";
 import { AffiliateNote } from "@/components/shared/AffiliateNote";
+import type { TourTopic } from "@/lib/affiliates/viatorTopics";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { Link } from "@/components/site/LocalLink";
 import { canonicalPath, destinationPath, guideByPageType, guidePath, legacyGuidePath } from "@/lib/routes/paths";
@@ -157,6 +158,9 @@ function ctaLead(pageType: string, category: string) {
   return "Get around";
 }
 
+// Each guide ranks the place's tours for its own topic (B1); the place page keeps the plain order.
+const GUIDE_TOUR_TOPIC: Record<string, TourTopic> = { best_time: "best_time", things_to_do: "things_to_do", trip_planner: "itinerary", glamping: "glamping" };
+
 function LandingPage() {
   const { bundle, offers, photos: loaderPhotos, facts, dest } = Route.useLoaderData() as {
     dest: Awaited<ReturnType<typeof getDestinationPageData>>;
@@ -247,7 +251,7 @@ function LandingPage() {
             <h2 className="mb-4 font-display text-2xl text-foreground">Airport car & SUV rentals</h2>
             <div className="travel-card-row sm:grid-cols-2"><AirportRentalsCards slug={destination.slug} airportCode={facts.airport} /></div>
           </section>
-          <ViatorPlaceBlock slug={destination.slug} name={destination.name} />
+          <ViatorPlaceBlock slug={destination.slug} name={destination.name} topic={GUIDE_TOUR_TOPIC[page.pageType]} terms={page.pageType === "trip_planner" ? (dest?.travelPlan?.days.flatMap((d) => d.stops.map((s) => s.name)) ?? []) : undefined} />
         </article>
 
         <aside className="min-w-0 space-y-4 lg:sticky lg:top-24 lg:self-start">
