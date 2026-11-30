@@ -4,6 +4,7 @@ import { travelDescription } from "@/lib/seo/travelMetadata";
 import { T, useLocale } from "@/lib/i18n";
 import { deAlternates } from "@/lib/i18n/deTemplate";
 import { TripSnapshot, TripQuickNav } from "@/components/destination/TripSnapshot";
+import { ArrivalAlternatives } from "@/components/destination/ArrivalAlternatives";
 import { TripEssentials } from "@/components/destination/TripEssentials";
 import { accessKind } from "@/lib/data/placeChrome";
 import { createFileRoute, notFound, redirect, useLoaderData } from "@tanstack/react-router";
@@ -89,6 +90,7 @@ export function FlyDrivePage(): React.ReactElement {
         <TripSnapshot trip={dest} /><TripQuickNav />
         <section id="trip-plan" className="container-page py-6">
           <RouteCard dest={dest} />
+          <div className="mt-4"><ArrivalAlternatives arrival={dest.arrival} /></div>
           <div id="trip-booking" className="mt-6"><BookingStepsStrip slug={dest.slug} name={dest.name} airportCode={dest.airportCode} /></div>
         </section>
         <Section title="Your arrival plan">

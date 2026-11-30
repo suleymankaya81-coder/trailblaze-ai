@@ -10,6 +10,7 @@ import flightImg from "@/assets/thumbs/flight.jpg";
 import carImg from "@/assets/thumbs/car.jpg";
 import { BookingStepsStrip } from "@/components/guides/BookingStepsStrip";
 import { TripSnapshot, TripQuickNav } from "@/components/destination/TripSnapshot";
+import { ArrivalAlternatives } from "@/components/destination/ArrivalAlternatives";
 import { TripEssentials } from "@/components/destination/TripEssentials";
 import { accessKind } from "@/lib/data/placeChrome";
 import { Link } from "@/components/site/LocalLink";
@@ -125,6 +126,7 @@ export function Page(): React.ReactElement {
         {dest.airportCode && (
           <GuideSection title="Flights, vehicles & your first night" intro="Confirm your entry plans and cancellation terms before committing to flights, a vehicle and lodging.">
             <ArrivalPlan dest={dest} />
+            <div className="mt-4"><ArrivalAlternatives arrival={dest.arrival} /></div>
           </GuideSection>
         )}
 

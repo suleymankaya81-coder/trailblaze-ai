@@ -62,6 +62,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } 
 import { VehicleChooser, VEHICLE_PILOT_SLUGS, type VehiclePick } from "@/components/destination/VehicleChooser";
 import { ClientOnly } from "@tanstack/react-router";
 import { BookingStepsStrip } from "@/components/guides/BookingStepsStrip";
+import { ArrivalAlternatives } from "@/components/destination/ArrivalAlternatives";
 import { JumpBar, TripRadar, formatDrive } from "@/components/destination/TripRadar";
 import { TravelFlow, LocalIntel } from "@/components/destination/TravelFlow";
 import { TopShowcase } from "@/components/destination/TopShowcase";
@@ -124,7 +125,7 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
 
         <div id="trip-booking" className="scroll-mt-40"><BookingStepsStrip slug={dest.slug} name={dest.name} airportCode={dest.airportCode} anchors access={accessKind(dest.slug, dest.accessType)} /></div>
         {/* Full-size flight card (single instance); the booking path's Flights item scrolls here. */}
-        <div id="trip-flights" className="scroll-mt-40"><TripRadar dest={dest} /></div>
+        <div id="trip-flights" className="scroll-mt-40 space-y-4"><TripRadar dest={dest} /><ArrivalAlternatives arrival={dest.arrival} /></div>
 
         {!nonRoad && <RentBeforeYouGo dest={dest} />}
 

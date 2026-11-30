@@ -15,6 +15,7 @@ import { cleanTravelPlan, knownFactsOnly, knownHeadline } from "@/lib/seo/unknow
 import { nearbyPlaces } from "./nearby";
 import routesData from "@/data/routes.json";
 import { climateForPlace } from "@/lib/data/climate.functions";
+import { arrivalService, type ArrivalService } from "@/lib/data/airports.server";
 import { storedDayPoints } from "@/lib/routes/dayRoutePoints.server";
 import { placeCardPhotos } from "@/lib/data/cardPhotos.server";
 import { placeMetaDescription } from "@/lib/seo/placeMeta.server";
@@ -83,6 +84,8 @@ export type DestinationView = {
   route: [number, number][] | null;
   /** This place's NASA POWER climate averages (server-side lookup), or null when excluded. */
   climate: PlaceClimate | null;
+  /** Scheduled service at the stored nearest airport and, when it has none, the nearest scheduled alternatives. */
+  arrival?: ArrivalService | null;
   /** This place's canonical stored day routes (server-side lookup). */
   dayRoutePoints: RoutePoint[][] | null;
   /** Place-specific card photos (server-side lookup), or null for built-in/shared photos only. */
@@ -237,6 +240,8 @@ export const getDestinationPageData = createServerFn({ method: "GET" })
       travelPlan: cleanTravelPlan(parseTravelPlan(dest.travel_plan)),
       route: nonRoad ? null : ROUTES[dest.slug] ?? null,
       climate: climateForPlace(dest.slug),
+      // Scheduled-service check of the stored nearest airport (OurAirports) + nearest scheduled alternatives.
+      arrival: arrivalService(dest.nearest_airport_code, dest.lat, dest.lng),
       dayRoutePoints: storedDayPoints(dest.slug),
       cardPhotos: placeCardPhotos(dest.slug),
       metaDescription: placeMetaDescription(dest.slug),
