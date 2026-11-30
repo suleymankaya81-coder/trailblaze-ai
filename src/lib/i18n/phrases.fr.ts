@@ -10,6 +10,7 @@ export const FR_PHRASES: Record<string, string> = {
 };
 
 export const FR_PATTERNS: [RegExp, string][] = [
+  [/^More tours near (.+)$/, "Autres excursions près de $1"],
   [new RegExp("^All (\\d+) guides A–Z$", ""), "Les $1 guides de A à Z"],
   [new RegExp("^Places near (.+)$", ""), "Lieux à proximité : $1"],
   [new RegExp("^Monthly climate averages for (.+)$", ""), "Moyennes climatiques mensuelles pour $1"],
@@ -41,7 +42,7 @@ export const FR_PATTERNS: [RegExp, string][] = [
   [new RegExp("^Show more \\((\\d+) left\\)$", ""), "En voir plus (encore $1)"],
   [new RegExp("^Compare suppliers at ([A-Z]{3})$", ""), "Comparer les loueurs à $1"],
   [new RegExp("^(.+) Loop from (.+)$", ""), "Circuit $1 au départ de $2"],
-  [new RegExp("^recent fares from ~\\$(\\d+) \\(estimate\\)$", ""), "tarifs récents dès env. $$$1 (estimation)"],
+  [/^recent fares from US\$(\d+) \(estimate\)$/, "tarifs récents dès $1\u00a0US$$ (estimation)"],
   [new RegExp("^(\\d+)X optical zoom$", ""), "Zoom optique $1x"],
   [new RegExp("^(\\d+)m IR range\\. Check park rules before using lights at night\\.$", ""), "Portée IR de $1 m. Vérifiez le règlement du parc avant d'utiliser des lumières la nuit."],
   [new RegExp("^Explore guided activities around (.+)\\. Check the meeting point, dates and availability on Viator before booking\\.$", ""), "Explorez des activités guidées autour de $1. Vérifiez le point de rendez-vous, les dates et la disponibilité sur Viator avant de réserver."],
@@ -66,12 +67,16 @@ export const FR_PATTERNS: [RegExp, string][] = [
   [new RegExp("^More (.+) guides$", ""), "Plus de guides sur $1"],
   [new RegExp("^(.+): full trip plan$", ""), "$1 : itinéraire complet"],
   [new RegExp("^Fly into (.+): flights, car & first night$", ""), "Arrivée à $1 : vols, voiture et première nuit"],
-  [new RegExp("^Recent fares from ~\\$(\\d+) \\(from (.+)\\) \\u00B7 estimate$", ""), "Tarifs récents dès env. $$$1 (de $2) · estimation"],
-  [new RegExp("^Recent fares from ~\\$(\\d+)(.*)$", "i"), "Tarifs récents dès env. $$$1$2"],
+  [/^Recent fares from US\$(\d+) \(from (.+)\) \u00B7 estimate$/, "Tarifs récents dès $1\u00a0US$$ (de $2) · estimation"],
+  [/^Recent fares from US\$(\d+)(.*)$/i, "Tarifs récents dès $1\u00a0US$$$2"],
   [new RegExp("^(\\d.*) drive$", ""), "$1 de route"],
-  [new RegExp("^Est\\. from \\$(\\d+)\\/day$", ""), "Dès env. $1 $/jour"],
-  [new RegExp("^Est\\. from \\$(\\d+)\\/night$", ""), "Dès env. $1 $/nuit"],
-  [new RegExp("^Est\\. from \\$(\\d+)$", ""), "Dès env. $1 $"],
+  // Shared price format (src/lib/format/price.ts): "Est. from US$45 / day" → "Estimation dès 45 US$ / jour".
+  [/^Est\. from US\$(\d+) \/ day$/, "Estimation dès $1\u00a0US$$ / jour"],
+  [/^Est\. from US\$(\d+) \/ night$/, "Estimation dès $1\u00a0US$$ / nuit"],
+  [/^Est\. from US\$(\d+)$/, "Estimation dès $1\u00a0US$$"],
+  [/^From US\$(\d+) \/ day$/, "Dès $1\u00a0US$$ / jour"],
+  [/^From US\$(\d+)$/, "Dès $1\u00a0US$$"],
+  [/^Check for price$/, "Voir le prix"],
   [new RegExp("^From \\$(\\d+)\\/day$", ""), "À partir de $1 $/jour"],
   [new RegExp("^Best: (.+)$", ""), "Le meilleur : $1"],
   [new RegExp("^Campsites near (.+) on (.+)$", ""), "Campings près de $1 sur $2"],

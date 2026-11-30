@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { getPlaceExperiences, tourCategory } from "@/lib/affiliates/viatorPlace.functions";
 import { SafeImage } from "@/components/shared/SafeImage";
 import { hasViatorRating } from "@/lib/affiliates/viatorDisplay";
+import { formatPrice } from "@/lib/format/price";
 
 // Noindexed frame: Viator provider content must stay out of indexable pages.
 export const Route = createFileRoute("/experiences/place/$slug")({
@@ -24,13 +25,18 @@ export const Route = createFileRoute("/experiences/place/$slug")({
 function Place({ slug }: { slug: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const { data, isPending, isError, refetch } = useQuery({ queryKey: ["viator-place", slug], queryFn: () => getPlaceExperiences({ data: { slug } }), staleTime: 15 * 60 * 1000, retry: false });
-  // ?limit=1 renders the single top listing used in the destination showcase.
-  const limit = new URLSearchParams(window.location.search).get("limit") === "1" ? 1 : 3;
+  // ?limit=1 renders the single top listing used in the destination showcase; ?skip=1 starts after it, so a
+  // place page never shows the same listing twice.
+  const params = new URLSearchParams(window.location.search);
+  const limit = params.get("limit") === "1" ? 1 : 3;
+  const skip = params.get("skip") === "1" ? 1 : 0;
   // Photo-led listings only; listings without a photo are skipped.
-  const items = (data?.items ?? []).filter((item) => Boolean(item.image)).slice(0, limit);
+  const withPhoto = (data?.items ?? []).filter((item) => Boolean(item.image));
+  const items = withPhoto.slice(skip, skip + limit);
   const unavailable = isError || data?.unavailable === true;
   useEffect(() => {
-    const status = isPending ? "loading" : unavailable ? "error" : items.length ? "results" : "empty";
+    // "above": the only listing is already shown at full size higher on the page.
+    const status = isPending ? "loading" : unavailable ? "error" : items.length ? "results" : skip && withPhoto.length ? "above" : "empty";
     const send = () => window.parent.postMessage({ type: limit === 1 ? "viator-place-top" : "viator-place", slug, status, height: ref.current?.scrollHeight ?? 120 }, window.location.origin);
     const onMeasure = (event: MessageEvent) => {
       if (event.origin === window.location.origin && event.source === window.parent && event.data?.type === "viator-place-measure" && event.data.slug === slug) send();
@@ -41,11 +47,11 @@ function Place({ slug }: { slug: string }) {
     const ro = new ResizeObserver(send);
     ro.observe(ref.current);
     return () => { ro.disconnect(); window.removeEventListener("message", onMeasure); };
-  }, [isPending, unavailable, items.length, data?.searchUrl, slug, limit]);
+  }, [isPending, unavailable, items.length, withPhoto.length, data?.searchUrl, slug, limit, skip]);
   if (isPending) return <div className={`grid gap-4 p-1 ${limit === 1 ? "" : "sm:grid-cols-3"}`}>{(limit === 1 ? [1] : [1, 2, 3]).map((n) => <div key={n} className="h-80 animate-pulse rounded-lg bg-muted" />)}</div>;
   return <div ref={ref} className="bg-background p-1">
     {unavailable && <div className="p-4"><p className="text-sm text-muted-foreground">Viator tours could not be loaded. Please try again.</p><Button variant="outline" className="mt-3 min-h-12" onClick={() => refetch()}>Try again</Button></div>}
-    {items.length === 0 && data?.searchUrl && <Button asChild variant="outline" className="min-h-12"><a href={data.searchUrl} target="_blank" rel="sponsored nofollow noopener noreferrer"><T>Search on Viator</T><ArrowUpRight /></a></Button>}
+    {items.length === 0 && !(skip && withPhoto.length) && data?.searchUrl && <Button asChild variant="outline" className="min-h-12"><a href={data.searchUrl} target="_blank" rel="sponsored nofollow noopener noreferrer"><T>Search on Viator</T><ArrowUpRight /></a></Button>}
     {items.length > 0 && <>
       <div className={`grid grid-cols-1 gap-4 ${limit === 1 ? "" : "sm:grid-cols-3"}`}>
         {items.map((item) => <article key={item.code} className="flex min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-card">
@@ -56,7 +62,7 @@ function Place({ slug }: { slug: string }) {
             {item.summary && <p className="mt-2 text-xs leading-relaxed text-muted-foreground"><T>{item.summary}</T></p>}
             {(item.freeCancellation || item.mobileTicket) && <ul className="mt-2 flex flex-wrap gap-1.5">{item.freeCancellation && <li className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-medium text-foreground">✓ Free cancellation</li>}{item.mobileTicket && <li className="rounded-full bg-secondary px-2 py-0.5 text-[10px] font-medium text-foreground">✓ Mobile ticket</li>}</ul>}
             {hasViatorRating(item.rating, item.reviews) && <p className="mt-2 flex items-center gap-1 text-xs text-foreground"><Star className="h-3.5 w-3.5 text-amber" />{item.rating.toFixed(1)} <span className="text-muted-foreground">({item.reviews.toLocaleString("en-US")} reviews)</span></p>}
-            <p className="mb-4 mt-2 text-lg font-semibold text-foreground">{item.price !== null ? `From ${new Intl.NumberFormat("en-US", { style: "currency", currency: item.currency }).format(item.price)}` : "Check current price"}</p>
+            <p className="mb-4 mt-2 text-lg font-semibold text-foreground">{formatPrice(item.price !== null ? { kind: "live", amount: item.price, currency: item.currency } : { kind: "unknown" })}</p>
             <Button asChild size="sm" className="mt-auto min-h-12 rounded-lg"><a href={item.url} target="_blank" rel="sponsored nofollow noopener noreferrer">View on Viator<ArrowUpRight /></a></Button>
           </div>
         </article>)}

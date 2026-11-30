@@ -137,7 +137,7 @@ export function ArrivalPlan({ dest }: { dest: DestinationView }) {
           n={1}
           icon={<Plane className="h-5 w-5" />}
           title={`Flights to ${dest.airportCode}`}
-          body={fare?.price != null ? `Recent fares from ~$${Math.round(fare.price)} (estimate). Compare dates and airlines.` : `Compare fares into ${dest.airportName}.`}
+          body={fare?.price != null ? `Recent fares from US$${Math.round(fare.price)} (estimate). Compare dates and airlines.` : `Compare fares into ${dest.airportName}.`}
           href={tpLink("aviasales", sub)}
           cta="Find flights"
           brand="Aviasales"

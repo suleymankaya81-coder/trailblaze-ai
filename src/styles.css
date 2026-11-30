@@ -188,6 +188,9 @@
 
 [id^="trip-"] { scroll-margin-top: 11rem; }
 .trip-quick-nav { border-block: 1px solid var(--border); background: var(--background); }
+/* Place-page booking path (phones/tablets): slides away while typing or while the footer is on screen. */
+.booking-path-bar[data-hidden] { transform: translateY(110%); }
+@media (max-width: 1023px) { .has-booking-path { padding-bottom: 4.5rem; } }
 @layer base {
   @media (max-width: 767px) {
     button, select, summary { min-height: 48px; }

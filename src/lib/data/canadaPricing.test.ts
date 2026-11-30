@@ -6,7 +6,7 @@ describe("Canadian estimates in USD", () => {
   it("converts Canadian SUV benchmark", () => { expect(cadToUsd(CANADA_PRICE_BASIS.cad.suv)).toBe(51); });
   it("uses drivable motorhome average, not towable units", () => { expect(cadToUsd(CANADA_PRICE_BASIS.cad.motorhome)).toBe(163); });
   it("uses Canadian campervan average", () => { expect(cadToUsd(CANADA_PRICE_BASIS.cad.campervan)).toBe(162); });
-  it("does not invent cabin averages", () => { expect(canadaEstimate("cabin")).toBe("Check live price"); });
+  it("does not invent cabin averages", () => { expect(canadaEstimate("cabin")).toBe("Check for price"); });
 });
 describe("access and country eligibility", () => {
   it("rejects fly-in road rentals", () => { expect(isOfferEligibleForPlace("airport_rentals", "ca", true, "rv_rental")).toBe(false); });
