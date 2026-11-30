@@ -308,7 +308,7 @@ function OfferCta({
       <a
         href={offer.externalUrl}
         target="_blank"
-        rel={offer.network === "awin" ? "sponsored nofollow noopener noreferrer" : "noopener noreferrer"}
+        rel={offer.network === "awin" ? "sponsored nofollow noopener noreferrer" : offer.partner === "rei" ? "nofollow noopener noreferrer" : "noopener noreferrer"}
         title={outboundLinkTitle(offer.partner, offer.externalUrl, offer.network === "awin")}
         onClick={handleClick}
         aria-disabled={pending}

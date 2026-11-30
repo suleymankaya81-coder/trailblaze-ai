@@ -66,7 +66,7 @@ function TermsPage() {
       <section>
         <h2>Third-party bookings and purchases</h2>
         <p>
-          Links on the Site take you to third-party partners (such as Motorhome Republic, Airport Rentals, Expedia, Vrbo, REI, ROCKBROS, and Viator) to complete a booking or purchase. Any transaction
+          Links on the Site take you to third-party partners (such as Motorhome Republic, Airport Rentals, Expedia, Vrbo, ROCKBROS, and Viator) and to other third-party sites to complete a booking or purchase. Any transaction
           you enter into with a partner is solely between you and that partner, governed by their
           own terms, pricing, cancellation policies, and privacy practices. WildParkRoutes is not a
           party to those transactions and is not responsible for a partner's availability,

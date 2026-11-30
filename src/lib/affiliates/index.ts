@@ -26,5 +26,10 @@ const fallbackAdapter: AffiliateAdapter = {
 
 export function getAffiliateAdapter(partner: string | null): AffiliateAdapter {
   if (!partner) return fallbackAdapter;
-  return adapters[partner] ?? fallbackAdapter;
+  const adapter = adapters[partner];
+  // Dormant placeholder adapters (Hipcamp, Glamping Hub, Arrive Outdoors, REI) are never used.
+  return adapter && !adapter.dormant ? adapter : fallbackAdapter;
 }
+
+/** Partner keys whose adapter is a dormant placeholder (audit and tests). */
+export const DORMANT_PARTNERS = Object.values(adapters).filter((a) => a.dormant).map((a) => a.partner);
