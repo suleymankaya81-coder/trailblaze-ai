@@ -169,3 +169,7 @@ export const offerPhoto = (slug: string, category: Exclude<CardCategory, "toolki
   return photosFor(slug, place)?.[category]?.find((photo) => serviceCategory(photo.subject, category) === type);
 };
 export const cardPhoto = (slug: string, index: number, place?: PlacePhotos | null): Photo | undefined => photosFor(slug, place)?.toolkit?.[index];
+/** True only for one of this place's own activity photos (built-in set or the stored per-place photos). */
+export function isPlaceActivityPhoto(url: string, slug: string, place?: PlacePhotos | null): boolean {
+  return (photosFor(slug, place)?.activity ?? []).some((p) => p.url === url);
+}

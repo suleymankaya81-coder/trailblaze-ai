@@ -1,6 +1,7 @@
 import { T } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { AffiliateNote } from "@/components/shared/AffiliateNote";
 import { Link } from "@/components/site/LocalLink";
 import { Wordmark } from "@/components/site/Wordmark";
 import { COUNTRY_DIRECTORY } from "@/lib/data/countryDirectory";
@@ -71,6 +72,8 @@ export function Footer() {
         </nav>
 
 
+        {/* Disclosure in its existing wording, readable size and contrast (was only a collapsed footer link on phones). */}
+        <AffiliateNote className="mt-6 max-w-3xl" />
         <div className="mt-6 flex flex-col gap-2 text-xs text-muted-foreground md:flex-row md:justify-between">
           <span>© {new Date().getFullYear()} WildParkRoutes. <T>All rights reserved.</T></span>
           <span className="flex items-center gap-3"><T>Crafted for the great outdoors.</T> <LanguageSwitcher /></span>

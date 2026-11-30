@@ -1,3 +1,4 @@
+import { formatStoredPrice } from "@/lib/format/price";
 import { T } from "@/lib/i18n";
 import { PhotoCredit } from "@/components/shared/PhotoCredit";
 import { offerCtaLabel } from "@/lib/affiliates/ctaLabel";
@@ -53,7 +54,7 @@ export function InlineOfferCta({ offer, destinationSlug, photo, lead }: { offer:
       <div className="min-w-0 flex-1">
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-sage-deep">{lead}</p>
         <p className="truncate text-sm font-semibold text-foreground"><T>{offer.title}</T></p>
-        {offer.priceDisplay && <p className="text-[10px] text-muted-foreground">{offer.priceDisplay} (estimate)</p>}
+        {formatStoredPrice(offer.priceDisplay) && <p className="text-[10px] text-muted-foreground">{formatStoredPrice(offer.priceDisplay)}</p>}
       </div>
       <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal rounded-md text-xs"><a href={offer.externalUrl} target="_blank" rel={m.rel} title={outboundLinkTitle(offer.partner, offer.externalUrl)} onClick={onClick}>
         {offerCtaLabel(offer.category)} <ArrowRight className="h-3.5 w-3.5" />
@@ -76,11 +77,7 @@ export function LandingOfferCard({ offer, destinationSlug, photo }: { offer: Off
       <div className="flex flex-1 flex-col gap-2 p-4">
         <h3 className="font-semibold text-foreground"><T>{offer.title}</T></h3>
         {offer.whyRecommended && <p className="line-clamp-3 text-sm text-muted-foreground"><T>{offer.whyRecommended}</T></p>}
-        {offer.priceDisplay && (
-          <p className="text-sm font-semibold text-foreground">
-            {offer.priceDisplay} <span className="font-normal text-muted-foreground">(estimate)</span>
-          </p>
-        )}
+        {formatStoredPrice(offer.priceDisplay) && <p className="text-sm font-semibold text-foreground">{formatStoredPrice(offer.priceDisplay)}</p>}
         {offer.externalUrl && (
           <div className="mt-auto pt-2">
             <Button asChild size="lg" className="h-auto min-h-12 w-full whitespace-normal rounded-md text-xs"><a href={offer.externalUrl} target="_blank" rel={m.rel} title={outboundLinkTitle(offer.partner, offer.externalUrl)} onClick={onClick}>

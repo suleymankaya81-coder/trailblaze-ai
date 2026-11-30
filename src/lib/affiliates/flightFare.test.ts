@@ -9,6 +9,6 @@ describe("flightFareBadge", () => {
     expect(flightFareBadge(18)).toBeNull();
   });
   it("rounds a cached fare", () => {
-    expect(flightFareBadge(179.6)).toBe("Recent fares from ~$180");
+    expect(flightFareBadge(179.6)).toBe("Recent fares from US$180");
   });
 });

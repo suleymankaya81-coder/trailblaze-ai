@@ -11,6 +11,7 @@ import carImg from "@/assets/thumbs/car.jpg";
 import { BookingStepsStrip } from "@/components/guides/BookingStepsStrip";
 import { TripSnapshot, TripQuickNav } from "@/components/destination/TripSnapshot";
 import { TripEssentials } from "@/components/destination/TripEssentials";
+import { accessKind } from "@/lib/data/placeChrome";
 import { Link } from "@/components/site/LocalLink";
 import { createFileRoute, notFound, useLoaderData } from "@tanstack/react-router";
 import { ViatorPlaceBlock } from "@/components/destination/ViatorPlaceBlock";
@@ -90,7 +91,7 @@ export function Page(): React.ReactElement {
           <HeroChip image={roadImg}>{dest.permitLevel === "high" ? "Bookings: high demand" : "Bookings: moderate demand"}</HeroChip>
           {dest.driveMinutes != null && <HeroChip image={roadImg}>{formatDriveShort(dest.driveMinutes)} from {dest.airportCode}</HeroChip>}
         </GuideHero>
-        <AnswerLead lines={noReservationAnswer(dest, reservationNote(dest), lang)} />
+        <AnswerLead lines={noReservationAnswer(dest, reservationNote(dest), lang)} disclosure />
         <TripSnapshot trip={dest} /><TripQuickNav />
         <div id="trip-booking" className="container-page py-6"><BookingStepsStrip slug={dest.slug} name={dest.name} airportCode={dest.airportCode} /></div>
         <div id="trip-plan" />
@@ -129,7 +130,7 @@ export function Page(): React.ReactElement {
 
         <DailyRoutes dest={dest} />
         <section className="container-page pb-6"><ViatorPlaceBlock slug={dest.slug} name={dest.name} /></section>
-        <section className="container-page py-10"><TripEssentials context={{ slug: dest.slug, name: dest.name, places: [dest] }} /></section>
+        <section className="container-page py-10"><TripEssentials context={{ slug: dest.slug, name: dest.name, places: [dest] }} climate={dest.climate} access={accessKind(dest.slug, dest.accessType)} /></section>
         {faqs.length > 0 && <GuideSection title="Quick answers"><GuideFaq faqs={faqs} /></GuideSection>}
         <section className="container-page pb-16"><FullGuideLink slug={dest.slug} name={dest.name} /><div className="mt-8"><PlanDeeper dest={dest} landingLinks={landingLinks} current="no-reservation" /></div></section>
       </main>

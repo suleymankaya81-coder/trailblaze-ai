@@ -7,6 +7,7 @@ import { dayPoints, type RoutePoint } from "@/lib/routes/dayRoute";
 import { Link } from "@/components/site/LocalLink";
 import { SlidersHorizontal } from "lucide-react";
 import { isFerryDestination, isNonRoadDestination } from "@/lib/data/destinationAccess";
+import { oddLastSpan } from "@/lib/ui/oddLastSpan";
 
 type Nudge = { href: string; label: string };
 /** One quiet booking link per day: arrival → vehicle, middle → tours, last → stays. */
@@ -33,7 +34,7 @@ export function TravelFlow({ name, plan, airportCode, nudges = false, region, sl
     {!nonRoad && <DayRouteActions title={`${name} trip`} points={plan.days.flatMap(d => dayPoints(d, plan.markers, name, region, storedPoints))} mapsLabel="Open whole trip in Google Maps" />}
     <div className="mb-4" />
     <ol className={plan.days.length === 1 ? "grid gap-4" : "grid gap-4 md:grid-cols-2"}>
-      {plan.days.map((day, i) => <li key={day.title} className="rounded-lg border border-border bg-card p-5 md:p-6">
+      {plan.days.map((day, i) => <li key={day.title} className={`flex flex-col rounded-lg border border-border bg-card p-5 md:p-6 ${oddLastSpan(i, plan.days.length)}`}>
         <div className="flex items-start gap-4"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-forest text-primary-foreground text-sm font-bold">{String(i+1).padStart(2,"0")}</span><div><h3 className="text-lg text-foreground"><T>{day.title}</T></h3><p className="mt-1 flex items-center gap-1.5 text-xs text-sage-deep"><Clock className="h-3.5 w-3.5 shrink-0" /><T>{day.start}</T></p></div></div>
         <ul className="mt-5 space-y-4">{day.stops.map(stop => <li key={stop.name} className="flex gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sage-deep" /><div><p className="text-sm font-semibold text-foreground">{stop.placePath ? <Link to={stop.placePath} className="underline decoration-sage-deep/40 underline-offset-4 hover:text-sage-deep"><T>{stop.name}</T></Link> : <T>{stop.name}</T>}</p><p className="mt-1 text-xs leading-relaxed text-muted-foreground"><T>{stop.detail}</T></p></div></li>)}</ul>
         {day.driving && <p className="mt-5 flex gap-2 border-t border-border pt-4 text-xs leading-relaxed text-foreground"><Navigation className="h-4 w-4 shrink-0" /><T>{day.driving}</T></p>}{day.note && <p className="mt-2 text-xs leading-relaxed text-muted-foreground"><T>{day.note}</T></p>}

@@ -1,7 +1,8 @@
 import library from "@/data/servicePhotos.json";
 import type { Photo } from "./destinationCardPhotos";
 import { destinationGeo } from "@/lib/routes/paths";
-import { canadaEstimate } from "./canadaPricing";
+import { canadaEstimateFor } from "./canadaPricing";
+import { formatPrice, type PriceInput, type PriceUnit } from "@/lib/format/price";
 
 export type ServicePhotoCategory = "flight" | "car" | "bike" | "rv" | "campervan" | "tour" | "attraction" | "tent" | "rvpark" | "cabin" | "hotel" | "glamping" | "tinyhouse" | "kayak" | "bottle" | "headlamp" | "jacket" | "firstaid" | "layers" | "power" | "parkentry";
 const pools = library as Partial<Record<ServicePhotoCategory, Photo[]>>;
@@ -58,23 +59,30 @@ export function serviceCategory(text: string, category: "stay" | "rental" | "gea
   }
   return undefined;
 }
-// Typical entry-level prices shown only when a partner gives no price; always labelled as estimates.
-const ESTIMATES: Array<[RegExp, string]> = [
-  [/glamp|yurt/, "Est. from $90/night"],
-  [/cabin|vacation|tiny|home/, "Est. from $120/night"],
-  [/hotel|lodge|inn|resort/, "Est. from $110/night"],
-  [/trailer|towable/, "Est. from $95/day"],
-  [/small camper|sleeps 2|2-berth/, "Est. from $95/day"],
-  [/motorhome|\brv\b|class [abc]|campervan|\bvan\b/, "Est. from $150/day"],
-  [/\bsuv\b/, "Est. from $55/day"],
-  [/car|sedan/, "Est. from $45/day"],
-  [/bike|bicycle|kayak|canoe/, "Est. from $35/day"],
-  [/camp|tent|site|harvest|roverpass/, "Est. from $35/night"],
+// Typical entry-level prices shown only when a partner gives no price; always labelled as estimates (US$).
+const ESTIMATES: Array<[RegExp, number, PriceUnit]> = [
+  [/glamp|yurt/, 90, "night"],
+  [/cabin|vacation|tiny|home/, 120, "night"],
+  [/hotel|lodge|inn|resort/, 110, "night"],
+  [/trailer|towable/, 95, "day"],
+  [/small camper|sleeps 2|2-berth/, 95, "day"],
+  [/motorhome|\brv\b|class [abc]|campervan|\bvan\b/, 150, "day"],
+  [/\bsuv\b/, 55, "day"],
+  [/car|sedan/, 45, "day"],
+  [/bike|bicycle|kayak|canoe/, 35, "day"],
+  [/camp|tent|site|harvest|roverpass/, 35, "night"],
 ];
-export function estimatedFrom(text: string, destinationSlug?: string): string {
-  if (destinationSlug && destinationGeo(destinationSlug)?.country === "ca") return canadaEstimate(text);
+/** The stored estimate for a service at a place (US$), or the "unknown" price when no reviewed benchmark exists. */
+export function estimateFor(text: string, destinationSlug?: string): PriceInput {
+  const country = destinationSlug ? destinationGeo(destinationSlug)?.country : undefined;
+  if (country === "ca") return canadaEstimateFor(text);
   // No reviewed UK price benchmark yet: never show US-based estimates on UK pages.
-  if (destinationSlug && destinationGeo(destinationSlug)?.country === "gb") return "Check live price";
+  if (country === "gb") return { kind: "unknown" };
   const t = text.toLowerCase();
-  return ESTIMATES.find(([re]) => re.test(t))?.[1] ?? "Check live price";
+  const hit = ESTIMATES.find(([re]) => re.test(t));
+  return hit ? { kind: "estimate", amount: hit[1], currency: "USD", unit: hit[2] } : { kind: "unknown" };
+}
+/** English label in the shared price format ("Est. from US$45 / day"); pages pass it through <T> or call formatPrice. */
+export function estimatedFrom(text: string, destinationSlug?: string): string {
+  return formatPrice(estimateFor(text, destinationSlug), "en");
 }

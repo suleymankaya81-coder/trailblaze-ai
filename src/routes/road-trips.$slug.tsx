@@ -87,7 +87,7 @@ export function Page(): React.ReactElement {
           <HeroChip image={roadImg}>{`${stops.length} stops`}</HeroChip>
           <HeroChip image={roadImg}>{`About ${totalDays} days`}</HeroChip>
         </GuideHero>
-        <AnswerLead lines={loopAnswer(stops, totalDays, gateway ? `${gateway.name} (${gateway.code})` : null, lang)} />
+        <AnswerLead lines={loopAnswer(stops, totalDays, gateway ? `${gateway.name} (${gateway.code})` : null, lang)} disclosure />
         <TripSnapshot airport={gateway?.code} days={`About ${totalDays} days`} stops={stops.length} /><TripQuickNav booking={!!gateway} />
         <div id="trip-plan" />
 

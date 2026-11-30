@@ -1,6 +1,11 @@
 import { T, tp as tpFor, useLocale, useTp } from "@/lib/i18n";
 import { destinationShortAnswer } from "@/lib/seo/destinationAnswer";
-import { TripSnapshot, BookingBar } from "@/components/destination/TripSnapshot";
+import { TripSnapshot } from "@/components/destination/TripSnapshot";
+import { BookingPathNav } from "@/components/destination/BookingPath";
+import { trackBookingPath } from "@/lib/bookingPath";
+import { AffiliateNote } from "@/components/shared/AffiliateNote";
+import { accessKind, answerChips, climateChips, heroSubtitle, oddLastSpan, planAndBookLabel, vehicleBlocks } from "@/lib/data/placeChrome";
+import { formatPrice, priceUnit } from "@/lib/format/price";
 import { offerCtaLabel } from "@/lib/affiliates/ctaLabel";
 import { SafeImage } from "@/components/shared/SafeImage";
 import { PhotoCredit } from "@/components/shared/PhotoCredit";
@@ -13,12 +18,13 @@ import gearImage from "@/assets/thumbs/gear.jpg";
 import roadImage from "@/assets/thumbs/road.jpg";
 import mapImage from "@/assets/thumbs/map.jpg";
 import { TripEssentials } from "@/components/destination/TripEssentials";
-import { estimatedFrom } from "@/lib/data/servicePhotos";
+import { estimateFor } from "@/lib/data/servicePhotos";
 import { Link } from "@/components/site/LocalLink";
 import { VrboExpediaItems } from "@/components/destination/VrboSearchWidget";
 import { HarvestHostsOffer, HARVEST_HOSTS_URL } from "@/components/destination/HarvestHostsCard";
-import { GettingThereItems, TourTicketItems } from "@/components/destination/TravelpayoutsCards";
-import { servicePhoto } from "@/lib/data/servicePhotos";
+import { TourTicketItems } from "@/components/destination/TravelpayoutsCards";
+import { tpLink } from "@/lib/affiliates/travelpayouts";
+import { airportRentalsLink } from "@/lib/affiliates/webjet";
 import { GetYourGuideWidget } from "@/components/destination/PartnerWidget";
 import { ViatorPlaceBlock } from "@/components/destination/ViatorPlaceBlock";
 import { useQuery } from "@tanstack/react-query";
@@ -73,8 +79,7 @@ import {
   type DestinationView,
   type OfferView,
 } from "@/lib/data/destinations.functions";
-import { trackAndRedirect } from "@/lib/affiliates/track.functions";
-import { getOrCreateSessionId } from "@/lib/affiliates/session";
+import { useTrackedRedirect } from "@/components/destination/useTrackedRedirect";
 import { outboundLinkTitle } from "@/lib/affiliates/compliance";
 import { saveTripPlan } from "@/lib/plans/savePlan.functions";
 import { getCapturedEmail, setCapturedEmail } from "@/lib/plans/session";
@@ -82,7 +87,7 @@ import { type LandingLink } from "@/lib/data/landingPages.functions";
 import { PlanDeeper } from "@/components/guides/PlanDeeper";
 import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { destinationCrumbs, type Crumb } from "@/lib/seo/breadcrumbs";
-import { offerPhoto, type Photo } from "@/lib/data/destinationCardPhotos";
+import { type Photo } from "@/lib/data/destinationCardPhotos";
 import { ROAD_PREPARATION_PARTNERS, preparationLink } from "@/lib/affiliates/travelpayouts";
 import { commonsFilePage, parsePhotoCredit } from "@/lib/seo/imageCredit";
 import { isFerryDestination, isNonRoadDestination } from "@/lib/data/destinationAccess";
@@ -99,30 +104,32 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
   const nonRoad = isNonRoadDestination(dest.slug, dest.accessType);
   const ferryAccess = isFerryDestination(dest.slug, dest.accessType);
   return (
-    <div className="bg-beige/40">
+    <div className="has-booking-path bg-beige/40">
       <Header />
 
       <Hero dest={dest} crumbs={crumbs} />
       <TripSnapshot trip={dest} compact />
-      <BookingBar nonRoad={nonRoad} ferry={ferryAccess} />
+      {/* One booking path: sticky bar on desktop, bottom bar on phones (flights → vehicle → stays → tours → gear). */}
+      <BookingPathNav road={!nonRoad} />
 
-      {/* Order: short answer → showcase (vehicles + top tour) → know before you go → flights → vehicles → itinerary → map → stays → tours → budget/prep → gear */}
+      {/* Order: answer card → showcase (vehicles or how to get there + top tour) → know before you go → booking path → flights → more vehicles → itinerary → map → stays → tours → budget/prep → gear */}
       <main className="container-page max-w-[1200px] space-y-12 py-5 md:space-y-16 md:py-6">
         <ShortAnswer dest={dest} />
-        <TopShowcase slug={dest.slug} name={dest.name} airportCode={dest.airportCode} country={dest.countryCode} vehicleNote={dest.travelPlan?.vehicle} />
+        <TopShowcase dest={dest} />
 
         <section id="trip-plan" aria-label={tp("Know before you go")} className="scroll-mt-40 space-y-8">
           {dest.travelPlan && <LocalIntel plan={dest.travelPlan} />}
           <DestinationAnswers slug={dest.slug} />
         </section>
 
-        <div id="trip-flights" className="scroll-mt-40"><div id="trip-booking"><BookingStepsStrip slug={dest.slug} name={dest.name} airportCode={dest.airportCode} /></div></div>
+        <div id="trip-booking" className="scroll-mt-40"><BookingStepsStrip slug={dest.slug} name={dest.name} airportCode={dest.airportCode} anchors access={accessKind(dest.slug, dest.accessType)} /></div>
+        {/* Full-size flight card (single instance); the booking path's Flights item scrolls here. */}
+        <div id="trip-flights" className="scroll-mt-40"><TripRadar dest={dest} /></div>
 
         {!nonRoad && <RentBeforeYouGo dest={dest} />}
 
         <div className="space-y-12 md:space-y-16">
           {dest.travelPlan ? <TravelFlow name={dest.name} plan={dest.travelPlan} airportCode={dest.airportCode} nudges region={dest.region} slug={dest.slug} storedPoints={dest.dayRoutePoints} /> : <TripFlow dest={dest} />}
-          <TripRadar dest={dest} />
           <RoadTrip dest={dest} />
         </div>
 
@@ -142,7 +149,7 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
           <TravelServices dest={dest} />
         </div>
 
-        <TripEssentials context={{ slug: dest.slug, name: dest.name, places: [dest] }} />
+        <TripEssentials context={{ slug: dest.slug, name: dest.name, places: [dest] }} climate={dest.climate} access={accessKind(dest.slug, dest.accessType)} />
 
         <PlanDeeper dest={dest} landingLinks={landingLinks} current="destination" />
 
@@ -163,9 +170,12 @@ function Hero({ dest, crumbs }: { dest: DestinationView; crumbs?: Crumb[] }) {
   const credit = parsePhotoCredit(dest.photoCredit).hero;
   const source = credit?.sourceUrl ?? commonsFilePage(dest.heroImage);
 
-  const stats: { label: string; value: string }[] = [];
+  const locale = useLocale();
+  const stats: { label: string; value: string; raw?: boolean }[] = [];
   const season = genuineSeason(dest.bestSeason);
   if (season) stats.push({ label: "Best time", value: season });
+  // No verified season: show the warmest and driest months from the climate averages (never a "best time").
+  else for (const c of climateChips(dest.climate, locale, dest.countryCode === "us")) stats.push({ label: c.label, value: c.value, raw: true });
   if (dest.tripDurationDays) stats.push({ label: "Duration", value: dest.tripDurationDays });
   if (dest.avgDailyBudget != null)
     stats.push({ label: "Est. budget · USD", value: `US$${dest.avgDailyBudget} / day` });
@@ -190,7 +200,7 @@ function Hero({ dest, crumbs }: { dest: DestinationView; crumbs?: Crumb[] }) {
 
           <h1 className="mt-4 max-w-2xl font-display text-4xl leading-[1.05] md:text-5xl">
             <T>{dest.name}</T>
-            <span className="mt-2 block font-sans text-lg font-medium text-off-white/80 md:text-xl"><T>Trip planner: map, stays & RV rentals</T></span>
+            <span className="mt-2 block font-sans text-lg font-medium text-off-white/80 md:text-xl">{heroSubtitle(accessKind(dest.slug, dest.accessType), locale, vehicleBlocks(dest.slug, dest.accessType))}</span>
           </h1>
           <p className="mt-3 line-clamp-2 max-w-lg text-base text-off-white/85 md:line-clamp-none"><T>{dest.tagline}</T></p>
 
@@ -199,9 +209,9 @@ function Hero({ dest, crumbs }: { dest: DestinationView; crumbs?: Crumb[] }) {
               {stats.map((s) => (
                 <div key={s.label}>
                   <dt className="text-[10px] font-semibold uppercase tracking-[0.16em] text-off-white/60">
-                    <T>{s.label}</T>
+                    {s.raw ? s.label : <T>{s.label}</T>}
                   </dt>
-                  <dd className="mt-1 text-sm font-semibold text-off-white">{typeof s.value === "string" ? <T>{s.value}</T> : s.value}</dd>
+                  <dd className="mt-1 text-sm font-semibold text-off-white">{s.raw ? s.value : <T>{s.value}</T>}</dd>
                 </div>
               ))}
             </dl>
@@ -256,53 +266,14 @@ function PriceTag({
   destinationSlug: string;
   className?: string;
 }) {
-  if (offer.priceValue != null) {
-    const unit = offer.priceUnit ?? fallbackUnit;
-    return (
-      <span className={className}>
-        ${offer.priceValue}
-        <span className="whitespace-nowrap text-xs font-normal text-muted-foreground">
-          {" "}
-          / {unit}
-        </span>
-      </span>
-    );
-  }
-  if (offer.priceDisplay) return <span className={className}><T>{offer.priceDisplay}</T></span>;
-  return <span className="text-xs font-normal text-muted-foreground"><T>{`${estimatedFrom(`${offer.title ?? ""} ${offer.subcategory ?? ""} ${offer.partner ?? ""}`, destinationSlug)} · estimate`}</T></span>;
-}
-
-function useTrackedRedirect(offer: OfferView, destinationSlug: string) {
-  const track = useServerFn(trackAndRedirect);
-  const [pending, setPending] = useState(false);
-
-  const handleClick = async (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    if (pending || !offer.externalUrl) return;
-    const externalUrl = offer.externalUrl;
-    setPending(true);
-
-    const newTab = window.open("", "_blank");
-
-    try {
-      const { redirectUrl } = await track({
-        data: {
-          offerId: offer.id,
-          destinationSlug,
-          sessionId: getOrCreateSessionId(),
-          referrerPage: window.location.pathname,
-        },
-      });
-      if (newTab) newTab.location.href = redirectUrl;
-    } catch (err) {
-      console.error("[useTrackedRedirect] trackAndRedirect failed", err);
-      if (newTab) newTab.location.href = externalUrl;
-    } finally {
-      setPending(false);
-    }
-  };
-
-  return { handleClick, pending };
+  const locale = useLocale();
+  // Stored offer prices are not live partner quotes: they use the estimate wording, with the currency.
+  if (offer.priceValue != null) return <span className={className}>{formatPrice({ kind: "estimate", amount: offer.priceValue, unit: priceUnit(offer.priceUnit ?? fallbackUnit) }, locale)}</span>;
+  // A stored display price: "$38" → the shared format; wording such as "Free" stays as stored.
+  const shown = offer.priceDisplay?.match(/^\s*(?:US)?\$\s?(\d+(?:\.\d+)?)\s*$/);
+  if (shown) return <span className={className}>{formatPrice({ kind: "estimate", amount: Number(shown[1]) }, locale)}</span>;
+  if (offer.priceDisplay && !/\d/.test(offer.priceDisplay)) return <span className={className}><T>{offer.priceDisplay}</T></span>;
+  return <span className="text-xs font-normal text-muted-foreground">{formatPrice(estimateFor(`${offer.title ?? ""} ${offer.subcategory ?? ""} ${offer.partner ?? ""}`, destinationSlug), locale)}</span>;
 }
 
 // The single, consistent commercial CTA used by every offer card on the page.
@@ -403,16 +374,8 @@ function TopStays({ dest }: { dest: DestinationView }) {
   const filtered = tab === "All" ? dest.stays : dest.stays.filter((s) => s.subcategory === tab);
   const pick = filtered[0];
   const rest = filtered.slice(1, 4);
-  const usedStayPhotos = new Set<string>();
-  const stayPhoto = (offer: OfferView, index: number) => {
-    const context = `${offer.title} ${offer.subcategory ?? ""} ${offer.partner ?? ""}`;
-    let photo = offerPhoto(dest.slug, "stay", index, context, dest.cardPhotos);
-    for (let offset = 1; photo && usedStayPhotos.has(photo.url) && offset < 20; offset++) photo = offerPhoto(dest.slug, "stay", index + offset, context, dest.cardPhotos);
-    if (photo) usedStayPhotos.add(photo.url);
-    return photo;
-  };
-
-
+  // Stay cards never reuse the shared illustrative photo set (it showed the same cabin/hotel on every page);
+  // no place-specific stay photos are stored, so stay cards render as text cards with a fixed-height band.
   return (
     <section id="stays" className="scroll-mt-40">
       <SectionHeader
@@ -440,9 +403,9 @@ function TopStays({ dest }: { dest: DestinationView }) {
       </div>
 
         <div className="travel-card-row mt-6 sm:grid-cols-2 lg:grid-cols-3">
-           {pick && <StayCard offer={pick} destinationSlug={dest.slug} featured photo={stayPhoto(pick, 0)} />}
-           {rest.map((s, index) => (
-             <StayCard key={s.id} offer={s} destinationSlug={dest.slug} photo={stayPhoto(s, index + 1)} />
+           {pick && <StayCard offer={pick} destinationSlug={dest.slug} featured />}
+           {rest.map((s) => (
+             <StayCard key={s.id} offer={s} destinationSlug={dest.slug} />
           ))}
            <VrboExpediaItems destinationName={dest.name} destinationSlug={dest.slug} />
         </div>
@@ -471,8 +434,8 @@ function StayCard({
           : "border-border")
       }
     >
-      <div className="relative aspect-[4/3] bg-beige/50">
-        <CardImg src={photo?.url ?? ""} alt={photo ? `${photo.subject}, illustrative accommodation photo` : ""} className="h-full w-full object-cover" />
+      <div className={photo ? "relative aspect-[4/3] bg-beige/50" : "relative flex h-24 items-center bg-secondary/60 px-4"}>
+        {photo ? <CardImg src={photo.url} alt={`${photo.subject}, illustrative accommodation photo`} className="h-full w-full object-cover" /> : <Hotel className="h-6 w-6 text-sage-deep" aria-hidden />}
         {photo && <PhotoCredit photo={photo} />}
         {parkTag(offer) && (
           <span
@@ -540,68 +503,54 @@ function TripBudget() {
    4 — RENT BEFORE YOU GO
 ========================================================= */
 function RentBeforeYouGo({ dest }: { dest: DestinationView }) {
+  const locale = useLocale();
   // Two RV styles: a drivable motorhome and a towable trailer-style camper.
   const rentals = dest.rentals.filter((r) => r.partner === "motorhome_republic").slice(0, 2);
   const [pick, setPick] = useState<VehiclePick | null>(null);
   const pilot = VEHICLE_PILOT_SLUGS.includes(dest.slug);
-
+  const at = dest.airportCode ? ` at ${dest.airportCode}` : "";
+  // Full-size vehicle offers live in the showcase at the top; here every other vehicle/flight link stays as a
+  // compact chip with the SAME link builder and tracking (no partner link is lost).
+  const chip = "flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground transition hover:border-primary";
   return (
     <section id="rentals" className="scroll-mt-40">
-      <SectionHeader
-        step={2}
-        title={dest.airportCode ? `RVs, campervans & cars near ${dest.airportCode}` : "RVs, campervans & cars for this trip"}
-        
-      />
-      {pilot && <VehicleChooser slug={dest.slug} value={pick} onChange={setPick} />}
-      <div className="vehicle-pick travel-card-row sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5" data-pick={pick ?? undefined}>
+      <h2 className="flex items-center gap-3 font-display text-xl text-foreground md:text-2xl">
+        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary font-sans text-xs font-semibold text-primary-foreground">2</span>
+        <T>More vehicle options</T>
+      </h2>
+      <p className="mt-1 text-xs text-muted-foreground"><a href="#trip-vehicles" className="underline underline-offset-4"><T>Compare all vehicles in the card at the top</T></a></p>
+      {pilot && <div className="mt-4"><VehicleChooser slug={dest.slug} value={pick} onChange={setPick} /></div>}
+      <ul className="vehicle-pick mt-4 flex flex-wrap gap-2" data-pick={pick ?? undefined}>
         {rentals.map((r, index) => (
-          <RentalTile key={r.id} offer={r} destinationSlug={dest.slug} kind={index === 0 ? "motorhome" : "camper"}
-            photo={index === 0 ? servicePhoto("rv", dest.slug) : SMALL_CAMPER_PHOTO} />
+          <li key={r.id}><OfferChip offer={r} destinationSlug={dest.slug} className={chip}
+            label={index === 0 ? (r.title ?? "Motorhome") : "Sleeps 2 campervans"} brand="Motorhome Republic"
+            price={r.priceValue != null && index === 0 ? formatPrice({ kind: "estimate", amount: r.priceValue, unit: priceUnit(r.priceUnit ?? "day") }, locale) : formatPrice(estimateFor(index === 0 ? `${r.title} ${r.subcategory ?? ""}` : "small campervan", dest.slug), locale)} /></li>
         ))}
-        <GettingThereItems slug={dest.slug} name={dest.name} airportCode={dest.airportCode} />
-      </div>
+        {(["car", "suv"] as const).map((kind) => (
+          <li key={kind}><a href={airportRentalsLink()} target="_blank" rel="sponsored nofollow noopener noreferrer" className={chip}>
+            <T>{`${kind === "car" ? "Standard car rentals" : "SUV rentals"}${at}`}</T> · Airport Rentals
+            <span className="font-normal text-muted-foreground">{formatPrice(estimateFor(kind === "car" ? "standard car" : "suv", dest.slug), locale)}</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </a></li>
+        ))}
+        <li><a href={tpLink("aviasales", dest.slug)} target="_blank" rel="sponsored nofollow noopener noreferrer" className={chip}>
+          <T>{`Flights to ${dest.airportCode ?? dest.name}`}</T> · Aviasales <ArrowRight className="h-3.5 w-3.5" />
+        </a></li>
+      </ul>
       {dest.countryCode === "ca" && <p className="mt-4 text-xs text-muted-foreground">Canadian market averages in USD, not live quotes. C${CANADA_PRICE_BASIS.cadPerUsd} = US$1 ({CANADA_PRICE_BASIS.exchangeDate}); season, taxes and extras vary. <a className="underline" href={CANADA_PRICE_BASIS.carSource} target="_blank" rel="noopener noreferrer">Car averages</a> · <a className="underline" href={CANADA_PRICE_BASIS.rvSource} target="_blank" rel="noopener noreferrer">RV averages</a></p>}
     </section>
   );
 }
 
-// A small sleeps-2 camper van: what a second, cheaper Motorhome Republic booking looks like.
-const SMALL_CAMPER_PHOTO: Photo = {
-  url: "/images/destination-cards/campervan-sleeps2-california-t61.jpg",
-  source: "https://commons.wikimedia.org/wiki/File:VW_California_Ocean_T6.1.jpg",
-  credit: "Southampton Campers",
-  license: "CC BY-SA 4.0",
-  subject: "Small campervan (sleeps 2)",
-};
-
-function RentalTile({ offer, destinationSlug, photo, kind }: { offer: OfferView; destinationSlug: string; photo?: Photo; kind: "motorhome" | "camper" }) {
-  const title = kind === "motorhome" ? offer.title: "Sleeps 2 campervans";
-  const price = kind === "motorhome" && offer.priceValue != null
-    ? `From $${offer.priceValue}/${offer.priceUnit ?? "day"}`
-    : estimatedFrom(kind === "camper" ? "small campervan" : `${offer.title} ${offer.subcategory ?? ""}`, destinationSlug);
+/** A stored offer as a compact chip: same stored URL and the same click log + redirect as the full offer card. */
+function OfferChip({ offer, destinationSlug, label, brand, price, className }: { offer: OfferView; destinationSlug: string; label: string; brand: string; price?: string; className: string }) {
+  const { handleClick, pending } = useTrackedRedirect(offer, destinationSlug);
+  if (!offer.externalUrl) return null;
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card">
-      <div className="relative aspect-[4/3] bg-beige/30">
-        <CardImg src={photo?.url ?? ""} alt={photo ? `${photo.subject}, illustrative rental photo` : ""} className="h-full w-full object-cover" />
-        {photo && <PhotoCredit photo={photo} />}
-      </div>
-      <div className="flex-1 border-b border-border p-4">
-          <p className="font-display text-lg leading-snug text-foreground"><T>{title}</T></p>
-          <p className="mt-1 font-display text-base font-semibold text-foreground"><T>{price}</T> <span className="text-[10px] font-normal text-muted-foreground"><T>· typical rate</T></span></p>
-          <p className="mt-1 text-xs text-muted-foreground"><T>{kind === "motorhome" ? "Drive-and-sleep motorhome with kitchen and bathroom." : "Compact van-style camper that sleeps two, easier to park."}</T></p>
-      </div>
-      <div className="flex flex-col gap-2 p-4">
-        <span className="text-[11px] uppercase tracking-wide text-muted-foreground">
-          {kind === "motorhome" ? "Motorhome" : "Sleeps 2 camper"} · Motorhome Republic
-        </span>
-        <OfferCta
-          offer={offer}
-          label={offerCtaLabel(offer.category)}
-          size="sm"
-          destinationSlug={destinationSlug}
-        />
-      </div>
-    </article>
+    <a href={offer.externalUrl} target="_blank" rel={offer.network === "awin" ? "sponsored nofollow noopener noreferrer" : "noopener noreferrer"}
+      title={outboundLinkTitle(offer.partner, offer.externalUrl, offer.network === "awin")} onClick={handleClick} aria-disabled={pending} className={className}>
+      <T>{label}</T> · {brand}{price && <span className="font-normal text-muted-foreground">{price}</span>}<ArrowRight className="h-3.5 w-3.5" />
+    </a>
   );
 }
 
@@ -613,7 +562,8 @@ function ThingsToDo({ dest }: { dest: DestinationView }) {
     <section className="scroll-mt-24">
       <SectionHeader step={4} title="The moments you came for" />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
-        <ViatorPlaceBlock slug={dest.slug} name={dest.name} anchored={false} />
+        {/* The first listing is the showcase card at the top; this frame continues from the second one. */}
+        <ViatorPlaceBlock slug={dest.slug} name={dest.name} anchored={false} skipTop />
         <div className="travel-card-row sm:grid-cols-2 lg:pt-[92px]"><TourTicketItems slug={dest.slug} name={dest.name} placePhotos={dest.cardPhotos} /></div>
       </div>
       <GetYourGuideWidget query={dest.name} />
@@ -935,11 +885,12 @@ function TripFlow({ dest }: { dest: DestinationView }) {
       <p className="-mt-3 mb-5 text-[11px] text-muted-foreground">
         <T>A suggested rhythm, not a fixed schedule — swap days around the weather and your energy.</T>
       </p>
-      <ol className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      {/* Columns follow the number of days, so no row ends with an empty column; an odd last card spans the row on md. */}
+      <ol className={`grid gap-4 md:grid-cols-2 ${({ 2: "xl:grid-cols-2", 3: "xl:grid-cols-3", 4: "xl:grid-cols-4" } as Record<number, string>)[plan.length] ?? "xl:grid-cols-4"}`}>
         {plan.map((p, i) => (
           <li
             key={p.day}
-            className="relative flex flex-col rounded-lg border border-border bg-card p-5 shadow-soft"
+            className={`relative flex flex-col rounded-lg border border-border bg-card p-5 shadow-soft ${oddLastSpan(i, plan.length)} xl:col-span-1`}
           >
             <span className="inline-flex w-fit items-center rounded-full bg-forest/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-forest">
               {p.day}
@@ -1056,9 +1007,30 @@ function ShortAnswer({ dest }: { dest: DestinationView }) {
   const locale = useLocale();
   const lines = destinationShortAnswer(dest, locale);
   if (!lines.length) return null;
+  const [first, ...rest] = lines;
+  const chips = answerChips(dest, locale);
+  // Answer card: the stored answer text is unchanged (same sentences, same order); only its presentation changes.
   return (
-    <section aria-label={tpFor(locale, "Short answer")} className="pt-2">
-      <p id="answer" className="max-w-3xl text-lg leading-relaxed text-foreground">{lines.join(" ")}</p>
+    <section aria-label={tpFor(locale, "Short answer")} className="rounded-xl border border-border bg-card p-5 shadow-soft md:p-7">
+      <p id="answer" className="max-w-3xl text-base leading-relaxed text-foreground md:text-lg">
+        <strong className="block font-display text-xl font-semibold leading-snug md:text-2xl">{first}</strong>
+        {rest.length > 0 && <span className="mt-2 block">{rest.join(" ")}</span>}
+      </p>
+      {chips.length > 0 && (
+        <dl className="mt-4 flex flex-wrap gap-2">
+          {chips.map((c) => (
+            <div key={c.key} className="rounded-full border border-border bg-secondary/60 px-3 py-1.5 text-xs">
+              <dt className="inline text-muted-foreground">{c.label}: </dt>
+              <dd className="inline font-semibold text-foreground">{c.translate ? <T>{c.value}</T> : c.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        <Button asChild className="min-h-12"><a href="#trip-booking" onClick={() => trackBookingPath("answer:plan-and-book", "none")}>{planAndBookLabel(locale)} <ArrowRight className="h-4 w-4" /></a></Button>
+      </div>
+      {/* Disclosure next to the first partner block (the showcase directly below), in the existing wording. */}
+      <AffiliateNote className="mt-4 border-t border-border pt-3" />
     </section>
   );
 }

@@ -114,3 +114,14 @@ export function SwipeRow({ children, className }: { children: ReactNode; classNa
     </div>
   );
 }
+
+/** Photoless card header: fixed height, icon + label, so cards without a place-specific photo keep a stable layout
+ *  instead of showing a shared stock image. */
+export function PhotoBand({ icon, label, className = "" }: { icon?: ReactNode; label?: ReactNode; className?: string }) {
+  return (
+    <div className={`flex h-24 shrink-0 items-center gap-3 bg-secondary/60 px-4 ${className}`}>
+      {icon && <span className="text-sage-deep" aria-hidden>{icon}</span>}
+      {label && <span className="text-xs font-semibold uppercase tracking-wider text-primary">{label}</span>}
+    </div>
+  );
+}

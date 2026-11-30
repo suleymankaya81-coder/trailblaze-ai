@@ -122,7 +122,7 @@ export function TripRadar({ dest }: { dest: DestinationView }) {
           <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
             {fare?.price != null ? (
               <span className="rounded-full bg-card px-3 py-1 text-xs text-muted-foreground shadow-soft">
-                <T>{`recent fares from ~$${Math.round(fare.price)} (estimate)`}</T>
+                <T>{`recent fares from US$${Math.round(fare.price)} (estimate)`}</T>
               </span>
             ) : (
               <span />
