@@ -167,3 +167,16 @@ describe("F glamping guide stays", () => {
     expect(renderToStaticMarkup).toBeTypeOf("function");
   });
 });
+
+import beforeTargets from "../fixtures/traveler/acadia-targets.before.json";
+describe("partner link coverage per Acadia page type never decreases (before = main)", () => {
+  // Gear product links count per partner: the picker shows 3–5 relevant products (never padded), so which and how
+  // many ROCKBROS products appear may change; the partner itself and every other link must stay.
+  const key = (t: string) => (/awinmid=58007&.*clickref=gear-trip/.test(t) ? "partner:rockbros" : /awinmid=126831/.test(t) ? "partner:wildguarder" : t);
+  for (const [id, before] of Object.entries(beforeTargets as Record<string, string[]>)) {
+    it(id, () => {
+      const after = new Set(partnerTargets(html[id.replace(/^acadia-/, "")]).map(key));
+      expect([...new Set(before.map(key))].filter((k) => !after.has(k))).toEqual([]);
+    });
+  }
+});

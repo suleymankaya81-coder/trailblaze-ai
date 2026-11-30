@@ -1,12 +1,12 @@
 // Hero photos per page family from the place's own stored, credited photos (traveler-1 D1).
 // Place page: the place's hero. Each guide family: a stable gallery image (rotating by family), so the guides of
 // one place do not all open with the same photo. Never another place's photo; reviewed wrong-place photos are skipped.
-import exclusions from "@/data/photo-exclusions.json";
+// Named import: only the url map ships; the reviewed reasons stay in the data file.
+import { photos as EXCLUDED } from "@/data/photo-exclusions.json";
 import { parsePhotoCredit, type ImageCredit } from "@/lib/seo/imageCredit";
 
-const EXCLUDED = (exclusions as { photos: Record<string, { url: string }> }).photos;
 /** A stored photo reviewed as showing a different place. */
-export const isExcludedPhoto = (slug: string, url: string | null | undefined) => !!url && EXCLUDED[slug]?.url === url;
+export const isExcludedPhoto = (slug: string, url: string | null | undefined) => !!url && (EXCLUDED as Record<string, string>)[slug] === url;
 
 export type GuideFamily = "rv_camping" | "no_reservation" | "fly_and_drive" | "best_time" | "things_to_do" | "trip_planner" | "glamping";
 const ORDER: GuideFamily[] = ["rv_camping", "no_reservation", "fly_and_drive", "best_time", "things_to_do", "trip_planner", "glamping"];
