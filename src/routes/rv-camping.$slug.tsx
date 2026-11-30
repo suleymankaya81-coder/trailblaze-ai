@@ -10,7 +10,9 @@ import flightImg from "@/assets/thumbs/flight.jpg";
 import carImg from "@/assets/thumbs/car.jpg";
 import { BookingStepsStrip } from "@/components/guides/BookingStepsStrip";
 import { TripSnapshot, TripQuickNav } from "@/components/destination/TripSnapshot";
-import { estimatedFrom } from "@/lib/data/servicePhotos";
+import { estimateFor } from "@/lib/data/servicePhotos";
+import { formatPrice, formatStoredPrice, priceUnit } from "@/lib/format/price";
+import { accessKind } from "@/lib/data/placeChrome";
 import { TripEssentials } from "@/components/destination/TripEssentials";
 import { Link } from "@/components/site/LocalLink";
 import { createFileRoute, notFound, useLoaderData } from "@tanstack/react-router";
@@ -29,7 +31,6 @@ import { getLandingLinksForDestination } from "@/lib/data/landingPages.functions
 import { placeGuideCrumbs } from "@/lib/seo/breadcrumbs";
 import { PlanDeeper } from "@/components/guides/PlanDeeper";
 import { getDestinationAnswers } from "@/lib/data/destinationAnswers";
-import { servicePhoto } from "@/lib/data/servicePhotos";
 import { partnerLabel } from "@/lib/affiliates/compliance";
 import { SITE, formatDriveShort } from "@/lib/seo/flyDrive";
 import { destGuideJsonLd, jsonLdScript, reservationNote, rvFaqs } from "@/lib/seo/guides";
@@ -80,7 +81,8 @@ export function Page(): React.ReactElement {
   const camps = dest.stays.filter((o) => o.partner && CAMP_PARTNERS.has(o.partner) && o.externalUrl).slice(0, 3);
   const rentals = dest.rentals.filter((o) => o.partner === "motorhome_republic" && o.externalUrl).slice(0, 3);
   const plan = dest.travelPlan;
-  const lang = useLocale() === "de" ? "de" : "en";
+  const locale = useLocale();
+  const lang = locale === "de" ? "de" : "en";
   const roadTips = plan?.intel.filter((t) => t.text && (t.kind === "fuel" || t.kind === "signal" || t.kind === "parking")) ?? [];
   const note = reservationNote(dest);
   const reviewed = getDestinationAnswers(dest.slug)?.reservation;
@@ -97,7 +99,7 @@ export function Page(): React.ReactElement {
           <HeroChip image={roadImg}>{formatDriveShort(dest.driveMinutes ?? 0)} from {dest.airportCode}</HeroChip>
           <HeroChip image={roadImg}>Camping score {dest.campingScore}/10</HeroChip>
         </GuideHero>
-        <AnswerLead lines={rvAnswer(dest, lang)} />
+        <AnswerLead lines={rvAnswer(dest, lang)} disclosure />
         <TripSnapshot trip={dest} /><TripQuickNav />
         <div id="trip-booking" className="container-page py-6"><BookingStepsStrip slug={dest.slug} name={dest.name} airportCode={dest.airportCode} /></div>
         <div id="trip-plan" />
@@ -131,8 +133,7 @@ export function Page(): React.ReactElement {
           <GuideSection title="2 · Choose a motorhome or campervan" intro="Fleet rentals from established depots. Compare pick-up cities against your flight.">
             <div className="travel-card-row sm:grid-cols-2 lg:grid-cols-3">
               {rentals.map((o, i) => {
-                const photo = servicePhoto(/campervan/i.test(o.title) ? "campervan" : "rv", `${dest.slug}:${o.id}`, i);
-                return photo ? <PartnerPhotoCard key={o.id} brand="Motorhome Republic" title={o.title} href={o.externalUrl ?? ""} photo={photo} detail={o.whyRecommended ?? undefined} price={o.priceDisplay ?? estimatedFrom("motorhome")} cta="Compare RV & campervan rates" /> : null;
+                return <PartnerPhotoCard key={o.id} brand="Motorhome Republic" icon={<Caravan className="h-6 w-6" />} title={o.title} href={o.externalUrl ?? ""} detail={o.whyRecommended ?? undefined} price={formatStoredPrice(o.priceDisplay, locale, "day") ?? formatPrice(estimateFor("motorhome", dest.slug), locale)} cta="Compare RV & campervan rates" />;
               })}
             </div>
           </GuideSection>
@@ -144,8 +145,7 @@ export function Page(): React.ReactElement {
         <GuideSection title={`3 · Where to park the rig near ${dest.name}`} intro="Private campgrounds and RV parks outside the park, plus overnight stops for members.">
           <div className="travel-card-row sm:grid-cols-2 lg:grid-cols-3">
             {camps.map((o, i) => {
-              const photo = servicePhoto("rvpark", `${dest.slug}:${o.id}`, i);
-              return photo ? <PartnerPhotoCard key={o.id} brand={partnerLabel(o.partner) ?? "Partner"} title={o.title} href={o.externalUrl ?? ""} photo={photo} detail={o.whyRecommended ?? undefined} cta="Check campground availability" price={o.priceDisplay ?? (o.priceValue != null ? `From $${o.priceValue}/${o.priceUnit ?? "night"}` : undefined)} /> : null;
+              return <PartnerPhotoCard key={o.id} brand={partnerLabel(o.partner) ?? "Partner"} icon={<Tent className="h-6 w-6" />} title={o.title} href={o.externalUrl ?? ""} detail={o.whyRecommended ?? undefined} cta="Check campground availability" price={formatStoredPrice(o.priceDisplay, locale, "night") ?? (o.priceValue != null ? formatPrice({ kind: "estimate", amount: o.priceValue, unit: priceUnit(o.priceUnit ?? "night") }, locale) : undefined)} />;
             })}
           </div>
           <div className="mt-6"><HarvestHostsCard destinationName={dest.name} /></div>
@@ -153,7 +153,7 @@ export function Page(): React.ReactElement {
 
         <DailyRoutes dest={dest} />
         <section className="container-page pb-6"><ViatorPlaceBlock slug={dest.slug} name={dest.name} /></section>
-        <section className="container-page py-10"><TripEssentials context={{ slug: `rv-${dest.slug}`, name: dest.name, places: [dest], mode: "camping" }} /></section>
+        <section className="container-page py-10"><TripEssentials context={{ slug: `rv-${dest.slug}`, name: dest.name, places: [dest], mode: "camping" }} climate={dest.climate} access={accessKind(dest.slug, dest.accessType)} /></section>
         <GuideSection title="Quick answers"><GuideFaq faqs={faqs} /></GuideSection>
         <section className="container-page pb-16"><FullGuideLink slug={dest.slug} name={dest.name} /><div className="mt-8"><PlanDeeper dest={dest} landingLinks={landingLinks} current="rv-camping" /></div></section>
       </main>

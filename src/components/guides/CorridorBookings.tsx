@@ -1,11 +1,9 @@
 import { T } from "@/lib/i18n";
-import { PhotoCredit } from "@/components/shared/PhotoCredit";
-import { SwipeRow } from "@/components/ui-kit";
-import planImg from "@/assets/thumbs/plan.jpg";
+import { PhotoBand, SwipeRow } from "@/components/ui-kit";
 import { buildVrboSearchUrl } from "@/lib/affiliates/vrbo";
-import { ArrowUpRight, Car, Plane, Smartphone, Truck } from "lucide-react";
+import { ArrowUpRight, BedDouble, Car, Plane, Smartphone, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { servicePhoto, airportRentalPhoto, estimatedFrom } from "@/lib/data/servicePhotos";
+import { estimatedFrom } from "@/lib/data/servicePhotos";
 import { corridorPartnerLinks } from "@/lib/affiliates/corridorPartners";
 import { BOOKING_STEPS } from "@/lib/affiliates/bookingSteps";
 import { useQuery } from "@tanstack/react-query";
@@ -27,21 +25,19 @@ export function CorridorBookings({ slug, airport, city }: { slug: string; airpor
     car: [`Compare suppliers at ${airport}`, "Free cancellation on many rates"],
     esim: [],
   };
-  const prices: Record<string, string | null> = { flight: null, motorhome: estimatedFrom("motorhome"), car: estimatedFrom("car"), esim: null, stay: estimatedFrom("cabin") };
+  const prices: Record<string, string | null> = { flight: null, motorhome: estimatedFrom("motorhome", slug), car: estimatedFrom("car", slug), esim: null, stay: estimatedFrom("cabin", slug) };
   const items = [
-    { key: "flight", step: step("flight"), icon: Plane, title: `Flights to ${airport}`, brand: "Aviasales", cta: `Find flights to ${airport}`, detail: "Compare arrival dates before fixing your first night.", href: links.flight, photo: servicePhoto("flight", slug) },
-    { key: "motorhome", step: step("vehicle"), icon: Truck, title: "Motorhome or campervan", brand: "Motorhome Republic", cta: `Compare RVs near ${airport}`, detail: "Professional fleets; check pickup hours and park vehicle limits.", href: links.motorhome, photo: servicePhoto("rv", slug) },
-    { key: "car", step: step("vehicle"), icon: Car, title: `Car or SUV at ${airport}`, brand: "Airport Rentals", cta: `Compare cars at ${airport}`, detail: `Choose ${airport} pickup, dates and a standard car or SUV.`, href: links.car, photo: airportRentalPhoto("car", slug) },
-    { key: "stay", step: step("stay"), icon: Truck, title: `Stays near ${city}`, brand: "Vrbo", cta: "Find cabins & homes", detail: "Choose your overnight stops and check dates on Vrbo.", href: buildVrboSearchUrl(city), photo: servicePhoto("cabin", slug) },
+    { key: "flight", step: step("flight"), icon: Plane, title: `Flights to ${airport}`, brand: "Aviasales", cta: `Find flights to ${airport}`, detail: "Compare arrival dates before fixing your first night.", href: links.flight, photo: null },
+    { key: "motorhome", step: step("vehicle"), icon: Truck, title: "Motorhome or campervan", brand: "Motorhome Republic", cta: `Compare RVs near ${airport}`, detail: "Professional fleets; check pickup hours and park vehicle limits.", href: links.motorhome, photo: null },
+    { key: "car", step: step("vehicle"), icon: Car, title: `Car or SUV at ${airport}`, brand: "Airport Rentals", cta: `Compare cars at ${airport}`, detail: `Choose ${airport} pickup, dates and a standard car or SUV.`, href: links.car, photo: null },
+    { key: "stay", step: step("stay"), icon: BedDouble, title: `Stays near ${city}`, brand: "Vrbo", cta: "Find cabins & homes", detail: "Choose your overnight stops and check dates on Vrbo.", href: buildVrboSearchUrl(city), photo: null },
     { key: "esim", step: null, icon: Smartphone, title: "Mobile data for the U.S.", brand: "Airalo", cta: "Get a U.S. eSIM", detail: "Check phone compatibility; download maps before entering the parks.", href: links.esim, photo: null },
   ];
   return <>
     <SwipeRow className="md:grid-cols-2 lg:grid-cols-4">
       {items.map((item) => <article key={item.key} className={`flex min-w-0 flex-col overflow-hidden rounded-lg border bg-card ${item.key === "motorhome" ? "border-primary" : "border-border"}`}>
-        {item.photo ? <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-          <img src={item.photo.url} alt={`${item.photo.subject} — illustrative`} loading="lazy" className="h-full w-full object-cover" />
-          <PhotoCredit photo={item.photo} />
-        </div> : <div className="aspect-[4/3] bg-muted"><img src={planImg} alt="" className="h-full w-full object-cover" /></div>}
+        {/* No shared stock photo (the same plane/RV/car/cabin image appeared on every route): a fixed-height band. */}
+        <PhotoBand icon={<item.icon className="h-6 w-6" />} label={item.brand} />
         <div className="flex flex-1 flex-col p-4">
           <p className="flex items-center gap-2 text-[10px] uppercase text-muted-foreground">{item.step ? <><span className="grid h-5 w-5 place-items-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground"><T>{item.step}</T></span><T>{`Step ${item.step} · `}</T></> : <T>Before you go · </T>}{item.brand}</p>
           {prices[item.key] ? <p className="mt-2 font-display text-base font-semibold text-foreground"><T>{String(prices[item.key])}</T> <span className="text-[10px] font-normal text-muted-foreground"><T>· typical rate</T></span></p> : null}

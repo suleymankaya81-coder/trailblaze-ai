@@ -5,6 +5,7 @@ import { T, useLocale } from "@/lib/i18n";
 import { deAlternates } from "@/lib/i18n/deTemplate";
 import { TripSnapshot, TripQuickNav } from "@/components/destination/TripSnapshot";
 import { TripEssentials } from "@/components/destination/TripEssentials";
+import { accessKind } from "@/lib/data/placeChrome";
 import { createFileRoute, notFound, redirect, useLoaderData } from "@tanstack/react-router";
 
 import { Header } from "@/components/site/Header";
@@ -84,7 +85,7 @@ export function FlyDrivePage(): React.ReactElement {
       <Header />
       <main>
         <FlyDriveHero dest={dest} />
-        <AnswerLead lines={flyDriveAnswer(dest, lang)} />
+        <AnswerLead lines={flyDriveAnswer(dest, lang)} disclosure />
         <TripSnapshot trip={dest} /><TripQuickNav />
         <section id="trip-plan" className="container-page py-6">
           <RouteCard dest={dest} />
@@ -98,7 +99,7 @@ export function FlyDrivePage(): React.ReactElement {
         </Section>
         <DailyRoutes dest={dest} arrival />
         <section className="container-page pb-6"><ViatorPlaceBlock slug={dest.slug} name={dest.name} /></section>
-        <section className="container-page py-10"><TripEssentials context={{ slug: dest.slug, name: dest.name, places: [dest] }} /></section>
+        <section className="container-page py-10"><TripEssentials context={{ slug: dest.slug, name: dest.name, places: [dest] }} climate={dest.climate} access={accessKind(dest.slug, dest.accessType)} /></section>
         <Section title="Quick answers">
           <FlyDriveFaq faqs={faqs} />
         </Section>

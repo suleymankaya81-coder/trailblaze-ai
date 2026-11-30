@@ -9,6 +9,7 @@ export type PriceInput =
   | { kind: "estimate"; amount: number; currency?: string; unit?: PriceUnit | null }
   | { kind: "live"; amount: number; currency?: string; unit?: PriceUnit | null }
   | { kind: "stay-total"; amount: number; currency?: string; nights: number }
+  | { kind: "approx"; amount: number; currency?: string; unit?: PriceUnit | null }
   | { kind: "unknown" };
 
 const TAG: Record<L, string> = { en: "en-US", de: "de-DE", fr: "fr-FR" };
@@ -24,6 +25,7 @@ const WORDS = {
   estimate: { en: "Est. from", de: "Geschätzt ab", fr: "Estimation dès" },
   live: { en: "From", de: "Ab", fr: "Dès" },
   about: { en: "about", de: "ca.", fr: "environ" },
+  approx: { en: "about", de: "ca.", fr: "environ" },
   unknown: { en: "Check for price", de: "Preis prüfen", fr: "Voir le prix" },
 } as const;
 const NIGHTS: Record<L, (n: number) => string> = {
@@ -60,3 +62,15 @@ export function stayTotal(base: { priceValue: number | null; priceUnit: string |
 
 const unitOf = (u: string | null | undefined): PriceUnit | null => (u && ["day", "night", "person", "item"].includes(u) ? (u as PriceUnit) : null);
 export { unitOf as priceUnit };
+
+/**
+ * A stored display price ("$245/day", "$38", "From $120/night") in the shared format: stored prices are not live
+ * quotes, so they read "Est. from US$245 / day". Wording without a number ("Free", "View plans") is returned as
+ * stored; nothing returns null when there is no price.
+ */
+export function formatStoredPrice(display: string | null | undefined, locale: L = "en", fallbackUnit?: PriceUnit): string | null {
+  if (!display?.trim()) return null;
+  const m = display.match(/^\s*(?:from\s+|ab\s+|dès\s+)?(?:US)?\$\s?(\d+(?:[.,]\d+)?)\s*(?:\/\s*(day|night|person|item))?\s*$/i);
+  if (m) return formatPrice({ kind: "estimate", amount: Number(m[1].replace(",", ".")), unit: (m[2]?.toLowerCase() as PriceUnit) ?? fallbackUnit ?? null }, locale);
+  return /\d/.test(display) ? null : display.trim();
+}

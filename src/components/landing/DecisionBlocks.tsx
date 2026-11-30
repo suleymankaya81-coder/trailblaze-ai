@@ -1,3 +1,4 @@
+import { formatPrice } from "@/lib/format/price";
 import { T } from "@/lib/i18n";
 import { Thumb } from "@/components/ui-kit";
 import planImg from "@/assets/thumbs/plan.jpg";
@@ -30,7 +31,7 @@ export function factItems(f: LandingFacts) {
       value: f.driveMinutes ? `${f.airport} · ${Math.round(f.driveMinutes / 6) / 10}h drive` : f.airport,
     });
   if (f.permitLevel) items.push({ icon: <Ticket className="h-4 w-4" />, label: "Permits", value: PERMIT_TEXT[f.permitLevel] });
-  if (f.dailyBudget) items.push({ icon: <Wallet className="h-4 w-4" />, label: "Daily budget", value: `~$${f.dailyBudget}/person (est.)` });
+  if (f.dailyBudget) items.push({ icon: <Wallet className="h-4 w-4" />, label: "Daily budget", value: `${formatPrice({ kind: "approx", amount: f.dailyBudget, unit: "person" })} (est.)` });
   return items;
 }
 

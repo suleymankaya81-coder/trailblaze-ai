@@ -34,7 +34,6 @@ function hash(s: string) {
 
 export function HarvestHostsCard({ destinationName }: { destinationName: string }) {
   const [copied, setCopied] = useState(false);
-  const pic = servicePhoto("rvpark", destinationName + ":harvest-hosts") ?? RV_PICS[0];
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(HARVEST_HOSTS_CODE);
@@ -46,12 +45,8 @@ export function HarvestHostsCard({ destinationName }: { destinationName: string 
   };
   return (
     <div className="mt-6 flex flex-col overflow-hidden rounded-2xl border border-border bg-card md:flex-row">
-      <div className="relative aspect-[16/9] bg-muted md:aspect-auto md:w-64 md:shrink-0">
-        <img src={pic.url} alt="Illustrative RV overnight stop — not an actual Harvest Hosts location" loading="lazy" className="h-full w-full object-cover" />
-        <PhotoCredit photo={pic} />
-      </div>
       <div className="flex flex-1 flex-col gap-4 p-5 md:flex-row md:items-center">
-        <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground md:flex">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground">
           <Tent className="h-6 w-6" />
         </div>
         <div className="min-w-0 flex-1">

@@ -87,7 +87,7 @@ export function Page(): React.ReactElement {
           <HeroChip image={roadImg}><T>{corridor.idealDays}</T></HeroChip>
           <HeroChip image={roadImg}>~{miles} mi loop (straight-line)</HeroChip>
         </GuideHero>
-        <AnswerLead lines={corridorAnswer(corridor, stops, lang)} />
+        <AnswerLead lines={corridorAnswer(corridor, stops, lang)} disclosure />
         <TripSnapshot airport={corridor.gateway.code} days={corridor.idealDays} stops={stops.length} /><TripQuickNav />
         <div id="trip-plan" />
 

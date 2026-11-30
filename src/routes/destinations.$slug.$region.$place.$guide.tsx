@@ -9,6 +9,8 @@ import planImg from "@/assets/thumbs/plan.jpg";
 import { BookingStepsStrip } from "@/components/guides/BookingStepsStrip";
 import { TripSnapshot, TripQuickNav } from "@/components/destination/TripSnapshot";
 import { TripEssentials } from "@/components/destination/TripEssentials";
+import { accessKind } from "@/lib/data/placeChrome";
+import { AffiliateNote } from "@/components/shared/AffiliateNote";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { Link } from "@/components/site/LocalLink";
 import { canonicalPath, destinationPath, guideByPageType, guidePath, legacyGuidePath } from "@/lib/routes/paths";
@@ -23,7 +25,7 @@ import { getLandingBundle, type LandingBundle } from "@/lib/data/landingPages.fu
 import { getDestinationPageData, type OfferView } from "@/lib/data/destinations.functions";
 import { LANDING_TYPE_LABEL, LANDING_TYPE_OFFERS } from "@/lib/data/landingTypes";
 import { landingCoverAssets } from "@/lib/data/landingCoverAssets";
-import { offerPhoto, type Photo } from "@/lib/data/destinationCardPhotos";
+import { isPlaceActivityPhoto, offerPhoto, type Photo } from "@/lib/data/destinationCardPhotos";
 import { InlineOfferCta } from "@/components/landing/LandingOfferCard";
 import { AirportRentalsCards } from "@/components/destination/AirportRentalsCards";
 import { factItems, QuickFacts, SeasonPicker, SectionBlock, seasonOf, type LandingFacts } from "@/components/landing/DecisionBlocks";
@@ -56,8 +58,9 @@ export const Route = createFileRoute("/destinations/$slug/$region/$place/$guide"
     const slug = bundle.destination.slug;
     const tagged = dest
       ? [
-          ...dest.stays.map((o, i) => ({ o, photo: offerPhoto(slug, "stay", i, `${o.title} ${o.subcategory ?? ""} ${o.partner ?? ""}`, dest.cardPhotos) })),
-          ...dest.rentals.filter((o) => o.partner === "motorhome_republic").map((o, i) => ({ o, photo: offerPhoto(slug, "rental", i, `${o.title} ${o.subcategory ?? ""} ${o.partner ?? ""}`) })),
+          // Stay and rental offers get no shared stock photo (only activities have place-specific photos).
+          ...dest.stays.map((o) => ({ o, photo: undefined as Photo | undefined })),
+          ...dest.rentals.filter((o) => o.partner === "motorhome_republic").map((o) => ({ o, photo: undefined as Photo | undefined })),
           ...dest.activities.map((o, i) => ({ o, photo: offerPhoto(slug, "activity", i, undefined, dest.cardPhotos) })),
         ]
       : [];
@@ -155,10 +158,12 @@ function ctaLead(pageType: string, category: string) {
 }
 
 function LandingPage() {
-  const { bundle, offers, photos, facts, dest } = Route.useLoaderData() as {
+  const { bundle, offers, photos: loaderPhotos, facts, dest } = Route.useLoaderData() as {
     dest: Awaited<ReturnType<typeof getDestinationPageData>>;
     bundle: LandingBundle; offers: OfferView[]; photos: (Photo | null)[]; facts: LandingFacts;
   };
+  // Offer cards show only this place's own activity photos, never a shared stock image (also for cached loader data).
+  const photos = loaderPhotos.map((p) => (p && isPlaceActivityPhoto(p.url, bundle.destination.slug, dest?.cardPhotos) ? p : null));
   const rest = offers.slice(bundle.sections.length);
   const { page, h1, sections, destination, siblings } = bundle;
   const label = LANDING_TYPE_LABEL[page.pageType] ?? "Guide";
@@ -196,6 +201,7 @@ function LandingPage() {
         {page.introContent && (
           <section aria-label="Short answer" className="container-page pt-8">
             <p id="answer" className="max-w-3xl text-lg leading-relaxed text-foreground">{page.introContent}</p>
+            <AffiliateNote className="mt-3 max-w-3xl" />
           </section>
         )}
         <div id="trip-booking" className="container-page pt-4"><BookingStepsStrip slug={destination.slug} name={destination.name} airportCode={facts.airport} compact /></div>
@@ -286,7 +292,7 @@ function LandingPage() {
       {/* Links to the place, its region hub, the place's other guides and the nearest places. */}
       {dest && <div className="container-page pb-8"><PlanDeeper dest={dest} landingLinks={siblings} current="landing" currentPath={page.path} /></div>}
       {dest && dest.similar.length > 0 && <div className="container-page pb-10"><NearbyPlaces name={destination.name} places={dest.similar} /></div>}
-      <div className="container-page pb-14"><TripEssentials context={{ slug: destination.slug, name: destination.name, places: [destination], topic: `${h1} ${page.introContent ?? ""} ${sections.map(s => s.heading).join(" ")}` }} /></div>
+      <div className="container-page pb-14"><TripEssentials context={{ slug: destination.slug, name: destination.name, places: [destination], topic: `${h1} ${page.introContent ?? ""} ${sections.map(s => s.heading).join(" ")}` }} climate={dest?.climate} access={dest ? accessKind(dest.slug, dest.accessType) : undefined} /></div>
       </main>
       <Footer />
     </div>

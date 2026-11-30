@@ -3,7 +3,6 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight, Bike, Car, Plane, Ticket, Building2 } from "lucide-react";
 import { tpLink, nearGoCity, type TpBrand } from "@/lib/affiliates/travelpayouts";
 import { getFlightPrice } from "@/lib/affiliates/flights.functions";
-import { servicePhoto, type ServicePhotoCategory } from "@/lib/data/servicePhotos";
 import { PartnerPhotoCard } from "./PartnerPhotoCard";
 import { offerPhoto, type PlacePhotos } from "@/lib/data/destinationCardPhotos";
 import { AirportRentalsCards } from "./AirportRentalsCards";
@@ -13,11 +12,7 @@ type Item = { brand: TpBrand; name: string; title: string; sub: string; icon: ty
 
 function Card({ item, slug, price }: { item: Item; slug: string; price?: string }) {
   const Icon = item.icon;
-  // Subject photos only for transport (a plane is a plane); tour/ticket brands get place photos or none (TourCard).
-  const categories: Partial<Record<TpBrand, ServicePhotoCategory>> = { aviasales: "flight", economybookings: "car", qeeq: "car", bikesbooking: "bike" };
-  const category = categories[item.brand];
-  const photo = category ? servicePhoto(category, slug, item.brand === "qeeq" ? 1 : 0) : undefined;
-  if (photo) return <PartnerPhotoCard brand={item.name} title={item.title} href={tpLink(item.brand, slug)} photo={photo} detail={item.brand === "aviasales" && item.sub.startsWith("Recent fares") ? item.sub : undefined} />;
+  // No shared stock photos on partner cards (the same plane/car image appeared on every page): text card.
   return (
     <a
       href={tpLink(item.brand, slug)}

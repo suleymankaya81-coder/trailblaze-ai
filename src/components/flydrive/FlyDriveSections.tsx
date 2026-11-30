@@ -3,6 +3,8 @@ import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { placeGuideCrumbs } from "@/lib/seo/breadcrumbs";
 import { PhotoCredit } from "@/components/shared/PhotoCredit";
 import { estimatedFrom } from "@/lib/data/servicePhotos";
+import { accessKind } from "@/lib/data/placeChrome";
+import { PhotoBand } from "@/components/ui-kit";
 import { Link } from "@/components/site/LocalLink";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight, BedDouble, Car, Clock, Luggage, MapPin, Plane, Route as RouteIcon, ShieldAlert } from "lucide-react";
@@ -14,14 +16,12 @@ import { getFlightPrice } from "@/lib/affiliates/flights.functions";
 import { tpLink } from "@/lib/affiliates/travelpayouts";
 import { buildExpediaHotelSearchUrl } from "@/lib/affiliates/expedia";
 import { buildVrboSearchUrl } from "@/lib/affiliates/vrbo";
-import { servicePhoto } from "@/lib/data/servicePhotos";
 import type { Photo } from "@/lib/data/destinationCardPhotos";
 import { permitFallback, planningHeadline } from "@/components/destination/TripRadar";
 import { formatDriveShort, type Faq } from "@/lib/seo/flyDrive";
 import { flyDriveFamily } from "@/lib/seo/families";
 import { getDestinationAnswers } from "@/lib/data/destinationAnswers";
 import { airportRentalsLink } from "@/lib/affiliates/webjet";
-import { airportRentalPhoto } from "@/lib/data/servicePhotos";
 
 import { Thumb, PlaceCard, SwipeRow } from "@/components/ui-kit";
 import { GuideFaq } from "@/components/guides/GuideSections";
@@ -102,13 +102,10 @@ function StepCard({ n, icon, title, body, href, cta, brand, photo }: { n: number
       title={`Opens ${brand} in a new tab`}
       className="group flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card shadow-soft transition hover:-translate-y-0.5 hover:shadow-lg"
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-        {photo && (
+      {photo ? <div className="relative aspect-[4/3] overflow-hidden bg-muted">
           <img src={photo.url} alt={`${photo.subject} — illustrative photo`} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
-        )}
         <span className="absolute left-3 top-3 rounded-full bg-card/95 px-3 py-1 text-xs font-semibold text-foreground">{n ? `Step ${n}` : "Before you go"}</span>
-        
-      </div>
+      </div> : <PhotoBand icon={icon} label={<>{n ? `Step ${n}` : "Before you go"} · {brand}</>} />}
       <div className="flex flex-1 flex-col p-6">
         <h3 className="font-display text-lg font-semibold text-foreground">{title}</h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{body}</p>
@@ -130,9 +127,11 @@ export function ArrivalPlan({ dest }: { dest: DestinationView }) {
     staleTime: 60 * 60 * 1000,
   });
   const sub = `fly-drive-${dest.slug}`;
+  // Same access decision as the page families: boat/fly-in places get no driving card.
+  const road = accessKind(dest.slug, dest.accessType) === "road";
   return (
     <div className="space-y-4">
-      <div className="travel-card-row sm:grid-cols-2 lg:grid-cols-4">
+      <div className={`travel-card-row sm:grid-cols-2 ${road ? "lg:grid-cols-4" : ""}`}>
         <StepCard
           n={1}
           icon={<Plane className="h-5 w-5" />}
@@ -141,28 +140,25 @@ export function ArrivalPlan({ dest }: { dest: DestinationView }) {
           href={tpLink("aviasales", sub)}
           cta="Find flights"
           brand="Aviasales"
-          photo={servicePhoto("flight", dest.slug)}
         />
-        <StepCard
+        {road && <StepCard
           n={2}
           icon={<Car className="h-5 w-5" />}
           title={`Standard car at ${dest.airportCode}`}
-          body={`Pick up at the airport and drive straight to ${dest.name}. Compare rental companies in one search. ${estimatedFrom("car")} · typical rate.`}
+          body={`Pick up at the airport and drive straight to ${dest.name}. Compare rental companies in one search. ${estimatedFrom("car", dest.slug)} · typical rate.`}
           href={airportRentalsLink()}
           cta="Compare rentals"
           brand="Airport Rentals"
-          photo={airportRentalPhoto("car", dest.slug)}
-        />
-        <StepCard
+        />}
+        {road && <StepCard
           n={2}
           icon={<Car className="h-5 w-5" />}
           title={`SUV at ${dest.airportCode}`}
-          body={`Select an SUV, pickup location and dates on Airport Rentals. ${estimatedFrom("suv")} · typical rate.`}
+          body={`Select an SUV, pickup location and dates on Airport Rentals. ${estimatedFrom("suv", dest.slug)} · typical rate.`}
           href={airportRentalsLink()}
           cta="Compare SUVs"
           brand="Airport Rentals"
-          photo={airportRentalPhoto("suv", dest.slug)}
-        />
+        />}
         <StepCard
           n={0}
           icon={<Luggage className="h-5 w-5" />}
@@ -171,9 +167,13 @@ export function ArrivalPlan({ dest }: { dest: DestinationView }) {
           href={tpLink("radicalstorage", sub)}
           cta="Find storage"
           brand="Radical Storage"
-          photo={servicePhoto("flight", dest.slug, 1)}
         />
       </div>
+      {!road && dest.airportCode && (
+        <a href={airportRentalsLink()} target="_blank" rel="sponsored nofollow noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground hover:border-primary">
+          <Car className="h-4 w-4" /> <T>{`Car rental at ${dest.airportCode}: for mainland travel only, not the crossing`}</T> · Airport Rentals <ArrowUpRight className="h-3.5 w-3.5" />
+        </a>
+      )}
       <div className="border-t border-border py-6">
         <div className="mb-4 flex items-center gap-3">
           <Thumb src={stayImg} size={48} />
@@ -187,21 +187,19 @@ export function ArrivalPlan({ dest }: { dest: DestinationView }) {
             n={3}
             icon={<BedDouble className="h-5 w-5" />}
             title={`Hotels near ${dest.name}`}
-            body={`${estimatedFrom("hotel")} · typical rate. Compare hotels and lodges; check cancellation terms on Expedia.`}
+            body={`${estimatedFrom("hotel", dest.slug)} · typical rate. Compare hotels and lodges; check cancellation terms on Expedia.`}
             href={buildExpediaHotelSearchUrl(dest.name)}
             cta="Search Expedia"
             brand="Expedia"
-            photo={servicePhoto("hotel", dest.slug)}
           />
           <StepCard
             n={3}
             icon={<BedDouble className="h-5 w-5" />}
             title={`Cabins & homes near ${dest.name}`}
-            body={`${estimatedFrom("cabin")} · typical rate. Whole homes and cabins for families or groups.`}
+            body={`${estimatedFrom("cabin", dest.slug)} · typical rate. Whole homes and cabins for families or groups.`}
             href={buildVrboSearchUrl(dest.name)}
             cta="Search Vrbo"
             brand="Vrbo"
-            photo={servicePhoto("cabin", dest.slug)}
           />
         </div>
       </div>

@@ -363,3 +363,189 @@ imported page-only modules; splitting `ListingSkeleton`, `bookingPath` and `oddL
    unchanged; there it is the only Airport Rentals link, so removing it would lower coverage. **Default: keep.**
 3. Gear categories without a catalog product (light shirt, warm gloves, motion-sickness aid) use generic picks until
    products are approved.
+
+---
+
+## Part F: every other page family
+
+### How this was checked
+
+Loader data of 33 live public pages was captured once (read-only GET, 2026-11-30) into
+`src/test/fixtures/ux/families/`. Lists longer than 40 items were trimmed.
+
+| Family | Samples | Notes |
+|---|---|---|
+| fly-and-drive | en, de | |
+| no-reservation | en, de | plus Capri (ferry) en/de and Auyuittuq (fly-in) en |
+| rv-camping | en, de | |
+| road-trip loop | en, de | |
+| corridor | en, de | |
+| country best-time | en, de, fr | |
+| region best-time | en | |
+| place guides | best-time, things-to-do, glamping, itinerary | en only; guides exist in English only |
+| country hub | en, de, fr | |
+| region hub | en | |
+| A–Z lists | fly-and-drive (en, de), rv-camping, no-reservation, road-trips, corridors, trip-guides | |
+| trip-builder | en | sanity render only |
+
+How the pages were rendered and compared:
+
+- Each route's own page component is rendered with a router mock (`src/test/ux/family*.ts`).
+- The "before" render is the same fixtures on `origin/main`.
+- Partner targets are collected with the same collector as Part C.
+- The checklist scan is `tools/audit_families.py`; results are in `families/audit-{before,after}.json`.
+- Screenshots: `families/screens/<page>-<1440|390>-<before|after>-fold.jpg`, plus full pages for 11
+  representative pages.
+- Remote images and Viator frames cannot load here, so frames show their loading state.
+
+### Checklist × family
+
+Legend: ok = already held · fixed = fixed in this round · n/a = no such block · needs data/decision = see below.
+
+| # | Rule | fly-and-drive | no-reservation (road / ferry / fly-in) | rv-camping | road-trip loops | corridors | area best-time | place guides | country/region hubs | A–Z / lists | trip-builder |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Hero wording matches access + rendered blocks | ok | ok | ok (RV block always renders now) | ok | ok | n/a | ok | n/a | n/a | n/a |
+| 2 | One full-size block per partner; duplicates as chips | ok (booking strip = chips) | ok | ok | ok | ok | n/a | ok | n/a | n/a | n/a |
+| 3 | No empty cards; frames reserve height + skeleton | ok | ok | ok | ok | **fixed** (corridor frame) | n/a | ok | n/a | n/a | n/a |
+| 4 | No shared stock images; stable photoless cards | **fixed** | **fixed** | **fixed** | **fixed** | **fixed** | ok | **fixed** | ok | ok | ok |
+| 5 | One price format with currency | **fixed** | **fixed** | **fixed** | **fixed** | **fixed** | ok | **fixed** (except stored SEO text, see below) | ok | ok | ok |
+| 6 | Climate gear picks where gear + climate exist | **fixed** | **fixed** | **fixed** | n/a (multi-stop, no single climate: generic picks) | n/a (same) | n/a | **fixed** | n/a | n/a | n/a |
+| 7 | Disclosure near first partner block + footer | **fixed** | **fixed** | **fixed** | **fixed** | **fixed** | footer (no partner block) | **fixed** | footer | footer | footer |
+| 8 | Sticky booking path only where bookable, never over footer | ok (top quick nav, no bottom bar) | ok | ok | ok | ok | ok (none) | ok | ok (none) | ok (none) | ok (none) |
+| 9 | No orphan card in day grids | **fixed** (`DailyRoutes`) | **fixed** | **fixed** | ok | ok | n/a | ok | n/a | n/a | n/a |
+| 10 | Answer-first lead before commerce | ok | ok | ok | ok | ok | ok | ok | ok | ok (trip-guides: hero intro, no partner block) | n/a |
+| 11 | Access-aware wording on ferry/fly-in | n/a (non-road excluded, tested) | **fixed** (car cards) | n/a (non-road excluded, tested) | ok | ok | n/a | ok | n/a | n/a | n/a |
+
+### What was fixed
+
+**Stock photos (rule 4).** The shared pools put the same sedan, SUV, plane, RV, hotel, cabin, RV-park and tent images
+on every page. These cards are now photoless with a fixed-height `PhotoBand` (icon + brand, ui-kit). Only a place's
+own activity photos remain.
+
+Affected components:
+
+- `PartnerPhotoCard`, `AirportRentalsCards`, `TravelpayoutsCards`, `HarvestHostsCard`
+- `CorridorBookings` (it also used a stock thumbnail as a fallback)
+- `FlyDriveSections` step cards
+- RV-camping cards
+- Guide offer cards: the loader no longer picks stay/rental pool photos, and the component keeps only the place's
+  activity photos, including for cached loader data.
+
+The homepage is not in this family list and is unchanged.
+
+Stock images per page went from 2–7 to 0 on every commerce family.
+
+**Prices (rule 5).** `formatStoredPrice()` converts stored display prices to the shared format, e.g. "$245/day" →
+"Est. from US$245 / day". It is used for RV-camping offers, guide offer cards and the guide "Daily budget" fact
+("about US$150 / person (est.)").
+
+- Corridor, loop and fly-and-drive estimates now use the place's country, so Canada uses its averages and the UK shows
+  "Check for price".
+- Bare "$" amounts went from 2–5 per page to 0.
+- One exception, needs an SEO decision: the itinerary guide keeps "$150" twice. Both come from stored SEO text, the
+  guide's intro sentence and the FAQ answer `landingFaqs`, which FAQPage JSON-LD mirrors. Changing them would change
+  SEO output, so they were left as they are.
+
+**Disclosure (rule 7).**
+
+- `AnswerLead` takes a `disclosure` flag. The five slug families and place guides show the existing sentence directly
+  under the answer, above the first partner block.
+- The footer line covers every page.
+- de pages show the German sentence.
+
+**Corridor tour frame (rule 3).** It now reserves 650 px (its old fixed start height) and shows the
+`ListingSkeleton`. The frame stays invisible until it has content or reports its height.
+
+**Day grids (rule 9).** In `DailyRoutes`, an odd last day spans the row. The fly-and-drive, no-reservation and
+rv-camping samples (3 days) had an empty column before.
+
+**Climate gear (rule 6).** Fly-and-drive, no-reservation, rv-camping and place guides now pass the stored `climate`
+and the access kind to `TripEssentials`. The picks follow `pickClimateGear`; a place without a band keeps the generic
+picks.
+
+**Boat / fly-in places (rule 11).**
+
+- Before: the no-reservation pages for Capri and Auyuittuq showed "Standard car at NAP — pick up at the airport and
+  drive straight to Capri" plus an SUV card.
+- Now the same access decision as the families (`accessKind`) removes both cards.
+- The same Airport Rentals link stays as one chip: "Car rental at NAP: for mainland travel only, not the crossing".
+  It is translated into German and French, so coverage stays the same.
+- A test runs over every stored place and confirms fly-and-drive and rv-camping never exist for a ferry or fly-in
+  place.
+
+### Partner link targets per family (distinct targets, before → after)
+
+| Page | Partner targets | Stock images | Bare $ | Disclosure above first partner |
+|---|---|---|---|---|
+| az-corridors-en | 1 → 1 | 0 → 0 | 0 → 0 | no → yes |
+| az-fly-drive-de | 1 → 1 | 0 → 0 | 0 → 0 | no → yes |
+| az-fly-drive-en | 1 → 1 | 0 → 0 | 0 → 0 | no → yes |
+| az-guides-en | 1 → 1 | 0 → 0 | 0 → 0 | no → yes |
+| az-loops-en | 1 → 1 | 0 → 0 | 0 → 0 | no → yes |
+| az-nores-en | 1 → 1 | 0 → 0 | 0 → 0 | no → yes |
+| az-rv-en | 1 → 1 | 0 → 0 | 0 → 0 | no → yes |
+| besttime-country-de | 1 → 1 | 0 → 0 | 0 → 0 | no → yes |
+| besttime-country-en | 1 → 1 | 0 → 0 | 0 → 0 | no → yes |
+| besttime-country-fr | 1 → 1 | 0 → 0 | 0 → 0 | no → yes |
+| besttime-region-en | 1 → 1 | 0 → 0 | 0 → 0 | no → yes |
+| corridor-de | 11 → 11 | 4 → 0 | 0 → 0 | no → yes |
+| corridor-en | 11 → 11 | 4 → 0 | 3 → 0 | no → yes |
+| fly-drive-de | 14 → 14 | 6 → 0 | 4 → 0 | no → yes |
+| fly-drive-en | 14 → 14 | 6 → 0 | 4 → 0 | no → yes |
+| guide-besttime-en | 14 → 15 | 5 → 0 | 3 → 0 | no → yes |
+| guide-glamping-en | 13 → 14 | 5 → 0 | 3 → 0 | no → yes |
+| guide-itinerary-en | 14 → 15 | 7 → 0 | 5 → 2 | no → yes |
+| guide-todo-en | 11 → 12 | 2 → 0 | 3 → 0 | no → yes |
+| hub-country-de | 1 → 1 | 0 → 0 | 0 → 0 | no → yes |
+| hub-country-en | 1 → 1 | 0 → 0 | 0 → 0 | no → yes |
+| hub-country-fr | 1 → 1 | 0 → 0 | 0 → 0 | no → yes |
+| hub-region-en | 1 → 1 | 0 → 0 | 0 → 0 | no → yes |
+| loop-de | 12 → 12 | 4 → 0 | 0 → 0 | no → yes |
+| loop-en | 12 → 12 | 4 → 0 | 3 → 0 | no → yes |
+| no-res-de | 14 → 14 | 6 → 0 | 4 → 0 | no → yes |
+| no-res-en | 14 → 14 | 6 → 0 | 4 → 0 | no → yes |
+| no-res-ferry-de | 13 → 14 | 6 → 0 | 4 → 0 | no → yes |
+| no-res-ferry-en | 13 → 14 | 6 → 0 | 4 → 0 | no → yes |
+| no-res-flyin-en | 13 → 14 | 6 → 0 | 4 → 0 | no → yes |
+| rv-camping-de | 14 → 15 | 7 → 0 | 2 → 0 | no → yes |
+| rv-camping-en | 14 → 15 | 7 → 0 | 4 → 0 | no → yes |
+| trip-builder-en | 7 → 7 | 0 → 0 | 0 → 0 | no → no (noindex; footer line only) |
+
+How to read this table:
+
+- The 1-target pages are hubs and lists; their only partner link is the site-wide Black Friday announcement bar.
+- No target was lost anywhere. A few pages show one changed ROCKBROS product link: the climate picker swaps which
+  product is shown, never how many.
+- The before "Bare $" column also counts the old "$45/day" estimate style.
+- "Disclosure" before means no line existed. Pages without partner blocks now have the footer line.
+
+### Verification (Part F)
+
+| Check | Result |
+|---|---|
+| Typecheck | 0 errors |
+| Vitest | 704 passed, 2 skipped, 0 failed; `seoInvariants`, `linkGraph`, `legacyRedirects` and sitemap tests unchanged and green |
+| Python tests | content-pipeline, oceania, rest-europe, i18n: OK |
+| Production build | OK |
+
+No file under `src/lib/seo` and no link builder or affiliate ID changed.
+
+JS versus main (gzip):
+
+| | Change | Limit |
+|---|---|---|
+| Total | **+7.2 KB** (1,006,840 → 1,014,045) | +10 KB |
+| Index chunk | **+6.6 KB** (466,035 → 472,639) | +10 KB |
+
+### Not verifiable here
+
+- Live CLS of the corridor frame after deployment.
+- Guide pages outside the US (the indexable guide list contains US places only).
+- French slug families: they do not exist; French has directories, best-time pages and place pages only.
+
+### Decisions still open (defaults applied)
+
+1. Itinerary guide "$150" in the stored intro and FAQ (FAQPage JSON-LD). **Default: unchanged.** It needs an SEO
+   change plus a content regeneration.
+2. Airport Rentals on boat/fly-in no-reservation pages. **Default: kept as one "mainland travel only" chip**, the same
+   choice as the place-page prep row. Removing it would lower link coverage.
