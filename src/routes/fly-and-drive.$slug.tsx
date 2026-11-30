@@ -99,7 +99,7 @@ export function FlyDrivePage(): React.ReactElement {
         </Section>
         <DailyRoutes dest={dest} arrival />
         <section className="container-page pb-6"><ViatorPlaceBlock slug={dest.slug} name={dest.name} topic="access" /></section>
-        <section className="container-page py-10"><TripEssentials context={{ slug: dest.slug, name: dest.name, places: [dest] }} climate={dest.climate} access={accessKind(dest.slug, dest.accessType)} /></section>
+        <section className="container-page py-10"><TripEssentials context={{ slug: dest.slug, name: dest.name, places: [dest] }} climate={dest.climate} access={accessKind(dest.slug, dest.accessType)} topic="access" /></section>
         <Section title="Quick answers">
           <FlyDriveFaq faqs={faqs} />
         </Section>

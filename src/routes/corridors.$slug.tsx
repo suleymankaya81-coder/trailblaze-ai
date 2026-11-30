@@ -152,7 +152,7 @@ export function Page(): React.ReactElement {
         <div id="trip-tours" /><GuideSection title="Experiences worth planning ahead" intro="Guided tours along the loop: choose what fits your route and allow time for the meeting point.">
           <CorridorTourFrame slug={corridor.slug} title={corridor.title} />
         </GuideSection>
-        <section className="container-page py-10"><TripEssentials context={{ slug: corridor.slug, name: corridor.title, places: stops.slice(1), topic: corridor.intro }} /></section>
+        <section className="container-page py-10"><TripEssentials context={{ slug: corridor.slug, name: corridor.title, places: stops.slice(1), topic: corridor.intro }} access="road" topic="road_trip" /></section>
 
         <GuideSection title="Quick answers"><GuideFaq faqs={corridor.faqs} /></GuideSection>
         <MoreRoutes stops={corridor.stops} currentCorridor={corridor.slug} />

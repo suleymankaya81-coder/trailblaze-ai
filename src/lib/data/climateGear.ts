@@ -1,13 +1,9 @@
 // Rule-based trip-essentials picks from the place's stored climate averages and access facts.
-// Deterministic (no randomness): the same place always gets the same five picks. Only products that exist in the
+// Bands and reason lines used by the trip-gear picker (src/lib/data/tripGear.ts). Only products that exist in the
 // trip-essentials selection are used, with their existing links; a band whose category the catalog lacks falls
 // back to the place's current generic pick for that slot.
 import type { PlaceClimate } from "@/lib/climate/placeClimate";
 import { climateHighlights, type AccessKind } from "./placeChrome";
-import { selectTripEssentials, type EssentialsContext } from "./tripEssentials";
-import { climateEssentialsCatalog, tripEssentialsCatalog } from "./tripEssentials.catalog";
-import type { GearProduct } from "./rockbrosGear";
-import type { WildguarderProduct } from "./gearCategories";
 
 type L = "en" | "de" | "fr";
 export type GearBand = "warm" | "wet" | "cold" | "boat";
@@ -30,7 +26,7 @@ export const CATEGORY_PRODUCT: Record<GearCategory, string | null> = {
   "rain-jacket": "47136178143284",
   "dry-bag": "44641382826036",
   "thermal-layers": "47327361368116",
-  gloves: null,
+  gloves: "48300691324980",
   "motion-sickness": null,
 };
 export const MISSING_CATEGORIES = (Object.keys(CATEGORY_PRODUCT) as GearCategory[]).filter((c) => !CATEGORY_PRODUCT[c]);
@@ -56,43 +52,4 @@ export function bandReason(band: GearBand, climate: PlaceClimate | null | undefi
     boat: { en: "Boat crossing to reach the place", de: "Bootsüberfahrt zur Anreise", fr: "Traversée en bateau pour l'accès" },
   } as const;
   return R[band][locale];
-}
-
-export type GearPick =
-  | { kind: "rockbros"; product: GearProduct; band: GearBand | null; category: GearCategory | null }
-  | { kind: "wildguarder"; product: WildguarderProduct; band: null; category: null };
-
-const CATALOG = new Map([...tripEssentialsCatalog, ...climateEssentialsCatalog].map((p) => [p.id, p]));
-
-/**
- * Five picks: rule picks in band order (warm, wet, cold, boat), then the place's current generic picks fill the
- * remaining slots (four ROCKBROS products, then the WILDGUARDER binocular). `extra` is the binocular when it did
- * not make the five, so the page can keep it as a small text link (partner coverage never drops).
- */
-export function pickClimateGear(context: EssentialsContext, climate: PlaceClimate | null | undefined, access: AccessKind) {
-  const generic = selectTripEssentials(context);
-  const bands = gearBands(climate, access);
-  const picks: GearPick[] = [];
-  const used = new Set<string>();
-  const missing: GearCategory[] = [];
-  for (const band of bands) {
-    for (const category of BAND_CATEGORIES[band]) {
-      const id = CATEGORY_PRODUCT[category];
-      if (!id) { if (!missing.includes(category)) missing.push(category); continue; }
-      if (used.has(id) || picks.length >= 5) continue;
-      const product = CATALOG.get(id);
-      if (!product) throw new Error(`Missing climate gear ${id}`);
-      used.add(id);
-      picks.push({ kind: "rockbros", product, band, category });
-    }
-  }
-  for (const product of generic.products) {
-    if (picks.length >= 5) break;
-    if (used.has(product.id)) continue;
-    used.add(product.id);
-    picks.push({ kind: "rockbros", product, band: null, category: null });
-  }
-  const binocularIn = picks.length < 5;
-  if (binocularIn) picks.push({ kind: "wildguarder", product: generic.binocular, band: null, category: null });
-  return { bands, picks, missing, extra: binocularIn ? null : generic.binocular, profile: generic.profile };
 }

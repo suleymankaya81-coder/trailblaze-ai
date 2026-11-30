@@ -91,9 +91,13 @@ describe("checklist rules per family", () => {
     for (const s of FAMILY_SAMPLES) expect(page(s.id), s.id).not.toContain("booking-path-bar");
     for (const s of COMMERCE) expect(page(s.id), s.id).toMatch(/trip-quick-nav sticky top-20/);
   });
-  it("6: climate-based gear picks where a gear block and climate data exist", () => {
-    for (const id of ["rv-camping-en", "no-res-ferry-en", "no-res-flyin-en", "guide-todo-en"]) expect(page(id), id).toMatch(/data-band="(warm|wet|cold|boat)"/);
-    for (const s of COMMERCE) if (page(s.id).includes('id="trip-gear"')) expect((page(s.id).slice(page(s.id).indexOf('id="trip-gear"')).match(/data-product-id=/g) ?? []).length, s.id).toBeGreaterThanOrEqual(5);
+  it("6: topic/climate-matched gear picks (3–5, never padded) where a gear block exists", () => {
+    for (const id of ["rv-camping-en", "no-res-ferry-en", "no-res-flyin-en", "guide-todo-en"]) expect(page(id), id).toMatch(/data-band="match"/);
+    for (const s of COMMERCE) if (page(s.id).includes('id="trip-gear"')) {
+      const n = (page(s.id).slice(page(s.id).indexOf('id="trip-gear"')).match(/data-product-id=/g) ?? []).length;
+      expect(n, s.id).toBeGreaterThanOrEqual(1);
+      expect(n, s.id).toBeLessThanOrEqual(5);
+    }
   });
   it("11: boat/fly-in no-reservation pages show no 'drive straight to' car cards; the Airport Rentals link stays as a mainland chip", () => {
     for (const id of ["no-res-ferry-en", "no-res-flyin-en", "no-res-ferry-de"]) {

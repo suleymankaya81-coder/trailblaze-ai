@@ -12,6 +12,7 @@ import { TripEssentials } from "@/components/destination/TripEssentials";
 import { accessKind } from "@/lib/data/placeChrome";
 import { AffiliateNote } from "@/components/shared/AffiliateNote";
 import type { TourTopic } from "@/lib/affiliates/viatorTopics";
+import type { GearTopic } from "@/lib/data/tripGear";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { Link } from "@/components/site/LocalLink";
 import { canonicalPath, destinationPath, guideByPageType, guidePath, legacyGuidePath } from "@/lib/routes/paths";
@@ -159,6 +160,7 @@ function ctaLead(pageType: string, category: string) {
 }
 
 // Each guide ranks the place's tours for its own topic (B1); the place page keeps the plain order.
+const GUIDE_GEAR_TOPIC: Record<string, GearTopic> = { best_time: "best_time", things_to_do: "things_to_do", trip_planner: "itinerary", glamping: "glamping" };
 const GUIDE_TOUR_TOPIC: Record<string, TourTopic> = { best_time: "best_time", things_to_do: "things_to_do", trip_planner: "itinerary", glamping: "glamping" };
 
 function LandingPage() {
@@ -296,7 +298,7 @@ function LandingPage() {
       {/* Links to the place, its region hub, the place's other guides and the nearest places. */}
       {dest && <div className="container-page pb-8"><PlanDeeper dest={dest} landingLinks={siblings} current="landing" currentPath={page.path} /></div>}
       {dest && dest.similar.length > 0 && <div className="container-page pb-10"><NearbyPlaces name={destination.name} places={dest.similar} /></div>}
-      <div className="container-page pb-14"><TripEssentials context={{ slug: destination.slug, name: destination.name, places: [destination], topic: `${h1} ${page.introContent ?? ""} ${sections.map(s => s.heading).join(" ")}` }} climate={dest?.climate} access={dest ? accessKind(dest.slug, dest.accessType) : undefined} /></div>
+      <div className="container-page pb-14"><TripEssentials context={{ slug: destination.slug, name: destination.name, places: [destination], topic: `${h1} ${page.introContent ?? ""} ${sections.map(s => s.heading).join(" ")}` }} climate={dest?.climate} access={dest ? accessKind(dest.slug, dest.accessType) : undefined} topic={GUIDE_GEAR_TOPIC[page.pageType] ?? "place"} /></div>
       </main>
       <Footer />
     </div>
