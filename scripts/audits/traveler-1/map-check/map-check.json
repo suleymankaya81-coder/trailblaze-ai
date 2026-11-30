@@ -1,0 +1,31 @@
+{
+ "tiles-ok": {
+  "status": "ready",
+  "ms": 872,
+  "svg": false,
+  "buttons": [],
+  "mapErrors": 0
+ },
+ "tiles-fail": {
+  "status": "schematic",
+  "ms": 1064,
+  "svg": true,
+  "buttons": [
+   "OpenStreetMap",
+   "Try again",
+   "Open in Google Maps"
+  ],
+  "mapErrors": 2
+ },
+ "nocoords": {
+  "status": "error",
+  "ms": 701,
+  "svg": false,
+  "buttons": [
+   "OpenStreetMap",
+   "Try again",
+   "Open in Google Maps"
+  ],
+  "mapErrors": 2
+ }
+}
