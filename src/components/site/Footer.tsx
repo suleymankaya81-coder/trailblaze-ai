@@ -16,6 +16,7 @@ const groups = [
   ] },
   { title: "Trip Guides", links: [
     { to: "/trip-guides", label: "All Trip Guides" },
+    { to: "/national-park-trip-planner", label: "National Park Trip Planner" },
     { to: "/fly-and-drive", label: "Fly & Drive" },
     { to: "/rv-camping", label: "RV & Camping" },
     { to: "/no-reservation", label: "No Reservation" },

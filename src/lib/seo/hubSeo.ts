@@ -103,6 +103,15 @@ export const HUB_SEO = {
       "All trip guides in one place: road trip loops, fly & drive, RV & camping and national park reservation guides.",
     ],
   ),
+  // "national park trip planner" 210/mo, difficulty 24 (Semrush US).
+  tripPlanner: hub(
+    "national park trip planner",
+    [`National Park Trip Planner & Park Maps${BRAND}`, `National Park Trip Planner${BRAND}`],
+    [
+      "Free national park trip planner: choose a park, open its map and day-by-day plan, then book flights, a car or RV, stays, tours and gear in order.",
+      "Free national park trip planner: choose a park, open its map and day plan, then book flights, vehicle, stays and tours.",
+    ],
+  ),
 } as const satisfies Record<string, HubSeo>;
 
 export type HubKey = keyof typeof HUB_SEO;

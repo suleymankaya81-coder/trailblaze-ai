@@ -16,6 +16,7 @@ import { Route as AffiliateDisclosureRouteImport } from './routes/affiliate-disc
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DeRouteImport } from './routes/de'
 import { Route as FrRouteImport } from './routes/fr'
+import { Route as NationalParkTripPlannerRouteImport } from './routes/national-park-trip-planner'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -109,6 +110,11 @@ const DeRoute = DeRouteImport.update({
 const FrRoute = FrRouteImport.update({
   id: '/fr',
   path: '/fr',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NationalParkTripPlannerRoute = NationalParkTripPlannerRouteImport.update({
+  id: '/national-park-trip-planner',
+  path: '/national-park-trip-planner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -431,6 +437,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/de': typeof DeRouteWithChildren
   '/fr': typeof FrRouteWithChildren
+  '/national-park-trip-planner': typeof NationalParkTripPlannerRoute
   '/privacy': typeof PrivacyRoute
   '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
@@ -497,6 +504,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/affiliate-disclosure': typeof AffiliateDisclosureRoute
   '/contact': typeof ContactRoute
+  '/national-park-trip-planner': typeof NationalParkTripPlannerRoute
   '/privacy': typeof PrivacyRoute
   '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
@@ -566,6 +574,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/de': typeof DeRouteWithChildren
   '/fr': typeof FrRouteWithChildren
+  '/national-park-trip-planner': typeof NationalParkTripPlannerRoute
   '/privacy': typeof PrivacyRoute
   '/search': typeof SearchRoute
   '/terms': typeof TermsRoute
@@ -636,6 +645,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/de'
     | '/fr'
+    | '/national-park-trip-planner'
     | '/privacy'
     | '/search'
     | '/terms'
@@ -702,6 +712,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/affiliate-disclosure'
     | '/contact'
+    | '/national-park-trip-planner'
     | '/privacy'
     | '/search'
     | '/terms'
@@ -770,6 +781,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/de'
     | '/fr'
+    | '/national-park-trip-planner'
     | '/privacy'
     | '/search'
     | '/terms'
@@ -839,6 +851,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DeRoute: typeof DeRouteWithChildren
   FrRoute: typeof FrRouteWithChildren
+  NationalParkTripPlannerRoute: typeof NationalParkTripPlannerRoute
   PrivacyRoute: typeof PrivacyRoute
   SearchRoute: typeof SearchRoute
   TermsRoute: typeof TermsRoute
@@ -921,6 +934,13 @@ declare module '@tanstack/react-router' {
       path: '/fr'
       fullPath: '/fr'
       preLoaderRoute: typeof FrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/national-park-trip-planner': {
+      id: '/national-park-trip-planner'
+      path: '/national-park-trip-planner'
+      fullPath: '/national-park-trip-planner'
+      preLoaderRoute: typeof NationalParkTripPlannerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -1421,6 +1441,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DeRoute: DeRouteWithChildren,
   FrRoute: FrRouteWithChildren,
+  NationalParkTripPlannerRoute: NationalParkTripPlannerRoute,
   PrivacyRoute: PrivacyRoute,
   SearchRoute: SearchRoute,
   TermsRoute: TermsRoute,
