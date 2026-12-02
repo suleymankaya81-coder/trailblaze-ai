@@ -435,3 +435,4 @@
 - [x] Remove old campaign link from test records (Acadia tests green).
 - [x] Guide covers rotate through the place's own activity photos when no gallery exists (helps 223 places; 889 more get extra variety).
 - [ ] Gallery top-up for the ~2,000 places with a single photo: candidates collected by collect-gallery-photos.py into gallery-topup/candidates.json; review a sample, then write gallery + credits to the database.
+- [x] Wikimedia gallery top-up: 1,321 places received 1–3 reviewed photos of their own (901 published places still have no gallery; no matching Commons category or no photo passed review).
