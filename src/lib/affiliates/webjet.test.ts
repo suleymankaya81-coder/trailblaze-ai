@@ -13,14 +13,14 @@ describe("webjet links", () => {
 import { motorhomeRepublicLink as mhr } from "./webjet";
 import { isMhrBlackFridayLive } from "./mhrBlackFriday";
 describe("MHR Black Friday 2026", () => {
-  it("live on 12 Nov, off after 2 Dec 10:59 UTC", () => {
-    expect(isMhrBlackFridayLive(Date.UTC(2026, 10, 12))).toBe(true);
+  it("owner-ended campaign stays disabled, including its original window", () => {
+    expect(isMhrBlackFridayLive(Date.UTC(2026, 10, 12))).toBe(false);
+    expect(isMhrBlackFridayLive(Date.UTC(2026, 11, 2, 5, 47))).toBe(false);
     expect(isMhrBlackFridayLive(Date.UTC(2026, 11, 2, 11))).toBe(false);
   });
-  it("deal link keeps affiliate tag, reverts after sale", () => {
+  it("regular Motorhome Republic link replaces the campaign with attribution preserved", () => {
     const live = mhr(undefined, Date.UTC(2026, 10, 12));
-    expect(live).toContain("special-offer-black-friday-sale");
-    expect(live).toContain("affiliate=minialife");
+    expect(live).toBe("https://www.motorhomerepublic.com/united-states-rv-rental?affiliate=minialife");
     expect(mhr(undefined, Date.UTC(2026, 11, 3))).toBe("https://www.motorhomerepublic.com/united-states-rv-rental?affiliate=minialife");
   });
 });

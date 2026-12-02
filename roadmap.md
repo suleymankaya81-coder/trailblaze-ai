@@ -1,3 +1,7 @@
+## December 2 campaign removal
+- [x] Remove Black Friday promotions and top advertising strips; restore regular homepage and destination rental cards with tracked partner links.
+- [x] Verify rental links, desktop/phone presentation and relevant tests: 94 tests pass; home/Yosemite 200, regular tracked RV/car targets present, no campaign links, desktop/390px screenshots and no page errors/overflow. Live rollout requires publication.
+
 ## November 27 stop page-load AI spending
 - [x] Remove live destination enrichment from all shared destination pages and disable its endpoint; 11 tests pass, EN Yosemite/DE Missoula preview pages return 200 without enrichment queries or page errors. Stored content preserved; live rollout requires publication.
 

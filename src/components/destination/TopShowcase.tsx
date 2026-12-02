@@ -5,9 +5,7 @@ import { Button } from "@/components/ui/button";
 import { corridorPartnerLinks } from "@/lib/affiliates/corridorPartners";
 import { estimateFor } from "@/lib/data/servicePhotos";
 import { formatPrice } from "@/lib/format/price";
-import { isMhrBlackFridayLive } from "@/lib/affiliates/mhrBlackFriday";
 import { validViatorHeight } from "@/lib/affiliates/viatorDisplay";
-import bfArt from "@/assets/rv_black_friday_2026.png.asset.json";
 import { viatorPlaceSearchUrl } from "@/lib/affiliates/viatorSearch";
 import { airportRentalsLink } from "@/lib/affiliates/webjet";
 import { accessCard, accessKind, accessText, vehicleBlocks } from "@/lib/data/placeChrome";
@@ -31,13 +29,11 @@ type ShowcaseDest = Pick<DestinationView, "slug" | "name" | "aliases" | "airport
 /** First-screen two-up showcase: vehicles (road) or "How to get there" (boat/fly-in) on the left, the top real Viator tour on the right. */
 export function TopShowcase({ dest }: { dest: ShowcaseDest }) {
   const country = dest.countryCode ?? "us";
-  // The Black Friday deal is US-only; other countries keep the regular vehicle card.
-  const bf = isMhrBlackFridayLive() && country === "us";
   const road = accessKind(dest.slug, dest.accessType) === "road";
   return (
     // items-start: the left card keeps its own height instead of stretching to the Viator column.
     <section id="trip-vehicles" aria-label={`Vehicles and tours for ${dest.name}`} className="scroll-mt-40 grid gap-5 md:grid-cols-2 md:items-start">
-      {!road ? <HowToGetThere dest={dest} /> : bf ? <BlackFridayShowcase slug={dest.slug} /> : <VehicleShowcase slug={dest.slug} accessType={dest.accessType} airportCode={dest.airportCode} vehicleNote={dest.travelPlan?.vehicle} country={country} />}
+      {!road ? <HowToGetThere dest={dest} /> : <VehicleShowcase slug={dest.slug} accessType={dest.accessType} airportCode={dest.airportCode} vehicleNote={dest.travelPlan?.vehicle} />}
       <TourShowcase slug={dest.slug} name={dest.name} country={country} />
     </section>
   );
@@ -92,22 +88,10 @@ function ViatorLine({ offer, slug, label }: { offer: OfferView; slug: string; la
   );
 }
 
-/** During the MHR Black Friday window the vehicle card is replaced by the campaign visual alone. */
-function BlackFridayShowcase({ slug }: { slug: string }) {
-  const l = corridorPartnerLinks(slug);
-  return (
-    <a href={l.motorhome} target="_blank" rel="sponsored nofollow noopener noreferrer" className="flex flex-col overflow-hidden rounded-xl border border-border bg-card">
-      <img src={bfArt.url} alt="Black Friday sale: save up to 35% off motorhome rentals" loading="lazy" className="w-full object-contain" />
-      <span className="block bg-secondary px-4 py-3 text-xs text-muted-foreground"><T>Black Friday · ends 2 Dec — Cruise America & Cruise Canada up to 35% off. Selected dates & T&Cs apply.</T></span>
-    </a>
-  );
-}
-
-function VehicleShowcase({ slug, accessType, airportCode, vehicleNote, country = "us" }: { slug: string; accessType?: string | null; airportCode: string | null; vehicleNote?: string | null; country?: string }) {
+function VehicleShowcase({ slug, accessType, airportCode, vehicleNote }: { slug: string; accessType?: string | null; airportCode: string | null; vehicleNote?: string | null }) {
   const locale = useLocale();
   const l = corridorPartnerLinks(slug);
   const blocks = vehicleBlocks(slug, accessType, l);
-  const us = country === "us";
   const rows = [
     { icon: Car, label: "Standard car", price: formatPrice(estimateFor("standard car", slug), locale), brand: "Airport Rentals", href: l.car },
     { icon: Truck, label: "SUV", price: formatPrice(estimateFor("suv", slug), locale), brand: "Airport Rentals", href: l.car },
@@ -125,7 +109,7 @@ function VehicleShowcase({ slug, accessType, airportCode, vehicleNote, country =
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground"><r.icon className="h-5 w-5" /></span>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold text-foreground"><T>{r.label}</T></span>
-                <span className="block text-xs text-muted-foreground">{r.brand}{r.brand === "Motorhome Republic" && us && isMhrBlackFridayLive() && <span className="ml-2 rounded-sm bg-accent px-1.5 py-0.5 font-semibold text-accent-foreground"><T>Black Friday: up to 35% off</T></span>}</span>
+                <span className="block text-xs text-muted-foreground">{r.brand}</span>
               </span>
               <span className="text-right">
                 <span className="block text-sm font-semibold text-foreground">{r.price}</span>

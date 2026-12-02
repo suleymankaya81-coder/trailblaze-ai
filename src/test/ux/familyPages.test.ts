@@ -35,7 +35,8 @@ describe("every family renders from its fixture", () => {
 
 describe("partner link coverage never decreases per family (before = main, same collector)", () => {
   for (const s of FAMILY_SAMPLES) it(s.id, () => {
-    const b = counts((before as Record<string, string[]>)[s.id]), a = counts(partnerTargets(page(s.id)));
+    // Only the owner-removed Dec 2 campaign is exempt; preserve every regular partner target.
+    const b = counts(((before as Record<string, string[]>)[s.id] ?? []).filter(t => t !== "https://www.motorhomerepublic.com/cruise-america-us/special-offer-black-friday-sale.553538.html?affiliate=minialife")), a = counts(partnerTargets(page(s.id)));
     expect(Object.entries(b).filter(([k, n]) => (a[k] ?? 0) < n).map(([k, n]) => `${k} ${n}→${a[k] ?? 0}`)).toEqual([]);
   });
 });
