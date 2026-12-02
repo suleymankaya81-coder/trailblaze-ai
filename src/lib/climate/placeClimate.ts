@@ -65,13 +65,16 @@ export const toF = (c: number) => Math.round((c * 9) / 5 + 32);
 const temp = (c: number, locale: L, fahrenheit: boolean) => `${fmtNumber(c, locale)} °C${fahrenheit ? ` (${toF(c)} °F)` : ""}`;
 const argBy = (xs: number[], pick: (a: number, b: number) => boolean) => xs.reduce((best, v, i) => (pick(v, xs[best]) ? i : best), 0);
 
+const ENGLISH_MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
+
 /** "January 2001–December 2025" in the page language. */
 export function periodText(period: string, locale: L): string {
   const m = period.match(/^(\w+) (\d{4}) - (\w+) (\d{4})$/);
   if (!m) return period;
-  const idx = (name: string) => new Date(`${name} 1, 2001`).getUTCMonth();
+  // Explicit English month table: Date parsing used the local time zone and shifted a month east of UTC.
+  const idx = (name: string) => ENGLISH_MONTHS.indexOf(name.toLowerCase());
   const a = idx(m[1]), b = idx(m[3]);
-  if (Number.isNaN(a) || Number.isNaN(b)) return period;
+  if (a < 0 || b < 0) return period;
   return `${monthName(a, locale)} ${m[2]}–${monthName(b, locale)} ${m[4]}`;
 }
 

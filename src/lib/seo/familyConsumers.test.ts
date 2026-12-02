@@ -13,6 +13,8 @@ describe("one eligibility function per page family", () => {
     expect(offenders).toEqual([]);
   });
   it("the hub query selects access_type (missing it listed island/ferry places that 404)", () => {
-    expect(readFileSync("src/lib/data/guideHubs.functions.ts", "utf8")).toMatch(/\.select\("[^"]*\baccess_type\b/);
+    // The hubs read the shared published-row loader (planner-1), whose column list must include access_type.
+    expect(readFileSync("src/lib/data/guideHubs.functions.ts", "utf8")).toContain("loadPublishedRows()");
+    expect(readFileSync("src/lib/data/publishedRows.server.ts", "utf8")).toMatch(/PUBLISHED_COLUMNS\s*=\s*\n?\s*"[^"]*\baccess_type\b/);
   });
 });

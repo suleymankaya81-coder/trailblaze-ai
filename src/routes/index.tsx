@@ -173,6 +173,7 @@ export function HomePageView({ homeDestinations, localSlugs }: { homeDestination
             <EditorialCard to="/no-reservation" image={roadImg} title="No reservation needed" summary="Parks you can visit without timed-entry permits, with current notes." action="See open parks" />
             <EditorialCard to="/rv-camping" image={rvImg} title="RV & camping" summary="Where to pick up an RV and which places suit campers best." action="Plan an RV trip" />
           </SwipeRow>
+          <div className="mt-2"><SectionLink to="/national-park-trip-planner">National Park Trip Planner</SectionLink></div>
         </div>
       </section>
 
