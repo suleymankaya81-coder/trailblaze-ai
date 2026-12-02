@@ -35,7 +35,7 @@ describe("C2/E3 partner coverage never decreases (before = main, captured with t
   for (const s of SAMPLE_PAGES) {
     it(`${s.id} (${s.access}, ${s.locale})`, () => {
       // Owner explicitly removed the site-wide campaign on Dec 2; all regular partner targets remain protected.
-      const b = counts(((before as Record<string, string[]>)[s.id] ?? []).filter(t => t !== "https://www.motorhomerepublic.com/cruise-america-us/special-offer-black-friday-sale.553538.html?affiliate=minialife"));
+      const b = counts((before as Record<string, string[]>)[s.id] ?? []);
       const a = counts(partnerTargets(page(s.id)));
       const lost = Object.entries(b).filter(([k, n]) => (a[k] ?? 0) < n).map(([k, n]) => `${k} ${n}→${a[k] ?? 0}`);
       expect(lost).toEqual([]);

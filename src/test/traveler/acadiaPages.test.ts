@@ -50,6 +50,15 @@ describe("D1 hero photos", () => {
     expect(hero("corridor")).toContain("Acadia_National_Park_Beach");
     expect(hero("loop")).toContain("Kennebunkport_Dock_Square");
   });
+  it("places without a gallery rotate through their own activity photos, with credit, skipping photos shown on the page", () => {
+    const act = (n: number) => ({ url: `/images/destination-cards/a${n}.jpg`, source: `https://commons.wikimedia.org/wiki/File:A${n}.jpg`, credit: `Author ${n}`, license: "CC BY-SA 4.0", subject: "s" });
+    const d = { slug: "x", heroImage: "https://a/hero.jpg", gallery: [], photoCredit: null, cardPhotos: { activity: [act(1), act(2), act(3)], toolkit: [] } };
+    const urls = (["rv_camping", "no_reservation", "fly_and_drive", "best_time"] as const).map((f) => guideHeroPhoto(d, f)!.url);
+    expect(urls).toEqual(["/images/destination-cards/a1.jpg", "/images/destination-cards/a2.jpg", "/images/destination-cards/a3.jpg", "https://a/hero.jpg"]);
+    expect(guideHeroPhoto(d, "rv_camping")!.credit).toEqual({ creator: "Author 1", license: "CC BY-SA 4.0", licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/", sourceUrl: "https://commons.wikimedia.org/wiki/File:A1.jpg" });
+    expect(guideHeroPhoto(d, "rv_camping", ["/images/destination-cards/a1.jpg"])!.url).toBe("/images/destination-cards/a2.jpg");
+    expect(guideHeroPhoto({ ...d, cardPhotos: null }, "rv_camping")!.isPlaceHero).toBe(true);
+  });
   it("rotation never picks another place's photo and is stable", () => {
     const d = { slug: "x", heroImage: "https://a/hero.jpg", gallery: ["https://a/g1.jpg", "https://a/g2.jpg"], photoCredit: null };
     expect(guideHeroPhoto(d, "rv_camping")!.url).toBe("https://a/g1.jpg");

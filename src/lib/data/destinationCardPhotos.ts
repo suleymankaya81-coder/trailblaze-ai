@@ -74,6 +74,8 @@ function photosFor(slug: string, place?: PlacePhotos | null): { activity: Photo[
   if (photos[slug]) return photos[slug];
   return place ? { activity: place.activity } : undefined;
 }
+/** All of this place's own activity photos (guide hero rotation). */
+export const placeActivityPhotos = (slug: string, place?: PlacePhotos | null): Photo[] => photosFor(slug, place)?.activity ?? [];
 /** A place's own activity photo (stay/rental/gear cards use no shared photos; see AGENTS.md). */
 export const offerPhoto = (slug: string, _category: "activity", index: number, _serviceText?: string, place?: PlacePhotos | null): Photo | undefined =>
   photosFor(slug, place)?.activity?.[index];

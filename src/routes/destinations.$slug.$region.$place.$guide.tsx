@@ -187,7 +187,7 @@ function LandingPage() {
   const usesDestinationPhoto = !landingCoverAssets[page.path] && !page.coverImage;
   // Without a cover of its own, each guide type opens with a different stored, credited photo of this place
   // (gallery rotation, D1); the place's hero stays visible as a thumbnail because structured data names it.
-  const guidePhoto = usesDestinationPhoto && dest ? guideHeroPhoto({ ...dest, heroImage: destination.heroImage, photoCredit: destination.photoCredit }, (GUIDE_PHOTO_FAMILY[page.pageType] ?? "best_time")) : null;
+  const guidePhoto = usesDestinationPhoto && dest ? guideHeroPhoto({ ...dest, heroImage: destination.heroImage, photoCredit: destination.photoCredit }, (GUIDE_PHOTO_FAMILY[page.pageType] ?? "best_time"), photos.flatMap((p) => (p ? [p.url] : []))) : null;
   const coverImage = landingCoverAssets[page.path] ?? page.coverImage ?? guidePhoto?.url ?? destination.heroImage;
   const destinationCredit = guidePhoto ? guidePhoto.credit : parsePhotoCredit(destination.photoCredit).hero;
   const photoCredit = usesDestinationPhoto
