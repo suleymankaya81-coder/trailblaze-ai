@@ -3,3 +3,4 @@
 - Stored visit parsing accepts one or multiple days and one or more sights per day, matching offline production validation. Why: compact sourced visits must render rather than silently disappear.
 - Translation lists use collectPages with deterministic ordering on both public reads. Why: API response limits must not hide destinations or create oversized URL filters.
 - Single-sight plans are extended with 1–2 day trips to the nearest published road-access destinations in the same country (≤150 km), linked via stop placePath with matching German days; every stored plan must include reviewedAt. Why: multi-day plans without invented places, and plans failing the schema silently disappear from pages.
+- Guide hero rotation (guidePhotos.ts) uses the place's gallery, then its own activity photos, then the hero, skipping photos already shown by cards on the page. Why: most places have no gallery and every guide opened with the same cover.

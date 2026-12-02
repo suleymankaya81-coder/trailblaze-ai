@@ -430,3 +430,8 @@
 ## November 22 approved reviewed rewrites
 - [x] Verify original backups and public-role denial; commit preflight report and current token baseline.
 - [ ] Execute only 06 twice and verify new backups, applied/skipped fields, examples, timestamps and unchanged outside tables/statuses; blocked by inability to submit the complete 225,519-byte script intact through this session's available execution path. No database write attempted.
+
+## December 2 photo variety
+- [x] Remove old campaign link from test records (Acadia tests green).
+- [x] Guide covers rotate through the place's own activity photos when no gallery exists (helps 223 places; 889 more get extra variety).
+- [ ] Gallery top-up for the ~2,000 places with a single photo: candidates collected by collect-gallery-photos.py into gallery-topup/candidates.json; review a sample, then write gallery + credits to the database.
