@@ -131,6 +131,7 @@ describe("A2 no client-bundle leakage", () => {
     const readers = files.filter((f) => /data\/park-facts/.test(src(f)) && !/^\s*\/\//.test(src(f)));
     expect(readers.filter((f) => /import\.meta\.glob\(["'][^"']*park-facts|from ["'][^"']*park-facts\//.test(src(f)))).toEqual(["src/lib/data/parkFacts.server.ts"]);
     const importers = files.filter((f) => /from ["']@\/lib\/data\/parkFacts\.server["']/.test(src(f)));
-    expect(importers).toEqual(["src/lib/data/destinations.functions.ts"]);
+    expect(importers.sort()).toEqual(["src/lib/data/destinations.functions.ts", "src/lib/data/nationalParks.functions.ts"]);
+    for (const f of importers) expect(f, f).toMatch(/\.functions\.ts$/);
   });
 });
