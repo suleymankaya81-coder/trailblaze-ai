@@ -20,7 +20,7 @@ import { accessKind } from "@/lib/data/placeChrome";
 import { AffiliateNote } from "@/components/shared/AffiliateNote";
 import type { TourTopic } from "@/lib/affiliates/viatorTopics";
 import type { GearTopic } from "@/lib/data/tripGear";
-import { guideHeroPhoto, type GuideFamily } from "@/lib/data/guidePhotos";
+import { guideHeroPhoto, guideShareImage, shareRendition, type GuideFamily } from "@/lib/data/guidePhotos";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { Link } from "@/components/site/LocalLink";
 import { canonicalPath, destinationPath, guideByPageType, guidePath, legacyGuidePath } from "@/lib/routes/paths";
@@ -98,13 +98,20 @@ export const Route = createFileRoute("/destinations/$slug/$region/$place/$guide"
     const title = fitText([page.seoTitle ?? h1], TITLE_MAX);
     const description = fitText([page.seoDescription ?? page.introContent ?? ""], DESCRIPTION_MAX);
     const url = `${BASE}${canonicalPath(page.path)}`;
+    // Share image = the photo the hero shows: own cover, else the same rotated place photo the page picks.
+    const { dest } = loaderData;
+    const shown = loaderData.photos.flatMap((p) => (p && isPlaceActivityPhoto(p.url, destination.slug, dest?.cardPhotos) ? [p.url] : []));
     const coverImage = landingCoverAssets[page.path]
       ? `${BASE}${landingCoverAssets[page.path]}`
-      : page.coverImage ?? destination.heroImage;
+      : shareRendition(page.coverImage)
+        ?? (dest ? guideShareImage({ ...dest, heroImage: destination.heroImage, photoCredit: destination.photoCredit }, GUIDE_PHOTO_FAMILY[page.pageType] ?? "best_time", shown) : null)
+        ?? shareRendition(destination.heroImage);
+    // Structured data keeps naming the page's own cover or the place photo (shown as the thumbnail).
+    const articleImage = landingCoverAssets[page.path] ? `${BASE}${landingCoverAssets[page.path]}` : page.coverImage ?? destination.heroImage;
     // Passed as an object: "script:ld+json" serializes it once (a string would be double-encoded).
     const jsonLd = [
       guideArticleJsonLd({
-        headline: h1, description, url, image: coverImage, sections,
+        headline: h1, description, url, image: articleImage, sections,
         publishedAt: page.publishedAt, createdAt: page.createdAt, updatedAt: page.updatedAt,
         place: { name: destination.name, url: `${BASE}${destinationPath(destination.slug)}` },
       }),

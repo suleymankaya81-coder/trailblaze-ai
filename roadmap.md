@@ -1,3 +1,7 @@
+## December 3 guide search snippets and photo check
+- [x] Check all 8,088 hero, gallery and guide-cover photo addresses: one broken gallery photo (Jacques-Cartier) removed with its credit; all others load.
+- [x] Complete 88 truncated guide descriptions, replace the retired brand in 46 guide titles, rebuild RV/no-reservation/fly-and-drive snippets around the searched phrase, and make each guide's share image the photo its hero shows. SEO invariants and guide tests pass; code changes need publication.
+
 ## December 2 campaign removal
 - [x] Remove Black Friday promotions and top advertising strips; restore regular homepage and destination rental cards with tracked partner links.
 - [x] Verify rental links, desktop/phone presentation and relevant tests: 94 tests pass; home/Yosemite 200, regular tracked RV/car targets present, no campaign links, desktop/390px screenshots and no page errors/overflow. Live rollout requires publication.

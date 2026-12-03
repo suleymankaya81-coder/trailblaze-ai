@@ -41,3 +41,32 @@ describe("No-reservation guide search metadata", () => {
     expect(noReservationDescription(long).length).toBeLessThanOrEqual(DESCRIPTION_MAX);
   });
 });
+
+import { guideSearchDescription } from "./guidesSeo";
+
+describe("guide search snippets", () => {
+  const acadia = { name: "Acadia National Park", region: "Mount Desert Island, Maine", airportCode: "BHB", airportName: "Hancock County-Bar Harbor Airport", driveMinutes: 20, tripDurationDays: "3–4 days", bestSeason: "June – early October" };
+  it("open with the searched phrase and close with stored facts", () => {
+    const rv = guideSearchDescription(acadia, "rv-camping");
+    expect(rv.startsWith("RV camping near Acadia National Park")).toBe(true);
+    expect(rv).toContain("Best season: June – early October");
+    expect(guideSearchDescription(acadia, "no-reservation").startsWith("Do you need a reservation for Acadia National Park?")).toBe(true);
+    const fly = guideSearchDescription(acadia, "fly-and-drive");
+    expect(fly).toContain("BHB");
+    expect(fly).toContain("20 min");
+  });
+  it("stays within 70–160 characters for short and very long names", () => {
+    const long = { ...acadia, name: "Wrangell–St. Elias National Park and Preserve Backcountry Area", region: "Copper River Valley, Southcentral Alaska" };
+    for (const f of [acadia, long, { name: "Zion", airportCode: null, driveMinutes: null }]) {
+      for (const family of ["rv-camping", "no-reservation"] as const) {
+        const d = guideSearchDescription(f, family);
+        expect(d.length).toBeGreaterThanOrEqual(70);
+        expect(d.length).toBeLessThanOrEqual(DESCRIPTION_MAX);
+      }
+    }
+  });
+  it("leaves out unknown facts: no season, stay or airport is invented", () => {
+    const d = guideSearchDescription({ name: "Kozara National Park", airportCode: null, driveMinutes: null, bestSeason: "No verified visitor-season recommendation is available; consult the park authority." }, "rv-camping");
+    expect(d).not.toMatch(/season|stay|drive from|verified/i);
+  });
+});

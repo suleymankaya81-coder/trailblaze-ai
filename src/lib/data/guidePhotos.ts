@@ -5,6 +5,7 @@
 import { photos as EXCLUDED } from "@/data/photo-exclusions.json";
 import { licenseUrl, parsePhotoCredit, type ImageCredit } from "@/lib/seo/imageCredit";
 import { placeActivityPhotos, type PlacePhotos } from "@/lib/data/destinationCardPhotos";
+import { SITE_ORIGIN } from "@/config/site";
 
 /** A stored photo reviewed as showing a different place. */
 export const isExcludedPhoto = (slug: string, url: string | null | undefined) => !!url && (EXCLUDED as Record<string, string>)[slug] === url;
@@ -47,4 +48,17 @@ export function guideHeroPhoto(place: PhotoPlace, family: GuideFamily, avoid: re
 export function routeHeroImage(stops: { slug: string; heroImage: string }[], skipFirst: boolean): string | null {
   const list = skipFirst ? [...stops.slice(1), stops[0]] : stops;
   return list.find((s) => s?.heroImage?.startsWith("https://") && !isExcludedPhoto(s.slug, s.heroImage))?.heroImage ?? null;
+}
+
+/** Share-sized absolute rendition of a displayed photo: Wikimedia thumbnails wider than 1280 px are requested at 1280 px. */
+export function shareRendition(url: string | null | undefined): string | null {
+  if (!url) return null;
+  const abs = url.startsWith("/") ? `${SITE_ORIGIN}${url}` : url;
+  if (!abs.startsWith("https://")) return null;
+  return abs.replace(/(\/wikipedia\/commons\/thumb\/.+\/)(\d+)px-/, (m, path: string, w: string) => (Number(w) > 1280 ? `${path}1280px-` : m));
+}
+
+/** og:image / twitter:image of a guide: the same photo its hero shows (never a different one). */
+export function guideShareImage(place: PhotoPlace, family: GuideFamily, avoid: readonly string[] = []): string | null {
+  return shareRendition(guideHeroPhoto(place, family, avoid)?.url);
 }

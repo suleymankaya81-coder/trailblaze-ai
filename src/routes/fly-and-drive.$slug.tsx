@@ -1,6 +1,5 @@
 import type * as React from "react";
 import { DailyRoutes } from "@/components/guides/DailyRoutes";
-import { travelDescription } from "@/lib/seo/travelMetadata";
 import { T, useLocale } from "@/lib/i18n";
 import { deAlternates } from "@/lib/i18n/deTemplate";
 import { TripSnapshot, TripQuickNav } from "@/components/destination/TripSnapshot";
@@ -8,6 +7,8 @@ import { ArrivalAlternatives } from "@/components/destination/ArrivalAlternative
 import { familySnapshot } from "@/lib/data/familySnapshot";
 import { TripEssentials } from "@/components/destination/TripEssentials";
 import { accessKind } from "@/lib/data/placeChrome";
+import { guideShareImage } from "@/lib/data/guidePhotos";
+import { guideSearchDescription } from "@/lib/seo/guidesSeo";
 import { createFileRoute, notFound, redirect, useLoaderData } from "@tanstack/react-router";
 
 import { Header } from "@/components/site/Header";
@@ -19,7 +20,7 @@ import { getDestinationPageData } from "@/lib/data/destinations.functions";
 import { getLandingLinksForDestination } from "@/lib/data/landingPages.functions";
 import { PlanDeeper } from "@/components/guides/PlanDeeper";
 import { getAirportSiblings } from "@/lib/data/flyDrive.functions";
-import { SITE, flyDriveDescription, flyDriveFaqs, flyDriveJsonLd, flyDriveTitle, parseFlyDriveCandidates } from "@/lib/seo/flyDrive";
+import { SITE, flyDriveFaqs, flyDriveJsonLd, flyDriveTitle, parseFlyDriveCandidates } from "@/lib/seo/flyDrive";
 import { flyDriveFamily } from "@/lib/seo/families";
 import { AnswerLead } from "@/components/guides/AnswerLead";
 import { flyDriveAnswer } from "@/lib/seo/familyAnswers";
@@ -48,8 +49,9 @@ export const Route = createFileRoute("/fly-and-drive/$slug")({
     if (!loaderData) return { meta: [{ title: "Unavailable — WildParkRoutes" }, { name: "robots", content: "noindex" }] };
     const { dest, faqs, url } = loaderData;
     const title = flyDriveTitle(dest);
-    const description = travelDescription(dest, "fly-and-drive", flyDriveDescription(dest));
-    const img = dest.heroImage.startsWith("https://") ? dest.heroImage : null;
+    const description = guideSearchDescription(dest, "fly-and-drive");
+    // Same photo as the hero this guide shows, in a share-sized rendition.
+    const img = guideShareImage(dest, "fly_and_drive");
     return {
       meta: [
         { title },

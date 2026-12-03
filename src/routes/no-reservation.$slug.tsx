@@ -1,6 +1,5 @@
 import { T, useLocale } from "@/lib/i18n";
 import { DailyRoutes } from "@/components/guides/DailyRoutes";
-import { travelDescription } from "@/lib/seo/travelMetadata";
 import type * as React from "react";
 import { deAlternates } from "@/lib/i18n/deTemplate";
 import { Thumb, SwipeRow } from "@/components/ui-kit";
@@ -11,7 +10,7 @@ import carImg from "@/assets/thumbs/car.jpg";
 import { BookingStepsStrip } from "@/components/guides/BookingStepsStrip";
 import { TripSnapshot, TripQuickNav } from "@/components/destination/TripSnapshot";
 import { ArrivalAlternatives } from "@/components/destination/ArrivalAlternatives";
-import { guideHeroPhoto } from "@/lib/data/guidePhotos";
+import { guideHeroPhoto, guideShareImage } from "@/lib/data/guidePhotos";
 import { familySnapshot } from "@/lib/data/familySnapshot";
 import { TripEssentials } from "@/components/destination/TripEssentials";
 import { accessKind } from "@/lib/data/placeChrome";
@@ -33,7 +32,7 @@ import { getDestinationAnswers } from "@/lib/data/destinationAnswers";
 import { SITE, formatDriveShort } from "@/lib/seo/flyDrive";
 import { destGuideJsonLd, jsonLdScript, noReservationFaqs, reservationNote } from "@/lib/seo/guides";
 import { noReservationFamily } from "@/lib/seo/families";
-import { noReservationDescription, noReservationTitle } from "@/lib/seo/guidesSeo";
+import { guideSearchDescription, noReservationTitle } from "@/lib/seo/guidesSeo";
 import { AnswerLead } from "@/components/guides/AnswerLead";
 import { ReservationFactsTable } from "@/components/guides/ParkFacts";
 import { noReservationAnswer } from "@/lib/seo/familyAnswers";
@@ -54,8 +53,9 @@ export const Route = createFileRoute("/no-reservation/$slug")({
     if (!loaderData) return { meta: [{ title: "Unavailable — WildParkRoutes" }, { name: "robots", content: "noindex" }] };
     const { dest, faqs, url, robots } = loaderData;
     const title = noReservationTitle(dest);
-    const description = travelDescription(dest, "no-reservation", noReservationDescription(dest));
-    const img = dest.heroImage.startsWith("https://") ? dest.heroImage : null;
+    const description = guideSearchDescription(dest, "no-reservation");
+    // Same photo as the hero this guide shows, in a share-sized rendition.
+    const img = guideShareImage(dest, "no_reservation");
     return {
       meta: [
         { title },

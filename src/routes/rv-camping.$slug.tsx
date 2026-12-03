@@ -1,6 +1,5 @@
 import { T, useLocale } from "@/lib/i18n";
 import { DailyRoutes } from "@/components/guides/DailyRoutes";
-import { travelDescription } from "@/lib/seo/travelMetadata";
 import type * as React from "react";
 import { deAlternates } from "@/lib/i18n/deTemplate";
 import { Thumb, SwipeRow } from "@/components/ui-kit";
@@ -13,7 +12,7 @@ import { TripSnapshot, TripQuickNav } from "@/components/destination/TripSnapsho
 import { estimateFor } from "@/lib/data/servicePhotos";
 import { formatPrice, formatStoredPrice, priceUnit } from "@/lib/format/price";
 import { accessKind } from "@/lib/data/placeChrome";
-import { guideHeroPhoto } from "@/lib/data/guidePhotos";
+import { guideHeroPhoto, guideShareImage } from "@/lib/data/guidePhotos";
 import { familySnapshot } from "@/lib/data/familySnapshot";
 import { TripEssentials } from "@/components/destination/TripEssentials";
 import { Link } from "@/components/site/LocalLink";
@@ -41,7 +40,7 @@ import { partnerLabel } from "@/lib/affiliates/compliance";
 import { SITE, formatDriveShort } from "@/lib/seo/flyDrive";
 import { destGuideJsonLd, jsonLdScript, reservationNote, rvFaqs } from "@/lib/seo/guides";
 import { rvCampingFamily } from "@/lib/seo/families";
-import { rvCampingDescription, rvCampingTitle } from "@/lib/seo/guidesSeo";
+import { guideSearchDescription, rvCampingTitle } from "@/lib/seo/guidesSeo";
 import { AnswerLead } from "@/components/guides/AnswerLead";
 import { rvAnswer } from "@/lib/seo/familyAnswers";
 
@@ -60,8 +59,9 @@ export const Route = createFileRoute("/rv-camping/$slug")({
     if (!loaderData) return { meta: [{ title: "Unavailable — WildParkRoutes" }, { name: "robots", content: "noindex" }] };
     const { dest, faqs, url } = loaderData;
     const title = rvCampingTitle(dest);
-    const description = travelDescription(dest, "rv-camping", rvCampingDescription(dest));
-    const img = dest.heroImage.startsWith("https://") ? dest.heroImage : null;
+    const description = guideSearchDescription(dest, "rv-camping");
+    // Same photo as the hero this guide shows, in a share-sized rendition.
+    const img = guideShareImage(dest, "rv_camping");
     return {
       meta: [
         { title },

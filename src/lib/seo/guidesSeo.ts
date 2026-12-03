@@ -6,6 +6,7 @@
 // from the destination guide ("{name} travel guide") and the four search pages.
 import { BRAND, DESCRIPTION_MAX, TITLE_MAX, fitText, titleName } from "./routeSeo";
 import { formatDriveShort } from "./flyDrive";
+import { genuineSeason } from "./season";
 
 export type GuideSeoInput = {
   name: string;
@@ -73,4 +74,56 @@ export function noReservationDescription(d: GuideSeoInput): string {
     ],
     DESCRIPTION_MAX,
   );
+}
+
+// ---- Search snippets of the three guide families ----
+// The snippet opens with the phrase people search ("RV camping near …", "Do you need a reservation for …",
+// "Closest airport to …") and ends with the place's stored facts. Unknown facts are left out; the season is
+// used only when genuineSeason() accepts it.
+export type GuideSnippetFacts = GuideSeoInput & { region?: string | null; tripDurationDays?: string | null; bestSeason?: string | null; airportName?: string | null };
+export type GuideSnippetFamily = "rv-camping" | "no-reservation" | "fly-and-drive";
+
+function leads(f: GuideSnippetFacts, family: GuideSnippetFamily): string[] {
+  const drive = f.airportCode && f.driveMinutes != null ? formatDriveShort(f.driveMinutes) : null;
+  const place = f.region && !f.name.includes(f.region) ? `${f.name} (${f.region})` : f.name;
+  if (family === "rv-camping") {
+    return [
+      ...(drive ? [`RV camping near ${place}: RV parks, campgrounds and motorhome rental, ${drive} drive from ${f.airportCode}.`, `RV camping near ${f.name}: RV parks, campgrounds and motorhome rental, ${drive} drive from ${f.airportCode}.`] : []),
+      `RV camping near ${place}: RV parks, campgrounds, motorhome rental and overnight stops.`,
+      `RV camping near ${f.name}: RV parks, campgrounds, motorhome rental and overnight stops.`,
+      `RV camping near ${f.name}: RV parks, campgrounds and motorhome rental.`,
+    ];
+  }
+  if (family === "no-reservation") {
+    return [
+      `Do you need a reservation for ${f.name}? Entry rules, timing tips to get in without one and nearby no-booking alternatives.`,
+      `Do you need a reservation for ${f.name}? Entry rules, how to visit without one and backup plans.`,
+      `${f.name} reservations: entry rules and how to visit without one.`,
+    ];
+  }
+  return drive
+    ? [
+        ...(f.airportName ? [`Closest airport to ${f.name}: ${f.airportName} (${f.airportCode}), about ${drive} by car. Flights, car rental and first-night stays.`] : []),
+        `Fly into ${f.airportCode} for ${f.name}: ${drive} drive, flights, airport car rental and first-night stays.`,
+        `Fly into ${f.airportCode} for ${f.name}: ${drive} drive, car rental and first night.`,
+      ]
+    : [];
+}
+
+export function guideSearchDescription(f: GuideSnippetFacts, family: GuideSnippetFamily): string {
+  const season = genuineSeason(f.bestSeason);
+  const days = f.tripDurationDays?.trim() || null;
+  const tails = [
+    season && days ? ` Best season: ${season}; typical stay ${days}.` : null,
+    season ? ` Best season: ${season}.` : null,
+    days ? ` Typical stay: ${days}.` : null,
+  ].filter((t): t is string => t !== null);
+  const all = leads(f, family);
+  // The richest stored-fact ending that fits a full lead wins (season before region detail); the shortest
+  // lead and a lead without facts are last resorts.
+  const full = all.length > 1 ? all.slice(0, -1) : all;
+  for (const tail of tails) for (const lead of full) if ((lead + tail).length <= DESCRIPTION_MAX) return lead + tail;
+  for (const tail of tails) for (const lead of all) if ((lead + tail).length <= DESCRIPTION_MAX) return lead + tail;
+  for (const lead of all) if (lead.length <= DESCRIPTION_MAX) return lead;
+  return fitText(all.length ? all : [`${f.name}.`], DESCRIPTION_MAX);
 }
