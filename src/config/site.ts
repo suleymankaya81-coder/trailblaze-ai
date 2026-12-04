@@ -17,7 +17,7 @@ export const SITE_DOMAIN = new URL(SITE_ORIGIN).host;
 export const BRAND_NAME = "WildParkRoutes";
 /**
  * Public contact address (Organization schema, contact and about pages).
- * PLACEHOLDER until the owner confirms the final address.
+ * Confirmed Google Workspace address for public enquiries.
  */
 export const CONTACT_EMAIL = "info@wildparkroutes.com";
 /** Square brand logo (rendered from public/favicon.svg), at least 112×112 px as Google requires. */

@@ -1,3 +1,7 @@
+## December 4 about, contact and legal corrections
+- [x] Align privacy and contact wording with stored contact submissions, document actual sources and editorial limits, translate the German About additions, and date the revised pages December 4, 2026.
+- [x] All 19 relevant tests pass; six desktop pages and three phone pages return 200, correct dates and wording, no overflow or page errors. Preview build OK; publication remains owner-controlled.
+
 ## December 3 guide search snippets and photo check
 - [x] Check all 8,088 hero, gallery and guide-cover photo addresses: one broken gallery photo (Jacques-Cartier) removed with its credit; all others load.
 - [x] Complete 88 truncated guide descriptions, replace the retired brand in 46 guide titles, rebuild RV/no-reservation/fly-and-drive snippets around the searched phrase, and make each guide's share image the photo its hero shows. SEO invariants and guide tests pass; code changes need publication.

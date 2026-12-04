@@ -55,6 +55,7 @@ function ContactPage() {
             Found a broken link, a listing that's out of date, or a destination you'd like to see
             covered? We read everything that comes in.
           </p>
+          <p className="mt-2 text-xs text-muted-foreground">Last updated December 4, 2026</p>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_1.4fr]">
@@ -110,7 +111,7 @@ function ContactPage() {
             className="rounded-lg border border-border bg-card p-6 md:p-8"
           >
             <p className="text-sm text-muted-foreground">
-              Your message goes straight to our inbox at {CONTACT_EMAIL} — we read everything.
+              This form saves your name, email address and message on our site for review; it does not send an email to our inbox. To email us directly, use the Email us link at {CONTACT_EMAIL}.
             </p>
             <div className="mt-6 space-y-4">
               <div className="space-y-1.5">
@@ -155,7 +156,7 @@ function ContactPage() {
               </div>
             </div>
             {error && <p role="alert" className="mt-4 text-sm text-destructive">{error}</p>}
-            {sent && <p role="status" className="mt-4 text-sm text-muted-foreground">Thanks — your message has been sent. We reply within a few business days.</p>}
+            {sent && <p role="status" className="mt-4 text-sm text-muted-foreground">Thanks — your message has been saved for review, not emailed. For direct email, contact {CONTACT_EMAIL}.</p>}
             <Button type="submit" disabled={sending} className="mt-6 min-h-12 w-full">
               {sending ? "Sending…" : "Send message"}
             </Button>

@@ -29,7 +29,7 @@ function PrivacyPage() {
       eyebrow="Legal"
       title="Privacy Policy"
       lede="This policy explains what information WildParkRoutes collects when you use the site, how we use it, and the choices you have."
-      updated="October 24, 2026"
+      updated="December 4, 2026"
     >
       <section>
         <h2>Overview</h2>
@@ -43,7 +43,7 @@ function PrivacyPage() {
       <section>
         <h2>Information we collect</h2>
         <p>We keep data collection minimal. The Site does not require an account to use, and we
-          do not collect names, mailing addresses, or payment details — bookings and purchases
+          collect your name and email only when you contact us. We do not collect mailing addresses or payment details — bookings and purchases
           happen entirely on our partners' sites, not on WildParkRoutes.</p>
         <ul>
           <li>
@@ -65,9 +65,10 @@ function PrivacyPage() {
           </li>
           <li>
             <strong>Contact form.</strong> If you use the <Link to="/contact">Contact</Link> page,
-            the form prepares a message in your own email app. The Site does not submit or store
-            those form details. We receive your name, email address and message only if you send
-            that email to us, so we can respond.
+            submitting the form stores your name, email address and message in our site's database
+            so we can review your enquiry and respond. Form submissions are not automatically
+            emailed to our Google Workspace inbox. The separate email link opens your own email
+            app; if you send that email, we receive it at info@wildparkroutes.com.
           </li>
         </ul>
       </section>

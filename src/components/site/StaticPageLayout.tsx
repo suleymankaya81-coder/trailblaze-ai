@@ -33,7 +33,7 @@ export function StaticPageLayout({
           </p>
           <h1 className="mt-3 font-display text-[34px] leading-tight text-foreground md:text-[56px]">{typeof title==="string"?<T>{title}</T>:title}</h1>
           {lede && <p className="mt-4 text-base text-muted-foreground">{typeof lede==="string"?<T>{lede}</T>:lede}</p>}
-          {updated && <p className="mt-2 text-xs text-muted-foreground">Last updated {updated}</p>}
+          {updated && <p className="mt-2 text-xs text-muted-foreground"><T>Last updated</T> <T>{updated}</T></p>}
         </div>
         </div>
         </div>

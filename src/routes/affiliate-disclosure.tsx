@@ -29,7 +29,7 @@ function AffiliateDisclosurePage() {
       eyebrow="Transparency"
       title="Affiliate Disclosure"
       lede="WildParkRoutes may earn a commission when you book or purchase through links on this site, at no extra cost to you."
-      updated="October 25, 2026"
+      updated="December 4, 2026"
     >
       <section>
         <h2>How this works</h2>

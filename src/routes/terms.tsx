@@ -28,7 +28,7 @@ function TermsPage() {
       eyebrow="Legal"
       title="Terms of Use"
       lede="Please read these terms before using WildParkRoutes. By browsing or using the Site, you agree to them."
-      updated="October 24, 2026"
+      updated="December 4, 2026"
     >
       <section>
         <h2>Acceptance of terms</h2>
