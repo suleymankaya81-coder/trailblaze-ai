@@ -31,6 +31,7 @@ const groups = [
     { to: "/about", label: "About" },
     { to: "/contact", label: "Contact" },
     { to: "/affiliate-disclosure", label: "Affiliate Disclosure" },
+    { to: "/data-sources", label: "Official Data Sources" },
     { to: "/privacy", label: "Privacy Policy" },
     { to: "/terms", label: "Terms of Use" },
   ] },

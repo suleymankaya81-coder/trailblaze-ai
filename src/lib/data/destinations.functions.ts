@@ -18,6 +18,8 @@ import { climateForPlace } from "@/lib/data/climate.functions";
 import { arrivalService, type ArrivalService } from "@/lib/data/airports.server";
 import { parkFactsFor } from "@/lib/data/parkFacts.server";
 import type { ParkFactsView } from "@/lib/data/parkFacts";
+import { getOfficialPlace, type OfficialPlace } from "@/lib/official/officialPlace.server";
+import { isUsParkSlug } from "@/lib/official/usParks";
 import { storedDayPoints } from "@/lib/routes/dayRoutePoints.server";
 import { placeCardPhotos } from "@/lib/data/cardPhotos.server";
 import { placeMetaDescription } from "@/lib/seo/placeMeta.server";
@@ -90,6 +92,9 @@ export type DestinationView = {
   arrival?: ArrivalService | null;
   /** Official nps.gov / recreation.gov facts for this place (pilot parks only; server-side lookup), else null. */
   parkFacts?: ParkFactsView | null;
+  /** DB-backed NPS fees/campgrounds/visitor-centers/photos (official_* tables), fills gaps parkFacts leaves
+   *  open; US park pages only (server-side lookup). See src/lib/official/officialPlace.server.ts. */
+  officialPlace?: OfficialPlace | null;
   /** This place's canonical stored day routes (server-side lookup). */
   dayRoutePoints: RoutePoint[][] | null;
   /** Place-specific card photos (server-side lookup), or null for built-in/shared photos only. */
@@ -219,6 +224,11 @@ export const getDestinationPageData = createServerFn({ method: "GET" })
       });
     }
 
+    const localParkFacts = parkFactsFor(dest.slug);
+    // US park pages only (official_place_map's 61 reviewed NPS mappings); everywhere else this stays null
+    // without a DB round-trip. getOfficialPlace itself also returns null when there is simply no data.
+    const officialPlace = isUsParkSlug(dest.slug) ? await getOfficialPlace(dest.slug, localParkFacts) : null;
+
     return {
       slug: dest.slug,
       name: dest.name,
@@ -246,7 +256,8 @@ export const getDestinationPageData = createServerFn({ method: "GET" })
       climate: climateForPlace(dest.slug),
       // Scheduled-service check of the stored nearest airport (OurAirports) + nearest scheduled alternatives.
       arrival: arrivalService(dest.nearest_airport_code, dest.lat, dest.lng),
-      parkFacts: parkFactsFor(dest.slug),
+      parkFacts: localParkFacts,
+      officialPlace,
       dayRoutePoints: storedDayPoints(dest.slug),
       cardPhotos: placeCardPhotos(dest.slug),
       metaDescription: placeMetaDescription(dest.slug),
