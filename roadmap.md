@@ -1,3 +1,8 @@
+## December 8 official-data follow-up
+- [x] Allow anonymous and signed-in reads of reviewed place mappings and facts only; correct DOC and Natural England source terms.
+- [x] Point the root project rules to the official-data rules and pass the focused access tests.
+- [ ] Publish the saved changes and report the latest three ingest-nps scheduler runs if run history is available.
+
 ## December 4 about, contact and legal corrections
 - [x] Align privacy and contact wording with stored contact submissions, document actual sources and editorial limits, translate the German About additions, and date the revised pages December 4, 2026.
 - [x] All 19 relevant tests pass; six desktop pages and three phone pages return 200, correct dates and wording, no overflow or page errors. Preview build OK; publication remains owner-controlled.
