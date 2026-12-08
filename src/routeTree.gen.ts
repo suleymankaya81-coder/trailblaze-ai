@@ -44,6 +44,7 @@ import { Route as RoadTripsNorthCoast500RouteImport } from './routes/road-trips.
 import { Route as RvCampingIndexRouteImport } from './routes/rv-camping.index'
 import { Route as RvCampingSlugRouteImport } from './routes/rv-camping.$slug'
 import { Route as TripBuilderSlugRouteImport } from './routes/trip-builder.$slug'
+import { Route as ApiPublicIngestNpsRouteImport } from './routes/api/public/ingest-nps'
 import { Route as DeCorridorsIndexRouteImport } from './routes/de.corridors.index'
 import { Route as DeCorridorsSlugRouteImport } from './routes/de.corridors.$slug'
 import { Route as DeDestinationsIndexRouteImport } from './routes/de.destinations.index'
@@ -253,6 +254,11 @@ const RvCampingSlugRoute = RvCampingSlugRouteImport.update({
 const TripBuilderSlugRoute = TripBuilderSlugRouteImport.update({
   id: '/trip-builder/$slug',
   path: '/trip-builder/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicIngestNpsRoute = ApiPublicIngestNpsRouteImport.update({
+  id: '/api/public/ingest-nps',
+  path: '/api/public/ingest-nps',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DeCorridorsIndexRoute = DeCorridorsIndexRouteImport.update({
@@ -465,6 +471,7 @@ export interface FileRoutesByFullPath {
   '/no-reservation/': typeof NoReservationIndexRoute
   '/road-trips/': typeof RoadTripsIndexRoute
   '/rv-camping/': typeof RvCampingIndexRoute
+  '/api/public/ingest-nps': typeof ApiPublicIngestNpsRoute
   '/de/corridors/$slug': typeof DeCorridorsSlugRoute
   '/de/fly-and-drive/$slug': typeof DeFlyAndDriveSlugRoute
   '/de/no-reservation/$slug': typeof DeNoReservationSlugRoute
@@ -532,6 +539,7 @@ export interface FileRoutesByTo {
   '/no-reservation': typeof NoReservationIndexRoute
   '/road-trips': typeof RoadTripsIndexRoute
   '/rv-camping': typeof RvCampingIndexRoute
+  '/api/public/ingest-nps': typeof ApiPublicIngestNpsRoute
   '/de/corridors/$slug': typeof DeCorridorsSlugRoute
   '/de/fly-and-drive/$slug': typeof DeFlyAndDriveSlugRoute
   '/de/no-reservation/$slug': typeof DeNoReservationSlugRoute
@@ -602,6 +610,7 @@ export interface FileRoutesById {
   '/no-reservation/': typeof NoReservationIndexRoute
   '/road-trips/': typeof RoadTripsIndexRoute
   '/rv-camping/': typeof RvCampingIndexRoute
+  '/api/public/ingest-nps': typeof ApiPublicIngestNpsRoute
   '/de/corridors/$slug': typeof DeCorridorsSlugRoute
   '/de/fly-and-drive/$slug': typeof DeFlyAndDriveSlugRoute
   '/de/no-reservation/$slug': typeof DeNoReservationSlugRoute
@@ -673,6 +682,7 @@ export interface FileRouteTypes {
     | '/no-reservation/'
     | '/road-trips/'
     | '/rv-camping/'
+    | '/api/public/ingest-nps'
     | '/de/corridors/$slug'
     | '/de/fly-and-drive/$slug'
     | '/de/no-reservation/$slug'
@@ -740,6 +750,7 @@ export interface FileRouteTypes {
     | '/no-reservation'
     | '/road-trips'
     | '/rv-camping'
+    | '/api/public/ingest-nps'
     | '/de/corridors/$slug'
     | '/de/fly-and-drive/$slug'
     | '/de/no-reservation/$slug'
@@ -809,6 +820,7 @@ export interface FileRouteTypes {
     | '/no-reservation/'
     | '/road-trips/'
     | '/rv-camping/'
+    | '/api/public/ingest-nps'
     | '/de/corridors/$slug'
     | '/de/fly-and-drive/$slug'
     | '/de/no-reservation/$slug'
@@ -875,6 +887,7 @@ export interface RootRouteChildren {
   NoReservationIndexRoute: typeof NoReservationIndexRoute
   RoadTripsIndexRoute: typeof RoadTripsIndexRoute
   RvCampingIndexRoute: typeof RvCampingIndexRoute
+  ApiPublicIngestNpsRoute: typeof ApiPublicIngestNpsRoute
   DestinationsSlugBestTimeRoute: typeof DestinationsSlugBestTimeRoute
   ExperiencesPlaceSlugRoute: typeof ExperiencesPlaceSlugRoute
   GearCategoryKeyRoute: typeof GearCategoryKeyRoute
@@ -1130,6 +1143,13 @@ declare module '@tanstack/react-router' {
       path: '/trip-builder/$slug'
       fullPath: '/trip-builder/$slug'
       preLoaderRoute: typeof TripBuilderSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/ingest-nps': {
+      id: '/api/public/ingest-nps'
+      path: '/api/public/ingest-nps'
+      fullPath: '/api/public/ingest-nps'
+      preLoaderRoute: typeof ApiPublicIngestNpsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/de/corridors/': {
@@ -1465,6 +1485,7 @@ const rootRouteChildren: RootRouteChildren = {
   NoReservationIndexRoute: NoReservationIndexRoute,
   RoadTripsIndexRoute: RoadTripsIndexRoute,
   RvCampingIndexRoute: RvCampingIndexRoute,
+  ApiPublicIngestNpsRoute: ApiPublicIngestNpsRoute,
   DestinationsSlugBestTimeRoute: DestinationsSlugBestTimeRoute,
   ExperiencesPlaceSlugRoute: ExperiencesPlaceSlugRoute,
   GearCategoryKeyRoute: GearCategoryKeyRoute,

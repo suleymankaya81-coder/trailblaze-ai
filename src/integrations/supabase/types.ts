@@ -24,6 +24,7 @@ export type Database = {
           session_id: string | null
           timestamp: string
         }
+        ComputedFields: never
         Insert: {
           destination_slug?: string | null
           id?: string
@@ -60,6 +61,7 @@ export type Database = {
           message: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -85,6 +87,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           completed?: number
           job_key: string
@@ -108,18 +111,19 @@ export type Database = {
           created_at: string
           entity_id: string
           entity_type: string
-          fields: Json
+          fields: NonNullable<Json>
           id: string
           locale: string
           reviewed_at: string | null
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entity_id: string
           entity_type: string
-          fields?: Json
+          fields?: NonNullable<Json>
           id?: string
           locale: string
           reviewed_at?: string | null
@@ -130,7 +134,7 @@ export type Database = {
           created_at?: string
           entity_id?: string
           entity_type?: string
-          fields?: Json
+          fields?: NonNullable<Json>
           id?: string
           locale?: string
           reviewed_at?: string | null
@@ -142,7 +146,7 @@ export type Database = {
       destinations: {
         Row: {
           access_type: string
-          affiliate_potential: Json
+          affiliate_potential: NonNullable<Json>
           airport_lat: number | null
           airport_lng: number | null
           aliases: string[]
@@ -181,7 +185,7 @@ export type Database = {
           recommended_duration: string | null
           region: string | null
           region_slug: string | null
-          relevance: Json
+          relevance: NonNullable<Json>
           scenic_score: number | null
           secondary_keywords: string[]
           seo_description: string | null
@@ -198,9 +202,10 @@ export type Database = {
           trip_tags: string[]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           access_type?: string
-          affiliate_potential?: Json
+          affiliate_potential?: NonNullable<Json>
           airport_lat?: number | null
           airport_lng?: number | null
           aliases?: string[]
@@ -239,7 +244,7 @@ export type Database = {
           recommended_duration?: string | null
           region?: string | null
           region_slug?: string | null
-          relevance?: Json
+          relevance?: NonNullable<Json>
           scenic_score?: number | null
           secondary_keywords?: string[]
           seo_description?: string | null
@@ -258,7 +263,7 @@ export type Database = {
         }
         Update: {
           access_type?: string
-          affiliate_potential?: Json
+          affiliate_potential?: NonNullable<Json>
           airport_lat?: number | null
           airport_lng?: number | null
           aliases?: string[]
@@ -297,7 +302,7 @@ export type Database = {
           recommended_duration?: string | null
           region?: string | null
           region_slug?: string | null
-          relevance?: Json
+          relevance?: NonNullable<Json>
           scenic_score?: number | null
           secondary_keywords?: string[]
           seo_description?: string | null
@@ -324,6 +329,7 @@ export type Database = {
           id: string
           session_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           destination_id?: string | null
@@ -355,6 +361,7 @@ export type Database = {
           origin: string | null
           price: number | null
         }
+        ComputedFields: never
         Insert: {
           airport_code: string
           fetched_at?: string
@@ -391,6 +398,7 @@ export type Database = {
           updated_at: string
           why_recommended: string | null
         }
+        ComputedFields: never
         Insert: {
           category: Database["public"]["Enums"]["offer_category"]
           commissionable?: boolean
@@ -443,6 +451,208 @@ export type Database = {
           },
         ]
       }
+      official_alerts: {
+        Row: {
+          category: string | null
+          description: string | null
+          external_id: string
+          id: string
+          place_slug: string
+          published_at: string | null
+          retrieved_at: string
+          source_id: string
+          title: string
+          url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string | null
+          description?: string | null
+          external_id: string
+          id?: string
+          place_slug: string
+          published_at?: string | null
+          retrieved_at: string
+          source_id: string
+          title: string
+          url?: string | null
+        }
+        Update: {
+          category?: string | null
+          description?: string | null
+          external_id?: string
+          id?: string
+          place_slug?: string
+          published_at?: string | null
+          retrieved_at?: string
+          source_id?: string
+          title?: string
+          url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "official_alerts_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "official_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      official_facts: {
+        Row: {
+          external_id: string
+          id: string
+          kind: string
+          payload: NonNullable<Json>
+          place_slug: string
+          retrieved_on: string
+          source_id: string
+          source_url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          external_id: string
+          id?: string
+          kind: string
+          payload?: NonNullable<Json>
+          place_slug: string
+          retrieved_on: string
+          source_id: string
+          source_url?: string | null
+        }
+        Update: {
+          external_id?: string
+          id?: string
+          kind?: string
+          payload?: NonNullable<Json>
+          place_slug?: string
+          retrieved_on?: string
+          source_id?: string
+          source_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "official_facts_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "official_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      official_media: {
+        Row: {
+          alt: string | null
+          caption: string | null
+          copyright_flag: boolean
+          credit: string | null
+          id: string
+          place_slug: string
+          retrieved_on: string
+          source_id: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          alt?: string | null
+          caption?: string | null
+          copyright_flag?: boolean
+          credit?: string | null
+          id?: string
+          place_slug: string
+          retrieved_on: string
+          source_id: string
+          url: string
+        }
+        Update: {
+          alt?: string | null
+          caption?: string | null
+          copyright_flag?: boolean
+          credit?: string | null
+          id?: string
+          place_slug?: string
+          retrieved_on?: string
+          source_id?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "official_media_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "official_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      official_place_map: {
+        Row: {
+          confidence: string
+          created_at: string
+          external_id: string
+          matched_by: string
+          place_slug: string
+          reviewed: boolean
+          source_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          confidence: string
+          created_at?: string
+          external_id: string
+          matched_by: string
+          place_slug: string
+          reviewed?: boolean
+          source_id: string
+        }
+        Update: {
+          confidence?: string
+          created_at?: string
+          external_id?: string
+          matched_by?: string
+          place_slug?: string
+          reviewed?: boolean
+          source_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "official_place_map_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "official_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      official_sources: {
+        Row: {
+          attribution: string | null
+          id: string
+          licence: string | null
+          name: string
+          terms_url: string | null
+          verified_on: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          attribution?: string | null
+          id: string
+          licence?: string | null
+          name: string
+          terms_url?: string | null
+          verified_on?: string | null
+        }
+        Update: {
+          attribution?: string | null
+          id?: string
+          licence?: string | null
+          name?: string
+          terms_url?: string | null
+          verified_on?: string | null
+        }
+        Relationships: []
+      }
       pin_assets: {
         Row: {
           channel: string
@@ -458,6 +668,7 @@ export type Database = {
           title: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           channel?: string
           created_at?: string
@@ -499,6 +710,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           country_code: string
           created_at?: string
@@ -528,6 +740,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           destination_slug: string
@@ -545,7 +758,7 @@ export type Database = {
       seo_landing_pages: {
         Row: {
           canonical_url: string | null
-          content_sections: Json
+          content_sections: NonNullable<Json>
           content_status: Database["public"]["Enums"]["landing_content_status"]
           cover_image: string | null
           cover_photo_credit: string | null
@@ -557,7 +770,7 @@ export type Database = {
           indexable: boolean
           intro_content: string | null
           inventory_filter: Json | null
-          inventory_requirements: Json
+          inventory_requirements: NonNullable<Json>
           keyword_difficulty: number | null
           last_content_reviewed_at: string | null
           noindex_reason: string | null
@@ -573,9 +786,10 @@ export type Database = {
           target_keyword: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           canonical_url?: string | null
-          content_sections?: Json
+          content_sections?: NonNullable<Json>
           content_status?: Database["public"]["Enums"]["landing_content_status"]
           cover_image?: string | null
           cover_photo_credit?: string | null
@@ -587,7 +801,7 @@ export type Database = {
           indexable?: boolean
           intro_content?: string | null
           inventory_filter?: Json | null
-          inventory_requirements?: Json
+          inventory_requirements?: NonNullable<Json>
           keyword_difficulty?: number | null
           last_content_reviewed_at?: string | null
           noindex_reason?: string | null
@@ -605,7 +819,7 @@ export type Database = {
         }
         Update: {
           canonical_url?: string | null
-          content_sections?: Json
+          content_sections?: NonNullable<Json>
           content_status?: Database["public"]["Enums"]["landing_content_status"]
           cover_image?: string | null
           cover_photo_credit?: string | null
@@ -617,7 +831,7 @@ export type Database = {
           indexable?: boolean
           intro_content?: string | null
           inventory_filter?: Json | null
-          inventory_requirements?: Json
+          inventory_requirements?: NonNullable<Json>
           keyword_difficulty?: number | null
           last_content_reviewed_at?: string | null
           noindex_reason?: string | null
@@ -646,24 +860,72 @@ export type Database = {
       viator_place_cache: {
         Row: {
           fetched_at: string
-          items: Json
+          items: NonNullable<Json>
           slug: string
         }
+        ComputedFields: never
         Insert: {
           fetched_at?: string
-          items?: Json
+          items?: NonNullable<Json>
           slug: string
         }
         Update: {
           fetched_at?: string
-          items?: Json
+          items?: NonNullable<Json>
           slug?: string
         }
         Relationships: []
       }
     }
     Views: {
-      [_ in never]: never
+      official_alerts_live: {
+        Row: {
+          attribution: string | null
+          category: string | null
+          description: string | null
+          external_id: string | null
+          place_slug: string | null
+          published_at: string | null
+          retrieved_at: string | null
+          source_id: string | null
+          source_name: string | null
+          title: string | null
+          url: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "official_alerts_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "official_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      official_media_public: {
+        Row: {
+          alt: string | null
+          caption: string | null
+          credit: string | null
+          licence: string | null
+          place_slug: string | null
+          retrieved_on: string | null
+          source_id: string | null
+          source_name: string | null
+          url: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "official_media_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "official_sources"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       save_trip_plan: {
