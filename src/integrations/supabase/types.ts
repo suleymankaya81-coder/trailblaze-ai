@@ -631,7 +631,6 @@ export type Database = {
           id: string
           licence: string | null
           name: string
-          refresh_interval: string | null
           terms_url: string | null
           verified_on: string | null
         }
@@ -641,7 +640,6 @@ export type Database = {
           id: string
           licence?: string | null
           name: string
-          refresh_interval?: string | null
           terms_url?: string | null
           verified_on?: string | null
         }
@@ -650,7 +648,6 @@ export type Database = {
           id?: string
           licence?: string | null
           name?: string
-          refresh_interval?: string | null
           terms_url?: string | null
           verified_on?: string | null
         }
