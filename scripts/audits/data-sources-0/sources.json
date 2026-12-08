@@ -1,0 +1,136 @@
+{
+  "methodology": "Every host below was tested directly (curl, User-Agent \"WPR-data-audit\", max 1 req/s) from this sandbox before anything else. All 11 distinct hosts across the 6 sources were rejected by this session's egress proxy as a policy denial (HTTP 403 on CONNECT), not a timeout or a site-side error -- confirmed via the proxy's own status/relay-failure log, not inferred. Per this task's explicit rule ('if a host is blocked, list it and stop for that source; do not work around it'), no attempt was made to create a new network environment or route around the block, unlike in other tasks this session has done. Everything under each source's 'documentation' key below comes from WebSearch (a separate service, not subject to this proxy's allowlist) and is clearly NOT the same as a live-verified fact -- it is what public documentation and third-party pages say, with their own uncertainty carried over. Nothing in this file should be treated as confirmed until re-run from an environment that can actually reach these hosts.",
+  "sources": [
+    {
+      "id": "nps",
+      "name": "US National Park Service Data API",
+      "primary_host": "developer.nps.gov",
+      "access_status": "blocked_by_proxy_and_missing_key",
+      "verified_on": null,
+      "api_key_env_var": "NPS_API_KEY",
+      "api_key_present": false,
+      "note_on_key": "Per this task's rule 'if missing, say so and skip that source' -- NPS_API_KEY is not set in this environment, so this source would be skipped on that basis alone even if the host were reachable.",
+      "documentation": {
+        "base_url": "https://developer.nps.gov/api/v1/ (per NPS's own developer docs, not independently confirmed live)",
+        "auth_method": "API key via X-Api-Key header or api_key query parameter (per NPS developer docs)",
+        "endpoints_documented": ["parks", "alerts", "campgrounds", "visitorcenters", "thingstodo", "events", "newsreleases"],
+        "webcams_endpoint": "NOT CONFIRMED to exist -- not found in any source consulted; do not assume it is there",
+        "feespasses_endpoint": "NOT CONFIRMED -- not checked, host blocked",
+        "rate_limit": "NPS states exceeding the limit blocks the key for 1 hour, but did not give a confirmed numeric limit in what I could find. A third-party (non-NPS) page claims 1000 requests/hour with an X-RateLimit-Remaining response header -- UNCONFIRMED, treat as a guess until seen directly from a live response header.",
+        "image_credit_fields": "NPS park/thingstodo responses are documented elsewhere (prior knowledge, not re-verified here) to carry an images[] array with url/title/altText/caption/credit per image. Whether 'credit' reliably says exactly \"NPS\" (no ©) for public-domain images, vs. a photographer name for non-PD images, is NOT verified -- this needs a live sample pull, which this task could not do.",
+        "licence": "US government work / public domain for NPS-authored content; third-party-credited photos within NPS data may carry their own restriction and must not be assumed public domain just because the API returned them.",
+        "attribution_string": "NOT INDEPENDENTLY CONFIRMED -- NPS does not require attribution for public-domain federal content, but any non-NPS-credited photo found inside API responses should carry its own credit string verbatim, not a blanket 'NPS' line.",
+        "confidence": "low-medium; endpoints list came from a third-party scraper page, not the NPS docs page itself, which I could not reach to cross-check."
+      },
+      "boundary_data": "NOT TESTED -- would need a live call to parks?fields=... or a separate NPS boundary dataset; not found/confirmed in this pass.",
+      "media_included": "documented to include images, but field reliability (credit text, PD vs non-PD marking) unverified",
+      "refresh_interval_recommendation": "alerts: short TTL (hours), parks/campgrounds/visitorcenters: weekly or on-demand -- recommendation only, not based on an observed update frequency"
+    },
+    {
+      "id": "nz_doc",
+      "name": "New Zealand Department of Conservation (DOC)",
+      "primary_host": "api.doc.govt.nz",
+      "access_status": "blocked_by_proxy_and_missing_key",
+      "verified_on": null,
+      "api_key_env_var": "DOC_API_KEY",
+      "api_key_present": false,
+      "note_on_key": "DOC_API_KEY not set -- per this task's rule, skipped on that basis too.",
+      "documentation": {
+        "base_url": "api.doc.govt.nz exists per DOC's own \"maps and data\" page, which also separately offers an Open Spatial Data Portal with downloads and ESRI REST/GeoJSON APIs for tracks, huts and campsites. Which of these two (the api.doc.govt.nz host named in this task, vs. the open-data portal) is the right integration point was NOT resolved -- the task named api.doc.govt.nz specifically, so that is what was tested, but documentation pointed more clearly at a separate open-data portal path.",
+        "auth_method": "DOC's page mentions a separate 'request DOC APIs' process -- suggests a request/approval step, not a self-serve key. NOT CONFIRMED to be the same thing as DOC_API_KEY.",
+        "endpoints_documented": "tracks, huts, campsites per DOC's own maps-and-data page; exact paths not found/confirmed",
+        "alert_status_fields": "NOT FOUND -- could not confirm whether track/hut alert or closure status is a field on these endpoints or a separate feed",
+        "rate_limit": "NOT FOUND",
+        "licence": "Task's brief states CC BY 3.0 NZ with credit \"Crown Copyright: Department of Conservation Te Papa Atawhai [year]\" -- I could NOT independently confirm this applies to the API specifically (only an old, unrelated OpenStreetMap wiki mention of a CC licence for DOC data came up, which is not authoritative and is over a decade old). Treat the task's stated licence as the working assumption, not as verified by this pass.",
+        "attribution_string": "As given in the task brief (unverified independently): \"Crown Copyright: Department of Conservation Te Papa Atawhai [year]\"",
+        "confidence": "low; primary evidence was DOC's own maps-and-data landing page content, not the API's own documentation page, which could not be reached."
+      },
+      "media_included": "NOT CONFIRMED",
+      "refresh_interval_recommendation": "track/hut status: short TTL if it exists at all (unconfirmed); static track/hut/campsite facts: weekly"
+    },
+    {
+      "id": "parks_canada",
+      "name": "Parks Canada (via open.canada.ca / ArcGIS)",
+      "primary_host": "open.canada.ca",
+      "secondary_hosts": ["services2.arcgis.com", "opendata.arcgis.com", "geogratis.gc.ca"],
+      "access_status": "blocked_by_proxy",
+      "verified_on": null,
+      "api_key_env_var": null,
+      "api_key_present": "not applicable -- Canadian open government data is documented as key-free for public read access; not independently confirmed live here",
+      "documentation": {
+        "trails_apca_rest_url": "https://services2.arcgis.com/wCOMu5IS7YdSyPNx/arcgis/rest/services/vw_Trails_Sentiers_APCA_V2_FGP/FeatureServer/0 (found via WebSearch on the open.canada.ca dataset page for 'Trails APCA', published 2024-10-23 per that listing -- NOT independently confirmed to still resolve or to be current, since services2.arcgis.com is also blocked)",
+        "trails_apca_geojson_url": "https://opendata.arcgis.com/datasets/76e8ea9ddd5b4a67862b57bd450810ce_0.geojson (same caveat as above)",
+        "places_administered_by_parks_canada": "Could NOT find a direct open.canada.ca REST/GeoJSON URL for this dataset specifically. Found two mirrored catalogue entries describing it as a feature class covering National Parks, National Park Reserves and National Marine Conservation Areas, pointing visitors instead to https://parks.canada.ca/voyage-travel/recherche-tous-parks-all for a browsable list -- that page is not an API.",
+        "campgrounds_accommodation_facilities": "NOT FOUND/CONFIRMED in this pass -- not located as a distinct open.canada.ca dataset with a working API link.",
+        "requires_key": "Open Government Licence - Canada datasets are documented elsewhere as not requiring a key for public GET requests; NOT independently re-verified here since the host is blocked.",
+        "licence": "Per open.canada.ca's standard terms, data here is normally under the Open Government Licence - Canada -- this specific dataset's licence page was not independently opened to confirm the exact statement.",
+        "confidence": "low-medium for the Trails APCA URLs (named in a search result snippet from the dataset page itself); very low for 'Places administered by Parks Canada' (no working API URL found at all, only a human-browsable fallback page)."
+      },
+      "media_included": "NOT CONFIRMED",
+      "refresh_interval_recommendation": "boundaries/trails: monthly or on dataset-update notification; not based on an observed cadence"
+    },
+    {
+      "id": "natural_england",
+      "name": "Natural England (National Parks England, National Trails England)",
+      "primary_host": "services.arcgis.com",
+      "secondary_hosts": ["environment.data.gov.uk", "naturalengland-defra.opendata.arcgis.com", "www.data.gov.uk"],
+      "access_status": "blocked_by_proxy",
+      "verified_on": null,
+      "api_key_env_var": null,
+      "api_key_present": "not applicable -- OGL data, no key documented",
+      "documentation": {
+        "national_parks_england_featureserver": "https://services.arcgis.com/JJzESW51TqeY9uat/ArcGIS/rest/services/National_Parks_England/FeatureServer (found directly as a search result, i.e. this is a real, currently-indexed service URL, not a guessed id -- but its live response was NOT tested since the host is blocked)",
+        "national_trails_england_featureserver": "https://services.arcgis.com/JJzESW51TqeY9uat/ArcGIS/rest/services/National_Trails_England/FeatureServer (same caveat)",
+        "other_similar_looking_services_found_but_not_used": [
+          "https://services1.arcgis.com/ESMARspQHYMw9BZ9/ArcGIS/rest/services/National_Parks_August_2016_Boundaries_GB_BFC_2022/FeatureServer (different host/org id -- an older or alternate boundary layer, NOT the one used above; flagged so it isn't confused with the primary one)",
+          "https://services9.arcgis.com/eNX73FDxjlKFtCtH/... (a third-party consultancy's constraints layer that happens to re-host National Parks/National Landscapes polygons -- NOT an official Natural England source, do not use)"
+        ],
+        "licence": "Open Government Licence (OGL) -- Natural England's own stated default for its published data; found stated directly on the data.gov.uk record for National Trails.",
+        "attribution_string": "\"© Natural England copyright. Contains Ordnance Survey data © Crown copyright and database right [year].\" -- confirmed consistent wording across the National Trails record and at least one National Parks layer's metadata. An OLDER National Parks service's metadata instead cites a specific OS licence number (100017572) and names NERC/CEH as a co-supplier -- current live metadata on the FeatureServer above was NOT checked to see which wording it actually carries now; re-verify before using either string in production.",
+        "confidence": "medium for the two primary FeatureServer URLs (they came back as direct, specific search hits, not guessed), low for which exact attribution wording the CURRENT service metadata uses."
+      },
+      "media_included": "boundary/trail polygon data only, no media documented",
+      "refresh_interval_recommendation": "boundaries change rarely; monthly check is more than sufficient"
+    },
+    {
+      "id": "eea_cdda",
+      "name": "EEA Nationally Designated Areas (CDDA)",
+      "primary_host": "cdda.eea.europa.eu",
+      "secondary_hosts": ["www.eea.europa.eu", "sdi.eea.europa.eu"],
+      "access_status": "blocked_by_proxy",
+      "verified_on": null,
+      "api_key_env_var": null,
+      "api_key_present": "not applicable for the public vector release per documentation found; an internal/Eionet-authenticated version exists separately and should NOT be used",
+      "documentation": {
+        "latest_release_found": "\"Nationally designated areas for public access (vector data) - July 2026\" is listed as the current release in EEA's own catalogue, with an August 2025 vector release now marked superseded -- found via direct search hit, not guessed, but the actual download URL/format page was not opened (host blocked).",
+        "formats": "GeoPackage (GPKG) and GDB per the catalogue listing.",
+        "country_coverage_gap_check": "COULD NOT CONFIRM OR DENY whether Estonia, Ireland or Türkiye are present or missing in the current release -- this needs opening the actual file or its release notes, neither of which was reachable. Do not report this gap as confirmed either way until someone actually opens the July 2026 package.",
+        "public_vs_internal": "Some catalogue records describe an internal/Eionet-authenticated version alongside the public one; one older (2020) public version was noted elsewhere as continental-Europe-only (excluding overseas territories), while a different record describes the full public version as including overseas entities -- these two statements are NOT reconciled here; flag as an open question.",
+        "licence": "NOT CONFIRMED by name (e.g. CC BY) in anything found -- one record said 'no limitations to public access' for the public version, which is not the same as a named open licence. Mark licence as UNKNOWN pending direct confirmation, do not assume CC BY.",
+        "confidence": "low-medium on the release's existence and format; low on everything else (country coverage, exact licence)."
+      },
+      "media_included": "no",
+      "refresh_interval_recommendation": "annual (matches EEA's own apparent release cadence)"
+    },
+    {
+      "id": "capad_au",
+      "name": "Collaborative Australian Protected Areas Database (CAPAD) 2024 Terrestrial",
+      "primary_host": "data.gov.au",
+      "secondary_hosts": ["fed.dcceew.gov.au", "gis.environment.gov.au"],
+      "access_status": "blocked_by_proxy",
+      "verified_on": null,
+      "api_key_env_var": null,
+      "api_key_present": "not applicable -- open government dataset",
+      "documentation": {
+        "dataset_page": "https://data.gov.au/data/dataset/erin-collaborative-australian-protected-areas-database-capad-2024-terrestrial- (direct hit, real dataset id, not guessed)",
+        "geojson_resource": "exists per the dataset's own resource listing (mimetype application/vnd.geo+json); exact resource URL not confirmed reachable since the host is blocked",
+        "arcgis_featureserver": "https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/FeatureServer/0 -- found as a direct search hit, worth checking first once reachable",
+        "licence": "data.gov.au's own listing literally says 'Licence Not Specified' for the CAPAD 2024 Terrestrial dataset page, confirming the task brief's own observation -- this is NOT something this audit can resolve by searching harder; it is genuinely unspecified on the page itself. A related CAPAD 2024 MARINE listing (a different dataset) cites CC BY 4.0, and the superseded 2020 Terrestrial release was distributed under CC BY 4.0 -- it is REASONABLE to guess 2024 Terrestrial follows the same pattern, but this is an inference, not a confirmed fact for this specific dataset/year. Mark licence as UNKNOWN (page says 'Not Specified') with CC BY 4.0 as an unconfirmed but plausible default pending direct confirmation.",
+        "type_iucn_fields": "Not confirmed for the 2024 schema specifically. Prior (2020 and earlier) CAPAD releases document a TYPE field and an IUCN field with codes including NA (not applicable), NAS (not assigned) and an 'unknown/not provided' category -- the 2024 schema should be checked directly against the actual file once reachable, not assumed identical.",
+        "confidence": "medium on the dataset/resource existing and the licence genuinely being unspecified on the page; low on the exact field schema for 2024."
+      },
+      "media_included": "no",
+      "refresh_interval_recommendation": "annual (matches CAPAD's own stated multi-year release cycle)"
+    }
+  ]
+}
