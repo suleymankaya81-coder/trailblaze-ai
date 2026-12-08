@@ -1,0 +1,16 @@
+family,pages_in_family,median_outgoing_internal_links,max_outgoing_internal_links,total_inbound_modeled,share_of_modeled_total_pct,methodology_note
+home,1,143,143,12277,0.86,"modeled: Header Wordmark link, 1x/page, EN-locale pages only (DE/FR link to their own home)"
+legal (privacy/terms/about/contact/affiliate-disclosure/data-sources),6,108,110,190990,13.38,"modeled: Footer (all 6) + Header (about only), summed across their 6 pages"
+gear (hub + 3 guide articles + 7 categories),11,108,121,111688,7.83,modeled hub+3 guides only (Footer+Header); the 7 category pages are not footer/header targets -- each gets ~1 link from the gear hub's own category grid instead (not modeled at sitewide scale)
+fly-and-drive,3161,126.0,126,16193,1.13,"hub page only (Footer, EN+FR pop); the 3,161 individual fly-and-drive pages get their inbound from each place's own PlanDeeper block, not modeled here at sitewide scale"
+rv-camping,490,128.0,128,16193,1.13,"hub page only (Footer, EN+FR pop); same PlanDeeper caveat as fly-and-drive"
+no-reservation,2606,118,119,16193,1.13,"hub page only (Footer, EN+FR pop); same PlanDeeper caveat"
+corridors/road-trips,56,126.5,128,48579,3.40,"the 2 hub pages only (Footer+Header for road-trips, Footer only for corridors); the 56 individual loop/corridor pages get ~1 link each from their own hub's A-Z list"
+country,40,168,168,985391,69.05,"Footer+Header (1x each, EN pop) per country x 40 countries, plus 1 breadcrumb per place (3231)"
+region,562,123,123,3793,0.27,1 breadcrumb per place (3231) + 1 direct link per region from its own country hub's region grid (562)
+place/national_park,3231,122.0,124,25830,1.81,structural only: 1 from its country hub + 1 from its region hub + reciprocal NearbyPlaces links (src/data/nearby.json); excludes footer/header (places are not footer/header targets)
+de/fr destination variants,14157,n/a,n/a,not separately modeled,n/a,"de/fr place pages are additional pages, not additional inbound TO the en pages above; see report for de/fr coverage counts"
+A-Z / list pages,7,172,172,not modeled,n/a,outgoing-link stats only (sample render); not one of this audit's inbound targets
+area best-time,4,124.0,125,not modeled,n/a,outgoing-link stats only (sample render); not one of this audit's inbound targets
+place guide (fly-drive/no-res/rv/itinerary topic),4,137.0,137,not modeled,n/a,outgoing-link stats only (sample render); not one of this audit's inbound targets
+trip-builder,1,109,109,not modeled,n/a,outgoing-link stats only (sample render); not one of this audit's inbound targets

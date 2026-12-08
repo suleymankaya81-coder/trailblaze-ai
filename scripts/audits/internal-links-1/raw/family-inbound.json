@@ -1,0 +1,57 @@
+{
+ "home": {
+  "pages_in_family": 1,
+  "total_inbound": 12277,
+  "share_basis": "modeled: Header Wordmark link, 1x/page, EN-locale pages only (DE/FR link to their own home)"
+ },
+ "legal (privacy/terms/about/contact/affiliate-disclosure/data-sources)": {
+  "pages_in_family": 6,
+  "total_inbound": 190990,
+  "share_basis": "modeled: Footer (all 6) + Header (about only), summed across their 6 pages"
+ },
+ "gear (hub + 3 guide articles + 7 categories)": {
+  "pages_in_family": 11,
+  "total_inbound": 111688,
+  "share_basis": "modeled hub+3 guides only (Footer+Header); the 7 category pages are not footer/header targets -- each gets ~1 link from the gear hub's own category grid instead (not modeled at sitewide scale)"
+ },
+ "fly-and-drive": {
+  "pages_in_family": 3161,
+  "total_inbound": 16193,
+  "share_basis": "hub page only (Footer, EN+FR pop); the 3,161 individual fly-and-drive pages get their inbound from each place's own PlanDeeper block, not modeled here at sitewide scale"
+ },
+ "rv-camping": {
+  "pages_in_family": 490,
+  "total_inbound": 16193,
+  "share_basis": "hub page only (Footer, EN+FR pop); same PlanDeeper caveat as fly-and-drive"
+ },
+ "no-reservation": {
+  "pages_in_family": 2606,
+  "total_inbound": 16193,
+  "share_basis": "hub page only (Footer, EN+FR pop); same PlanDeeper caveat"
+ },
+ "corridors/road-trips": {
+  "pages_in_family": 56,
+  "total_inbound": 48579,
+  "share_basis": "the 2 hub pages only (Footer+Header for road-trips, Footer only for corridors); the 56 individual loop/corridor pages get ~1 link each from their own hub's A-Z list"
+ },
+ "country": {
+  "pages_in_family": 40,
+  "total_inbound": 985391,
+  "share_basis": "Footer+Header (1x each, EN pop) per country x 40 countries, plus 1 breadcrumb per place (3231)"
+ },
+ "region": {
+  "pages_in_family": 562,
+  "total_inbound": 3793,
+  "share_basis": "1 breadcrumb per place (3231) + 1 direct link per region from its own country hub's region grid (562)"
+ },
+ "place/national_park": {
+  "pages_in_family": 3231,
+  "total_inbound": 25830,
+  "share_basis": "structural only: 1 from its country hub + 1 from its region hub + reciprocal NearbyPlaces links (src/data/nearby.json); excludes footer/header (places are not footer/header targets)"
+ },
+ "de/fr destination variants": {
+  "pages_in_family": 14157,
+  "total_inbound": "not separately modeled",
+  "share_basis": "de/fr place pages are additional pages, not additional inbound TO the en pages above; see report for de/fr coverage counts"
+ }
+}
