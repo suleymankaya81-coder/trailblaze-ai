@@ -25,13 +25,18 @@ type Alert = {
   retrieved_at: string | null;
 };
 
-const SEVERE = /closure|danger/i;
+export const SEVERE = /closure|danger/i;
 const ROW_MIN_HEIGHT = 56; // fixed collapsed-row height so opening/loading never shifts layout above it
 
-function fmt(iso: string | null): string | null {
+export function fmt(iso: string | null): string | null {
   if (!iso) return null;
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? null : d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+}
+
+/** Closure/Danger categories first; stable otherwise. Exported so the sort order is unit-testable. */
+export function sortAlertsBySeverity<T extends { category: string | null }>(alerts: T[]): T[] {
+  return [...alerts].sort((a, b) => Number(SEVERE.test(b.category ?? "")) - Number(SEVERE.test(a.category ?? "")));
 }
 
 export function OfficialAlerts({ slug }: { slug: string }) {
@@ -59,7 +64,7 @@ export function OfficialAlerts({ slug }: { slug: string }) {
 
   if (!isUsParkSlug(slug)) return null;
 
-  const ordered = [...alerts].sort((a, b) => Number(SEVERE.test(b.category ?? "")) - Number(SEVERE.test(a.category ?? "")));
+  const ordered = sortAlertsBySeverity(alerts);
 
   return (
     <div data-official-alerts className="overflow-hidden rounded-xl border border-border bg-card">

@@ -127,7 +127,8 @@ export async function getOfficialPlace(
     if (parkRow) dates.push(parkRow.retrieved_on);
   }
 
-  if (!fees && !campgrounds.length && !visitorCenters.length && !mediaItems.length) return null;
+  // Keep going even with nothing to display when there is a disagreement to report (never dropped silently).
+  if (!fees && !campgrounds.length && !visitorCenters.length && !mediaItems.length && !disagreements.length) return null;
 
   return {
     fees,
