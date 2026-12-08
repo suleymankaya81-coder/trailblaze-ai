@@ -1,0 +1,26 @@
+group,target,family,search_console_count,our_graph_inbound_modeled,top_source_components,note
+sc_top10,/gear/best-cycling-accessories,sitewide/legal/gear,6206,26434,"Footer (nav group, 1x/page)","model=26434 (footer 1x + header 0x per page, population 26434)"
+sc_top10,/privacy,sitewide/legal/gear,3197,26434,"Footer (nav group, 1x/page)","model=26434 (footer 1x + header 0x per page, population 26434)"
+sc_top10,/gear/7-bikepacking-essentials,sitewide/legal/gear,2274,26434,"Footer (nav group, 1x/page)","model=26434 (footer 1x + header 0x per page, population 26434)"
+sc_top10,/,home,2225,12277,"Header (nav item, 1x/page)","model=12277 (footer 0x + header 1x per page, population 12277)"
+sc_top10,/terms,sitewide/legal/gear,2156,26434,"Footer (nav group, 1x/page)","model=26434 (footer 1x + header 0x per page, population 26434)"
+sc_top10,/about,sitewide/legal/gear,1783,32386,"Footer (nav group, 1x/page); Header (nav item, 1x/page)","model=32386 (footer 1x + header 1x per page, population 16193)"
+sc_top10,/fly-and-drive,sitewide/legal/gear,1686,16193,"Footer (nav group, 1x/page)","model=16193 (footer 1x + header 0x per page, population 16193)"
+sc_top10,/rv-camping,sitewide/legal/gear,1676,16193,"Footer (nav group, 1x/page)","model=16193 (footer 1x + header 0x per page, population 16193)"
+sc_top10,/destinations,destinations-hub,1670,36831,"Footer (nav group, 1x/page); Header (destinations link + 'All destinations' link, 2x/page)","model=36831 (footer 1x + header 2x per page, population 12277)"
+sc_top10,/road-trips,sitewide/legal/gear,1634,32386,"Footer (nav group, 1x/page); Header (nav item, 1x/page)","model=32386 (footer 1x + header 1x per page, population 16193)"
+gear_family,/gear,gear,,32386,"Footer (nav group, 1x/page); Header (nav item, 1x/page)",model=32386
+gear_family,/gear/bike-repair-kit-essentials,gear,,26434,"Footer (nav group, 1x/page)",model=26434
+other_sitewide,/trip-guides,sitewide hub/legal,,32386,"Footer (nav group, 1x/page); Header (nav item, 1x/page)",model=32386
+other_sitewide,/no-reservation,sitewide hub/legal,,16193,"Footer (nav group, 1x/page)",model=16193
+other_sitewide,/corridors,sitewide hub/legal,,16193,"Footer (nav group, 1x/page)",model=16193
+other_sitewide,/national-park-trip-planner,sitewide hub/legal,,26434,"Footer (nav group, 1x/page)",model=26434
+other_sitewide,/contact,sitewide hub/legal,,26434,"Footer (nav group, 1x/page)",model=26434
+other_sitewide,/affiliate-disclosure,sitewide hub/legal,,52868,"Footer (Trip/WildParkRoutes group + AffiliateNote sentence, 2x/page)",model=52868
+other_sitewide,/data-sources,sitewide hub/legal,,26434,"Footer (nav group, 1x/page)",model=26434
+country_sample,/destinations/us,country,,25054,"Footer (1x/page, EN pop); Header mega-menu (1x/page, EN pop); breadcrumb from every US place page (~500)",US has the most places (~500 of 3231); breadcrumb estimate uses repoRows() per-country count
+region_sample,/destinations/it/campania,region,,~14 (Campania place count) + 1 (country hub region-grid link),"Country hub (Italy) region-grid, 1x; breadcrumb from every place in that region",no sitewide (footer/header) source; region pages are not linked site-wide
+place_sample,/destinations/us/wyoming/yellowstone,place/national_park,,11,"Country hub (1x); Region hub (1x); NearbyPlaces reciprocal links (9x, from other places' own nearby.json lists)","excludes footer/header (places aren't footer/header targets); PlanDeeper/breadcrumb are outgoing from this page, not inbound to it"
+place_sample,/destinations/us/alaska/katmai-national-park,place/national_park,,2,"Country hub (1x); Region hub (1x); NearbyPlaces reciprocal links (0x, from other places' own nearby.json lists)","excludes footer/header (places aren't footer/header targets); PlanDeeper/breadcrumb are outgoing from this page, not inbound to it"
+place_sample,/destinations/us/utah/arches-national-park,place/national_park,,7,"Country hub (1x); Region hub (1x); NearbyPlaces reciprocal links (5x, from other places' own nearby.json lists)","excludes footer/header (places aren't footer/header targets); PlanDeeper/breadcrumb are outgoing from this page, not inbound to it"
+place_sample,/destinations/us/wyoming/grand-teton,place/national_park,,9,"Country hub (1x); Region hub (1x); NearbyPlaces reciprocal links (7x, from other places' own nearby.json lists)","excludes footer/header (places aren't footer/header targets); PlanDeeper/breadcrumb are outgoing from this page, not inbound to it"
