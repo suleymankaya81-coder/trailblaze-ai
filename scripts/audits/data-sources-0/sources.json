@@ -1,0 +1,12 @@
+{
+ "verified_on": "2026-12-08",
+ "status_note": "No source could be verified: every source host is blocked by this cloud environment's network allowlist (proxy CONNECT 403), and NPS_API_KEY / DOC_API_KEY are not set. Per the task rules the audit stopped for each source; nothing was guessed. Fields below stay null until a run with network access fills them from the sources themselves.",
+ "sources": [
+  {"id": "nps", "name": "US National Park Service API", "blocked_hosts": ["developer.nps.gov"], "missing_keys": ["NPS_API_KEY"], "endpoints": null, "auth": null, "limits": null, "licence": null, "attribution": null, "media_policy": null, "refresh_interval": null, "verified_on": null},
+  {"id": "nz_doc", "name": "NZ Department of Conservation API", "blocked_hosts": ["api.doc.govt.nz"], "missing_keys": ["DOC_API_KEY"], "endpoints": null, "auth": null, "limits": null, "licence": null, "attribution": null, "media_policy": null, "refresh_interval": null, "verified_on": null},
+  {"id": "parks_canada", "name": "Parks Canada datasets via open.canada.ca", "blocked_hosts": ["open.canada.ca"], "missing_keys": [], "endpoints": null, "auth": null, "limits": null, "licence": null, "attribution": null, "media_policy": null, "refresh_interval": null, "verified_on": null},
+  {"id": "natural_england", "name": "Natural England open data (National Parks, National Trails)", "blocked_hosts": ["naturalengland-defra.opendata.arcgis.com", "services.arcgis.com"], "missing_keys": [], "endpoints": null, "auth": null, "limits": null, "licence": null, "attribution": null, "media_policy": null, "refresh_interval": null, "verified_on": null},
+  {"id": "eea_natda", "name": "EEA Nationally designated areas (CDDA)", "blocked_hosts": ["www.eea.europa.eu", "sdi.eea.europa.eu"], "missing_keys": [], "endpoints": null, "auth": null, "limits": null, "licence": null, "attribution": null, "media_policy": null, "refresh_interval": null, "verified_on": null},
+  {"id": "capad_2024", "name": "Australia CAPAD 2024 Terrestrial", "blocked_hosts": ["data.gov.au", "fed.dcceew.gov.au"], "missing_keys": [], "endpoints": null, "auth": null, "limits": null, "licence": null, "attribution": null, "media_policy": null, "refresh_interval": null, "verified_on": null}
+ ]
+}
