@@ -3,6 +3,13 @@
 Branch: `data-sources-0` (from `origin/main`, never pushed to/merged into `main`). Read-only: no
 DB writes, no migrations, no code changes outside `scripts/audits/data-sources-0/`.
 
+**Note**: a separate, parallel Claude session (a different `Claude-Session`, Opus 5.5) independently
+pushed a lighter-weight attempt at this exact branch/task while this one was running — it reached
+the same headline conclusion (every host blocked) but stopped there, leaving `sources.json` as
+null-valued stubs with no `coverage.csv`/`classification_preview.csv`. That commit was merged in
+rather than discarded (see git history); this report and the fuller `sources.json` below are this
+session's own, more complete pass.
+
 ## Headline finding
 
 **Every one of the 11 distinct hosts across all 6 requested sources was blocked by this sandbox's
