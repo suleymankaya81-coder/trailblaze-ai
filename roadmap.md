@@ -1,7 +1,8 @@
 ## December 8 official-data follow-up
 - [x] Allow anonymous and signed-in reads of reviewed place mappings and facts only; correct DOC and Natural England source terms.
 - [x] Point the root project rules to the official-data rules and pass the focused access tests.
-- [ ] Publish the saved changes and report the latest three ingest-nps scheduler runs if run history is available.
+- [x] Request publication of the saved changes; both NPS schedules remain active.
+- [ ] Report the latest three ingest-nps scheduler runs: run history is not exposed by the available tools, no published runs appear in the available logs, and the only stored batch is 179 alerts from the manual 15:28 UTC run.
 
 ## December 4 about, contact and legal corrections
 - [x] Align privacy and contact wording with stored contact submissions, document actual sources and editorial limits, translate the German About additions, and date the revised pages December 4, 2026.
