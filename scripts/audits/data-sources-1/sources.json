@@ -1,0 +1,60 @@
+{
+  "retrieved_at": "2026-12-08",
+  "note": "Every 'verified' value was read from a live response in this run. 'not verified' means the page stating it was not read in this run.",
+  "sources": [
+    {
+      "id": "nps", "name": "US National Park Service API", "countries": ["us"], "status": "reachable",
+      "endpoint": "https://developer.nps.gov/api/v1", "used": ["/parks", "/alerts"],
+      "auth": "X-Api-Key header (secret NPS_API_KEY, server-side only)",
+      "limits": "x-ratelimit-limit: 1000 per hour (verified from response header)",
+      "records": {"parks": 475},
+      "licence": "not verified in this run", "attribution": "National Park Service (wording not verified)",
+      "media": "park images come with their own credit fields; licence per image not verified",
+      "refresh": "alerts at most 24 h old when shown; park list monthly"
+    },
+    {
+      "id": "doc", "name": "New Zealand Department of Conservation API", "countries": ["nz"], "status": "reachable",
+      "endpoint": "https://api.doc.govt.nz", "used": ["/v2/campsites", "/v2/huts", "/v1/tracks", "/v2/alerts"],
+      "auth": "x-api-key header (secret DOC_API_KEY, server-side only)",
+      "limits": "no limit header returned; not verified",
+      "records": {"campsites": 321, "huts": 943, "tracks": 1460, "alerts": 342},
+      "licence": "not verified in this run", "attribution": "Department of Conservation (wording not verified)",
+      "media": "campsite detail returns doc.govt.nz thumbnail URLs; reuse terms not verified",
+      "caveats": ["coordinates are NZTM2000 (EPSG:2193), converted to WGS84", "alerts carry DOC regions only, no park or coordinates", "no list of park designations"],
+      "refresh": "alerts at most 24 h old when shown; assets monthly"
+    },
+    {
+      "id": "parks-canada", "name": "Parks Canada open GIS layers", "countries": ["ca"], "status": "reachable",
+      "endpoint": "https://services2.arcgis.com/wCOMu5IS7YdSyPNx/arcgis/rest/services",
+      "used": ["vw_Places_Public_lieux_public_APCA", "Facilities_Installations_Point_OpenData", "Trails_Sentiers_APCA_Temporary_Temporaire_APCA_OpenOuvert", "Accommodation_Hebergement_APCA_OpenOuvert", "Interest_Point_Interet_APCA_OpenOuvert"],
+      "auth": "none", "limits": "2000 records per request (layer maxRecordCount)",
+      "records": {"places": 53, "facilities": 1475, "trails": 3136, "accommodation": 11740, "interest_points": 982},
+      "licence": "Open Government Licence - Canada on the Parks Canada datasets listed by open.canada.ca (verified there); the ArcGIS layers themselves state no licence",
+      "attribution": "Parks Canada (wording not verified)", "media": "none in these layers",
+      "caveats": ["federal places only: provincial parks (e.g. Quebec's SEPAQ 'national parks', Ontario Parks) are not in it"],
+      "refresh": "quarterly"
+    },
+    {
+      "id": "natural-england", "name": "Natural England: National Parks (England)", "countries": ["gb (England only)"], "status": "reachable",
+      "endpoint": "https://services.arcgis.com/JJzESW51TqeY9uat/arcgis/rest/services/National_Parks_England/FeatureServer/0",
+      "auth": "none", "limits": "not verified", "records": {"parks": 10},
+      "licence": "not verified in this run (layer copyright field is empty)", "attribution": "Natural England (wording not verified)",
+      "media": "none", "caveats": ["Wales, Scotland and Northern Ireland are not covered"], "refresh": "yearly"
+    },
+    {
+      "id": "capad", "name": "Collaborative Australian Protected Areas Database (CAPAD) 2024 - Terrestrial", "countries": ["au"], "status": "reachable",
+      "endpoint": "https://gis.environment.gov.au/gispubmap/rest/services/ogc_services/CAPAD/FeatureServer/0",
+      "auth": "none", "limits": "3000 records per request stated, 2000 returned per page",
+      "records": {"rows": 14492, "distinct_areas": 11207, "type_national_park_rows": 1421},
+      "licence": "CC BY (verified on the publisher's ArcGIS item; data.gov.au shows 'Not Specified')",
+      "attribution": "Collaborative Australian Protected Areas Database (CAPAD) 2024, Commonwealth of Australia 2025",
+      "media": "none", "refresh": "when a new CAPAD edition is published (every two years)"
+    },
+    {
+      "id": "eea", "name": "EEA nationally designated areas (NatDA / CDDA)", "countries": ["38 European countries"], "status": "unavailable",
+      "endpoint": null, "tried": ["https://sdi.eea.europa.eu/catalogue/srv/api/site", "https://discomap.eea.europa.eu/arcgis/rest/services", "https://bio.discomap.eea.europa.eu/arcgis/rest/services"],
+      "result": "HTTP 503 from all three on 2026-12-08 (EEA announced a temporary disruption of its online services)",
+      "auth": null, "limits": null, "licence": null, "attribution": null, "media": null, "refresh": null
+    }
+  ]
+}

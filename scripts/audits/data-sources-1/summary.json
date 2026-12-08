@@ -1,0 +1,212 @@
+{
+ "retrieved_at": "2026-12-08T13:26:09Z",
+ "places": 3231,
+ "http": {
+  "nps_parks": 200,
+  "nps_parks:ratelimit": "1000",
+  "nps_alerts_acad": 200,
+  "nps_alerts_acad:ratelimit": "1000",
+  "doc_campsites": 200,
+  "doc_huts": 200,
+  "doc_tracks": 200,
+  "doc_alerts": 200,
+  "pc_places": 200,
+  "pc_count_facilities": 200,
+  "pc_count_trails": 200,
+  "pc_count_accommodation": 200,
+  "pc_count_interest_points": 200,
+  "pc_fac_sample": 200,
+  "ne_parks": 200,
+  "ne_meta": 200,
+  "capad_meta": 200,
+  "capad_0": 200,
+  "capad_2000": 200,
+  "capad_4000": 200,
+  "capad_6000": 200,
+  "capad_8000": 200,
+  "capad_10000": 200,
+  "capad_12000": 200,
+  "capad_14000": 200,
+  "eea_sdi": 503,
+  "eea_discomap": 503,
+  "eea_bio_discomap": 503
+ },
+ "counts": {
+  "nps_parks": 475,
+  "doc": {
+   "campsites": 321,
+   "huts": 943,
+   "tracks": 1460,
+   "alerts": 342
+  },
+  "parks_canada_places": 53,
+  "parks_canada_layers": {
+   "facilities": 1475,
+   "trails": 3136,
+   "accommodation": 11740,
+   "interest_points": 982
+  },
+  "england_parks": 10,
+  "capad_rows": 14492,
+  "capad_areas": 11207,
+  "eea_reachable": {
+   "eea_sdi": false,
+   "eea_discomap": false,
+   "eea_bio_discomap": false
+  }
+ },
+ "capad_copyright": "Australian Government Department of Climate Change, Energy, the Environment and Water 2025",
+ "ne_copyright": "",
+ "coverage": {
+  "us": {
+   "exact name": 101,
+   "none": 378,
+   "partial name": 21
+  },
+  "ca": {
+   "none": 99,
+   "exact name": 44,
+   "partial name": 1
+  },
+  "au": {
+   "exact name": 155,
+   "none": 4,
+   "partial name": 3
+  },
+  "gb": {
+   "no source": 89,
+   "none": 45,
+   "exact name": 10
+  },
+  "nz": {
+   "nearby assets": 54,
+   "none": 1
+  },
+  "europe_other": 2226
+ },
+ "classification": {
+  "al": {
+   "NOT_CHECKED": 9
+  },
+  "at": {
+   "NOT_CHECKED": 6
+  },
+  "au": {
+   "CONFIRMED": 158,
+   "NO_OFFICIAL_MATCH": 3
+  },
+  "ba": {
+   "NOT_CHECKED": 4
+  },
+  "be": {
+   "NOT_CHECKED": 4
+  },
+  "bg": {
+   "NOT_CHECKED": 3
+  },
+  "ca": {
+   "NO_OFFICIAL_MATCH": 15,
+   "CONFIRMED": 44,
+   "DIFFERENT_DESIGNATION": 1
+  },
+  "ch": {
+   "NOT_CHECKED": 1
+  },
+  "cz": {
+   "NOT_CHECKED": 4
+  },
+  "de": {
+   "NOT_CHECKED": 16
+  },
+  "dk": {
+   "NOT_CHECKED": 5
+  },
+  "ee": {
+   "NOT_CHECKED": 6
+  },
+  "es": {
+   "NOT_CHECKED": 15
+  },
+  "fi": {
+   "NOT_CHECKED": 41
+  },
+  "fr": {
+   "NOT_CHECKED": 11
+  },
+  "gb": {
+   "NOT_CHECKED": 5,
+   "CONFIRMED": 10
+  },
+  "gr": {
+   "NOT_CHECKED": 22
+  },
+  "hr": {
+   "NOT_CHECKED": 8
+  },
+  "hu": {
+   "NOT_CHECKED": 10
+  },
+  "ie": {
+   "NOT_CHECKED": 7
+  },
+  "is": {
+   "NOT_CHECKED": 2
+  },
+  "it": {
+   "NOT_CHECKED": 26
+  },
+  "lt": {
+   "NOT_CHECKED": 2
+  },
+  "lv": {
+   "NOT_CHECKED": 4
+  },
+  "me": {
+   "NOT_CHECKED": 4
+  },
+  "mk": {
+   "NOT_CHECKED": 3
+  },
+  "nl": {
+   "NOT_CHECKED": 21
+  },
+  "no": {
+   "NOT_CHECKED": 35
+  },
+  "nz": {
+   "NOT_VERIFIABLE": 10
+  },
+  "pl": {
+   "NOT_CHECKED": 21
+  },
+  "pt": {
+   "NOT_CHECKED": 1
+  },
+  "ro": {
+   "NOT_CHECKED": 10
+  },
+  "rs": {
+   "NOT_CHECKED": 4
+  },
+  "se": {
+   "NOT_CHECKED": 31
+  },
+  "si": {
+   "NOT_CHECKED": 1
+  },
+  "sk": {
+   "NOT_CHECKED": 9
+  },
+  "us": {
+   "CONFIRMED": 59,
+   "DIFFERENT_DESIGNATION": 2
+  }
+ },
+ "classification_total": {
+  "NOT_CHECKED": 351,
+  "CONFIRMED": 271,
+  "NO_OFFICIAL_MATCH": 18,
+  "DIFFERENT_DESIGNATION": 3,
+  "NOT_VERIFIABLE": 10
+ }
+}
