@@ -69,6 +69,8 @@ import { TopShowcase } from "@/components/destination/TopShowcase";
 import { DestinationAnswers } from "@/components/destination/DestinationAnswers";
 import { NearbyPlaces } from "@/components/destination/NearbyPlaces";
 import { ClimateAverages } from "@/components/destination/ClimateAverages";
+import { OfficialInformation } from "@/components/destination/OfficialInformation";
+import { OfficialAlerts } from "@/components/destination/OfficialAlerts";
 
 const RoadTripMap = lazy(() => import("@/components/destination/RoadTripMap"));
 
@@ -119,6 +121,7 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
         <TopShowcase dest={dest} />
 
         <section id="trip-plan" aria-label={tp("Know before you go")} className="scroll-mt-40 space-y-8">
+          <OfficialAlerts slug={dest.slug} />
           {dest.travelPlan && <LocalIntel plan={dest.travelPlan} />}
           <DestinationAnswers slug={dest.slug} />
         </section>
@@ -135,6 +138,7 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
         </div>
 
         <ClimateAverages name={dest.name} climate={dest.climate} country={dest.countryCode ?? null} />
+        <OfficialInformation data={dest.officialPlace} />
 
         <TopStays dest={dest} />
 
