@@ -246,7 +246,7 @@ export const MORE_CORRIDORS: Corridor[] = [
     region: "Georgia · Tennessee · North Carolina", idealDays: "6–8 days",
     intro: "From Atlanta, drive into the Blue Ridge Mountains to the Great Smoky Mountains, follow the Blue Ridge Parkway to Asheville and return via Chattanooga.",
     audience: "Built for travellers who want misty mountains, waterfalls and Appalachian towns on an easy loop.",
-    stops: ["atlanta", "blue-ridge-mountains", "great-smoky-mountains-national-park", "asheville", "chattanooga"],
+    stops: ["atlanta", "blue-ridge-mountains", "great-smoky-mountains", "asheville", "chattanooga"],
     essentials: [
       { title: "Smokies parking tag", text: "Entry to the Great Smoky Mountains is free, but parking for more than 15 minutes needs a paid parking tag, which the annual pass does not cover." },
       { title: "Fall foliage crowds", text: "October is the busiest month. Book Gatlinburg and Asheville lodging early and start drives at sunrise." },

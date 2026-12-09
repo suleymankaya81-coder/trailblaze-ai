@@ -8,6 +8,19 @@ const REDIRECTS: Record<string, string> = {
   "/disclaimer": "/affiliate-disclosure",
   "/planner": "/destinations",
   "/guides": "/destinations",
+  // smokies-merge-1: great-smoky-mountains-national-park (Tennessee gateway slug) merged into the
+  // canonical great-smoky-mountains (North Carolina gateway slug) -- same park, one page. de/fr targets
+  // are the plain English path, not a /de or /fr prefix: neither slug has a translation, so the de/fr
+  // place routes already 302 untranslated requests straight to the English path (destinations.$slug.$region.
+  // $place.index.tsx's `if (!tr) throw redirect(...)`); redirecting the de/fr request directly here keeps
+  // this to one hop instead of chaining through that 302. No de/fr guide routes exist for either slug.
+  "/destinations/us/tennessee/great-smoky-mountains-national-park": "/destinations/us/north-carolina/great-smoky-mountains",
+  "/de/destinations/us/tennessee/great-smoky-mountains-national-park": "/destinations/us/north-carolina/great-smoky-mountains",
+  "/fr/destinations/us/tennessee/great-smoky-mountains-national-park": "/destinations/us/north-carolina/great-smoky-mountains",
+  "/destinations/us/tennessee/great-smoky-mountains-national-park/best-time": "/destinations/us/north-carolina/great-smoky-mountains/best-time",
+  "/destinations/us/tennessee/great-smoky-mountains-national-park/things-to-do": "/destinations/us/north-carolina/great-smoky-mountains/things-to-do",
+  "/destinations/us/tennessee/great-smoky-mountains-national-park/itinerary": "/destinations/us/north-carolina/great-smoky-mountains/itinerary",
+  "/destinations/us/tennessee/great-smoky-mountains-national-park/glamping": "/destinations/us/north-carolina/great-smoky-mountains/glamping",
 };
 
 const GONE_PREFIXES = [

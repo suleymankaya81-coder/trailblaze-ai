@@ -8,6 +8,13 @@
  * official_place_map (this task's sandbox cannot reach the database -- see
  * scripts/audits/official-ui-1/payload-shapes.md). If official_place_map gains or loses reviewed
  * US rows later, this file needs updating by hand; nothing here re-derives it automatically.
+ *
+ * smokies-merge-1: the reviewed NPS mapping for Great Smoky Mountains (external_id "grsm") now names
+ * the canonical slug "great-smoky-mountains", not the retired duplicate
+ * "great-smoky-mountains-national-park" -- this file is updated ahead of the actual
+ * `UPDATE official_place_map SET place_slug = 'great-smoky-mountains' WHERE source_id = 'nps' AND
+ * external_id = 'grsm'` (see scripts/audits/smokies-merge-1/report.md), which still needs to run
+ * against the live database before this matches reality.
  */
 export const US_PARK_SLUGS = [
   "acadia", "arches-national-park", "badlands-national-park", "big-bend-national-park",
@@ -17,7 +24,7 @@ export const US_PARK_SLUGS = [
   "death-valley-national-park", "denali-national-park", "dry-tortugas-national-park",
   "everglades-national-park", "gates-of-the-arctic-national-park", "gateway-arch-national-park",
   "glacier", "glacier-bay-national-park", "grand-canyon", "grand-teton", "great-basin-national-park",
-  "great-sand-dunes-national-park", "great-smoky-mountains-national-park", "guadalupe-mountains-national-park",
+  "great-sand-dunes-national-park", "great-smoky-mountains", "guadalupe-mountains-national-park",
   "haleakala-national-park", "hawaii-volcanoes-national-park", "hot-springs-national-park",
   "indiana-dunes-national-park", "isle-royale-national-park", "joshua-tree", "katmai-national-park",
   "kenai-fjords-national-park", "kings-canyon-national-park", "lake-clark-national-park",
