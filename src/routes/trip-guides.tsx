@@ -22,6 +22,8 @@ import { getSiteCounts } from "@/lib/data/siteCounts.functions";
 import { countLabel, type SiteCounts } from "@/lib/seo/siteCounts";
 import { SITE } from "@/lib/seo/flyDrive";
 import { HUB_SEO } from "@/lib/seo/hubSeo";
+import { getNationalParkIndex } from "@/lib/data/nationalParks.functions";
+import { PopularNationalParks } from "@/components/shared/PopularNationalParks";
 
 const title = HUB_SEO.tripGuides.title;
 const description = HUB_SEO.tripGuides.description;
@@ -37,8 +39,12 @@ const FAMILIES: { cover: string; to: string; icon: string; count: (c: SiteCounts
 ];
 
 const loadPage = async () => {
-  const [covers, counts] = await Promise.all([getDestinationCovers({ data: { slugs: FAMILIES.map((f) => f.cover) } }), getSiteCounts()]);
-  return { covers, counts };
+  const [covers, counts, parkIndex] = await Promise.all([
+    getDestinationCovers({ data: { slugs: FAMILIES.map((f) => f.cover) } }),
+    getSiteCounts(),
+    getNationalParkIndex().catch(() => ({ featured: [] })),
+  ]);
+  return { covers, counts, featuredParks: parkIndex.featured };
 };
 
 export const Route = createFileRoute("/trip-guides")({
@@ -58,7 +64,7 @@ export const Route = createFileRoute("/trip-guides")({
 });
 
 export function Page(): React.ReactElement {
-  const { covers, counts } = (useLoaderData({ strict: false }) as Awaited<ReturnType<typeof loadPage>>);
+  const { covers, counts, featuredParks } = (useLoaderData({ strict: false }) as Awaited<ReturnType<typeof loadPage>>);
   return (
     <div className="min-h-screen bg-background">
       <Header />
@@ -78,6 +84,9 @@ export function Page(): React.ReactElement {
             <EditorialCard key={f.to} to={f.to} image={covers[f.cover] ?? f.icon} title={f.label} summary={f.text} action={`Browse ${f.count(counts)}`} />
           ))}
         </div>
+        {featuredParks.length > 0 && (
+          <div className="mt-10"><PopularNationalParks parks={featuredParks} /></div>
+        )}
       </main>
       <Footer />
     </div>

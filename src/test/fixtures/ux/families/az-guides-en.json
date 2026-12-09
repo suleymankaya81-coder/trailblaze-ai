@@ -18,7 +18,60 @@
    "flyDrive": 3156,
    "rvCamping": 490,
    "noReservation": 2606
-  }
+  },
+  "featuredParks": [
+   {
+    "slug": "yellowstone",
+    "name": "Yellowstone",
+    "country": "us",
+    "heroImage": "https://wildparkroutes.com/images/yellowstone.jpg",
+    "season": "Late May \u2013 September",
+    "bestMonths": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "access": "road",
+    "rv": true,
+    "reservation": null
+   },
+   {
+    "slug": "yosemite",
+    "name": "Yosemite",
+    "country": "us",
+    "heroImage": "https://wildparkroutes.com/images/yosemite.jpg",
+    "season": "May \u2013 October",
+    "bestMonths": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "access": "road",
+    "rv": true,
+    "reservation": null
+   },
+   {
+    "slug": "banff",
+    "name": "Banff",
+    "country": "ca",
+    "heroImage": "https://wildparkroutes.com/images/banff.jpg",
+    "season": "June \u2013 September",
+    "bestMonths": [
+     5,
+     6,
+     7,
+     8
+    ],
+    "access": "road",
+    "rv": false,
+    "reservation": null
+   }
+  ]
  },
  "finalPath": "/trip-guides",
  "countsNote": "planner-1: loader now returns { covers, counts }; counts from siteCountsFromRows over a read-only snapshot of published rows, 2026-12-02"

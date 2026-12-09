@@ -33,14 +33,21 @@ import {
   type HomepageDestination,
 } from "@/lib/data/destinations.functions";
 import { genuineSeason } from "@/lib/seo/season";
+import { getNationalParkIndex } from "@/lib/data/nationalParks.functions";
+import { PopularNationalParks } from "@/components/shared/PopularNationalParks";
+import type { FeaturedPark } from "@/lib/data/plannerData";
 
 export const Route = createFileRoute("/")({
-  loader: async (): Promise<{ homeDestinations: HomepageDestination[] }> => ({
-    homeDestinations: await getHomepageDestinations().catch((err) => {
-      console.error("[/] getHomepageDestinations failed", err);
-      return [];
-    }),
-  }),
+  loader: async (): Promise<{ homeDestinations: HomepageDestination[]; featuredParks: FeaturedPark[] }> => {
+    const [homeDestinations, parkIndex] = await Promise.all([
+      getHomepageDestinations().catch((err) => {
+        console.error("[/] getHomepageDestinations failed", err);
+        return [];
+      }),
+      getNationalParkIndex().catch(() => ({ featured: [] })),
+    ]);
+    return { homeDestinations, featuredParks: parkIndex.featured };
+  },
   head: ({ loaderData }) => ({
     meta: [
       { title: HUB_SEO.home.title },
@@ -78,12 +85,12 @@ const why = [
 ];
 
 function HomePage() {
-  const { homeDestinations } = Route.useLoaderData();
-  return <HomePageView homeDestinations={homeDestinations} />;
+  const { homeDestinations, featuredParks } = Route.useLoaderData();
+  return <HomePageView homeDestinations={homeDestinations} featuredParks={featuredParks} />;
 }
 
-/** Shared homepage body; German pages pass the slugs that have a German place page. */
-export function HomePageView({ homeDestinations, localSlugs }: { homeDestinations: HomepageDestination[]; localSlugs?: Set<string> }) {
+/** Shared homepage body; German/French pages pass the slugs that have a translated place page. */
+export function HomePageView({ homeDestinations, localSlugs, featuredParks = [] }: { homeDestinations: HomepageDestination[]; localSlugs?: Set<string>; featuredParks?: FeaturedPark[] }) {
   const locale = useLocale();
   const tp = useTp();
   const covers: Record<string, string> = {};
@@ -176,6 +183,12 @@ export function HomePageView({ homeDestinations, localSlugs }: { homeDestination
           <div className="mt-2"><SectionLink to="/national-park-trip-planner">National Park Trip Planner</SectionLink></div>
         </div>
       </section>
+
+      {featuredParks.length > 0 && (
+        <section className="section-y border-t border-border">
+          <div className="container-page"><PopularNationalParks parks={featuredParks} /></div>
+        </section>
+      )}
 
       <section className="section-y bg-card">
         <div className="container-page">
