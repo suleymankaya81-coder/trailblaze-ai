@@ -18,6 +18,12 @@ const NAV = [
 
 const active = { className: "text-foreground underline decoration-forest decoration-2 underline-offset-8" };
 
+// COUNTRY_DIRECTORY is already sorted by published place count (see countryDirectory.ts), so the
+// first 8 are exactly "the 8 countries with the most published places" -- derived from data, never
+// hardcoded. The Header's mega-menu and mobile dropdown show only this curated set plus "All
+// destinations"; the Footer keeps the complete A-Z list so every country stays reachable (internal-links-2).
+const TOP_COUNTRIES = COUNTRY_DIRECTORY.slice(0, 8);
+
 export function Header() {
   const [open, setOpen] = useState(false);
   const locale = useLocale();
@@ -39,11 +45,11 @@ export function Header() {
               </Link>
               <div className="invisible absolute left-1/2 top-full z-50 w-[520px] -translate-x-1/2 pt-4 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                 <div className="grid grid-cols-2 gap-6 rounded-2xl border border-border bg-card p-5 shadow-soft">
-                  {CONTINENTS.map((ct) => (
+                  {CONTINENTS.filter((ct) => TOP_COUNTRIES.some((c) => c.continent === ct.key)).map((ct) => (
                     <div key={ct.key}>
                       <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground"><T>{ct.label}</T></p>
                       <ul className="mt-2 space-y-1">
-                        {COUNTRY_DIRECTORY.filter((c) => c.continent === ct.key).map((c) => (
+                        {TOP_COUNTRIES.filter((c) => c.continent === ct.key).map((c) => (
                           <li key={c.code}><Link to={countryPath(c.code)} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-foreground hover:bg-muted"><span aria-hidden="true">{c.flag}</span>{countryLabel(c.code, locale)}<span className="ml-auto text-xs text-muted-foreground">{c.places}</span></Link></li>
                         ))}
                       </ul>
@@ -87,11 +93,14 @@ export function Header() {
               </Link>
             ))}
             <div className="flex flex-wrap gap-2 py-3">
-              {COUNTRY_DIRECTORY.map((c) => (
+              {TOP_COUNTRIES.map((c) => (
                 <Link key={c.code} to={countryPath(c.code)} onClick={() => setOpen(false)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border px-3 text-sm text-foreground">
                   <span aria-hidden="true">{c.flag}</span>{countryLabel(c.code, locale)}
                 </Link>
               ))}
+              <Link to="/destinations" onClick={() => setOpen(false)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border px-3 text-sm font-semibold text-primary">
+                <T>All destinations</T>
+              </Link>
             </div>
           </div>
         </nav>

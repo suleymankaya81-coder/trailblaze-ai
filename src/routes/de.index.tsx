@@ -5,6 +5,7 @@ import { getHomepageDestinations } from "@/lib/data/destinations.functions";
 import { deMeta } from "@/lib/i18n/deSeo";
 import { hreflangLinks } from "@/lib/seo/hreflang";
 import { homeShareMeta } from "@/lib/seo/homeShare";
+import { getNationalParkIndex } from "@/lib/data/nationalParks.functions";
 import { HomePageView } from "./index";
 
 const title = "Nationalparks & Roadtrips planen | WildParkRoutes";
@@ -12,11 +13,12 @@ const description = "Kostenlose mehrtägige Reisepläne für Nationalparks in Eu
 
 export const Route = createFileRoute("/de/")({
   loader: async () => {
-    const [homeDestinations, translated] = await Promise.all([
+    const [homeDestinations, translated, parkIndex] = await Promise.all([
       getHomepageDestinations().catch(() => []),
       listTranslatedDestinations({ data: { locale: "de" } }).catch(() => []),
+      getNationalParkIndex().catch(() => ({ featured: [] })),
     ]);
-    return { homeDestinations, translatedSlugs: translated.map((p) => p.slug) };
+    return { homeDestinations, translatedSlugs: translated.map((p) => p.slug), featuredParks: parkIndex.featured };
   },
   head: ({ loaderData }) => ({
     meta: [
@@ -34,6 +36,6 @@ export const Route = createFileRoute("/de/")({
 });
 
 function Page() {
-  const { homeDestinations, translatedSlugs } = Route.useLoaderData();
-  return <HomePageView homeDestinations={homeDestinations} localSlugs={new Set(translatedSlugs)} />;
+  const { homeDestinations, translatedSlugs, featuredParks } = Route.useLoaderData();
+  return <HomePageView homeDestinations={homeDestinations} localSlugs={new Set(translatedSlugs)} featuredParks={featuredParks} />;
 }
