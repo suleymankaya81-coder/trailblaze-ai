@@ -143,6 +143,10 @@ describe("head()/canonical/hreflang/JSON-LD: unchanged for this route and for ev
       "src/routes/index.tsx",
       "src/routes/trip-guides.tsx",
       "src/test/deAsset1.test.ts",
+      // resolve-30: merging origin/main (which already carried the independently-merged trust-1 PR) made
+      // trip-guides.tsx conflict (resolved by keeping both PRs' additions); fixing that merge also required
+      // widening trust1.test.ts's own now-stale scope check to tolerate this branch's unrelated later commits.
+      "src/test/trust1.test.ts",
     ]);
     const unexpected = changed.filter((f) => !allowed.has(f) && !f.startsWith("scripts/audits/de-asset-1/"));
     expect(unexpected).toEqual([]);
