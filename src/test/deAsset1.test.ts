@@ -40,8 +40,10 @@ describe("reservation data: only dated official statements appear, nothing guess
     for (const slug of US_PARK_SLUGS) {
       expect(inTable.has(slug) || explained.has(slug), `${slug} must be in the table or in the omitted list`).toBe(true);
     }
-    // park-facts files that exist but have no dated entry statement are explained, not silently dropped
-    for (const slug of ["acadia", "arches-national-park", "great-smoky-mountains-national-park", "rocky-mountain"]) {
+    // park-facts files that exist but have no dated entry statement are explained, not silently dropped.
+    // smokies-merge-1 renamed the US_PARK_SLUGS entry for this park from the duplicate
+    // great-smoky-mountains-national-park to the canonical great-smoky-mountains.
+    for (const slug of ["acadia", "arches-national-park", "great-smoky-mountains", "rocky-mountain"]) {
       expect(inTable.has(slug)).toBe(false);
       expect(explained.has(slug), slug).toBe(true);
     }
@@ -147,8 +149,16 @@ describe("head()/canonical/hreflang/JSON-LD: unchanged for this route and for ev
       // trip-guides.tsx conflict (resolved by keeping both PRs' additions); fixing that merge also required
       // widening trust1.test.ts's own now-stale scope check to tolerate this branch's unrelated later commits.
       "src/test/trust1.test.ts",
+      // smokies-merge-1: unrelated later work on this same branch -- merging the duplicate Great Smoky
+      // Mountains place (see scripts/audits/smokies-merge-1/report.md) touches destination-geo.json/
+      // nearby.json and the now-orphaned duplicate park-facts file, and updates this test's own hardcoded
+      // slug (the US_PARK_SLUGS rename) and legacyRedirects.test.ts's old-URL count.
+      "src/data/destination-geo.json",
+      "src/data/nearby.json",
+      "src/data/park-facts/great-smoky-mountains-national-park.json",
+      "src/test/legacyRedirects.test.ts",
     ]);
-    const unexpected = changed.filter((f) => !allowed.has(f) && !f.startsWith("scripts/audits/de-asset-1/"));
+    const unexpected = changed.filter((f) => !allowed.has(f) && !f.startsWith("scripts/audits/de-asset-1/") && !f.startsWith("scripts/audits/smokies-merge-1/"));
     expect(unexpected).toEqual([]);
   });
 
