@@ -6,7 +6,7 @@ import { deHead } from "@/lib/i18n/deTemplate";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const en = En.options as any;
 export const Route = createFileRoute("/de/about")({
-
+  loader: () => en.loader(),
   head: (ctx) => deHead(en.head?.(ctx)),
   component: AboutPage,
 });

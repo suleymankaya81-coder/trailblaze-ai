@@ -1,4 +1,4 @@
-import { SITE_ORIGIN } from "@/config/site";
+import { CONTACT_EMAIL, SITE_ORIGIN } from "@/config/site";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { StaticPageLayout } from "@/components/site/StaticPageLayout";
@@ -68,7 +68,7 @@ function PrivacyPage() {
             submitting the form stores your name, email address and message in our site's database
             so we can review your enquiry and respond. Form submissions are not automatically
             emailed to our Google Workspace inbox. The separate email link opens your own email
-            app; if you send that email, we receive it at info@wildparkroutes.com.
+            app; if you send that email, we receive it at {CONTACT_EMAIL}.
           </li>
         </ul>
       </section>
