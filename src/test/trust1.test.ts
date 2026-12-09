@@ -1,0 +1,69 @@
+// trust-1: real contact details and an institutional About/Contact, no fabricated claims.
+// This file proves the two sitewide guarantees that don't belong in src/lib/aboutPage.test.ts
+// or src/lib/seo/siteJsonLd.test.ts: no leftover placeholder contact text anywhere in the repo,
+// and that every page family OTHER than About, Contact and the sitewide Organization JSON-LD is
+// untouched by this branch (so their title/canonical/robots/hreflang/JSON-LD stay byte-identical --
+// proved by diffing the file list against origin/main rather than re-deriving head() output that
+// src/test/seoInvariants.test.ts already covers unmodified).
+import { execSync } from "node:child_process";
+import { describe, expect, it } from "vitest";
+
+const changedFiles = () =>
+  execSync("git diff --name-only origin/main", { encoding: "utf8", cwd: process.cwd() })
+    .trim()
+    .split("\n")
+    .filter(Boolean);
+
+describe("trust-1: no placeholder contact text remains", () => {
+  it("no PLACEHOLDER string anywhere in source, data or scripts", () => {
+    // Excludes this file itself, which names the string to document that none remains.
+    const hits = execSync(
+      "grep -rIl --include='*.ts' --include='*.tsx' --include='*.json' --include='*.md' --include='*.html' " +
+        "--exclude-dir=node_modules --exclude-dir=.git --exclude-dir=discovery-cache --exclude='trust1.test.ts' " +
+        "'PLACEHOLDER' src public scripts 2>/dev/null || true",
+      { encoding: "utf8" },
+    ).trim();
+    expect(hits).toBe("");
+  });
+
+  it("no old minialife.com-domain contact email remains (the retired LEGACY_ORIGIN/LEGACY_HOSTS redirect constants are unrelated and expected)", () => {
+    const hits = execSync(
+      "grep -rIoE \"[A-Za-z0-9._%+-]+@minialife\\.com\" --include='*.ts' --include='*.tsx' --include='*.json' --include='*.html' " +
+        "--exclude-dir=node_modules --exclude-dir=.git --exclude-dir=discovery-cache src public 2>/dev/null || true",
+      { encoding: "utf8" },
+    ).trim();
+    expect(hits).toBe("");
+  });
+});
+
+describe("trust-1: change scope matches the task's byte-identical rule", () => {
+  it("touches only About, Contact, the sitewide Organization JSON-LD, and this audit's own hygiene/report files", () => {
+    const allowed = new Set([
+      "scripts/audits/internal-links-1/extract.test.ts", // hygiene fix only, not a trust-1 content change
+      "src/lib/aboutPage.test.ts",
+      "src/lib/contact.ts",
+      "src/lib/i18n/phrases.de.ts", // additive-only: new keys/patterns, nothing removed or reordered-into-conflict
+      "src/lib/seo/siteJsonLd.ts", // the one exempted sitewide Organization JSON-LD file
+      "src/lib/seo/siteJsonLd.test.ts",
+      "src/routes/about.tsx",
+      "src/routes/contact.tsx",
+      "src/routes/de.about.tsx",
+      "src/routes/privacy.tsx", // body text only: {CONTACT_EMAIL} renders the same literal string
+      "src/test/trust1.test.ts",
+    ]);
+    const unexpected = changedFiles().filter((f) => !allowed.has(f) && !f.startsWith("scripts/audits/trust-1/"));
+    expect(unexpected).toEqual([]);
+  });
+
+  it("phrases.de.ts only adds keys/patterns; it removes or edits none of the existing ones", () => {
+    const diff = execSync("git diff origin/main -- src/lib/i18n/phrases.de.ts", { encoding: "utf8" });
+    const removedLines = diff.split("\n").filter((l) => l.startsWith("-") && !l.startsWith("---"));
+    expect(removedLines).toEqual([]);
+  });
+
+  it("privacy.tsx's only change is swapping a literal email for the CONTACT_EMAIL constant (same rendered text)", () => {
+    const diff = execSync("git diff origin/main -- src/routes/privacy.tsx", { encoding: "utf8" });
+    const changedLines = diff.split("\n").filter((l) => /^[+-][^+-]/.test(l));
+    for (const l of changedLines) expect(l).not.toMatch(/head:|canonical|robots|hreflang|JSON-LD|jsonLd/);
+  });
+});

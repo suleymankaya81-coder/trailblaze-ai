@@ -20,11 +20,11 @@ export const Route = createFileRoute("/contact")({
       { title: "Contact — WildParkRoutes" },
       {
         name: "description",
-        content: "Get in touch with the WildParkRoutes team — broken links, destination requests, or partnership questions.",
+        content: "Contact WildParkRoutes: corrections, partnership enquiries or press. We read every message; replies can take several days.",
       },
       { property: "og:url", content: `${SITE_ORIGIN}/contact` },
       { property: "og:title", content: "Contact — WildParkRoutes" },
-      { property: "og:description", content: "Contact WildParkRoutes about destination requests, broken links or partnerships." },
+      { property: "og:description", content: "Contact WildParkRoutes: corrections, partnership enquiries or press." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -52,10 +52,8 @@ function ContactPage() {
           </p>
           <h1 className="mt-3 font-display text-[34px] leading-tight text-foreground md:text-[56px]">Contact</h1>
           <p className="mt-4 text-base text-muted-foreground">
-            Found a broken link, a listing that's out of date, or a destination you'd like to see
-            covered? We read everything that comes in.
+            Write to us about a correction, a partnership enquiry, or a press request.
           </p>
-          <p className="mt-2 text-xs text-muted-foreground">Last updated December 4, 2026</p>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_1.4fr]">
@@ -73,13 +71,13 @@ function ContactPage() {
             <div className="flex items-start gap-3 py-6">
               <Thumb src={roadImage} size={48} />
               <div>
-                <p className="text-sm font-semibold text-foreground">Response time</p>
+                <p className="text-sm font-semibold text-foreground">What to write about</p>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  We reply within a few business days — and within one business day for partner,
-                  merchant, or affiliate-network enquiries.
+                  Corrections (a broken link, an outdated fact, or something that looks wrong),
+                  partnership enquiries, or press.
                 </p>
                 <p className="mt-2 text-xs text-muted-foreground">
-                  WildParkRoutes is an independent outdoor-travel publisher based in the United States.
+                  We read every message; replies can take several days.
                 </p>
               </div>
             </div>

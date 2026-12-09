@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-// One address for the whole site (config/site.ts; placeholder until the owner confirms it).
+// One address for the whole site (config/site.ts).
 import { CONTACT_EMAIL } from "@/config/site";
 export { CONTACT_EMAIL };
 export const contactSchema = z.object({

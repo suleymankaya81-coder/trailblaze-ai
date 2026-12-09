@@ -23,6 +23,15 @@ describe("Organization schema", () => {
     expect(organizationJsonLd().email).toBe(CONTACT_EMAIL);
     expect(JSON.stringify(siteJsonLd())).not.toContain("minialife");
   });
+  it("has a ContactPoint carrying the same email, with no unverified address/phone/ratings", () => {
+    const org = organizationJsonLd();
+    expect(org.contactPoint).toMatchObject({ "@type": "ContactPoint", email: CONTACT_EMAIL });
+    expect(org).not.toHaveProperty("address");
+    expect(org).not.toHaveProperty("telephone");
+    expect(org).not.toHaveProperty("aggregateRating");
+    expect(org).not.toHaveProperty("foundingDate");
+    expect(org).not.toHaveProperty("legalName");
+  });
   it("lists sameAs only from configured real profiles", () => {
     const org = organizationJsonLd();
     if (ORGANIZATION_SAME_AS.length) expect(org.sameAs).toEqual([...ORGANIZATION_SAME_AS]);

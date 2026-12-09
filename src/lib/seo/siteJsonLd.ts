@@ -14,6 +14,8 @@ export function organizationJsonLd(): Record<string, unknown> {
     logo: { "@type": "ImageObject", "@id": `${SITE_ORIGIN}/#logo`, url: logo, contentUrl: logo, width: LOGO_SIZE, height: LOGO_SIZE, caption: BRAND_NAME },
     image: { "@id": `${SITE_ORIGIN}/#logo` },
     email: CONTACT_EMAIL,
+    // trust-1: a ContactPoint alongside the flat email; no phone/address/url since none is verified.
+    contactPoint: { "@type": "ContactPoint", email: CONTACT_EMAIL, contactType: "customer support" },
     // Only real, configured profiles; never invented.
     ...(ORGANIZATION_SAME_AS.length ? { sameAs: [...ORGANIZATION_SAME_AS] } : {}),
   };
