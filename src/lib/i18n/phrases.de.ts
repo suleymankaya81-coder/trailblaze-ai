@@ -3,6 +3,28 @@ import generated from "./phrases.de.generated.json";
 // Missing phrases fall back to English.
 export const DE_PHRASES: Record<string, string> = {
   ...(generated as Record<string, string>),
+  // trust-1: institutional About page rewrite.
+  "Last reviewed:": "Zuletzt geprüft:",
+  "December 9, 2026": "9. Dezember 2026",
+  "About WildParkRoutes": "Über WildParkRoutes",
+  "WildParkRoutes is an independent trip-planning guide for national parks and outdoor destinations.": "WildParkRoutes ist ein unabhängiger Reiseplanungs-Guide für Nationalparks und Outdoor-Ziele.",
+  "What WildParkRoutes is": "Was WildParkRoutes ist",
+  "WildParkRoutes is an independent trip-planning guide. We publish day-by-day route plans, maps and booking information for national parks and outdoor destinations. We do not operate tours, bookings or accommodations ourselves — purchases happen on our partners' own sites.": "WildParkRoutes ist ein unabhängiger Reiseplanungs-Guide. Wir veröffentlichen Tagespläne, Karten und Buchungsinformationen für Nationalparks und Outdoor-Ziele. Wir führen selbst keine Touren, Buchungen oder Unterkünfte durch — Käufe erfolgen auf den Websites unserer Partner.",
+  "What we cover": "Was wir abdecken",
+  "WildParkRoutes covers national parks and outdoor destinations worldwide, with dedicated fly-and-drive, RV & camping and no-reservation guides.": "WildParkRoutes deckt Nationalparks und Outdoor-Ziele weltweit ab, mit eigenen Ratgebern für Fly & Drive, Wohnmobil & Camping und Reisen ohne Reservierungspflicht.",
+  "Where our information comes from": "Woher unsere Informationen stammen",
+  "Destination facts come from a mix of sources, including official park-service data (such as the US National Park Service and Parks Canada), NASA POWER climate data, OpenStreetMap, and OurAirports. The full list, with licence and attribution for each, is on our": "Die Angaben zu den Reisezielen stammen aus verschiedenen Quellen, darunter offizielle Parkverwaltungsdaten (etwa des US National Park Service und von Parks Canada), NASA-POWER-Klimadaten, OpenStreetMap und OurAirports. Die vollständige Liste mit Lizenz- und Quellenangaben finden Sie auf der Seite",
+  "Official Data Sources": "Offizielle Datenquellen",
+  "page.": ".",
+  "WildParkRoutes is not affiliated with the National Park Service or any other park authority.": "WildParkRoutes ist nicht mit dem National Park Service oder einer anderen Parkverwaltung verbunden.",
+  "How the site is funded": "Wie sich die Seite finanziert",
+  "WildParkRoutes is funded through affiliate links: when you book or buy through certain links on this site, we may earn a commission at no extra cost to you. See our": "WildParkRoutes finanziert sich über Affiliate-Links: Wenn Sie über bestimmte Links auf dieser Seite buchen oder kaufen, erhalten wir möglicherweise eine Provision — ohne Mehrkosten für Sie. Einzelheiten finden Sie in unserem",
+  "for details.": ".",
+  "How we keep information current": "Wie wir Informationen aktuell halten",
+  "We review and update guides over time, but we do not promise a fixed update schedule. Park rules, road access, seasonal services and prices can change. Always check official sources before you travel.": "Wir prüfen und aktualisieren Reiseführer im Laufe der Zeit, versprechen aber keinen festen Aktualisierungsrhythmus. Parkregeln, Straßenzugang, saisonale Angebote und Preise können sich ändern. Prüfen Sie vor der Reise immer die offiziellen Quellen.",
+  "Corrections": "Korrekturen",
+  "If you find something out of date or incorrect, let us know.": "Wenn Sie etwas Veraltetes oder Falsches finden, lassen Sie es uns wissen.",
+  "Report a correction": "Korrektur melden",
   "Last updated": "Zuletzt aktualisiert",
   "December 4, 2026": "4. Dezember 2026",
   "Independent guidance, clear limits": "Unabhängige Orientierung, klare Grenzen",
@@ -368,6 +390,9 @@ export const DE_PHRASES: Record<string, string> = {
 
 // Phrases with a variable part ($1, $2 are kept as-is).
 export const DE_PATTERNS: [RegExp, string][] = [
+  // trust-1: About page "What we cover", built from the single-source count helpers (siteCounts.ts).
+  [/^WildParkRoutes currently covers ([\d,]+) destinations across (\d+) countries, including ([\d,]+) national parks\.$/, "WildParkRoutes deckt derzeit $1 Reiseziele in $2 Ländern ab, darunter $3 Nationalparks."],
+  [/^We also publish ([\d,]+) fly-and-drive guides, ([\d,]+) RV & camping guides and ([\d,]+) no-reservation guides\.$/, "Außerdem veröffentlichen wir $1 Fly-&-Drive-Ratgeber, $2 Wohnmobil- & Camping-Ratgeber und $3 Ratgeber ohne Reservierungspflicht."],
   [/^All (\d+) guides A–Z$/, "Alle $1 Ratgeber von A bis Z"],
   [/^Places near (.+)$/, "Orte in der Nähe: $1"],
   [/^More tours near (.+)$/, "Weitere Touren in der Nähe: $1"],

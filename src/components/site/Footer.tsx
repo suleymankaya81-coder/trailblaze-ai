@@ -21,11 +21,10 @@ const groups = [
     { to: "/rv-camping", label: "RV & Camping" },
     { to: "/no-reservation", label: "No Reservation" },
   ] },
+  // The 3 gear guide articles were removed from here (internal-links-2): they still get a server-rendered
+  // link each from the gear hub's own "Buying Guides" grid, not sitewide on every page.
   { title: "Trip Essentials", links: [
     { to: "/gear", label: "Gear Shop" },
-    { to: "/gear/7-bikepacking-essentials", label: "Bikepacking Essentials" },
-    { to: "/gear/best-cycling-accessories", label: "Cycling Accessories" },
-    { to: "/gear/bike-repair-kit-essentials", label: "Bike Repair Kit" },
   ] },
   { title: "WildParkRoutes", links: [
     { to: "/about", label: "About" },

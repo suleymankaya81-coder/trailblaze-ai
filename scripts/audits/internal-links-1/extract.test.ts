@@ -1,7 +1,20 @@
-// internal-links-1: read-only link-graph extraction. Not part of the default `vitest run` suite --
-// vitest's include globs only pick up files under src/test/**, so this file only runs when invoked
-// explicitly: `npx vitest run scripts/audits/internal-links-1/extract.test.ts`. It writes
-// inbound.csv, families.csv, depth.csv and raw/*.json next to itself; it changes nothing else.
+// internal-links-1: read-only link-graph extraction.
+//
+// trust-1 hygiene fix: this file's own name matches vitest's default test-file glob
+// (**/*.{test,spec}.ts, which is NOT scoped to src/test/ -- an earlier assumption here was wrong),
+// so a bare `vitest run` picked it up and re-wrote its own raw/*.json output as a side effect on
+// every run. A vitest config `test.exclude` override was tried and rejected: adding one caused an
+// unrelated, severe blow-up in test discovery (1286 files / 12700 tests instead of ~130/~925) in
+// this repo's bundled @lovable.dev/vite-tanstack-config setup, for reasons not safe to chase down
+// inside this task. Renaming the file away from *.test.ts was also rejected: vitest then refuses to
+// run it even when given as an explicit path (it checks the include glob before honouring a direct
+// file argument). The fix that actually works, and matches this repo's own existing convention for
+// scratch/audit tests (see UX_DUMP_DIR in src/test/ux/dumpFamilies.test.ts): self-skip unless an
+// explicit env var says otherwise. Run it on purpose with:
+//   RUN_EXTRACT=1 npx vitest run scripts/audits/internal-links-1/extract.test.ts
+// A bare `vitest run` now always skips it (describe.skipIf below), so the default suite has no file
+// side effects. It writes inbound.csv, families.csv, depth.csv and raw/*.json next to itself when
+// run; it changes nothing else.
 //
 // Methodology (every number below is fixture/repo-derived, never a live DB read -- this sandbox
 // cannot reach the project's current database host, same constraint as every other audit task this
@@ -60,7 +73,7 @@ const isInternal = (h: string) => h.startsWith("/") || h.startsWith(SITE);
 const asPath = (h: string) => (h.startsWith(SITE) ? h.slice(SITE.length) || "/" : h);
 const internalPaths = (html: string) => hrefs(html).filter(isInternal).map(asPath);
 
-describe("internal-links-1 extraction", () => {
+describe.skipIf(!process.env.RUN_EXTRACT)("internal-links-1 extraction", () => {
   it("renders sitewide chrome, family samples, sitemaps, and writes CSVs", async () => {
     // --- A. Sitewide chrome (Footer/Header): exact per-page link table ---
     PATHNAME = "/";
