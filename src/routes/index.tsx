@@ -181,6 +181,13 @@ export function HomePageView({ homeDestinations, localSlugs, featuredParks = [] 
             <EditorialCard to="/rv-camping" image={rvImg} title="RV & camping" summary="Where to pick up an RV and which places suit campers best." action="Plan an RV trip" />
           </SwipeRow>
           <div className="mt-2"><SectionLink to="/national-park-trip-planner">National Park Trip Planner</SectionLink></div>
+          {locale === "de" && (
+            <p className="mt-2 text-sm">
+              <Link to="/no-reservation" className="font-semibold text-primary underline underline-offset-4">
+                <T>Reservierung in US-Nationalparks: Tabelle mit Quellen und Prüfdatum</T>
+              </Link>
+            </p>
+          )}
         </div>
       </section>
 

@@ -1,7 +1,7 @@
 import { T, useLocale } from "@/lib/i18n";
 import { Link } from "@/components/site/LocalLink";
 import { familyLead } from "@/lib/seo/hubSummary";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Search } from "lucide-react";
 import { PlaceCard } from "@/components/ui-kit";
 import mapImg from "@/assets/thumbs/map.jpg";
@@ -20,7 +20,7 @@ import { COUNTRY_DIRECTORY, countryFlag, countryLabel } from "@/lib/data/country
 const PAGE = 24;
 const regionOf = (state: string) => (Object.keys(US_REGIONS) as UsRegionKey[]).find((k) => (US_REGIONS[k].states as readonly string[]).includes(state));
 
-export function GuideHub({ family, kicker, title, intro, entries }: { family: HubFamily; kicker: string; title: string; intro: string; entries: HubEntry[] }) {
+export function GuideHub({ family, kicker, title, intro, entries, extra }: { family: HubFamily; kicker: string; title: string; intro: string; entries: HubEntry[]; extra?: ReactNode }) {
   const [q, setQ] = useState("");
   const [state, setState] = useState("");
   const [country, setCountry] = useState("");
@@ -51,6 +51,7 @@ export function GuideHub({ family, kicker, title, intro, entries }: { family: Hu
       </PageHero>
       <main className="container-page py-10 md:py-14">
         {lead.length > 0 && <p id="answer" className="mb-8 max-w-3xl text-lg leading-relaxed text-foreground">{lead.join(" ")}</p>}
+        {extra}
         <h2 className="mb-5 font-display text-2xl text-foreground"><T>Find a guide</T></h2>
         {countries.length > 1 ? (
           <div className="mb-5 -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:px-0" role="group" aria-label="Country">
