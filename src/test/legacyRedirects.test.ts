@@ -41,7 +41,10 @@ describe("legacy URLs: one 301 to the final page, or 404", () => {
       if (h.redirects) { redirected++; expect([h.redirects, h.status], `${s} ${g.segment}`).toEqual([1, 200]); }
       else { gone++; expect(h.status).toBe(404); }
     }
-    expect(redirected).toBe(1856);
+    // smokies-merge-1: great-smoky-mountains-national-park is no longer in GEO (merged into the
+    // canonical great-smoky-mountains), so its 4 old-style guide addresses are no longer iterated here
+    // at all (not reclassified to "gone" -- simply outside the `slugs` list this test walks).
+    expect(redirected).toBe(1852);
     expect(gone).toBe(144);
   });
   it("root single-segment place slugs → one 301; unknown slugs → 404", () => {

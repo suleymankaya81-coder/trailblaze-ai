@@ -8,7 +8,10 @@ import geo from "@/data/destination-geo.json";
 
 const DIR = join(process.cwd(), "src/data/park-facts");
 const RAW: Record<string, ParkFacts> = Object.fromEntries(readdirSync(DIR).filter((f) => f.endsWith(".json")).map((f) => [f.replace(/\.json$/, ""), JSON.parse(readFileSync(join(DIR, f), "utf8"))]));
-const PILOT = ["acadia", "yellowstone", "grand-canyon", "yosemite", "zion", "glacier", "rocky-mountain", "great-smoky-mountains", "great-smoky-mountains-national-park", "grand-teton", "arches-national-park"];
+// smokies-merge-1: great-smoky-mountains-national-park's own facts file was removed along with its
+// destination-geo.json entry -- it was a second pilot file for the same park's other gateway side, now
+// merged into the canonical great-smoky-mountains (same park, one page; see scripts/audits/smokies-merge-1).
+const PILOT = ["acadia", "yellowstone", "grand-canyon", "yosemite", "zion", "glacier", "rocky-mountain", "great-smoky-mountains", "grand-teton", "arches-national-park"];
 const DAY = new Date("2026-12-01T12:00:00Z");
 
 describe("A1/A2 schema and storage", () => {
