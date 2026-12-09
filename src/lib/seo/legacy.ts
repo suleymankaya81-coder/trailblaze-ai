@@ -4,23 +4,59 @@ import { hasTranslatedDirectoryPage } from "@/lib/i18n/localPath";
 import destinationGeo from "@/data/destination-geo.json";
 // Addresses from the previous site design (deleted on purpose). Answer them
 // with 301 (clear modern equivalent) or 410 Gone so Google drops them fast.
-const REDIRECTS: Record<string, string> = {
+export const REDIRECTS: Record<string, string> = {
   "/disclaimer": "/affiliate-disclosure",
   "/planner": "/destinations",
   "/guides": "/destinations",
-  // smokies-merge-1: great-smoky-mountains-national-park (Tennessee gateway slug) merged into the
-  // canonical great-smoky-mountains (North Carolina gateway slug) -- same park, one page. de/fr targets
-  // are the plain English path, not a /de or /fr prefix: neither slug has a translation, so the de/fr
-  // place routes already 302 untranslated requests straight to the English path (destinations.$slug.$region.
-  // $place.index.tsx's `if (!tr) throw redirect(...)`); redirecting the de/fr request directly here keeps
-  // this to one hop instead of chaining through that 302. No de/fr guide routes exist for either slug.
+  // smokies-merge: great-smoky-mountains-national-park (Tennessee gateway slug) merged into the canonical
+  // great-smoky-mountains (North Carolina gateway slug) -- same park, one page. Every address ever derived
+  // from the retired slug (en/de/fr) goes in ONE hop to the matching canonical page, which must answer 200
+  // (guarded by legacyRedirects.test.ts). Targets are never another key of this table and never the home page.
+  // Place page (German/French go to the published German/French canonical page).
   "/destinations/us/tennessee/great-smoky-mountains-national-park": "/destinations/us/north-carolina/great-smoky-mountains",
-  "/de/destinations/us/tennessee/great-smoky-mountains-national-park": "/destinations/us/north-carolina/great-smoky-mountains",
-  "/fr/destinations/us/tennessee/great-smoky-mountains-national-park": "/destinations/us/north-carolina/great-smoky-mountains",
+  "/de/destinations/us/tennessee/great-smoky-mountains-national-park": "/de/destinations/us/north-carolina/great-smoky-mountains",
+  "/fr/destinations/us/tennessee/great-smoky-mountains-national-park": "/fr/destinations/us/north-carolina/great-smoky-mountains",
+  // Flat and root place addresses: the slug is no longer in destination-geo.json, so canonicalPath() no longer rewrites them.
+  "/destinations/great-smoky-mountains-national-park": "/destinations/us/north-carolina/great-smoky-mountains",
+  "/de/destinations/great-smoky-mountains-national-park": "/de/destinations/us/north-carolina/great-smoky-mountains",
+  "/fr/destinations/great-smoky-mountains-national-park": "/fr/destinations/us/north-carolina/great-smoky-mountains",
+  "/great-smoky-mountains-national-park": "/destinations/us/north-carolina/great-smoky-mountains",
+  // Place guides. Guides are English-only, so /de and /fr go to the English canonical guide.
   "/destinations/us/tennessee/great-smoky-mountains-national-park/best-time": "/destinations/us/north-carolina/great-smoky-mountains/best-time",
   "/destinations/us/tennessee/great-smoky-mountains-national-park/things-to-do": "/destinations/us/north-carolina/great-smoky-mountains/things-to-do",
   "/destinations/us/tennessee/great-smoky-mountains-national-park/itinerary": "/destinations/us/north-carolina/great-smoky-mountains/itinerary",
   "/destinations/us/tennessee/great-smoky-mountains-national-park/glamping": "/destinations/us/north-carolina/great-smoky-mountains/glamping",
+  "/de/destinations/us/tennessee/great-smoky-mountains-national-park/best-time": "/destinations/us/north-carolina/great-smoky-mountains/best-time",
+  "/de/destinations/us/tennessee/great-smoky-mountains-national-park/things-to-do": "/destinations/us/north-carolina/great-smoky-mountains/things-to-do",
+  "/de/destinations/us/tennessee/great-smoky-mountains-national-park/itinerary": "/destinations/us/north-carolina/great-smoky-mountains/itinerary",
+  "/de/destinations/us/tennessee/great-smoky-mountains-national-park/glamping": "/destinations/us/north-carolina/great-smoky-mountains/glamping",
+  "/fr/destinations/us/tennessee/great-smoky-mountains-national-park/best-time": "/destinations/us/north-carolina/great-smoky-mountains/best-time",
+  "/fr/destinations/us/tennessee/great-smoky-mountains-national-park/things-to-do": "/destinations/us/north-carolina/great-smoky-mountains/things-to-do",
+  "/fr/destinations/us/tennessee/great-smoky-mountains-national-park/itinerary": "/destinations/us/north-carolina/great-smoky-mountains/itinerary",
+  "/fr/destinations/us/tennessee/great-smoky-mountains-national-park/glamping": "/destinations/us/north-carolina/great-smoky-mountains/glamping",
+  // Old root guide addresses stored in seo_landing_pages (now archived).
+  "/great-smoky-mountains-national-park-best-time-to-visit": "/destinations/us/north-carolina/great-smoky-mountains/best-time",
+  "/great-smoky-mountains-national-park-things-to-do": "/destinations/us/north-carolina/great-smoky-mountains/things-to-do",
+  "/great-smoky-mountains-national-park-itinerary": "/destinations/us/north-carolina/great-smoky-mountains/itinerary",
+  "/great-smoky-mountains-national-park-glamping": "/destinations/us/north-carolina/great-smoky-mountains/glamping",
+  // Guide families. German has its own route; French has none, so /fr goes to the English family page.
+  "/rv-camping/great-smoky-mountains-national-park": "/rv-camping/great-smoky-mountains",
+  "/de/rv-camping/great-smoky-mountains-national-park": "/de/rv-camping/great-smoky-mountains",
+  "/fr/rv-camping/great-smoky-mountains-national-park": "/rv-camping/great-smoky-mountains",
+  "/no-reservation/great-smoky-mountains-national-park": "/no-reservation/great-smoky-mountains",
+  "/de/no-reservation/great-smoky-mountains-national-park": "/de/no-reservation/great-smoky-mountains",
+  "/fr/no-reservation/great-smoky-mountains-national-park": "/no-reservation/great-smoky-mountains",
+  "/trip-builder/great-smoky-mountains-national-park": "/trip-builder/great-smoky-mountains",
+  "/de/trip-builder/great-smoky-mountains-national-park": "/de/trip-builder/great-smoky-mountains",
+  "/fr/trip-builder/great-smoky-mountains-national-park": "/trip-builder/great-smoky-mountains",
+  // Fly & drive: "mcghee-tys-" was in the live sitemap (stored airport name "McGhee Tyson Airport");
+  // "knoxville-tys-" is the canonical place's airport-city form applied to the old slug.
+  "/fly-and-drive/mcghee-tys-great-smoky-mountains-national-park": "/fly-and-drive/knoxville-tys-great-smoky-mountains",
+  "/de/fly-and-drive/mcghee-tys-great-smoky-mountains-national-park": "/de/fly-and-drive/knoxville-tys-great-smoky-mountains",
+  "/fr/fly-and-drive/mcghee-tys-great-smoky-mountains-national-park": "/fly-and-drive/knoxville-tys-great-smoky-mountains",
+  "/fly-and-drive/knoxville-tys-great-smoky-mountains-national-park": "/fly-and-drive/knoxville-tys-great-smoky-mountains",
+  "/de/fly-and-drive/knoxville-tys-great-smoky-mountains-national-park": "/de/fly-and-drive/knoxville-tys-great-smoky-mountains",
+  "/fr/fly-and-drive/knoxville-tys-great-smoky-mountains-national-park": "/fly-and-drive/knoxville-tys-great-smoky-mountains",
 };
 
 const GONE_PREFIXES = [

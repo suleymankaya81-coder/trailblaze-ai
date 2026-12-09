@@ -70,6 +70,9 @@ describe("trust-1: change scope matches the task's byte-identical rule", () => {
       "src/data/nearby.json",
       "src/data/park-facts/great-smoky-mountains-national-park.json",
       "src/test/legacyRedirects.test.ts",
+      // smokies-merge-3: unrelated later work -- the full set of single-hop redirects for every address
+      // derived from the retired duplicate Great Smoky slug lives in the shared REDIRECTS table.
+      "src/lib/seo/legacy.ts",
     ]);
     const unexpected = changedFiles().filter((f) => !allowed.has(f) && !f.startsWith("scripts/audits/trust-1/") && !f.startsWith("scripts/audits/de-asset-1/") && !f.startsWith("scripts/audits/smokies-merge-1/"));
     expect(unexpected).toEqual([]);

@@ -3,7 +3,10 @@
 import { describe, expect, it } from "vitest";
 import { GUIDES, destinationPath } from "@/lib/routes/paths";
 import { GEO, TRANSLATED } from "./repoRows";
-import { resolveUrl } from "./resolveUrl";
+import { resolveUrl, setResolverRows } from "./resolveUrl";
+import { repoRows } from "./repoRows";
+import { WORLD_ROWS } from "./fixtureWorld";
+import { REDIRECTS } from "@/lib/seo/legacy";
 
 function hops(url: string) {
   const seen: string[] = [];
@@ -56,5 +59,26 @@ describe("legacy URLs: one 301 to the final page, or 404", () => {
   it("old fly-and-drive slugs from an earlier slugify redirect once or 404", () => {
     const h = hops("/fly-and-drive/r-ros-rrs-femundsmarka-national-park");
     expect(h.redirects <= 1 && (h.status === 200 || h.status === 404)).toBe(true);
+  });
+  it("every address derived from the retired Great Smoky duplicate slug → one 301 to a canonical 200 page", () => {
+    const OLD = "great-smoky-mountains-national-park";
+    const entries = Object.entries(REDIRECTS).filter(([from]) => from.includes(OLD));
+    // 38 = place page 3 (en/de/fr) + flat /destinations/<slug> 3 + root /<slug> 1 + four place guides × en/de/fr 12
+    // + four old root guide addresses 4 + rv-camping 3 + no-reservation 3 + trip-builder 3
+    // + fly-and-drive 6 (mcghee-tys- from the live sitemap and knoxville-tys-, each en/de/fr).
+    // It was 7 (place en/de/fr + four English guides) before the full enumeration; raise it only with a
+    // new address pattern that really derives from the retired slug.
+    expect(entries.length).toBe(38);
+    // Family targets (rv-camping, no-reservation, fly-and-drive) depend on stored facts the repo lacks, so
+    // resolve against the same live-sitemap-proven rows linkGraph and seoInvariants use.
+    setResolverRows(WORLD_ROWS);
+    try { for (const [from, to] of entries) {
+      expect(to.includes(OLD), from).toBe(false);
+      expect(to in REDIRECTS, from).toBe(false); // no chain inside the table
+      expect(to === "/" || to === "/de" || to === "/fr", from).toBe(false); // never the home page
+      expect(to.includes("great-smoky-mountains"), from).toBe(true);
+      const h = hops(from);
+      expect([h.redirects, h.status, h.final], from).toEqual([1, 200, to]);
+    } } finally { setResolverRows(repoRows()); }
   });
 });

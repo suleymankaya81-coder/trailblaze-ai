@@ -157,6 +157,9 @@ describe("head()/canonical/hreflang/JSON-LD: unchanged for this route and for ev
       "src/data/nearby.json",
       "src/data/park-facts/great-smoky-mountains-national-park.json",
       "src/test/legacyRedirects.test.ts",
+      // smokies-merge-3: unrelated later work -- the full set of single-hop redirects for every address
+      // derived from the retired duplicate Great Smoky slug lives in the shared REDIRECTS table.
+      "src/lib/seo/legacy.ts",
     ]);
     const unexpected = changed.filter((f) => !allowed.has(f) && !f.startsWith("scripts/audits/de-asset-1/") && !f.startsWith("scripts/audits/smokies-merge-1/"));
     expect(unexpected).toEqual([]);
