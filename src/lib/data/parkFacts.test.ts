@@ -131,7 +131,9 @@ describe("A2 no client-bundle leakage", () => {
     const readers = files.filter((f) => /data\/park-facts/.test(src(f)) && !/^\s*\/\//.test(src(f)));
     expect(readers.filter((f) => /import\.meta\.glob\(["'][^"']*park-facts|from ["'][^"']*park-facts\//.test(src(f)))).toEqual(["src/lib/data/parkFacts.server.ts"]);
     const importers = files.filter((f) => /from ["']@\/lib\/data\/parkFacts\.server["']/.test(src(f)));
-    expect(importers.sort()).toEqual(["src/lib/data/destinations.functions.ts", "src/lib/data/nationalParks.functions.ts"]);
+    // de-asset-1 added reservationOverview.functions.ts (the German no-reservation hub's reservation table), a
+    // third server function module reading parkFactsFor -- same access pattern, still .functions.ts-only.
+    expect(importers.sort()).toEqual(["src/lib/data/destinations.functions.ts", "src/lib/data/nationalParks.functions.ts", "src/lib/data/reservationOverview.functions.ts"]);
     for (const f of importers) expect(f, f).toMatch(/\.functions\.ts$/);
   });
 });

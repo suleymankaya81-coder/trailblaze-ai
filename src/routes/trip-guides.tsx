@@ -3,7 +3,7 @@ import { deAlternates } from "@/lib/i18n/deTemplate";
 import { Link } from "@/components/site/LocalLink";
 import { createFileRoute, useLoaderData } from "@tanstack/react-router";
 import { EditorialCard, SplitBand } from "@/components/ui-kit";
-import { T } from "@/lib/i18n";
+import { T, useLocale } from "@/lib/i18n";
 import roadImg from "@/assets/thumbs/road.jpg";
 import flightImg from "@/assets/thumbs/flight.jpg";
 import carImg from "@/assets/thumbs/car.jpg";
@@ -59,6 +59,7 @@ export const Route = createFileRoute("/trip-guides")({
 
 export function Page(): React.ReactElement {
   const { covers, counts } = (useLoaderData({ strict: false }) as Awaited<ReturnType<typeof loadPage>>);
+  const locale = useLocale();
   return (
     <div className="min-h-screen bg-background">
       <Header />
@@ -78,6 +79,13 @@ export function Page(): React.ReactElement {
             <EditorialCard key={f.to} to={f.to} image={covers[f.cover] ?? f.icon} title={f.label} summary={f.text} action={`Browse ${f.count(counts)}`} />
           ))}
         </div>
+        {locale === "de" && (
+          <p className="mt-6 text-sm">
+            <Link to="/no-reservation" className="font-semibold text-primary underline underline-offset-4">
+              <T>Reservierung in US-Nationalparks: Tabelle mit Quellen und Prüfdatum</T>
+            </Link>
+          </p>
+        )}
       </main>
       <Footer />
     </div>
