@@ -191,8 +191,10 @@ describe("head()/canonical/hreflang/JSON-LD: unchanged for this route and for ev
       "src/test/officialUiComponents.test.ts",
       "src/test/trust1.test.ts",
       "src/test/deAsset1.test.ts",
+      // old-links-map-1: unrelated later work -- see scripts/audits/old-links-map-1/report.md.
+      "src/lib/seo/legacy.test.ts",
     ]);
-    const unexpected = changed.filter((f) => !allowed.has(f) && !f.startsWith("scripts/audits/de-asset-1/") && !f.startsWith("scripts/audits/smokies-merge-1/") && !f.startsWith(".lovable/plan/"));
+    const unexpected = changed.filter((f) => !allowed.has(f) && !f.startsWith("scripts/audits/de-asset-1/") && !f.startsWith("scripts/audits/smokies-merge-1/") && !f.startsWith("scripts/audits/old-links-map-1/") && !f.startsWith(".lovable/plan/"));
     expect(unexpected).toEqual([]);
   });
 

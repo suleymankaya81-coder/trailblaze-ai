@@ -12,7 +12,27 @@ describe("authority domain mapping", () => {
     expect(authorityTarget("/eu/fr/fr.htm", false)).toBe("/destinations/fr");
     expect(authorityTarget("/eu/pt/pt.htm", false)).toBe("/destinations");
   });
-  it("Canada and old .htm pages go to destinations", () => { expect(authorityTarget("/index.html", false)).toBe("/destinations"); });
+  it("Canada and other old .htm/.asp pages go to destinations", () => {
+    expect(authorityTarget("/ca/ca.htm", false)).toBe("/destinations/ca");
+    expect(authorityTarget("/af/af.htm", false)).toBe("/destinations");
+    expect(authorityTarget("/as/as.htm", false)).toBe("/destinations");
+    expect(authorityTarget("/me/me.htm", false)).toBe("/destinations");
+    expect(authorityTarget("/some/old/page.asp", false)).toBe("/destinations");
+  });
+  it("the archive's own homepage file (/index.html, /index.htm, any case) goes to our real homepage, not /destinations", () => {
+    expect(authorityTarget("/index.html", false)).toBe("/");
+    expect(authorityTarget("/index.htm", false)).toBe("/");
+    expect(authorityTarget("/INDEX.HTML", false)).toBe("/");
+    expect(authorityTarget("/index.html", true)).toBe("/");
+    // a nested or different "index"-named page is not the homepage and still falls to /destinations
+    expect(authorityTarget("/eu/index.html", false)).toBe("/destinations");
+    expect(authorityTarget("/index2.html", false)).toBe("/destinations");
+  });
+  it("archive-verified African/Asian country codes with zero published places still fall to /destinations (not invented)", () => {
+    for (const path of ["/af/zimb.htm", "/af/zamb.htm", "/af/ugan.htm", "/in/in.htm"]) {
+      expect(authorityTarget(path, false), path).toBe("/destinations");
+    }
+  });
   it.each(["http://world-national-parks.net/", "https://world-national-parks.net/", "http://www.world-national-parks.net/", "https://www.world-national-parks.net/"])("redirects authority homepage directly to the new homepage: %s", (address) => {
     const response = legacyResponse(new URL(address));
     expect(response?.status).toBe(301);
