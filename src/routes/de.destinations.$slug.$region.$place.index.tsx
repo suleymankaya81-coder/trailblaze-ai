@@ -1,3 +1,4 @@
+import { pilotSearchText } from "@/lib/data/placePilot";
 import { SITE_ORIGIN } from "@/config/site";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { destinationPath } from "@/lib/routes/paths";
@@ -43,7 +44,7 @@ export const Route = createFileRoute("/de/destinations/$slug/$region/$place/")({
     const crumbs = placeCrumbsDe(dest.slug, tr.name);
     return {
       meta: [
-        ...deMeta(placeTitle(titleName(tr.name || dest.name, dest.slug), "de"), travelDescription(dest, "destination", tr.metaDescription, "de"), url),
+        ...deMeta(pilotSearchText(dest.slug, "de")?.title ?? placeTitle(titleName(tr.name || dest.name, dest.slug), "de"), pilotSearchText(dest.slug, "de")?.description ?? travelDescription(dest, "destination", tr.metaDescription, "de"), url),
         ...(localeIndexing(dest.slug, "de").robots ? [{ name: "robots", content: localeIndexing(dest.slug, "de").robots! }] : []),
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },

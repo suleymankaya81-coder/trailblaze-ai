@@ -3,6 +3,18 @@ import generated from "./phrases.de.generated.json";
 // Missing phrases fall back to English.
 export const DE_PHRASES: Record<string, string> = {
   ...(generated as Record<string, string>),
+  // place trust pilot, round 2 (2026-12-11): vehicle decision card, compact in-park box, two more answers.
+  "Can I fly into Bozeman for Yellowstone?": "Kann ich für den Yellowstone nach Bozeman fliegen?",
+  "Can I camp in an RV inside Yellowstone?": "Kann ich mit dem Wohnmobil im Yellowstone campen?",
+  "Car or SUV": "Pkw oder SUV",
+  "For trips staying in lodges, hotels or cabins": "Für Reisen mit Übernachtung in Lodges, Hotels oder Hütten",
+  "RV or campervan": "Wohnmobil oder Campervan",
+  "For trips sleeping at campgrounds": "Für Reisen mit Übernachtung auf Campingplätzen",
+  "Compare RVs & campervans": "Wohnmobile & Campervans vergleichen",
+  "Check RV length limits at park campgrounds": "Wohnmobil-Längenlimits der Campingplätze im Park prüfen",
+  "stored estimate": "gespeicherte Schätzung",
+  "Show all 10 campgrounds": "Alle 10 Campingplätze anzeigen",
+  "by car from the airport": "mit dem Auto ab Flughafen",
   // place trust pilot (Yellowstone): sourced costs, in-park lodging, core-route wording.
   "Inside the park · official booking only": "Im Park · Buchung nur über offizielle Stellen",
   "Lodges and campgrounds inside the park": "Lodges und Campingplätze im Park",

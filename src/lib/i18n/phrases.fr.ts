@@ -4,6 +4,18 @@ import generated from "./phrases.fr.generated.json";
 export const FR_PHRASES: Record<string, string> = {
   "Trip planner: map, stays & RV rentals": "Planificateur de voyage : carte, hébergements et camping-cars",
   ...(generated as Record<string, string>),
+  // place trust pilot, round 2 (2026-12-11): vehicle decision card, compact in-park box, two more answers.
+  "Can I fly into Bozeman for Yellowstone?": "Puis-je arriver en avion à Bozeman pour Yellowstone ?",
+  "Can I camp in an RV inside Yellowstone?": "Puis-je camper en camping-car dans Yellowstone ?",
+  "Car or SUV": "Voiture ou SUV",
+  "For trips staying in lodges, hotels or cabins": "Pour les séjours en lodge, hôtel ou chalet",
+  "RV or campervan": "Camping-car ou van aménagé",
+  "For trips sleeping at campgrounds": "Pour les séjours en camping",
+  "Compare RVs & campervans": "Comparer camping-cars et vans",
+  "Check RV length limits at park campgrounds": "Vérifier les longueurs autorisées dans les campings du parc",
+  "stored estimate": "estimation enregistrée",
+  "Show all 10 campgrounds": "Afficher les 10 campings",
+  "by car from the airport": "en voiture depuis l'aéroport",
   // place trust pilot (Yellowstone): sourced costs, in-park lodging, core-route wording.
   "Inside the park · official booking only": "Dans le parc · réservation officielle uniquement",
   "Lodges and campgrounds inside the park": "Lodges et campings dans le parc",

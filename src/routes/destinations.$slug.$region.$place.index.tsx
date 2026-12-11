@@ -93,6 +93,7 @@ import { offerPhoto, type Photo } from "@/lib/data/destinationCardPhotos";
 import { ROAD_PREPARATION_PARTNERS, preparationLink } from "@/lib/affiliates/travelpayouts";
 import { commonsFilePage, parsePhotoCredit } from "@/lib/seo/imageCredit";
 
+import { pilotSearchText } from "@/lib/data/placePilot";
 import { destinationSearchDescription, destinationSearchTitle, titleName } from "@/lib/seo/routeSeo";
 import { placePageFamily } from "@/lib/seo/families";
 
@@ -114,9 +115,10 @@ export const Route = createFileRoute("/destinations/$slug/$region/$place/")({
   head: ({ loaderData }) => {
     const d = loaderData?.dest;
     if (!d) return { meta: [{ title: "Destination — WildParkRoutes" }] };
-    const title = destinationSearchTitle(titleName(d.name, d.slug));
+    const reviewed = pilotSearchText(d.slug);
+    const title = reviewed?.title ?? destinationSearchTitle(titleName(d.name, d.slug));
     // A reviewed description written from the place's own plan wins over the fact-line template.
-    const description = d.metaDescription ?? travelDescription(d, "destination", destinationSearchDescription(d.name, d.tagline, d.bestSeason));
+    const description = reviewed?.description ?? d.metaDescription ?? travelDescription(d, "destination", destinationSearchDescription(d.name, d.tagline, d.bestSeason));
     const pageUrl = `${SITE_ORIGIN}${destinationPath(d.slug)}`;
     // FAQPage only for the reviewed answers rendered by <DestinationAnswers> on this page.
     const jsonLd = buildDestinationJsonLd(d, pageUrl, visibleAnswerFaqs(d.slug));

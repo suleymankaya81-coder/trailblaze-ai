@@ -70,7 +70,7 @@ export function OfficialInformation({ data, parkFacts }: { data: OfficialPlace |
       {local && local.campgrounds.length > 0 && (
         <div data-official="campgrounds" className="rounded-xl border border-border bg-card p-5">
           <h3 className="text-lg font-semibold text-foreground"><T>Campgrounds inside the park</T></h3>
-          <div className="mt-3"><CampgroundFactsTable view={local} /></div>
+          <div className="mt-3"><CampgroundFactsTable view={local} initial={3} /></div>
         </div>
       )}
 
@@ -125,9 +125,10 @@ export function OfficialInformation({ data, parkFacts }: { data: OfficialPlace |
       {media.length > 0 && (
         <div data-official="photos" className="rounded-xl border border-border bg-card p-5">
           <h3 className="text-lg font-semibold text-foreground"><T>More photos</T></h3>
-          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {/* One row that scrolls sideways (owner request): the gallery no longer adds page height. */}
+          <div data-photo-strip tabIndex={0} role="group" aria-label="More photos" className="mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-3">
             {media.map((m) => (
-              <figure key={m.url} className="overflow-hidden rounded-lg">
+              <figure key={m.url} className="w-[72%] shrink-0 snap-start overflow-hidden rounded-lg sm:w-[38%] lg:w-[28%]">
                 <div className="aspect-[4/3] w-full overflow-hidden bg-muted">
                   <img src={m.url} alt={m.alt ?? m.caption ?? ""} loading="lazy" className="h-full w-full object-cover" />
                 </div>

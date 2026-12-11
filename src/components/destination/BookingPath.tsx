@@ -10,8 +10,8 @@ const ICON = { flights: Plane, vehicle: Car, stays: BedDouble, tours: Compass, g
  * 48 px tap targets, hidden while a form field has focus (on-screen keyboard) and while the footer is visible
  * (so it never covers the footer or the final call to action).
  */
-export function BookingPathNav({ road }: { road: boolean }) {
-  const items = bookingPathItems(road);
+export function BookingPathNav({ road, gear = true }: { road: boolean; gear?: boolean }) {
+  const items = bookingPathItems(road, gear);
   const [hidden, setHidden] = useState(false);
   useEffect(() => {
     let typing = false, footer = false;

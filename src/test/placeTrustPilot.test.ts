@@ -12,7 +12,9 @@ vi.mock("@tanstack/react-router", async (orig) => ({
 import { OfficialInformation } from "@/components/destination/OfficialInformation";
 import { InsideThePark } from "@/components/destination/InsideThePark";
 import { parkFactsFor } from "@/lib/data/parkFacts.server";
-import { PLACE_TRUST_PILOT, isTrustPilot } from "@/lib/data/placePilot";
+import { PLACE_TRUST_PILOT, isTrustPilot, pilotSearchText } from "@/lib/data/placePilot";
+import { bookingPathItems } from "@/lib/bookingPath";
+import { getDestinationAnswers } from "@/lib/data/destinationAnswers";
 import { estimateFor } from "@/lib/data/servicePhotos";
 import { readFileSync } from "node:fs";
 
@@ -47,7 +49,8 @@ describe("place trust pilot", () => {
     expect(html).toContain("Old Faithful Inn");
     expect(html).toContain("https://www.nps.gov/yell/planyourvisit/lodging.htm");
     const hosts = [...html.matchAll(/href="https?:\/\/([^/"]+)/g)].map((m) => m[1]);
-    expect(hosts.length).toBeGreaterThan(5);
+    // compact box (round 2): the lodging page and the campground overview page, nothing else
+    expect(hosts.length).toBeGreaterThanOrEqual(2);
     expect(hosts.filter((h) => h !== "www.nps.gov" && h !== "www.recreation.gov")).toEqual([]);
     expect(html).not.toMatch(/\$\s?\d/);
   });
@@ -73,5 +76,50 @@ describe("place trust pilot", () => {
     expect(estimateFor("campsite", "yellowstone")).toMatchObject({ amount: 35, unit: "night" });
     expect(estimateFor("class c rv", "yellowstone")).toMatchObject({ amount: 150, unit: "day" });
     expect(page).toContain('offer.partner === "roverpass" ? { estimateKey: "campsite" }');
+  });
+
+  // Round 2 (owner request 2026-12-11): vehicle-first page without gear, shorter official blocks, airport/RV search text.
+  it("drops the gear step and the gear block on pilot pages only", () => {
+    expect(bookingPathItems(true, false).map((i) => i.id)).toEqual(["flights", "vehicle", "stays", "tours"]);
+    expect(bookingPathItems(true).map((i) => i.id)).toContain("gear");
+    expect(page).toContain("{!pilot && <TripEssentials");
+  });
+
+  it("does not repeat the Harvest Hosts, Campspot and RoverPass cards in the stays section", () => {
+    expect(page).toContain('const PILOT_HIDDEN_STAY_PARTNERS = ["harvest_hosts", "campspot", "roverpass"]');
+  });
+
+  it("shows the three largest campgrounds first and keeps the rest in the page behind 'Show all'", () => {
+    const html = renderToStaticMarkup(createElement(OfficialInformation, { data: null, parkFacts: view }));
+    const cut = html.indexOf("data-campgrounds-more");
+    expect(cut).toBeGreaterThan(0);
+    const ids = (h: string) => [...h.matchAll(/data-campground="([^"]+)"/g)].map((m) => m[1]);
+    const bySites = [...(view?.campgrounds ?? [])].sort((a, b) => Number(b.sites?.value ?? 0) - Number(a.sites?.value ?? 0)).slice(0, 3).map((c) => c.id);
+    expect(ids(html.slice(0, cut))).toEqual(bySites);
+    expect(ids(html).length).toBe(view?.campgrounds.length);
+    expect(html).toContain(`Show all ${view?.campgrounds.length} campgrounds`);
+  });
+
+  it("answers the Bozeman and RV questions with the stored campground figures", () => {
+    const answers = getDestinationAnswers("yellowstone")?.answers ?? [];
+    expect(answers.map((a) => a.question)).toEqual(expect.arrayContaining(["Can I fly into Bozeman for Yellowstone?", "Can I camp in an RV inside Yellowstone?"]));
+    const rv = answers.find((a) => a.question.includes("RV"))?.answer ?? "";
+    const limits = (view?.campgrounds ?? []).map((c) => ({ name: c.name.value, ft: Number(/(\d+) ft/.exec(String(c.rv_limit?.value ?? ""))?.[1]), hookups: String(c.hookups?.value ?? "") }));
+    const min = limits.reduce((a, b) => (b.ft < a.ft ? b : a));
+    const max = limits.reduce((a, b) => (b.ft > a.ft ? b : a));
+    expect(rv).toContain(`${min.ft} ft at ${min.name}`);
+    expect(rv).toContain(`${max.ft} ft at ${max.name}`);
+    expect(limits.filter((l) => /full hookups/i.test(l.hookups)).map((l) => l.name)).toEqual([max.name]);
+  });
+
+  it("uses the airport and car/RV search title and description in every language", () => {
+    for (const locale of ["en", "de", "fr"] as const) {
+      const t = pilotSearchText("yellowstone", locale);
+      expect(t?.title).toContain("BZN");
+      expect(t?.title.length).toBeLessThanOrEqual(60);
+      expect(t?.description.length).toBeGreaterThanOrEqual(70);
+      expect(t?.description.length).toBeLessThanOrEqual(160);
+    }
+    expect(pilotSearchText("yosemite")).toBeNull();
   });
 });

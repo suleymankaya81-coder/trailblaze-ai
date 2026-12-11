@@ -10,6 +10,8 @@ import { viatorPlaceSearchUrl } from "@/lib/affiliates/viatorSearch";
 import { airportRentalsLink } from "@/lib/affiliates/webjet";
 import { accessCard, accessKind, accessText, vehicleBlocks } from "@/lib/data/placeChrome";
 import type { DestinationView, OfferView } from "@/lib/data/destinations.functions";
+import { isTrustPilot } from "@/lib/data/placePilot";
+import { formatDrive } from "./TripRadar";
 import { useTrackedRedirect } from "./useTrackedRedirect";
 import { ListingSkeleton } from "./ListingSkeleton";
 
@@ -24,12 +26,14 @@ export const ISLAND_MAINLAND_CAR_CARD = false;
  *  585 px from md up (report B5), so loading does not shift the page. */
 export const TOP_TOUR_RESERVED = "h-[540px] md:h-[585px]";
 
-type ShowcaseDest = Pick<DestinationView, "slug" | "name" | "aliases" | "airportCode" | "airportName" | "countryCode" | "accessType" | "travelPlan" | "permitSourceUrl" | "activities">;
+type ShowcaseDest = Pick<DestinationView, "slug" | "name" | "aliases" | "airportCode" | "airportName" | "driveMinutes" | "countryCode" | "accessType" | "travelPlan" | "permitSourceUrl" | "activities">;
 
 /** First-screen two-up showcase: vehicles (road) or "How to get there" (boat/fly-in) on the left, the top real Viator tour on the right. */
 export function TopShowcase({ dest }: { dest: ShowcaseDest }) {
   const country = dest.countryCode ?? "us";
   const road = accessKind(dest.slug, dest.accessType) === "road";
+  // Trust pilot: the first screen is the vehicle decision only; tours stay in the tours section further down.
+  if (road && isTrustPilot(dest.slug)) return <VehicleDecision dest={dest} />;
   return (
     // items-start: the left card keeps its own height instead of stretching to the Viator column.
     <section id="trip-vehicles" aria-label={`Vehicles and tours for ${dest.name}`} className="scroll-mt-40 grid gap-5 md:grid-cols-2 md:items-start">
@@ -126,6 +130,64 @@ function VehicleShowcase({ slug, accessType, airportCode, vehicleNote }: { slug:
         <Button asChild variant="outline" className="min-h-12"><a href="#rentals"><T>All vehicle options</T></a></Button>
       </div>
     </div>
+  );
+}
+
+/**
+ * Trust pilot first screen: two choices side by side (car/SUV for lodge and hotel trips, RV for campground trips),
+ * with the same partner links, tracking and typical rates as the regular vehicle card. The arrival line uses only
+ * the stored airport name and the stored drive estimate.
+ */
+function VehicleDecision({ dest }: { dest: ShowcaseDest }) {
+  const locale = useLocale();
+  const l = corridorPartnerLinks(dest.slug);
+  const blocks = vehicleBlocks(dest.slug, dest.accessType, l);
+  const code = dest.airportCode;
+  const price = (key: string) => formatPrice(estimateFor(key, dest.slug), locale);
+  // Time only: the page's map prints its own route distance, so a second mileage here could disagree with it.
+  const drive = dest.driveMinutes != null ? formatDrive(dest.driveMinutes) : null;
+  const options = [
+    blocks.car ? { id: "car", icon: Car, title: "Car or SUV", who: "For trips staying in lodges, hotels or cabins", brand: "Airport Rentals", href: l.car,
+      rates: [{ label: "Standard car", price: price("standard car") }, { label: "SUV", price: price("suv") }], cta: code ? `Compare cars at ${code}` : "Compare rental cars", foot: null } : null,
+    blocks.rv ? { id: "rv", icon: Caravan, title: "RV or campervan", who: "For trips sleeping at campgrounds", brand: "Motorhome Republic", href: l.motorhome,
+      rates: [{ label: "RV / motorhome", price: price("rv") }], cta: "Compare RVs & campervans", foot: { href: "#official-information", label: "Check RV length limits at park campgrounds" } } : null,
+  ].filter((o): o is NonNullable<typeof o> => o !== null);
+  return (
+    <section id="trip-vehicles" data-vehicle-decision aria-label={`Vehicles for ${dest.name}`} className="scroll-mt-40 rounded-xl border border-border bg-card p-5 md:p-6">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-sage-deep"><T>Vehicle & RV</T></p>
+      <h2 className="mt-1 font-display text-2xl leading-tight text-foreground md:text-3xl"><T>{code ? `Pick up at ${code} airport` : "Choose your vehicle"}</T></h2>
+      {(dest.airportName || drive) && (
+        <p className="mt-2 text-sm text-muted-foreground">
+          {dest.airportName}{dest.airportName && drive ? " · " : ""}{drive && <><T>{drive}</T> <T>by car from the airport</T> <span className="text-xs">(<T>stored estimate</T>)</span></>}
+        </p>
+      )}
+      <div className={`mt-5 grid gap-4 ${options.length > 1 ? "md:grid-cols-2" : ""}`}>
+        {options.map((o) => (
+          <div key={o.id} data-vehicle-option={o.id} className="flex flex-col rounded-lg border border-border bg-background p-4 md:p-5">
+            <div className="flex items-center gap-3">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary text-foreground"><o.icon className="h-5 w-5" /></span>
+              <div className="min-w-0">
+                <h3 className="font-display text-xl leading-tight text-foreground"><T>{o.title}</T></h3>
+                <p className="text-sm text-muted-foreground"><T>{o.who}</T></p>
+              </div>
+            </div>
+            <ul className="mt-4 flex-1 divide-y divide-border border-y border-border">
+              {o.rates.map((r) => (
+                <li key={r.label} className="flex items-baseline justify-between gap-3 py-2.5 text-sm">
+                  <span className="font-medium text-foreground"><T>{r.label}</T></span>
+                  <span className="text-right"><span className="font-semibold text-foreground">{r.price}</span> <span className="text-[11px] text-muted-foreground"><T>typical rate</T></span></span>
+                </li>
+              ))}
+            </ul>
+            <Button asChild className="mt-4 min-h-12 w-full"><a href={o.href} target="_blank" rel="sponsored nofollow noopener noreferrer"><T>{o.cta}</T><ArrowUpRight /></a></Button>
+            <p className="mt-2 text-center text-xs text-muted-foreground">{o.brand}</p>
+            {o.foot && <a href={o.foot.href} className="mt-1 inline-flex min-h-11 items-center justify-center text-xs font-semibold text-primary underline underline-offset-4"><T>{o.foot.label}</T></a>}
+          </div>
+        ))}
+      </div>
+      {dest.travelPlan?.vehicle && <div className="mt-4 rounded-lg bg-secondary/60 p-4"><p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-sage-deep"><T>Which vehicle?</T></p><p className="mt-1 text-sm leading-relaxed text-foreground"><T>{dest.travelPlan.vehicle}</T></p></div>}
+      <a href="#rentals" className="mt-3 inline-flex min-h-11 items-center text-xs font-semibold text-primary underline underline-offset-4"><T>All vehicle options</T></a>
+    </section>
   );
 }
 

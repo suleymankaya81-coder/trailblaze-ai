@@ -117,7 +117,7 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
       <Hero dest={dest} crumbs={crumbs} />
       <TripSnapshot trip={dest} compact />
       {/* One booking path: sticky bar on desktop, bottom bar on phones (flights → vehicle → stays → tours → gear). */}
-      <BookingPathNav road={!nonRoad} />
+      <BookingPathNav road={!nonRoad} gear={!pilot} />
 
       {/* Order: answer card → showcase (vehicles or how to get there + top tour) → know before you go → booking path → flights → more vehicles → itinerary → map → stays → tours → budget/prep → gear */}
       <main className="container-page max-w-[1200px] space-y-12 py-5 md:space-y-16 md:py-6">
@@ -130,7 +130,7 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
           <DestinationAnswers slug={dest.slug} />
         </section>
 
-        <div id="trip-booking" className="scroll-mt-40"><BookingStepsStrip slug={dest.slug} name={dest.name} airportCode={dest.airportCode} anchors access={accessKind(dest.slug, dest.accessType)} /></div>
+        <div id="trip-booking" className="scroll-mt-40"><BookingStepsStrip slug={dest.slug} name={dest.name} airportCode={dest.airportCode} anchors access={accessKind(dest.slug, dest.accessType)} gear={!pilot} /></div>
         {/* Full-size flight card (single instance); the booking path's Flights item scrolls here. */}
         <div id="trip-flights" className="scroll-mt-40 space-y-4"><TripRadar dest={dest} /><ArrivalAlternatives arrival={dest.arrival} /></div>
 
@@ -158,7 +158,8 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
           <TravelServices dest={dest} />
         </div>
 
-        <TripEssentials context={{ slug: dest.slug, name: dest.name, places: [dest] }} climate={dest.climate} access={accessKind(dest.slug, dest.accessType)} />
+        {/* Trust pilot: no gear picks on the place page (owner decision 2026-12-11: outside the site's purpose). */}
+        {!pilot && <TripEssentials context={{ slug: dest.slug, name: dest.name, places: [dest] }} climate={dest.climate} access={accessKind(dest.slug, dest.accessType)} />}
 
         <PlanDeeper dest={dest} landingLinks={landingLinks} current="destination" climateOnPage={!!dest.climate} />
 
@@ -377,16 +378,19 @@ function bestForLine(offer: OfferView): string {
 }
 
 
+/** Trust pilot: these partners keep their links in "Stays near the end of your drive" under the map, so their cards are not repeated here. */
+const PILOT_HIDDEN_STAY_PARTNERS = ["harvest_hosts", "campspot", "roverpass"];
 function TopStays({ dest }: { dest: DestinationView }) {
+  const stays = useMemo(() => (isTrustPilot(dest.slug) ? dest.stays.filter((s) => !PILOT_HIDDEN_STAY_PARTNERS.includes(s.partner ?? "")) : dest.stays), [dest]);
   const cats = useMemo(
     () =>
       Array.from(
-        new Set(dest.stays.map((s) => s.subcategory).filter((c): c is string => Boolean(c))),
+        new Set(stays.map((s) => s.subcategory).filter((c): c is string => Boolean(c))),
       ),
-    [dest],
+    [stays],
   );
   const [tab, setTab] = useState("All");
-  const filtered = tab === "All" ? dest.stays : dest.stays.filter((s) => s.subcategory === tab);
+  const filtered = tab === "All" ? stays : stays.filter((s) => s.subcategory === tab);
   const pick = filtered[0];
   const rest = filtered.slice(1, 4);
   // Stay cards never reuse the shared illustrative photo set (it showed the same cabin/hotel on every page);
@@ -402,7 +406,7 @@ function TopStays({ dest }: { dest: DestinationView }) {
       {isTrustPilot(dest.slug) && <InsideThePark view={dest.parkFacts} />}
       {isTrustPilot(dest.slug) && dest.parkFacts && <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground"><T>Outside the park</T></p>}
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className={stays.length ? "flex flex-wrap items-center gap-2" : "hidden"}>
         {["All", ...cats].map((c) => (
           <Button
             variant="outline"
@@ -633,7 +637,7 @@ function ThingsToDo({ dest }: { dest: DestinationView }) {
       <SectionHeader step={4} title="The moments you came for" />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
         {/* The first listing is the showcase card at the top; this frame continues from the second one. */}
-        <ViatorPlaceBlock slug={dest.slug} name={dest.name} anchored={false} skipTop />
+        <ViatorPlaceBlock slug={dest.slug} name={dest.name} anchored={false} skipTop={!isTrustPilot(dest.slug)} />
         <div className="travel-card-row sm:grid-cols-2 lg:pt-[92px]"><TourTicketItems slug={dest.slug} name={dest.name} placePhotos={dest.cardPhotos} /></div>
       </div>
       <GetYourGuideWidget query={dest.name} />

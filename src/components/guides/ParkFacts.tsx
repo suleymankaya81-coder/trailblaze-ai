@@ -101,35 +101,58 @@ function rvLine(cg: ParkCampground) {
 }
 
 /** rv-camping: "Campgrounds" table (name, season, reservation system/window, RV size limits, hookups/dump station, sites). */
-export function CampgroundFactsTable({ view }: { view: ParkFactsView | null | undefined }) {
+type CampgroundRow = ParkFactsView["campgrounds"][number];
+function CampgroundRows({ rows }: { rows: CampgroundRow[] }) {
+  return (
+    <tbody>
+      {rows.map((c) => (
+        <tr key={c.id} data-campground={c.id} className="block border-b border-border py-3 sm:table-row sm:py-0">
+          <Cell label="Campground">
+            {c.official_url ? <a href={c.official_url.value} {...ext} className={linkCls}>{c.name.value}</a> : <span className="font-semibold">{c.name.value}</span>}
+            {c.sites && <span className="mt-1 block text-xs text-muted-foreground">{c.sites.value} <T>sites listed on Recreation.gov</T></span>}
+          </Cell>
+          <Cell label="Season">{show(c.season) ?? "—"}</Cell>
+          <Cell label="Reservations">
+            {show(c.reservation_system) ?? "—"}
+            {c.reservation_window && <span className="mt-1 block text-xs text-muted-foreground">{c.reservation_window.value}</span>}
+          </Cell>
+          <Cell label="RV size limit">{show(c.rv_limit) ?? "—"}</Cell>
+          <Cell label="Hookups / dump station">{rvLine(c) ?? "—"}</Cell>
+        </tr>
+      ))}
+    </tbody>
+  );
+}
+
+/**
+ * `initial` (place pages of the trust pilot): only the N campgrounds with the most listed sites show at first; the
+ * rest sit in a closed <details> in the same HTML, so the page stays short and nothing is hidden from search.
+ */
+export function CampgroundFactsTable({ view, initial }: { view: ParkFactsView | null | undefined; initial?: number }) {
   if (!view || !view.campgrounds.length) return null;
   const urls = view.campgrounds.flatMap((c) => [c.official_url?.value, c.season?.source_url, c.rv_limit?.source_url]).filter((u): u is string => !!u);
   const hosts = [...new Set(urls)];
+  const split = initial != null && view.campgrounds.length > initial;
+  const top = split ? [...view.campgrounds].sort((x, y) => Number(y.sites?.value ?? 0) - Number(x.sites?.value ?? 0)).slice(0, initial) : view.campgrounds;
+  const rest = split ? view.campgrounds.filter((c) => !top.includes(c)) : [];
+  const tableCls = `w-full border-collapse text-left text-sm ${split ? "sm:table-fixed" : ""}`;
   return (
     <div id="campground-facts" data-park-facts="campgrounds" className="scroll-mt-24">
       <EnglishFactsNote />
-      <table className="w-full border-collapse text-left text-sm">
+      <table className={tableCls}>
         <thead className="hidden border-b border-border text-xs uppercase tracking-wider text-muted-foreground sm:table-header-group">
           <tr>{["Campground", "Season", "Reservations", "RV size limit", "Hookups / dump station"].map((h) => <th key={h} scope="col" className="px-3 py-2 font-semibold"><T>{h}</T></th>)}</tr>
         </thead>
-        <tbody>
-          {view.campgrounds.map((c) => (
-            <tr key={c.id} data-campground={c.id} className="block border-b border-border py-3 sm:table-row sm:py-0">
-              <Cell label="Campground">
-                {c.official_url ? <a href={c.official_url.value} {...ext} className={linkCls}>{c.name.value}</a> : <span className="font-semibold">{c.name.value}</span>}
-                {c.sites && <span className="mt-1 block text-xs text-muted-foreground">{c.sites.value} <T>sites listed on Recreation.gov</T></span>}
-              </Cell>
-              <Cell label="Season">{show(c.season) ?? "—"}</Cell>
-              <Cell label="Reservations">
-                {show(c.reservation_system) ?? "—"}
-                {c.reservation_window && <span className="mt-1 block text-xs text-muted-foreground">{c.reservation_window.value}</span>}
-              </Cell>
-              <Cell label="RV size limit">{show(c.rv_limit) ?? "—"}</Cell>
-              <Cell label="Hookups / dump station">{rvLine(c) ?? "—"}</Cell>
-            </tr>
-          ))}
-        </tbody>
+        <CampgroundRows rows={top} />
       </table>
+      {rest.length > 0 && (
+        <details data-campgrounds-more className="group mt-2">
+          <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-primary underline underline-offset-4">
+            <T>{`Show all ${view.campgrounds.length} campgrounds`}</T>
+          </summary>
+          <table className={tableCls}><CampgroundRows rows={rest} /></table>
+        </details>
+      )}
       <FactsSourceLine view={view} urls={hosts} />
     </div>
   );

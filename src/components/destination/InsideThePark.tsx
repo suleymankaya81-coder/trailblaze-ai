@@ -13,42 +13,26 @@ const linkCls = "font-semibold text-primary underline underline-offset-4";
 export function InsideThePark({ view }: { view: ParkFactsView | null | undefined }) {
   if (!view || (!view.lodging && !view.campgrounds.length)) return null;
   const { lodging, campgrounds } = view;
-  const urls = [lodging?.official_url.value, ...campgrounds.map((c) => c.official_url?.value)].filter((u): u is string => !!u);
+  // The park's own campground overview page, as stored with the campground seasons.
+  const campgroundPage = campgrounds.map((c) => c.season?.source_url).find((u): u is string => !!u);
+  const urls = [lodging?.official_url.value, campgroundPage].filter((u): u is string => !!u);
   return (
-    <div data-inside-park className="mb-6 rounded-xl border border-border bg-card p-5 md:p-6">
+    <div data-inside-park className="mb-6 rounded-xl border border-border bg-card p-4 md:p-5">
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-sage-deep"><T>Inside the park · official booking only</T></p>
-      <h3 className="mt-1 font-display text-xl text-foreground"><T>Lodges and campgrounds inside the park</T></h3>
       <EnglishFactsNote />
-      <div className="mt-4 grid gap-6 md:grid-cols-2">
-        {lodging && (
-          <div data-inside-park-lodging>
-            <h4 className="text-sm font-semibold text-foreground"><T>Park lodges</T></h4>
-            {lodging.advice && <p className="mt-1 text-sm text-foreground/75">{lodging.advice.value}</p>}
-            <ul className="mt-3 grid gap-x-4 gap-y-1 text-sm text-foreground/90 sm:grid-cols-2">
-              {lodging.items.map((l) => <li key={l.name.value}>{l.name.value}</li>)}
-            </ul>
-            {lodging.statement && <p className="mt-3 text-xs text-muted-foreground">{lodging.statement.value}</p>}
-            <a href={lodging.official_url.value} {...ext} className={`mt-3 inline-flex min-h-11 items-center gap-0.5 text-sm ${linkCls}`}>
-              <T>Seasons and reservations on nps.gov</T><ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-            </a>
-          </div>
-        )}
-        {campgrounds.length > 0 && (
-          <div data-inside-park-campgrounds>
-            <h4 className="text-sm font-semibold text-foreground"><T>Park campgrounds</T></h4>
-            <ul className="mt-3 grid gap-x-4 gap-y-1 text-sm sm:grid-cols-2">
-              {campgrounds.map((c) => (
-                <li key={c.id}>
-                  {c.official_url
-                    ? <a href={c.official_url.value} {...ext} className="text-primary underline underline-offset-4">{c.name.value}</a>
-                    : <span className="text-foreground/90">{c.name.value}</span>}
-                </li>
-              ))}
-            </ul>
-            <a href="#official-information" className={`mt-3 inline-flex min-h-11 items-center text-sm ${linkCls}`}><T>Seasons, RV limits and hookups</T></a>
-          </div>
-        )}
-      </div>
+      {lodging && (
+        <p data-inside-park-lodging className="mt-2 text-sm leading-relaxed text-foreground/90">
+          <span className="font-semibold"><T>Park lodges</T>:</span> {lodging.items.map((l) => l.name.value).join(", ")}.{" "}
+          <a href={lodging.official_url.value} {...ext} className={linkCls}><T>Seasons and reservations on nps.gov</T><ArrowUpRight className="ml-0.5 inline h-3.5 w-3.5" aria-hidden /></a>
+        </p>
+      )}
+      {campgrounds.length > 0 && (
+        <p data-inside-park-campgrounds className="mt-2 text-sm leading-relaxed text-foreground/90">
+          <span className="font-semibold"><T>Park campgrounds</T>:</span> {campgrounds.length}.{" "}
+          <a href="#official-information" className={linkCls}><T>Seasons, RV limits and hookups</T></a>
+          {campgroundPage && <>{" · "}<a href={campgroundPage} {...ext} className={linkCls}>nps.gov<ArrowUpRight className="ml-0.5 inline h-3.5 w-3.5" aria-hidden /></a></>}
+        </p>
+      )}
       <FactsSourceLine view={view} urls={[...new Set(urls)]} />
     </div>
   );

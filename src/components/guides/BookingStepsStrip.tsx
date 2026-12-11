@@ -12,7 +12,7 @@ import { isNonRoadDestination } from "@/lib/data/destinationAccess";
 import { trackBookingPath } from "@/lib/bookingPath";
 
 type Step = { number: number; label: string; brand: string; href: string; external: boolean; alternative?: string; partner?: string };
-function anchorSteps(name: string, airportCode: string | null, access: "road" | "ferry" | "fly-in"): Step[] {
+function anchorSteps(name: string, airportCode: string | null, access: "road" | "ferry" | "fly-in", gear: boolean): Step[] {
   return [
     { number: 1, label: airportCode ? `Find flights to ${airportCode}` : "Choose your arrival", brand: airportCode ? "Aviasales" : "Route & arrival notes", href: airportCode ? "#trip-flights" : "#trip-plan", external: false, partner: "aviasales" },
     access === "road" ? { number: 2, label: airportCode ? `Compare cars at ${airportCode}` : "Compare rental cars", brand: "Airport Rentals · Motorhome Republic", href: "#trip-vehicles", external: false, partner: "airport_rentals" }
@@ -20,7 +20,7 @@ function anchorSteps(name: string, airportCode: string | null, access: "road" | 
       : { number: 2, label: "Arrange expedition transfers", brand: "Official access notes", href: "#trip-vehicles", external: false, partner: "none" },
     { number: 3, label: `Search stays near ${name}`, brand: "Vrbo", href: "#stays", external: false, partner: "vrbo" },
     { number: 4, label: "Choose your tours", brand: "Tours & experiences", href: "#trip-tours", external: false, partner: "viator" },
-    { number: 5, label: "Choose trip essentials", brand: "Climate-matched picks", href: "#trip-gear", external: false, partner: "rockbros" },
+    ...(gear ? [{ number: 5, label: "Choose trip essentials", brand: "Climate-matched picks", href: "#trip-gear", external: false, partner: "rockbros" }] : []),
   ];
 }
 
@@ -28,10 +28,10 @@ function anchorSteps(name: string, airportCode: string | null, access: "road" | 
 /** compact: tighter spacing and smaller images, for the strip placed directly under a page's short answer. */
 /** anchors: place pages, where each partner already has one full-size block — every step scrolls to its section
  *  (the single booking path) instead of opening a second copy of the same partner link. */
-export function BookingStepsStrip({ slug, name, airportCode, compact = false, anchors = false, access }: { slug: string; name: string; airportCode: string | null; compact?: boolean; anchors?: boolean; access?: "road" | "ferry" | "fly-in" }) {
+export function BookingStepsStrip({ slug, name, airportCode, compact = false, anchors = false, access, gear = true }: { gear?: boolean; slug: string; name: string; airportCode: string | null; compact?: boolean; anchors?: boolean; access?: "road" | "ferry" | "fly-in" }) {
   const l = corridorPartnerLinks(slug);
   const nonRoad = isNonRoadDestination(slug);
-  const steps: Step[] = anchors ? anchorSteps(name, airportCode, access ?? (nonRoad ? "fly-in" : "road")) : [
+  const steps: Step[] = anchors ? anchorSteps(name, airportCode, access ?? (nonRoad ? "fly-in" : "road"), gear) : [
     { number: 1, label: airportCode ? `Find flights to ${airportCode}` : "Choose your arrival", brand: airportCode ? "Aviasales" : "Route & arrival notes", href: airportCode ? l.flight : "#trip-plan", external: !!airportCode },
     nonRoad ? { number: 2, label: "Arrange expedition transfers", brand: "Official access notes", href: "#trip-plan", external: false } : { number: 2, label: airportCode ? `Compare cars at ${airportCode}` : "Compare rental cars", brand: "Airport Rentals", href: l.car, external: true, alternative: l.motorhome },
     { number: 3, label: `Search stays near ${name}`, brand: "Vrbo", href: buildVrboSearchUrl(name), external: true },
@@ -41,7 +41,7 @@ export function BookingStepsStrip({ slug, name, airportCode, compact = false, an
   return (
     <section aria-label="Book your trip in this order" className={`border-y border-border ${compact ? "py-3" : "py-5"}`}>
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground"><T>Book in this order</T></p>
-      <SwipeRow className={`${compact ? "mt-2" : "mt-3"} md:grid-cols-2 lg:grid-cols-5`}>
+      <SwipeRow className={`${compact ? "mt-2" : "mt-3"} md:grid-cols-2 ${steps.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-5"}`}>
         {steps.map((s) => (
           <div key={s.label}>
             <a href={s.href} target={s.external ? "_blank" : undefined} rel={s.external ? "sponsored nofollow noopener noreferrer" : undefined}
