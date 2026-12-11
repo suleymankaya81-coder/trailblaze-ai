@@ -100,6 +100,8 @@ describe("trust-1: change scope matches the task's byte-identical rule", () => {
       "src/lib/official/officialPlace.server.ts",
       "src/lib/seo/destinationJsonLd.ts",
       "src/test/placeTrustPilot.test.ts",
+      // Pre-publish correction: the shared gallery now requires the place name for every photo's alt text.
+      "src/test/officialUiComponents.test.ts",
       "src/test/trust1.test.ts",
       "src/test/deAsset1.test.ts",
     ]);

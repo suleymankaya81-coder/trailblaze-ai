@@ -17,6 +17,7 @@ import { bookingPathItems } from "@/lib/bookingPath";
 import { getDestinationAnswers } from "@/lib/data/destinationAnswers";
 import { estimateFor } from "@/lib/data/servicePhotos";
 import { readFileSync } from "node:fs";
+import type { OfficialPlace } from "@/lib/official/officialPlace.server";
 
 const view = parkFactsFor("yellowstone", new Date("2026-12-11"));
 const page = readFileSync("src/components/destination/DestinationPageView.tsx", "utf8");
@@ -28,7 +29,7 @@ describe("place trust pilot", () => {
   });
 
   it("shows entrance fees and in-park campgrounds on the place page, each with its source line", () => {
-    const html = renderToStaticMarkup(createElement(OfficialInformation, { data: null, parkFacts: view }));
+    const html = renderToStaticMarkup(createElement(OfficialInformation, { placeName: "Yellowstone National Park", data: null, parkFacts: view }));
     expect(html).toContain('data-official="fees"');
     expect(html).toContain("Private Vehicle");
     expect(html).toContain("$35.00");
@@ -40,7 +41,7 @@ describe("place trust pilot", () => {
   });
 
   it("does not add the blocks to pages outside the pilot (no park-facts passed)", () => {
-    expect(renderToStaticMarkup(createElement(OfficialInformation, { data: null }))).toBe("");
+    expect(renderToStaticMarkup(createElement(OfficialInformation, { placeName: "Yellowstone National Park", data: null }))).toBe("");
   });
 
   it("lists the nine park lodges from the NPS lodging page, linked only to official pages and without prices", () => {
@@ -89,15 +90,57 @@ describe("place trust pilot", () => {
     expect(page).toContain('const PILOT_HIDDEN_STAY_PARTNERS = ["harvest_hosts", "campspot", "roverpass"]');
   });
 
-  it("shows the three largest campgrounds first and keeps the rest in the page behind 'Show all'", () => {
-    const html = renderToStaticMarkup(createElement(OfficialInformation, { data: null, parkFacts: view }));
+  it("shows the three largest campgrounds first and keeps all 12 in the page behind 'Show all'", () => {
+    const html = renderToStaticMarkup(createElement(OfficialInformation, { placeName: "Yellowstone National Park", data: null, parkFacts: view }));
     const cut = html.indexOf("data-campgrounds-more");
     expect(cut).toBeGreaterThan(0);
     const ids = (h: string) => [...h.matchAll(/data-campground="([^"]+)"/g)].map((m) => m[1]);
     const bySites = [...(view?.campgrounds ?? [])].sort((a, b) => Number(b.sites?.value ?? 0) - Number(a.sites?.value ?? 0)).slice(0, 3).map((c) => c.id);
     expect(ids(html.slice(0, cut))).toEqual(bySites);
-    expect(ids(html).length).toBe(view?.campgrounds.length);
-    expect(html).toContain(`Show all ${view?.campgrounds.length} campgrounds`);
+    expect(view?.campgrounds).toHaveLength(12);
+    expect(ids(html)).toHaveLength(12);
+    expect(html).toContain("Show all 12 campgrounds");
+  });
+
+  it("includes Norris and Pebble Creek with their official sources and retrieval date without claiming an NPS park total", () => {
+    for (const [name, id, url] of [
+      ["Norris Campground", "norris-campground", "https://www.nps.gov/yell/planyourvisit/norris-campground.htm"],
+      ["Pebble Creek Campground", "pebble-creek-campground", "https://www.nps.gov/yell/planyourvisit/pebblecreekcg.htm"],
+    ] as const) {
+      const campground = view?.campgrounds.find((c) => c.id === id);
+      expect(campground?.name).toMatchObject({ value: name, source_url: url, retrieved_on: "2026-12-11" });
+      expect(campground?.season).toMatchObject({ value: "Closed", retrieved_on: "2026-12-11" });
+      expect(campground?.official_url).toMatchObject({ value: url, source_url: url, retrieved_on: "2026-12-11" });
+    }
+    expect(view?.campgrounds.find((c) => c.id === "pebble-creek-campground")?.sites?.value).toBe(27);
+    const table = renderToStaticMarkup(createElement(OfficialInformation, { placeName: "Yellowstone National Park", data: null, parkFacts: view }));
+    const pebbleRow = /<tr data-campground="pebble-creek-campground"[\s\S]*?<\/tr>/.exec(table)?.[0] ?? "";
+    expect(pebbleRow).toContain("sites listed on nps.gov");
+    expect(pebbleRow).not.toContain("sites listed on Recreation.gov");
+    const html = renderToStaticMarkup(createElement(InsideThePark, { view }));
+    expect(html).toContain("Campgrounds listed here");
+    expect(html).not.toContain("Park campgrounds");
+  });
+
+  it("gives every official gallery photo non-empty alt text containing the place name", () => {
+    const data: OfficialPlace = {
+      fees: null, campgrounds: [], visitorCenters: [],
+      media: [
+        { url: "https://example.com/uncaptioned.jpg", credit: "NPS", caption: null, alt: null },
+        { url: "https://example.com/bison.jpg", credit: "NPS", caption: null, alt: "Bison beside a thermal pool" },
+      ],
+      sourceName: "National Park Service", attribution: "National Park Service", retrievedOn: "2026-12-08", disagreements: [],
+    };
+    const html = renderToStaticMarkup(createElement(OfficialInformation, { placeName: "Yellowstone National Park", data }));
+    const alts = [...html.matchAll(/<img src="[^"]+" alt="([^"]*)"/g)].map((m) => m[1] ?? "");
+    expect(alts).toEqual([
+      "Official park photo — Yellowstone National Park",
+      "Bison beside a thermal pool — Yellowstone National Park",
+    ]);
+    for (const alt of alts) {
+      expect(alt.trim().length).toBeGreaterThan(0);
+      expect(alt).toContain("Yellowstone National Park");
+    }
   });
 
   it("answers the Bozeman and RV questions with the stored campground figures", () => {

@@ -142,7 +142,7 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
         </div>
 
         <ClimateAverages name={dest.name} climate={dest.climate} country={dest.countryCode ?? null} />
-        <OfficialInformation data={dest.officialPlace} {...(pilot ? { parkFacts: dest.parkFacts ?? null } : {})} />
+        <OfficialInformation data={dest.officialPlace} placeName={dest.name} {...(pilot ? { parkFacts: dest.parkFacts ?? null } : {})} />
 
         <TopStays dest={dest} />
 

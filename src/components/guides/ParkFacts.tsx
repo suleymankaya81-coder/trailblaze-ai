@@ -109,7 +109,7 @@ function CampgroundRows({ rows }: { rows: CampgroundRow[] }) {
         <tr key={c.id} data-campground={c.id} className="block border-b border-border py-3 sm:table-row sm:py-0">
           <Cell label="Campground">
             {c.official_url ? <a href={c.official_url.value} {...ext} className={linkCls}>{c.name.value}</a> : <span className="font-semibold">{c.name.value}</span>}
-            {c.sites && <span className="mt-1 block text-xs text-muted-foreground">{c.sites.value} <T>sites listed on Recreation.gov</T></span>}
+            {c.sites && <span className="mt-1 block text-xs text-muted-foreground">{c.sites.value} <T>{c.sites.source_url.includes("recreation.gov") ? "sites listed on Recreation.gov" : "sites listed on nps.gov"}</T></span>}
           </Cell>
           <Cell label="Season">{show(c.season) ?? "—"}</Cell>
           <Cell label="Reservations">

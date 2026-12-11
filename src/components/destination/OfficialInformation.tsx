@@ -33,7 +33,12 @@ function EnglishNote() {
  * `parkFacts` (trust pilot only): the hand-reviewed fees and campgrounds for this place. They win over official_facts
  * (officialPlace.server.ts already leaves those two blocks empty when park-facts has them), so nothing shows twice.
  */
-export function OfficialInformation({ data, parkFacts }: { data: OfficialPlace | null | undefined; parkFacts?: ParkFactsView | null }) {
+function photoAlt(photo: OfficialPlace["media"][number], placeName: string): string {
+  const description = photo.alt?.trim() || photo.caption?.trim() || "Official park photo";
+  return description.toLowerCase().includes(placeName.toLowerCase()) ? description : `${description} — ${placeName}`;
+}
+
+export function OfficialInformation({ data, parkFacts, placeName }: { data: OfficialPlace | null | undefined; parkFacts?: ParkFactsView | null; placeName: string }) {
   const local = parkFacts && (parkFacts.fees || parkFacts.campgrounds.length) ? parkFacts : null;
   if (!data && !local) return null;
   const { fees, campgrounds, visitorCenters, media, sourceName, retrievedOn } = data ?? { fees: null, campgrounds: [], visitorCenters: [], media: [], sourceName: "", retrievedOn: "" };
@@ -130,7 +135,7 @@ export function OfficialInformation({ data, parkFacts }: { data: OfficialPlace |
             {media.map((m) => (
               <figure key={m.url} className="w-[72%] shrink-0 snap-start overflow-hidden rounded-lg sm:w-[38%] lg:w-[28%]">
                 <div className="aspect-[4/3] w-full overflow-hidden bg-muted">
-                  <img src={m.url} alt={m.alt ?? m.caption ?? ""} loading="lazy" className="h-full w-full object-cover" />
+                  <img src={m.url} alt={photoAlt(m, placeName)} loading="lazy" className="h-full w-full object-cover" />
                 </div>
                 {m.credit && <figcaption className="mt-1 text-[11px] text-muted-foreground">© {m.credit}</figcaption>}
               </figure>

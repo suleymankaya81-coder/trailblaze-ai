@@ -187,6 +187,8 @@ describe("head()/canonical/hreflang/JSON-LD: unchanged for this route and for ev
       "src/lib/official/officialPlace.server.ts",
       "src/lib/seo/destinationJsonLd.ts",
       "src/test/placeTrustPilot.test.ts",
+      // Pre-publish correction: the shared gallery now requires the place name for every photo's alt text.
+      "src/test/officialUiComponents.test.ts",
       "src/test/trust1.test.ts",
       "src/test/deAsset1.test.ts",
     ]);

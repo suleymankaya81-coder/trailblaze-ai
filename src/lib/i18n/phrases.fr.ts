@@ -15,6 +15,9 @@ export const FR_PHRASES: Record<string, string> = {
   "Check RV length limits at park campgrounds": "Vérifier les longueurs autorisées dans les campings du parc",
   "stored estimate": "estimation enregistrée",
   "Show all 10 campgrounds": "Afficher les 10 campings",
+  "Show all 12 campgrounds": "Afficher les 12 campings",
+  "Campgrounds listed here": "Campings répertoriés ici",
+  "sites listed on nps.gov": "emplacements répertoriés sur nps.gov",
   "by car from the airport": "en voiture depuis l'aéroport",
   // place trust pilot (Yellowstone): sourced costs, in-park lodging, core-route wording.
   "Inside the park · official booking only": "Dans le parc · réservation officielle uniquement",

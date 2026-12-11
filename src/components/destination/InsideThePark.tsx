@@ -28,7 +28,7 @@ export function InsideThePark({ view }: { view: ParkFactsView | null | undefined
       )}
       {campgrounds.length > 0 && (
         <p data-inside-park-campgrounds className="mt-2 text-sm leading-relaxed text-foreground/90">
-          <span className="font-semibold"><T>Park campgrounds</T>:</span> {campgrounds.length}.{" "}
+          <span className="font-semibold"><T>Campgrounds listed here</T>:</span> {campgrounds.length}.{" "}
           <a href="#official-information" className={linkCls}><T>Seasons, RV limits and hookups</T></a>
           {campgroundPage && <>{" · "}<a href={campgroundPage} {...ext} className={linkCls}>nps.gov<ArrowUpRight className="ml-0.5 inline h-3.5 w-3.5" aria-hidden /></a></>}
         </p>

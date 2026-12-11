@@ -37,16 +37,16 @@ const EMPTY: OfficialPlace = { fees: null, campgrounds: [], visitorCenters: [], 
 
 describe("OfficialInformation: renders nothing for absent or empty official data", () => {
   it("data = null/undefined renders an empty string", () => {
-    expect(renderToStaticMarkup(createElement(OfficialInformation, { data: null }))).toBe("");
-    expect(renderToStaticMarkup(createElement(OfficialInformation, { data: undefined }))).toBe("");
+    expect(renderToStaticMarkup(createElement(OfficialInformation, { placeName: "Arches National Park", data: null }))).toBe("");
+    expect(renderToStaticMarkup(createElement(OfficialInformation, { placeName: "Arches National Park", data: undefined }))).toBe("");
   });
   it("data with no fees/campgrounds/visitorCenters/media renders an empty string (own defensive check, independent of the loader)", () => {
-    expect(renderToStaticMarkup(createElement(OfficialInformation, { data: EMPTY }))).toBe("");
+    expect(renderToStaticMarkup(createElement(OfficialInformation, { placeName: "Arches National Park", data: EMPTY }))).toBe("");
   });
 });
 
 describe("OfficialInformation: renders the park's own wording verbatim with a source line", () => {
-  const html = renderToStaticMarkup(createElement(OfficialInformation, { data: FULL }));
+  const html = renderToStaticMarkup(createElement(OfficialInformation, { placeName: "Arches National Park", data: FULL }));
   it("shows the section heading and every category present in the data", () => {
     expect(html).toContain('id="official-information-title"');
     expect(html).toContain("Private Vehicle");
@@ -63,11 +63,11 @@ describe("OfficialInformation: renders the park's own wording verbatim with a so
 describe("OfficialInformation: English-only note shows for de/fr, not for en", () => {
   it("no note on an English path", () => {
     PATHNAME = "/destinations/us/utah/arches-national-park";
-    expect(renderToStaticMarkup(createElement(OfficialInformation, { data: FULL }))).not.toContain("shown in English");
+    expect(renderToStaticMarkup(createElement(OfficialInformation, { placeName: "Arches National Park", data: FULL }))).not.toContain("shown in English");
   });
   it("note present on a German path (translated like every other fixed UI phrase, since only fact VALUES stay in English)", () => {
     PATHNAME = "/de/destinations/us/utah/arches-national-park";
-    const html = renderToStaticMarkup(createElement(OfficialInformation, { data: FULL }));
+    const html = renderToStaticMarkup(createElement(OfficialInformation, { placeName: "Arches National Park", data: FULL }));
     expect(html).toContain(tp("de", "Official facts are shown in English, as published by the park."));
     expect(html).toContain("Private Vehicle"); // the park's own fact values are never translated
   });
