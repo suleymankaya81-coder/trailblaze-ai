@@ -18,9 +18,10 @@ export function dayNudge(i: number, total: number, airportCode?: string | null):
   return null;
 }
 
-export function TravelFlow({ name, plan, airportCode, nudges = false, region, slug, storedPoints }: { name: string; plan: TravelPlan; airportCode?: string | null; nudges?: boolean; region?: string; slug?: string; storedPoints?: RoutePoint[][] | null }) {
+export function TravelFlow({ name, plan, airportCode, nudges = false, region, slug, storedPoints, suggestedStay }: { name: string; plan: TravelPlan; airportCode?: string | null; nudges?: boolean; region?: string; slug?: string; storedPoints?: RoutePoint[][] | null; /** Trust pilot: the stored stay length; the plan is then titled as the core route within it. */ suggestedStay?: string | null }) {
   const ferry = !!slug && isFerryDestination(slug);
   const nonRoad = !!slug && isNonRoadDestination(slug) && !ferry;
+  const core = !!suggestedStay && !nonRoad && plan.days.length > 1;
   function download() {
     const text = [name, ...plan.days.flatMap((day, i) => [`\n${nonRoad ? "Stage" : "Day"} ${i + 1}: ${day.title}`, day.start, ...day.stops.map(s => `${s.name}: ${s.detail}`), day.driving, day.note].filter(Boolean)), "\nLOCAL NOTES", ...plan.intel.filter(t => t.text).map(t => `${t.title}: ${t.text}`), ...plan.sources.map(s => `${s.label}: ${s.url}`)].join("\n");
     const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
@@ -28,7 +29,7 @@ export function TravelFlow({ name, plan, airportCode, nudges = false, region, sl
   }
   return <section id="flow" className="scroll-mt-40">
     <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-      <div><p className="mb-2 text-xs font-semibold uppercase text-sage-deep"><T>A little structure. Plenty of freedom.</T></p><h2 className="text-2xl text-foreground md:text-3xl">{nonRoad ? <T>Expedition planning stages</T> : plan.days.length === 1 ? <T>Visit highlights:</T> : <>{plan.days.length} <T>days in</T></>} <T>{name}</T></h2>{nonRoad && <p className="mt-2 text-sm text-muted-foreground"><T>These are planning stages, not a three-day sightseeing circuit. Transfers, duration and return arrangements must be confirmed with your operator.</T></p>}</div>
+      <div><p className="mb-2 text-xs font-semibold uppercase text-sage-deep"><T>A little structure. Plenty of freedom.</T></p><h2 className="text-2xl text-foreground md:text-3xl">{nonRoad ? <T>Expedition planning stages</T> : plan.days.length === 1 ? <T>Visit highlights:</T> : <>{core && <><T>Core route:</T> </>}{plan.days.length} <T>days in</T></>} <T>{name}</T></h2>{core && <p data-suggested-stay className="mt-2 text-sm text-muted-foreground"><T>Suggested stay:</T> <T>{suggestedStay ?? ""}</T>. <T>This route covers the core sights within that stay.</T></p>}{nonRoad && <p className="mt-2 text-sm text-muted-foreground"><T>These are planning stages, not a three-day sightseeing circuit. Transfers, duration and return arrangements must be confirmed with your operator.</T></p>}</div>
       <div className="flex flex-wrap gap-2">{slug && !nonRoad && !ferry && <Button asChild variant="outline"><Link to="/trip-builder/$slug" params={{ slug }}><SlidersHorizontal /> <T>Customize this trip</T></Link></Button>}<Button variant="outline" onClick={download}><Download /> <T>Save trip</T></Button></div>
     </div>
     {!nonRoad && <DayRouteActions title={`${name} trip`} points={plan.days.flatMap(d => dayPoints(d, plan.markers, name, region, storedPoints))} mapsLabel="Open whole trip in Google Maps" />}
@@ -46,9 +47,9 @@ export function TravelFlow({ name, plan, airportCode, nudges = false, region, sl
 }
 
 const intelIcons = { parking: ParkingCircle, signal: Wifi, fuel: Fuel, timing: Sun, access: Navigation };
-export function LocalIntel({ plan }: { plan: TravelPlan }) {
+export function LocalIntel({ plan, omit = [] }: { plan: TravelPlan; /** Kinds already covered by another block on the page (trust pilot: road access is in the official alerts above). */ omit?: readonly string[] }) {
   // Only cards with a stored fact; "not established" notes were emptied by cleanTravelPlan.
-  const intel = plan.intel.filter((tip) => tip.text);
+  const intel = plan.intel.filter((tip) => tip.text && !omit.includes(tip.kind));
   if (!intel.length) return null;
   return <div className="mt-6"><h3 className="mb-4 font-display text-2xl text-foreground md:text-3xl"><T>Know before you go</T></h3><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{intel.map(tip => {const Icon=intelIcons[tip.kind]; return <div key={tip.kind} className="rounded-lg border border-border bg-card p-5"><Icon className="h-5 w-5 text-sage-deep" /><h4 className="mt-3 text-sm font-semibold text-foreground"><T>{tip.title}</T></h4><p className="mt-2 text-xs leading-relaxed text-muted-foreground"><T>{tip.text}</T></p></div>;})}</div><div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-muted-foreground"><span><T>Check current conditions:</T></span>{plan.sources.map(s => <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline underline-offset-4"><T>{s.label}</T><ExternalLink className="h-3 w-3" /></a>)}</div></div>;
 }

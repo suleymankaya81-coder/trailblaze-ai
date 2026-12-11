@@ -160,8 +160,27 @@ describe("head()/canonical/hreflang/JSON-LD: unchanged for this route and for ev
       // smokies-merge-3: unrelated later work -- the full set of single-hop redirects for every address
       // derived from the retired duplicate Great Smoky slug lives in the shared REDIRECTS table.
       "src/lib/seo/legacy.ts",
+      // place-trust-pilot (owner request 2026-12-11): unrelated later work -- the Yellowstone place page shows
+      // sourced fees, campgrounds and in-park lodging and drops unsourced numbers, gated by PLACE_TRUST_PILOT.
+      ".lovable/plan.md",
+      "src/components/destination/AGENTS.md",
+      "src/components/destination/DestinationPageView.tsx",
+      "src/components/destination/HarvestHostsCard.tsx",
+      "src/components/destination/InsideThePark.tsx",
+      "src/components/destination/OfficialInformation.tsx",
+      "src/components/destination/TravelFlow.tsx",
+      "src/data/park-facts/yellowstone.json",
+      "src/lib/data/parkFacts.ts",
+      "src/lib/data/placePilot.ts",
+      "src/lib/i18n/phrases.de.ts",
+      "src/lib/i18n/phrases.fr.ts",
+      "src/lib/official/officialPlace.server.ts",
+      "src/lib/seo/destinationJsonLd.ts",
+      "src/test/placeTrustPilot.test.ts",
+      "src/test/trust1.test.ts",
+      "src/test/deAsset1.test.ts",
     ]);
-    const unexpected = changed.filter((f) => !allowed.has(f) && !f.startsWith("scripts/audits/de-asset-1/") && !f.startsWith("scripts/audits/smokies-merge-1/"));
+    const unexpected = changed.filter((f) => !allowed.has(f) && !f.startsWith("scripts/audits/de-asset-1/") && !f.startsWith("scripts/audits/smokies-merge-1/") && !f.startsWith(".lovable/plan/"));
     expect(unexpected).toEqual([]);
   });
 

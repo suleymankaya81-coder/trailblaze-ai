@@ -739,5 +739,99 @@
   }
  ],
  "retrieved_on": "2026-11-30",
- "slug": "yellowstone"
+ "slug": "yellowstone",
+ "lodging": {
+  "official_url": {
+   "value": "https://www.nps.gov/yell/planyourvisit/lodging.htm",
+   "source_url": "https://www.nps.gov/yell/planyourvisit/lodging.htm",
+   "retrieved_on": "2026-12-11",
+   "extraction": "parsed"
+  },
+  "statement": {
+   "value": "All accommodations are operated by Yellowstone National Park Lodges, an authorized official concessionaire, which handles all reservations and guest services.",
+   "source_url": "https://www.nps.gov/yell/planyourvisit/lodging.htm",
+   "retrieved_on": "2026-12-11",
+   "extraction": "verbatim"
+  },
+  "advice": {
+   "value": "Lodging in Yellowstone National Park fills quickly, so reservations should be made as early as possible to secure preferred dates and locations.",
+   "source_url": "https://www.nps.gov/yell/planyourvisit/lodging.htm",
+   "retrieved_on": "2026-12-11",
+   "extraction": "verbatim"
+  },
+  "items": [
+   {
+    "name": {
+     "value": "Canyon Lodge & Cabins",
+     "source_url": "https://www.nps.gov/yell/planyourvisit/lodging.htm",
+     "retrieved_on": "2026-12-11",
+     "extraction": "parsed"
+    }
+   },
+   {
+    "name": {
+     "value": "Grant Village Lodge",
+     "source_url": "https://www.nps.gov/yell/planyourvisit/lodging.htm",
+     "retrieved_on": "2026-12-11",
+     "extraction": "parsed"
+    }
+   },
+   {
+    "name": {
+     "value": "Lake Yellowstone Hotel & Cabins",
+     "source_url": "https://www.nps.gov/yell/planyourvisit/lodging.htm",
+     "retrieved_on": "2026-12-11",
+     "extraction": "parsed"
+    }
+   },
+   {
+    "name": {
+     "value": "Lake Lodge Cabins",
+     "source_url": "https://www.nps.gov/yell/planyourvisit/lodging.htm",
+     "retrieved_on": "2026-12-11",
+     "extraction": "parsed"
+    }
+   },
+   {
+    "name": {
+     "value": "Mammoth Hot Springs Hotel & Cabins",
+     "source_url": "https://www.nps.gov/yell/planyourvisit/lodging.htm",
+     "retrieved_on": "2026-12-11",
+     "extraction": "parsed"
+    }
+   },
+   {
+    "name": {
+     "value": "Old Faithful Inn",
+     "source_url": "https://www.nps.gov/yell/planyourvisit/lodging.htm",
+     "retrieved_on": "2026-12-11",
+     "extraction": "parsed"
+    }
+   },
+   {
+    "name": {
+     "value": "Old Faithful Lodge Cabins",
+     "source_url": "https://www.nps.gov/yell/planyourvisit/lodging.htm",
+     "retrieved_on": "2026-12-11",
+     "extraction": "parsed"
+    }
+   },
+   {
+    "name": {
+     "value": "Old Faithful Snow Lodge & Cabins",
+     "source_url": "https://www.nps.gov/yell/planyourvisit/lodging.htm",
+     "retrieved_on": "2026-12-11",
+     "extraction": "parsed"
+    }
+   },
+   {
+    "name": {
+     "value": "Roosevelt Lodge Cabins",
+     "source_url": "https://www.nps.gov/yell/planyourvisit/lodging.htm",
+     "retrieved_on": "2026-12-11",
+     "extraction": "parsed"
+    }
+   }
+  ]
+ }
 }

@@ -71,6 +71,9 @@ import { NearbyPlaces } from "@/components/destination/NearbyPlaces";
 import { ClimateAverages } from "@/components/destination/ClimateAverages";
 import { OfficialInformation } from "@/components/destination/OfficialInformation";
 import { OfficialAlerts } from "@/components/destination/OfficialAlerts";
+import { InsideThePark } from "@/components/destination/InsideThePark";
+import { isTrustPilot } from "@/lib/data/placePilot";
+import { factDate } from "@/lib/data/parkFacts";
 
 const RoadTripMap = lazy(() => import("@/components/destination/RoadTripMap"));
 
@@ -106,6 +109,7 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
   const tp = useTp();
   const nonRoad = isNonRoadDestination(dest.slug, dest.accessType);
   const ferryAccess = isFerryDestination(dest.slug, dest.accessType);
+  const pilot = isTrustPilot(dest.slug);
   return (
     <div className="has-booking-path bg-beige/40">
       <Header />
@@ -122,7 +126,7 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
 
         <section id="trip-plan" aria-label={tp("Know before you go")} className="scroll-mt-40 space-y-8">
           <OfficialAlerts slug={dest.slug} />
-          {dest.travelPlan && <LocalIntel plan={dest.travelPlan} />}
+          {dest.travelPlan && <LocalIntel plan={dest.travelPlan} {...(pilot && dest.officialPlace ? { omit: ["access"] } : {})} />}
           <DestinationAnswers slug={dest.slug} />
         </section>
 
@@ -133,12 +137,12 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
         {!nonRoad && <RentBeforeYouGo dest={dest} />}
 
         <div className="space-y-12 md:space-y-16">
-          {dest.travelPlan ? <TravelFlow name={dest.name} plan={dest.travelPlan} airportCode={dest.airportCode} nudges region={dest.region} slug={dest.slug} storedPoints={dest.dayRoutePoints} /> : <TripFlow dest={dest} />}
+          {dest.travelPlan ? <TravelFlow name={dest.name} plan={dest.travelPlan} airportCode={dest.airportCode} nudges region={dest.region} slug={dest.slug} storedPoints={dest.dayRoutePoints} {...(pilot ? { suggestedStay: dest.tripDurationDays } : {})} /> : <TripFlow dest={dest} />}
           <RoadTrip dest={dest} />
         </div>
 
         <ClimateAverages name={dest.name} climate={dest.climate} country={dest.countryCode ?? null} />
-        <OfficialInformation data={dest.officialPlace} />
+        <OfficialInformation data={dest.officialPlace} {...(pilot ? { parkFacts: dest.parkFacts ?? null } : {})} />
 
         <TopStays dest={dest} />
 
@@ -150,7 +154,7 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
         {/* Budget + preparation: equal panels, never sticky (prevents overlap) */}
         <div className={`grid gap-6 md:items-stretch ${(dest.countryCode ?? "us") === "us" ? "md:grid-cols-2" : ""}`}>
           {/* Budget estimates exist only for US places; elsewhere the panel would be empty. */}
-          {(dest.countryCode ?? "us") === "us" && <TripBudget />}
+          {(dest.countryCode ?? "us") === "us" && (pilot ? <TripCosts dest={dest} /> : <TripBudget />)}
           <TravelServices dest={dest} />
         </div>
 
@@ -159,6 +163,7 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
         <PlanDeeper dest={dest} landingLinks={landingLinks} current="destination" climateOnPage={!!dest.climate} />
 
         <NearbyPlaces name={dest.name} places={dest.similar} />
+        {pilot && <FactsChecked dest={dest} />}
         <FinalCta dest={dest} />
       </main>
 
@@ -182,11 +187,13 @@ function Hero({ dest, crumbs }: { dest: DestinationView; crumbs?: Crumb[] }) {
   // No verified season: show the warmest and driest months from the climate averages (never a "best time").
   else for (const c of climateChips(dest.climate, locale, dest.countryCode === "us")) stats.push({ label: c.label, value: c.value, raw: true });
   if (dest.tripDurationDays) stats.push({ label: "Duration", value: dest.tripDurationDays });
-  if (dest.avgDailyBudget != null)
+  // Trust pilot: the stored daily budget and the two scores have no source, so they are not shown.
+  const sourcedOnly = isTrustPilot(dest.slug);
+  if (!sourcedOnly && dest.avgDailyBudget != null)
     stats.push({ label: "Est. budget · USD", value: `US$${dest.avgDailyBudget} / day` });
-  if (dest.scenicScore != null)
+  if (!sourcedOnly && dest.scenicScore != null)
     stats.push({ label: "Scenic score", value: `${dest.scenicScore} / 10` });
-  if (dest.campingScore != null)
+  if (!sourcedOnly && dest.campingScore != null)
     stats.push({ label: "Camping score", value: `${dest.campingScore} / 10` });
 
   return (
@@ -265,11 +272,14 @@ function PriceTag({
   fallbackUnit,
   destinationSlug,
   className = "font-serif text-lg font-semibold text-foreground",
+  estimateKey,
 }: {
   offer: OfferView;
   fallbackUnit: string;
   destinationSlug: string;
   className?: string;
+  /** Text matched against the typical-rate table instead of the offer's own wording (trust pilot: an "RV park" is a campsite, not an RV rental). */
+  estimateKey?: string;
 }) {
   const locale = useLocale();
   // Stored offer prices are not live partner quotes: they use the estimate wording, with the currency.
@@ -278,7 +288,7 @@ function PriceTag({
   const shown = offer.priceDisplay?.match(/^\s*(?:US)?\$\s?(\d+(?:\.\d+)?)\s*$/);
   if (shown) return <span className={className}>{formatPrice({ kind: "estimate", amount: Number(shown[1]) }, locale)}</span>;
   if (offer.priceDisplay && !/\d/.test(offer.priceDisplay)) return <span className={className}><T>{offer.priceDisplay}</T></span>;
-  return <span className="text-xs font-normal text-muted-foreground">{formatPrice(estimateFor(`${offer.title ?? ""} ${offer.subcategory ?? ""} ${offer.partner ?? ""}`, destinationSlug), locale)}</span>;
+  return <span className="text-xs font-normal text-muted-foreground">{formatPrice(estimateFor(estimateKey ?? `${offer.title ?? ""} ${offer.subcategory ?? ""} ${offer.partner ?? ""}`, destinationSlug), locale)}</span>;
 }
 
 // The single, consistent commercial CTA used by every offer card on the page.
@@ -389,6 +399,9 @@ function TopStays({ dest }: { dest: DestinationView }) {
         
       />
 
+      {isTrustPilot(dest.slug) && <InsideThePark view={dest.parkFacts} />}
+      {isTrustPilot(dest.slug) && dest.parkFacts && <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground"><T>Outside the park</T></p>}
+
       <div className="flex flex-wrap items-center gap-2">
         {["All", ...cats].map((c) => (
           <Button
@@ -430,6 +443,7 @@ function StayCard({
   featured?: boolean;
   photo?: Photo;
 }) {
+  const membership = offer.partner === "harvest_hosts" && isTrustPilot(destinationSlug);
   return (
     <article
       className={
@@ -462,10 +476,10 @@ function StayCard({
 
       <div className="flex flex-1 flex-col p-4">
         <h3 className="font-display text-lg leading-snug text-foreground"><T>{offer.title}</T></h3>
-        {offer.partner === "harvest_hosts" && <HarvestHostsOffer />}
+        {offer.partner === "harvest_hosts" && <HarvestHostsOffer partnerCode={membership} />}
         {offer.subcategory && (
           <p className="mt-0.5 text-[11px] uppercase tracking-wide text-muted-foreground">
-            {offer.subcategory}
+            {membership ? <T>Membership</T> : offer.subcategory}
           </p>
         )}
         <p className="mt-3 text-xs font-medium text-foreground/80">
@@ -477,7 +491,10 @@ function StayCard({
           </p>
         )}
         <div className="mt-auto flex flex-col gap-3 border-t border-border pt-3">
-          <PriceTag offer={offer} fallbackUnit="night" destinationSlug={destinationSlug} />
+          {/* Harvest Hosts is an annual membership, not a nightly or daily rate: no rental estimate on it. */}
+          {membership
+            ? <span data-membership-price className="text-xs font-normal text-muted-foreground"><T>Annual membership · see current price</T></span>
+            : <PriceTag offer={offer} fallbackUnit="night" destinationSlug={destinationSlug} {...(isTrustPilot(destinationSlug) && offer.partner === "roverpass" ? { estimateKey: "campsite" } : {})} />}
           <OfferCta offer={offer.partner === "harvest_hosts" ? { ...offer, externalUrl: HARVEST_HOSTS_URL, network: "awin" } : offer} label={offer.partner === "harvest_hosts" ? "Get 20% off" : offerCtaLabel(offer.category)} destinationSlug={destinationSlug} />
         </div>
       </div>
@@ -487,8 +504,56 @@ function StayCard({
 
 
 /* =========================================================
-   3 — TRIP BUDGET
+   3 — TRIP COSTS (trust pilot) / TRIP BUDGET
+   Pilot: only costs with a stored source (park fees, NPS campground fees) or the labelled typical rates the
+   page already shows on its vehicle and stay cards. No total and no day count are invented.
 ========================================================= */
+function TripCosts({ dest }: { dest: DestinationView }) {
+  const locale = useLocale();
+  const fees = dest.parkFacts?.fees;
+  const nightly = dest.officialPlace?.campgroundNightly ?? null;
+  const entry = fees?.entries[0];
+  const rows: { label: string; value: string; note?: string; raw?: boolean }[] = [];
+  if (entry) rows.push({ label: "Park entrance", value: `${entry.label.value} ${entry.price.value}`, ...(entry.detail ? { note: entry.detail.value } : {}), raw: true });
+  if (fees?.annual_pass) rows.push({ label: "Park annual pass", value: fees.annual_pass.price.value, raw: true });
+  if (nightly) rows.push({ label: "Campground inside the park", value: nightly.min === nightly.max ? `US$${nightly.min} / night` : `US$${nightly.min}–${nightly.max} / night`, note: "Standard nightly fees listed by the National Park Service", raw: true });
+  for (const [label, key] of [["Rental car", "standard car"], ["Motorhome or campervan", "class c rv"], ["Hotel or lodge outside the park", "hotel"]] as const)
+    rows.push({ label, value: formatPrice(estimateFor(key, dest.slug), locale), note: "typical rate" });
+  return (
+    <aside data-trip-costs className="h-full rounded-xl border border-border bg-card p-6 md:p-8">
+      <h2 className="font-display text-2xl text-foreground"><T>Your trip budget</T></h2>
+      <p className="mt-0.5 text-xs text-muted-foreground"><T>Costs you can check, item by item. No total is estimated.</T></p>
+      <dl className="mt-5 divide-y divide-border text-sm">
+        {rows.map((r) => (
+          <div key={r.label} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 py-3">
+            <dt className="min-w-0 text-foreground/80"><T>{r.label}</T></dt>
+            <dd className="text-right font-semibold text-foreground">{r.value}</dd>
+            {r.note && <p className="col-span-2 mt-1 text-xs text-muted-foreground">{r.raw && r.label === "Park entrance" ? r.note : <T>{r.note}</T>}</p>}
+          </div>
+        ))}
+      </dl>
+      <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
+        {fees && <><T>Park fees:</T> nps.gov, <T>checked</T> {factDate(dest.parkFacts!.checkedOn)}. </>}
+        {nightly?.retrievedOn && <><T>Campground fees:</T> National Park Service, <T>retrieved</T> {factDate(nightly.retrievedOn)}. </>}
+        <T>Prices are averages and may vary based on season and preferences.</T>
+      </p>
+    </aside>
+  );
+}
+
+/** Trust pilot: when the page's sourced facts were last checked, with a link to the sources page. */
+function FactsChecked({ dest }: { dest: DestinationView }) {
+  const dates = [dest.parkFacts?.checkedOn, dest.officialPlace?.retrievedOn].filter((d): d is string => !!d).sort();
+  const oldest = dates[0];
+  if (!oldest) return null;
+  return (
+    <p data-facts-checked className="border-t border-border pt-4 text-xs text-muted-foreground">
+      <T>Facts checked:</T> {factDate(oldest)} · <T>Sources:</T> National Park Service (nps.gov), Recreation.gov ·{" "}
+      <Link to="/data-sources" className="font-semibold text-primary underline underline-offset-4"><T>How we source data</T></Link>
+    </p>
+  );
+}
+
 function TripBudget() {
   return (
     <aside className="h-full rounded-xl border border-border bg-card p-6 md:p-8">

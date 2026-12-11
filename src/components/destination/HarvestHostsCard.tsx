@@ -73,7 +73,7 @@ export function HarvestHostsCard({ destinationName }: { destinationName: string 
 }
 
 /** Discount note shown inside the Harvest Hosts stay card (replaces the separate banner on destination pages). */
-export function HarvestHostsOffer() {
+export function HarvestHostsOffer({ partnerCode = false }: { partnerCode?: boolean } = {}) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
@@ -90,7 +90,7 @@ export function HarvestHostsOffer() {
       <p className="mt-1 text-xs text-muted-foreground"><T>5,000+ unique RV stops. WildParkRoutes readers get 20% off the first year.</T></p>
       <button type="button" onClick={copy} className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-dashed border-border bg-card px-3 py-1 text-xs font-semibold text-foreground">
         {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-        {copied ? "Copied" : `Code ${HARVEST_HOSTS_CODE}`}
+        {copied ? "Copied" : partnerCode ? <><T>Partner code</T> {HARVEST_HOSTS_CODE}</> : `Code ${HARVEST_HOSTS_CODE}`}
       </button>
     </div>
   );

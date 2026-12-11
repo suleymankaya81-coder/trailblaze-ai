@@ -9,6 +9,8 @@ import { ArrowUpRight } from "lucide-react";
 import { T, useLocale } from "@/lib/i18n";
 import { factDate } from "@/lib/data/parkFacts";
 import type { OfficialPlace } from "@/lib/official/officialPlace.server";
+import type { ParkFactsView } from "@/lib/data/parkFacts";
+import { CampgroundFactsTable, FactsSourceLine } from "@/components/guides/ParkFacts";
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 const linkCls = "font-semibold text-primary underline underline-offset-4";
@@ -27,15 +29,50 @@ function EnglishNote() {
   return <p className="mb-3 text-xs italic text-muted-foreground"><T>Official facts are shown in English, as published by the park.</T></p>;
 }
 
-export function OfficialInformation({ data }: { data: OfficialPlace | null | undefined }) {
-  if (!data) return null;
-  const { fees, campgrounds, visitorCenters, media, sourceName, retrievedOn } = data;
-  if (!fees && !campgrounds.length && !visitorCenters.length && !media.length) return null;
+/**
+ * `parkFacts` (trust pilot only): the hand-reviewed fees and campgrounds for this place. They win over official_facts
+ * (officialPlace.server.ts already leaves those two blocks empty when park-facts has them), so nothing shows twice.
+ */
+export function OfficialInformation({ data, parkFacts }: { data: OfficialPlace | null | undefined; parkFacts?: ParkFactsView | null }) {
+  const local = parkFacts && (parkFacts.fees || parkFacts.campgrounds.length) ? parkFacts : null;
+  if (!data && !local) return null;
+  const { fees, campgrounds, visitorCenters, media, sourceName, retrievedOn } = data ?? { fees: null, campgrounds: [], visitorCenters: [], media: [], sourceName: "", retrievedOn: "" };
+  if (!local && !fees && !campgrounds.length && !visitorCenters.length && !media.length) return null;
 
   return (
     <section id="official-information" aria-labelledby="official-information-title" className="scroll-mt-40 space-y-8">
       <h2 id="official-information-title" className="font-display text-2xl text-foreground md:text-3xl"><T>Official information</T></h2>
       <EnglishNote />
+
+      {local?.fees && (
+        <div data-official="fees" data-park-facts="fees" className="rounded-xl border border-border bg-card p-5">
+          <h3 className="text-lg font-semibold text-foreground"><T>Entrance fees &amp; passes</T></h3>
+          <ul className="mt-3 space-y-2 text-sm text-foreground/90">
+            {local.fees.entries.map((f) => (
+              <li key={f.label.value} className="flex flex-wrap items-baseline gap-x-2">
+                <span className="font-semibold">{f.label.value}</span>
+                <span>{f.price.value}</span>
+                {f.detail && <span className="basis-full text-foreground/70">{f.detail.value}</span>}
+              </li>
+            ))}
+            {local.fees.annual_pass && (
+              <li className="flex flex-wrap items-baseline gap-x-2">
+                <span className="font-semibold"><T>Park annual pass</T></span>
+                <span>{local.fees.annual_pass.price.value}</span>
+                {local.fees.annual_pass.detail && <span className="basis-full text-foreground/70">{local.fees.annual_pass.detail.value}</span>}
+              </li>
+            )}
+          </ul>
+          <FactsSourceLine view={local} urls={[local.fees.official_url.value]} />
+        </div>
+      )}
+
+      {local && local.campgrounds.length > 0 && (
+        <div data-official="campgrounds" className="rounded-xl border border-border bg-card p-5">
+          <h3 className="text-lg font-semibold text-foreground"><T>Campgrounds inside the park</T></h3>
+          <div className="mt-3"><CampgroundFactsTable view={local} /></div>
+        </div>
+      )}
 
       {fees && (
         <div data-official="fees" className="rounded-xl border border-border bg-card p-5">
@@ -75,8 +112,9 @@ export function OfficialInformation({ data }: { data: OfficialPlace | null | und
           <ul className="mt-3 space-y-3 text-sm text-foreground/90">
             {visitorCenters.map((v) => (
               <li key={v.name}>
-                <span className="font-semibold">{v.name}</span>
-                {v.description && <span className="mt-0.5 block text-foreground/70">{v.description}</span>}
+                {local && v.url ? <a href={v.url} {...ext} className={linkCls}>{v.name}<ArrowUpRight className="ml-0.5 inline h-3 w-3" aria-hidden /></a> : <span className="font-semibold">{v.name}</span>}
+                {/* Trust pilot: names link to the park's own page instead of repeating its description. */}
+                {!local && v.description && <span className="mt-0.5 block text-foreground/70">{v.description}</span>}
               </li>
             ))}
           </ul>

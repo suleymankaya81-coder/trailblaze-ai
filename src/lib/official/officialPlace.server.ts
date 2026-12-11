@@ -16,7 +16,9 @@ import type { ParkFactsView } from "@/lib/data/parkFacts";
 
 export type OfficialFeeEntry = { label: string; price: string; description: string | null };
 export type OfficialCampground = { name: string; url: string | null; reservationHint: string | null };
-export type OfficialVisitorCenter = { name: string; description: string | null };
+export type OfficialVisitorCenter = { name: string; description: string | null; url?: string | null };
+/** Lowest and highest standard "Nightly Fee" among the park's campgrounds, exactly as the NPS lists them. */
+export type OfficialNightlyRange = { min: number; max: number; retrievedOn: string };
 export type OfficialMediaItem = { url: string; credit: string | null; caption: string | null; alt: string | null };
 
 export type OfficialPlace = {
@@ -28,6 +30,8 @@ export type OfficialPlace = {
   visitorCenters: OfficialVisitorCenter[];
   /** Copyright-cleared extra photos (official_media_public); park-facts has no photo concept either. */
   media: OfficialMediaItem[];
+  /** Independent of park-facts (which stores no campground prices); null when no campground lists a nightly fee. */
+  campgroundNightly?: OfficialNightlyRange | null;
   sourceName: string;
   attribution: string;
   /** Oldest retrieved_on among the facts actually shown (same "oldest wins" convention as parkFacts.toView). */
@@ -116,8 +120,22 @@ export async function getOfficialPlace(
     .slice(0, MAX_VISITOR_CENTERS)
     .map((row) => {
       dates.push(row.retrieved_on);
-      return { name: str(row.payload, "name") ?? "Visitor center", description: str(row.payload, "description") };
+      const url = str(row.payload, "url") ?? row.source_url;
+      return { name: str(row.payload, "name") ?? "Visitor center", description: str(row.payload, "description"), url: url ? url.replace(/^http:/, "https:") : null };
     });
+
+  const nightly: number[] = [];
+  const nightlyDates: string[] = [];
+  for (const row of facts.filter((f) => f.kind === "campground")) {
+    const list = (row.payload as { fees?: unknown } | null)?.fees;
+    for (const fee of Array.isArray(list) ? list : []) {
+      const cost = Number(str(fee, "cost"));
+      if (/^nightly fee$/i.test(str(fee, "title") ?? "") && Number.isFinite(cost) && cost > 0) { nightly.push(cost); nightlyDates.push(row.retrieved_on); }
+    }
+  }
+  const campgroundNightly: OfficialNightlyRange | null = nightly.length
+    ? { min: Math.min(...nightly), max: Math.max(...nightly), retrievedOn: nightlyDates.sort()[0] ?? "" }
+    : null;
 
   const mediaItems: OfficialMediaItem[] = (media ?? [])
     .filter((m): m is { url: string; credit: string | null; caption: string | null; alt: string | null } => !!m.url)
@@ -135,6 +153,7 @@ export async function getOfficialPlace(
     campgrounds,
     visitorCenters,
     media: mediaItems,
+    campgroundNightly,
     sourceName: source?.name ?? "National Park Service",
     attribution: source?.attribution ?? "National Park Service",
     retrievedOn: dates.sort()[0] ?? new Date().toISOString().slice(0, 10),

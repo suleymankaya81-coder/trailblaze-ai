@@ -48,6 +48,9 @@ export type ParkFees = {
   pass_note?: Fact<string>;
 };
 
+/** Lodging inside the park, as listed on the park's own lodging page (names only; no prices or availability). */
+export type ParkLodging = { official_url: Fact<string>; statement?: Fact<string>; advice?: Fact<string>; items: { name: Fact<string> }[] };
+
 export type ParkAccess = { topic: "road" | "shuttle" | "hours"; text: Fact<string>; official_url: Fact<string> };
 
 export type ParkFacts = {
@@ -60,6 +63,7 @@ export type ParkFacts = {
   reservations: ParkReservation[];
   campgrounds: ParkCampground[];
   access: ParkAccess[];
+  lodging?: ParkLodging;
   retrieved_on: string;
 };
 
@@ -139,9 +143,14 @@ export function validateParkFacts(raw: unknown): ParkFacts | null {
   }
   const access = (Array.isArray(r.access) ? r.access : []).filter((a) => isFact(a.text) && isFact(a.official_url) && isOfficialUrl(a.official_url.value));
   const entry = r.entry && isFact(r.entry.statement) ? { statement: r.entry.statement } : undefined;
+  let lodging: ParkLodging | undefined;
+  if (r.lodging && isFact(r.lodging.official_url) && isOfficialUrl(r.lodging.official_url.value)) {
+    const items = (Array.isArray(r.lodging.items) ? r.lodging.items : []).filter((x) => isFact(x.name));
+    if (items.length) lodging = { official_url: r.lodging.official_url, items, ...(isFact(r.lodging.statement) ? { statement: r.lodging.statement } : {}), ...(isFact(r.lodging.advice) ? { advice: r.lodging.advice } : {}) };
+  }
   return {
     schema_version: 1, slug: r.slug, park: r.park, slugs: r.slugs ?? [r.slug], retrieved_on: r.retrieved_on,
-    reservations, campgrounds, access, ...(fees ? { fees } : {}), ...(entry ? { entry } : {}),
+    reservations, campgrounds, access, ...(fees ? { fees } : {}), ...(entry ? { entry } : {}), ...(lodging ? { lodging } : {}),
   };
 }
 
@@ -153,7 +162,7 @@ export function allFacts(f: ParkFacts): Fact<unknown>[] {
     if (Array.isArray(v)) v.forEach(walk);
     else if (v && typeof v === "object") Object.values(v).forEach(walk);
   };
-  walk({ fees: f.fees, entry: f.entry, reservations: f.reservations, campgrounds: f.campgrounds, access: f.access });
+  walk({ fees: f.fees, entry: f.entry, reservations: f.reservations, campgrounds: f.campgrounds, access: f.access, lodging: f.lodging });
   return out;
 }
 
