@@ -104,8 +104,11 @@ describe("trust-1: change scope matches the task's byte-identical rule", () => {
       "src/test/officialUiComponents.test.ts",
       "src/test/trust1.test.ts",
       "src/test/deAsset1.test.ts",
+      // old-links-map-1: unrelated later work -- authorityTarget()'s own unit test, see
+      // scripts/audits/old-links-map-1/report.md.
+      "src/lib/seo/legacy.test.ts",
     ]);
-    const unexpected = changedFiles().filter((f) => !allowed.has(f) && !f.startsWith("scripts/audits/trust-1/") && !f.startsWith("scripts/audits/de-asset-1/") && !f.startsWith("scripts/audits/smokies-merge-1/") && !f.startsWith(".lovable/plan/"));
+    const unexpected = changedFiles().filter((f) => !allowed.has(f) && !f.startsWith("scripts/audits/trust-1/") && !f.startsWith("scripts/audits/de-asset-1/") && !f.startsWith("scripts/audits/smokies-merge-1/") && !f.startsWith("scripts/audits/old-links-map-1/") && !f.startsWith(".lovable/plan/"));
     expect(unexpected).toEqual([]);
   });
 

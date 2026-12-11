@@ -60,6 +60,18 @@ describe("legacy URLs: one 301 to the final page, or 404", () => {
     const h = hops("/fly-and-drive/r-ros-rrs-femundsmarka-national-park");
     expect(h.redirects <= 1 && (h.status === 200 || h.status === 404)).toBe(true);
   });
+  it("old-links-map-1: the authority archive's /index.html|.htm → one 301 to our real homepage (200), not /destinations", () => {
+    for (const p of ["/index.html", "/index.htm", "/INDEX.HTML"]) {
+      const h = hops(p);
+      expect([h.redirects, h.status, h.final], p).toEqual([1, 200, "/"]);
+    }
+  });
+  it("old-links-map-1: archive-verified African/Asian country codes with zero published places still land on the /destinations hub (200), not an invented country page", () => {
+    for (const p of ["/af/zimb.htm", "/af/zamb.htm", "/af/ugan.htm", "/in/in.htm"]) {
+      const h = hops(p);
+      expect([h.redirects, h.status, h.final], p).toEqual([1, 200, "/destinations"]);
+    }
+  });
   it("every address derived from the retired Great Smoky duplicate slug → one 301 to a canonical 200 page", () => {
     const OLD = "great-smoky-mountains-national-park";
     const entries = Object.entries(REDIRECTS).filter(([from]) => from.includes(OLD));
