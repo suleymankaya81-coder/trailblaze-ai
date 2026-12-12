@@ -451,6 +451,46 @@ export type Database = {
           },
         ]
       }
+      official_access_rules: {
+        Row: {
+          applies_to: string | null
+          fetched_at: string
+          id: string
+          notes: string | null
+          place_slug: string
+          required_text: string | null
+          reviewed: boolean
+          rule_type: string
+          season_text: string | null
+          source_url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          applies_to?: string | null
+          fetched_at?: string
+          id?: string
+          notes?: string | null
+          place_slug: string
+          required_text?: string | null
+          reviewed?: boolean
+          rule_type: string
+          season_text?: string | null
+          source_url?: string | null
+        }
+        Update: {
+          applies_to?: string | null
+          fetched_at?: string
+          id?: string
+          notes?: string | null
+          place_slug?: string
+          required_text?: string | null
+          reviewed?: boolean
+          rule_type?: string
+          season_text?: string | null
+          source_url?: string | null
+        }
+        Relationships: []
+      }
       official_alerts: {
         Row: {
           category: string | null
