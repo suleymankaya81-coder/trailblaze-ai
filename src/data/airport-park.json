@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-12",
- "method": "Park location = centroid of src/data/routes.json's stored route points for the park's slug. Airport location/scheduled-service flag = src/data/airports-scheduled.json (OurAirports, retrieved 2026-11-30). approx_drive_minutes = great-circle distance_km converted at a constant 70.0 km/h, rounded to the nearest 15 minutes. Every row is an estimate (estimate=true), not a stored real drive time -- the repo has none for US national parks. Up to 3 airports within 400 km, nearest first. A minimum of 15 minutes is always shown (a drive is never claimed to take 0 minutes). Parks with no road connection at all (fly-in/boat only, see NON_ROAD_PARKS in this script) are excluded, not estimated.",
+ "method": "Park location = this place's own stored coordinate (the same point its climate averages are built from). Airport location/scheduled-service flag = src/data/airports-scheduled.json (OurAirports, retrieved 2026-11-30); seaplane bases and two codes with a stale scheduled-service flag (OLM, TIW) are excluded (see report.md). road_km = great_circle_km * 1.35; minutes = road_km / 75.0 km/h * 60. drive_band_minutes = [minutes * 0.85, minutes * 1.25], rounded to the nearest 30 minutes (never below 30). A pair more than 300 km apart (great-circle) is marked long_haul=true so the page shows an open-ended band instead of a tight one. Every row is an estimate (estimate=true), not a stored real drive time -- the repo has none for US national parks. Up to 3 airports within 400 km, nearest first. Parks with no road connection at all (fly-in/boat only, see NON_ROAD_PARKS in this script) are excluded, not estimated.",
  "parks": [
   {
    "nps_code": "acad",
@@ -11,25 +11,37 @@
     {
      "iata": "BHB",
      "name": "Hancock County-Bar Harbor Airport",
-     "distance_km": 7.1,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
+     "distance_km": 13.9,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "BGR",
      "name": "Bangor International Airport",
-     "distance_km": 60.6,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
+     "distance_km": 67.3,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "RKD",
      "name": "Knox County Regional Airport",
-     "distance_km": 71.1,
-     "approx_drive_minutes": 60,
-     "basis": "our route data",
+     "distance_km": 71.0,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -43,25 +55,37 @@
     {
      "iata": "CNY",
      "name": "Canyonlands Regional Airport",
-     "distance_km": 16.7,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
+     "distance_km": 18.9,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "GJT",
      "name": "Grand Junction Regional Airport",
-     "distance_km": 106.9,
-     "approx_drive_minutes": 90,
-     "basis": "our route data",
+     "distance_km": 98.0,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "MTJ",
      "name": "Montrose Regional Airport",
-     "distance_km": 149.9,
-     "approx_drive_minutes": 135,
-     "basis": "our route data",
+     "distance_km": 145.0,
+     "drive_band_minutes": [
+      120,
+      210
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -75,25 +99,37 @@
     {
      "iata": "RAP",
      "name": "Rapid City Regional Airport",
-     "distance_km": 26.1,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
+     "distance_km": 55.3,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "CDR",
      "name": "Chadron Municipal Airport",
-     "distance_km": 122.8,
-     "approx_drive_minutes": 105,
-     "basis": "our route data",
+     "distance_km": 112.3,
+     "drive_band_minutes": [
+      90,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "PIR",
-     "name": "Pierre Regional Airport",
-     "distance_km": 205.8,
-     "approx_drive_minutes": 180,
-     "basis": "our route data",
+     "iata": "AIA",
+     "name": "Alliance Municipal Airport",
+     "distance_km": 190.4,
+     "drive_band_minutes": [
+      180,
+      270
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -107,25 +143,37 @@
     {
      "iata": "MAF",
      "name": "Midland International Air and Space Port",
-     "distance_km": 159.6,
-     "approx_drive_minutes": 135,
-     "basis": "our route data",
+     "distance_km": 313.3,
+     "drive_band_minutes": [
+      300,
+      420
+     ],
+     "long_haul": true,
+     "basis": "our stored place coordinates",
+     "estimate": true
+    },
+    {
+     "iata": "SJT",
+     "name": "San Angelo Regional Mathis Field",
+     "distance_km": 350.4,
+     "drive_band_minutes": [
+      330,
+      480
+     ],
+     "long_haul": true,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "CNM",
      "name": "Cavern City Air Terminal",
-     "distance_km": 229.4,
-     "approx_drive_minutes": 195,
-     "basis": "our route data",
-     "estimate": true
-    },
-    {
-     "iata": "HOB",
-     "name": "Lea County Regional Airport",
-     "distance_km": 230.3,
-     "approx_drive_minutes": 195,
-     "basis": "our route data",
+     "distance_km": 355.4,
+     "drive_band_minutes": [
+      330,
+      480
+     ],
+     "long_haul": true,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -139,25 +187,37 @@
     {
      "iata": "MIA",
      "name": "Miami International Airport",
-     "distance_km": 18.5,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
+     "distance_km": 39.8,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "OPF",
      "name": "Miami-Opa Locka Executive Airport",
-     "distance_km": 30.7,
-     "approx_drive_minutes": 30,
-     "basis": "our route data",
+     "distance_km": 52.2,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "FLL",
      "name": "Fort Lauderdale Hollywood International Airport",
-     "distance_km": 52.1,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
+     "distance_km": 72.3,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -171,25 +231,37 @@
     {
      "iata": "MTJ",
      "name": "Montrose Regional Airport",
-     "distance_km": 12.0,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
-     "estimate": true
-    },
-    {
-     "iata": "TEX",
-     "name": "Telluride Regional Airport",
-     "distance_km": 65.4,
-     "approx_drive_minutes": 60,
-     "basis": "our route data",
+     "distance_km": 16.9,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "GUC",
      "name": "Gunnison Crested Butte Regional Airport",
-     "distance_km": 71.6,
-     "approx_drive_minutes": 60,
-     "basis": "our route data",
+     "distance_km": 68.5,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
+     "estimate": true
+    },
+    {
+     "iata": "TEX",
+     "name": "Telluride Regional Airport",
+     "distance_km": 71.2,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -203,25 +275,37 @@
     {
      "iata": "CDC",
      "name": "Cedar City Regional Airport",
-     "distance_km": 51.7,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
-     "estimate": true
-    },
-    {
-     "iata": "SGU",
-     "name": "St George Regional Airport",
-     "distance_km": 123.7,
-     "approx_drive_minutes": 105,
-     "basis": "our route data",
+     "distance_km": 82.3,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "PGA",
      "name": "Page Municipal Airport",
-     "distance_km": 139.7,
-     "approx_drive_minutes": 120,
-     "basis": "our route data",
+     "distance_km": 100.9,
+     "drive_band_minutes": [
+      90,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
+     "estimate": true
+    },
+    {
+     "iata": "SGU",
+     "name": "St George Regional Airport",
+     "distance_km": 135.7,
+     "drive_band_minutes": [
+      120,
+      180
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -235,25 +319,37 @@
     {
      "iata": "CNY",
      "name": "Canyonlands Regional Airport",
-     "distance_km": 52.5,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
-     "estimate": true
-    },
-    {
-     "iata": "GJT",
-     "name": "Grand Junction Regional Airport",
-     "distance_km": 126.8,
-     "approx_drive_minutes": 105,
-     "basis": "our route data",
+     "distance_km": 65.4,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "CEZ",
      "name": "Cortez Municipal Airport",
      "distance_km": 138.3,
-     "approx_drive_minutes": 120,
-     "basis": "our route data",
+     "drive_band_minutes": [
+      120,
+      180
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
+     "estimate": true
+    },
+    {
+     "iata": "GJT",
+     "name": "Grand Junction Regional Airport",
+     "distance_km": 151.0,
+     "drive_band_minutes": [
+      150,
+      210
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -267,25 +363,37 @@
     {
      "iata": "CNY",
      "name": "Canyonlands Regional Airport",
-     "distance_km": 97.2,
-     "approx_drive_minutes": 90,
-     "basis": "our route data",
+     "distance_km": 139.2,
+     "drive_band_minutes": [
+      120,
+      180
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "PGA",
      "name": "Page Municipal Airport",
-     "distance_km": 180.4,
-     "approx_drive_minutes": 150,
-     "basis": "our route data",
+     "distance_km": 144.6,
+     "drive_band_minutes": [
+      120,
+      210
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "PVU",
-     "name": "Provo Municipal Airport",
-     "distance_km": 210.1,
-     "approx_drive_minutes": 180,
-     "basis": "our route data",
+     "iata": "CDC",
+     "name": "Cedar City Regional Airport",
+     "distance_km": 176.3,
+     "drive_band_minutes": [
+      150,
+      240
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -299,25 +407,37 @@
     {
      "iata": "CNM",
      "name": "Cavern City Air Terminal",
-     "distance_km": 17.7,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
-     "estimate": true
-    },
-    {
-     "iata": "HOB",
-     "name": "Lea County Regional Airport",
-     "distance_km": 121.3,
-     "approx_drive_minutes": 105,
-     "basis": "our route data",
+     "distance_km": 24.8,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "ROW",
      "name": "Roswell Air Center Airport",
-     "distance_km": 121.7,
-     "approx_drive_minutes": 105,
-     "basis": "our route data",
+     "distance_km": 125.5,
+     "drive_band_minutes": [
+      120,
+      180
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
+     "estimate": true
+    },
+    {
+     "iata": "HOB",
+     "name": "Lea County Regional Airport",
+     "distance_km": 128.5,
+     "drive_band_minutes": [
+      120,
+      180
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -331,25 +451,37 @@
     {
      "iata": "CAE",
      "name": "Columbia Metropolitan Airport",
-     "distance_km": 15.9,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
-     "estimate": true
-    },
-    {
-     "iata": "AGS",
-     "name": "Augusta Regional At Bush Field",
-     "distance_km": 104.8,
-     "approx_drive_minutes": 90,
-     "basis": "our route data",
+     "distance_km": 35.7,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "FLO",
      "name": "Florence Regional Airport",
-     "distance_km": 122.5,
-     "approx_drive_minutes": 105,
-     "basis": "our route data",
+     "distance_km": 109.0,
+     "drive_band_minutes": [
+      90,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
+     "estimate": true
+    },
+    {
+     "iata": "AGS",
+     "name": "Augusta Regional At Bush Field",
+     "distance_km": 117.2,
+     "drive_band_minutes": [
+      120,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -363,25 +495,37 @@
     {
      "iata": "MFR",
      "name": "Rogue Valley International-Medford Airport",
-     "distance_km": 48.6,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
-     "estimate": true
-    },
-    {
-     "iata": "OTH",
-     "name": "Southwest Oregon Regional Airport",
-     "distance_km": 159.9,
-     "approx_drive_minutes": 135,
-     "basis": "our route data",
+     "distance_km": 84.1,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "EUG",
      "name": "Eugene Airport",
-     "distance_km": 165.3,
-     "approx_drive_minutes": 135,
-     "basis": "our route data",
+     "distance_km": 159.9,
+     "drive_band_minutes": [
+      150,
+      210
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
+     "estimate": true
+    },
+    {
+     "iata": "RDM",
+     "name": "Roberts Field",
+     "distance_km": 169.6,
+     "drive_band_minutes": [
+      150,
+      240
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -393,27 +537,39 @@
    ],
    "airports": [
     {
-     "iata": "CAK",
-     "name": "Akron Canton Regional Airport",
-     "distance_km": 18.6,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
+     "iata": "CLE",
+     "name": "Cleveland Hopkins International Airport",
+     "distance_km": 31.4,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "CLE",
-     "name": "Cleveland Hopkins International Airport",
-     "distance_km": 48.0,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
+     "iata": "CAK",
+     "name": "Akron Canton Regional Airport",
+     "distance_km": 37.2,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "PIT",
      "name": "Pittsburgh International Airport",
-     "distance_km": 123.8,
-     "approx_drive_minutes": 105,
-     "basis": "our route data",
+     "distance_km": 138.6,
+     "drive_band_minutes": [
+      120,
+      180
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -427,25 +583,37 @@
     {
      "iata": "LAS",
      "name": "Harry Reid International Airport",
-     "distance_km": 50.2,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
+     "distance_km": 157.6,
+     "drive_band_minutes": [
+      150,
+      210
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
+     "estimate": true
+    },
+    {
+     "iata": "BIH",
+     "name": "Eastern Sierra Regional Airport",
+     "distance_km": 169.3,
+     "drive_band_minutes": [
+      150,
+      240
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "BLD",
      "name": "Boulder City Municipal Airport",
-     "distance_km": 79.2,
-     "approx_drive_minutes": 75,
-     "basis": "our route data",
-     "estimate": true
-    },
-    {
-     "iata": "HII",
-     "name": "Lake Havasu City Airport",
-     "distance_km": 213.0,
-     "approx_drive_minutes": 180,
-     "basis": "our route data",
+     "distance_km": 187.2,
+     "drive_band_minutes": [
+      180,
+      240
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -457,27 +625,39 @@
    ],
    "airports": [
     {
-     "iata": "FAI",
-     "name": "Fairbanks International Airport",
-     "distance_km": 80.1,
-     "approx_drive_minutes": 75,
-     "basis": "our route data",
+     "iata": "LMA",
+     "name": "Minchumina Airport",
+     "distance_km": 158.8,
+     "drive_band_minutes": [
+      150,
+      210
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "MNT",
-     "name": "Minto Al Wright Airport",
-     "distance_km": 107.9,
-     "approx_drive_minutes": 90,
-     "basis": "our route data",
+     "iata": "FAI",
+     "name": "Fairbanks International Airport",
+     "distance_km": 197.2,
+     "drive_band_minutes": [
+      180,
+      270
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "MLY",
      "name": "Manley Hot Springs Airport",
-     "distance_km": 124.5,
-     "approx_drive_minutes": 105,
-     "basis": "our route data",
+     "distance_km": 207.5,
+     "drive_band_minutes": [
+      180,
+      270
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -491,25 +671,37 @@
     {
      "iata": "MIA",
      "name": "Miami International Airport",
-     "distance_km": 26.8,
-     "approx_drive_minutes": 30,
-     "basis": "our route data",
+     "distance_km": 61.7,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "OPF",
      "name": "Miami-Opa Locka Executive Airport",
-     "distance_km": 38.5,
-     "approx_drive_minutes": 30,
-     "basis": "our route data",
+     "distance_km": 72.3,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "FLL",
      "name": "Fort Lauderdale Hollywood International Airport",
-     "distance_km": 60.4,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
+     "distance_km": 94.6,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -523,25 +715,37 @@
     {
      "iata": "STL",
      "name": "St. Louis Lambert International Airport",
-     "distance_km": 12.5,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
+     "distance_km": 21.0,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "BLV",
      "name": "Scott AFB/Midamerica Airport",
-     "distance_km": 39.5,
-     "approx_drive_minutes": 30,
-     "basis": "our route data",
+     "distance_km": 31.8,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "SPI",
-     "name": "Abraham Lincoln Capital Airport",
-     "distance_km": 138.6,
-     "approx_drive_minutes": 120,
-     "basis": "our route data",
+     "iata": "MWA",
+     "name": "Veterans Airport of Southern Illinois",
+     "distance_km": 141.1,
+     "drive_band_minutes": [
+      120,
+      180
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -555,25 +759,37 @@
     {
      "iata": "FCA",
      "name": "Glacier Park International Airport",
-     "distance_km": 16.4,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
+     "distance_km": 31.1,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "YQL",
      "name": "Lethbridge County Airport",
-     "distance_km": 165.2,
-     "approx_drive_minutes": 135,
-     "basis": "our route data",
+     "distance_km": 150.1,
+     "drive_band_minutes": [
+      150,
+      210
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "MSO",
-     "name": "Missoula Montana Airport",
-     "distance_km": 166.2,
-     "approx_drive_minutes": 135,
-     "basis": "our route data",
+     "iata": "YXC",
+     "name": "Cranbrook/Canadian Rockies International Airport",
+     "distance_km": 177.6,
+     "drive_band_minutes": [
+      150,
+      240
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -587,25 +803,37 @@
     {
      "iata": "GCN",
      "name": "Grand Canyon National Park Airport",
-     "distance_km": 50.5,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
+     "distance_km": 11.3,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "FLG",
      "name": "Flagstaff Pulliam Airport",
-     "distance_km": 51.2,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
+     "distance_km": 110.2,
+     "drive_band_minutes": [
+      90,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "PRC",
-     "name": "Prescott Regional Airport - Ernest A. Love Field",
-     "distance_km": 103.2,
-     "approx_drive_minutes": 90,
-     "basis": "our route data",
+     "iata": "PGA",
+     "name": "Page Municipal Airport",
+     "distance_km": 114.9,
+     "drive_band_minutes": [
+      120,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -619,25 +847,37 @@
     {
      "iata": "JAC",
      "name": "Jackson Hole Airport",
-     "distance_km": 10.7,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
-     "estimate": true
-    },
-    {
-     "iata": "IDA",
-     "name": "Idaho Falls Regional Airport",
-     "distance_km": 110.7,
-     "approx_drive_minutes": 90,
-     "basis": "our route data",
+     "distance_km": 21.2,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "WYS",
      "name": "Yellowstone Airport",
-     "distance_km": 114.1,
-     "approx_drive_minutes": 105,
-     "basis": "our route data",
+     "distance_km": 105.1,
+     "drive_band_minutes": [
+      90,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
+     "estimate": true
+    },
+    {
+     "iata": "IDA",
+     "name": "Idaho Falls Regional Airport",
+     "distance_km": 115.5,
+     "drive_band_minutes": [
+      120,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -651,25 +891,37 @@
     {
      "iata": "CDC",
      "name": "Cedar City Regional Airport",
-     "distance_km": 79.2,
-     "approx_drive_minutes": 75,
-     "basis": "our route data",
+     "distance_km": 175.0,
+     "drive_band_minutes": [
+      150,
+      240
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "SGU",
      "name": "St George Regional Airport",
-     "distance_km": 149.1,
-     "approx_drive_minutes": 135,
-     "basis": "our route data",
+     "distance_km": 227.7,
+     "drive_band_minutes": [
+      210,
+      300
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "PGA",
-     "name": "Page Municipal Airport",
-     "distance_km": 235.3,
-     "approx_drive_minutes": 195,
-     "basis": "our route data",
+     "iata": "EKO",
+     "name": "Elko Regional Airport",
+     "distance_km": 242.6,
+     "drive_band_minutes": [
+      210,
+      330
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -683,25 +935,37 @@
     {
      "iata": "ALS",
      "name": "San Luis Valley Regional Airport/Bergman Field",
-     "distance_km": 21.6,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
-     "estimate": true
-    },
-    {
-     "iata": "TSM",
-     "name": "Taos Regional Airport",
-     "distance_km": 124.5,
-     "approx_drive_minutes": 105,
-     "basis": "our route data",
+     "distance_km": 45.6,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "PUB",
      "name": "Pueblo Memorial Airport",
-     "distance_km": 131.8,
-     "approx_drive_minutes": 120,
-     "basis": "our route data",
+     "distance_km": 108.3,
+     "drive_band_minutes": [
+      90,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
+     "estimate": true
+    },
+    {
+     "iata": "COS",
+     "name": "Colorado Springs Airport",
+     "distance_km": 138.7,
+     "drive_band_minutes": [
+      120,
+      180
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -715,25 +979,37 @@
     {
      "iata": "TYS",
      "name": "McGhee Tyson Airport",
-     "distance_km": 30.1,
-     "approx_drive_minutes": 30,
-     "basis": "our route data",
+     "distance_km": 46.9,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "AVL",
      "name": "Asheville Regional Airport",
-     "distance_km": 107.9,
-     "approx_drive_minutes": 90,
-     "basis": "our route data",
+     "distance_km": 91.1,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "TRI",
      "name": "Tri-Cities Regional TN/VA Airport",
-     "distance_km": 144.2,
-     "approx_drive_minutes": 120,
-     "basis": "our route data",
+     "distance_km": 135.1,
+     "drive_band_minutes": [
+      120,
+      180
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -747,25 +1023,37 @@
     {
      "iata": "CNM",
      "name": "Cavern City Air Terminal",
-     "distance_km": 52.3,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
+     "distance_km": 76.0,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
+     "estimate": true
+    },
+    {
+     "iata": "ELP",
+     "name": "El Paso International Airport",
+     "distance_km": 140.1,
+     "drive_band_minutes": [
+      120,
+      180
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "ROW",
      "name": "Roswell Air Center Airport",
-     "distance_km": 144.8,
-     "approx_drive_minutes": 120,
-     "basis": "our route data",
-     "estimate": true
-    },
-    {
-     "iata": "HOB",
-     "name": "Lea County Regional Airport",
-     "distance_km": 155.0,
-     "approx_drive_minutes": 135,
-     "basis": "our route data",
+     "distance_km": 158.1,
+     "drive_band_minutes": [
+      150,
+      210
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -779,25 +1067,37 @@
     {
      "iata": "HNM",
      "name": "Hana Airport",
-     "distance_km": 14.1,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
+     "distance_km": 21.6,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "OGG",
      "name": "Kahului International Airport",
-     "distance_km": 45.6,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
+     "distance_km": 38.7,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "JHM",
      "name": "Kapalua Airport",
-     "distance_km": 71.1,
-     "approx_drive_minutes": 60,
-     "basis": "our route data",
+     "distance_km": 63.2,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -811,25 +1111,37 @@
     {
      "iata": "ITO",
      "name": "Hilo International Airport",
-     "distance_km": 25.4,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
+     "distance_km": 43.5,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "MUE",
      "name": "Waimea Kohala Airport",
-     "distance_km": 75.9,
-     "approx_drive_minutes": 60,
-     "basis": "our route data",
+     "distance_km": 85.1,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "KOA",
      "name": "Ellison Onizuka Kona International Airport at Keāhole",
      "distance_km": 96.4,
-     "approx_drive_minutes": 90,
-     "basis": "our route data",
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -843,25 +1155,37 @@
     {
      "iata": "HOT",
      "name": "Memorial Field Airport",
-     "distance_km": 3.0,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
+     "distance_km": 5.5,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "LIT",
      "name": "Bill & Hillary Clinton National Airport/Adams Field",
-     "distance_km": 81.9,
-     "approx_drive_minutes": 75,
-     "basis": "our route data",
+     "distance_km": 79.7,
+     "drive_band_minutes": [
+      60,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "TXK",
-     "name": "Texarkana Regional Airport (Webb Field)",
-     "distance_km": 143.6,
-     "approx_drive_minutes": 120,
-     "basis": "our route data",
+     "iata": "ELD",
+     "name": "South Arkansas Regional Airport at Goodwin Field",
+     "distance_km": 145.5,
+     "drive_band_minutes": [
+      120,
+      210
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -875,25 +1199,37 @@
     {
      "iata": "MGC",
      "name": "Michigan City Municipal Airport",
-     "distance_km": 14.1,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
+     "distance_km": 24.2,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "GYY",
      "name": "Gary/Chicago International Airport",
-     "distance_km": 36.3,
-     "approx_drive_minutes": 30,
-     "basis": "our route data",
+     "distance_km": 26.0,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "SBN",
-     "name": "South Bend International Airport",
-     "distance_km": 55.4,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
+     "iata": "MDW",
+     "name": "Chicago Midway International Airport",
+     "distance_km": 56.0,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -907,25 +1243,37 @@
     {
      "iata": "PSP",
      "name": "Palm Springs International Airport",
-     "distance_km": 21.5,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
+     "distance_km": 29.2,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "SBD",
      "name": "San Bernardino International Airport",
-     "distance_km": 68.2,
-     "approx_drive_minutes": 60,
-     "basis": "our route data",
+     "distance_km": 78.0,
+     "drive_band_minutes": [
+      60,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "ONT",
      "name": "Ontario International Airport",
-     "distance_km": 101.4,
-     "approx_drive_minutes": 90,
-     "basis": "our route data",
+     "distance_km": 111.6,
+     "drive_band_minutes": [
+      90,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -937,27 +1285,39 @@
    ],
    "airports": [
     {
+     "iata": "NCN",
+     "name": "Chenega Bay Airport",
+     "distance_km": 80.5,
+     "drive_band_minutes": [
+      60,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
+     "estimate": true
+    },
+    {
      "iata": "ENA",
      "name": "Kenai Municipal Airport",
-     "distance_km": 72.8,
-     "approx_drive_minutes": 60,
-     "basis": "our route data",
+     "distance_km": 114.1,
+     "drive_band_minutes": [
+      90,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "ANC",
-     "name": "Ted Stevens Anchorage International Airport",
-     "distance_km": 86.7,
-     "approx_drive_minutes": 75,
-     "basis": "our route data",
-     "estimate": true
-    },
-    {
-     "iata": "MRI",
-     "name": "Merrill Field",
-     "distance_km": 90.7,
-     "approx_drive_minutes": 75,
-     "basis": "our route data",
+     "iata": "HOM",
+     "name": "Homer Airport",
+     "distance_km": 122.7,
+     "drive_band_minutes": [
+      120,
+      180
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -970,27 +1330,39 @@
    ],
    "airports": [
     {
-     "iata": "FAT",
-     "name": "Fresno Yosemite International Airport",
-     "distance_km": 60.4,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
+     "iata": "BIH",
+     "name": "Eastern Sierra Regional Airport",
+     "distance_km": 70.5,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "BIH",
-     "name": "Eastern Sierra Regional Airport",
-     "distance_km": 89.6,
-     "approx_drive_minutes": 75,
-     "basis": "our route data",
+     "iata": "FAT",
+     "name": "Fresno Yosemite International Airport",
+     "distance_km": 93.1,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "MMH",
      "name": "Mammoth Yosemite Airport",
-     "distance_km": 96.2,
-     "approx_drive_minutes": 75,
-     "basis": "our route data",
+     "distance_km": 94.2,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1004,25 +1376,37 @@
     {
      "iata": "RDD",
      "name": "Redding Municipal Airport",
-     "distance_km": 39.5,
-     "approx_drive_minutes": 30,
-     "basis": "our route data",
+     "distance_km": 73.2,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "TKF",
      "name": "Truckee Tahoe Airport",
-     "distance_km": 196.6,
-     "approx_drive_minutes": 165,
-     "basis": "our route data",
+     "distance_km": 171.0,
+     "drive_band_minutes": [
+      150,
+      240
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "ACV",
-     "name": "California Redwood Coast-Humboldt County Airport",
-     "distance_km": 198.8,
-     "approx_drive_minutes": 165,
-     "basis": "our route data",
+     "iata": "RNO",
+     "name": "Reno Tahoe International Airport",
+     "distance_km": 179.7,
+     "drive_band_minutes": [
+      150,
+      240
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1034,27 +1418,39 @@
    ],
    "airports": [
     {
-     "iata": "SDF",
-     "name": "Louisville Muhammad Ali International Airport",
-     "distance_km": 77.3,
-     "approx_drive_minutes": 60,
-     "basis": "our route data",
-     "estimate": true
-    },
-    {
      "iata": "OWB",
      "name": "Owensboro Daviess County Airport",
-     "distance_km": 114.1,
-     "approx_drive_minutes": 105,
-     "basis": "our route data",
+     "distance_km": 112.3,
+     "drive_band_minutes": [
+      90,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "LEX",
-     "name": "Blue Grass Airport",
-     "distance_km": 129.7,
-     "approx_drive_minutes": 105,
-     "basis": "our route data",
+     "iata": "SDF",
+     "name": "Louisville Muhammad Ali International Airport",
+     "distance_km": 113.9,
+     "drive_band_minutes": [
+      90,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
+     "estimate": true
+    },
+    {
+     "iata": "BNA",
+     "name": "Nashville International Airport",
+     "distance_km": 129.0,
+     "drive_band_minutes": [
+      120,
+      180
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1068,25 +1464,37 @@
     {
      "iata": "CEZ",
      "name": "Cortez Municipal Airport",
-     "distance_km": 13.3,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
+     "distance_km": 18.1,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "DRO",
      "name": "Durango La Plata County Airport",
-     "distance_km": 66.0,
-     "approx_drive_minutes": 60,
-     "basis": "our route data",
+     "distance_km": 65.2,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "TEX",
      "name": "Telluride Regional Airport",
-     "distance_km": 89.3,
-     "approx_drive_minutes": 75,
-     "basis": "our route data",
+     "distance_km": 99.7,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1098,27 +1506,39 @@
    ],
    "airports": [
     {
-     "iata": "TIW",
-     "name": "Tacoma Narrows Airport",
-     "distance_km": 50.2,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
-     "estimate": true
-    },
-    {
      "iata": "SEA",
      "name": "Seattle–Tacoma International Airport",
-     "distance_km": 57.0,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
+     "distance_km": 85.5,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "OLM",
-     "name": "Olympia Regional Airport",
-     "distance_km": 61.2,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
+     "iata": "BFI",
+     "name": "King County International Airport - Boeing Field",
+     "distance_km": 92.8,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
+     "estimate": true
+    },
+    {
+     "iata": "YKM",
+     "name": "Yakima Air Terminal McAllister Field",
+     "distance_km": 94.1,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1132,25 +1552,37 @@
     {
      "iata": "BKW",
      "name": "Raleigh County Memorial Airport",
-     "distance_km": 9.9,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
+     "distance_km": 19.7,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "LWB",
      "name": "Greenbrier Valley Airport",
-     "distance_km": 65.6,
-     "approx_drive_minutes": 60,
-     "basis": "our route data",
+     "distance_km": 60.9,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "CRW",
      "name": "Yeager Airport",
-     "distance_km": 67.8,
-     "approx_drive_minutes": 60,
-     "basis": "our route data",
+     "distance_km": 64.0,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1162,27 +1594,39 @@
    ],
    "airports": [
     {
+     "iata": "YXX",
+     "name": "Abbotsford International Airport",
+     "distance_km": 88.4,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
+     "estimate": true
+    },
+    {
      "iata": "BLI",
      "name": "Bellingham International Airport",
-     "distance_km": 55.0,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
+     "distance_km": 93.7,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "OTS",
      "name": "Anacortes Airport",
-     "distance_km": 59.8,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
-     "estimate": true
-    },
-    {
-     "iata": "YXX",
-     "name": "Abbotsford International Airport",
-     "distance_km": 61.3,
-     "approx_drive_minutes": 60,
-     "basis": "our route data",
+     "distance_km": 104.4,
+     "drive_band_minutes": [
+      90,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1194,27 +1638,39 @@
    ],
    "airports": [
     {
-     "iata": "LKE",
-     "name": "Kenmore Air Harbor Seaplane Base",
-     "distance_km": 33.2,
-     "approx_drive_minutes": 30,
-     "basis": "our route data",
+     "iata": "FRD",
+     "name": "Friday Harbor Airport",
+     "distance_km": 55.8,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "KEH",
-     "name": "Kenmore Air Harbor LLC Seaplane Base",
-     "distance_km": 37.6,
-     "approx_drive_minutes": 30,
-     "basis": "our route data",
+     "iata": "LPS",
+     "name": "Lopez Island Airport",
+     "distance_km": 56.1,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "BFI",
-     "name": "King County International Airport - Boeing Field",
-     "distance_km": 40.8,
-     "approx_drive_minutes": 30,
-     "basis": "our route data",
+     "iata": "YYJ",
+     "name": "Victoria International Airport",
+     "distance_km": 60.8,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1226,27 +1682,39 @@
    ],
    "airports": [
     {
-     "iata": "GUP",
-     "name": "Gallup Municipal Airport",
-     "distance_km": 55.2,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
+     "iata": "SOW",
+     "name": "Show Low Regional Airport",
+     "distance_km": 92.9,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "SOW",
-     "name": "Show Low Regional Airport",
-     "distance_km": 127.6,
-     "approx_drive_minutes": 105,
-     "basis": "our route data",
+     "iata": "GUP",
+     "name": "Gallup Municipal Airport",
+     "distance_km": 103.6,
+     "drive_band_minutes": [
+      90,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "FLG",
      "name": "Flagstaff Pulliam Airport",
-     "distance_km": 214.5,
-     "approx_drive_minutes": 180,
-     "basis": "our route data",
+     "distance_km": 170.1,
+     "drive_band_minutes": [
+      150,
+      240
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1260,25 +1728,37 @@
     {
      "iata": "MRY",
      "name": "Monterey Regional Airport",
-     "distance_km": 32.3,
-     "approx_drive_minutes": 30,
-     "basis": "our route data",
-     "estimate": true
-    },
-    {
-     "iata": "SJC",
-     "name": "Mineta San Jose International Airport",
-     "distance_km": 82.8,
-     "approx_drive_minutes": 75,
-     "basis": "our route data",
+     "distance_km": 61.4,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "MCE",
      "name": "Merced Regional Macready Field",
-     "distance_km": 109.9,
-     "approx_drive_minutes": 90,
-     "basis": "our route data",
+     "distance_km": 106.2,
+     "drive_band_minutes": [
+      90,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
+     "estimate": true
+    },
+    {
+     "iata": "SJC",
+     "name": "Mineta San Jose International Airport",
+     "distance_km": 118.6,
+     "drive_band_minutes": [
+      120,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1292,25 +1772,37 @@
     {
      "iata": "ACV",
      "name": "California Redwood Coast-Humboldt County Airport",
-     "distance_km": 23.0,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
+     "distance_km": 36.5,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "CEC",
      "name": "Jack Mc Namara Field Airport",
-     "distance_km": 67.3,
-     "approx_drive_minutes": 60,
-     "basis": "our route data",
+     "distance_km": 56.6,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "MFR",
      "name": "Rogue Valley International-Medford Airport",
-     "distance_km": 166.3,
-     "approx_drive_minutes": 150,
-     "basis": "our route data",
+     "distance_km": 152.4,
+     "drive_band_minutes": [
+      150,
+      210
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1324,25 +1816,37 @@
     {
      "iata": "DEN",
      "name": "Denver International Airport",
-     "distance_km": 51.2,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
-     "estimate": true
-    },
-    {
-     "iata": "CYS",
-     "name": "Cheyenne Regional Jerry Olson Field",
-     "distance_km": 114.9,
-     "approx_drive_minutes": 105,
-     "basis": "our route data",
+     "distance_km": 92.2,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "LAR",
      "name": "Laramie Regional Airport",
-     "distance_km": 136.7,
-     "approx_drive_minutes": 120,
-     "basis": "our route data",
+     "distance_km": 104.8,
+     "drive_band_minutes": [
+      90,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
+     "estimate": true
+    },
+    {
+     "iata": "CYS",
+     "name": "Cheyenne Regional Jerry Olson Field",
+     "distance_km": 105.2,
+     "drive_band_minutes": [
+      90,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1356,25 +1860,37 @@
     {
      "iata": "TUS",
      "name": "Tucson International Airport",
-     "distance_km": 10.5,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
+     "distance_km": 20.2,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "AZA",
      "name": "Mesa Gateway Airport",
-     "distance_km": 149.7,
-     "approx_drive_minutes": 135,
-     "basis": "our route data",
+     "distance_km": 152.1,
+     "drive_band_minutes": [
+      150,
+      210
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "PHX",
      "name": "Phoenix Sky Harbor International Airport",
-     "distance_km": 179.9,
-     "approx_drive_minutes": 150,
-     "basis": "our route data",
+     "distance_km": 183.2,
+     "drive_band_minutes": [
+      180,
+      240
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1388,25 +1904,37 @@
     {
      "iata": "CHO",
      "name": "Charlottesville Albemarle Airport",
-     "distance_km": 26.9,
-     "approx_drive_minutes": 30,
-     "basis": "our route data",
+     "distance_km": 44.4,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "SHD",
      "name": "Shenandoah Valley Regional Airport",
-     "distance_km": 50.1,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
+     "distance_km": 56.1,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "IAD",
      "name": "Washington Dulles International Airport",
-     "distance_km": 100.2,
-     "approx_drive_minutes": 90,
-     "basis": "our route data",
+     "distance_km": 90.2,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1420,25 +1948,37 @@
     {
      "iata": "DIK",
      "name": "Dickinson Theodore Roosevelt Regional Airport",
-     "distance_km": 40.7,
-     "approx_drive_minutes": 30,
-     "basis": "our route data",
+     "distance_km": 51.9,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "SDY",
      "name": "Sidney - Richland Regional Airport",
-     "distance_km": 110.1,
-     "approx_drive_minutes": 90,
-     "basis": "our route data",
+     "distance_km": 99.4,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "GDV",
      "name": "Dawson Community Airport",
-     "distance_km": 116.3,
-     "approx_drive_minutes": 105,
-     "basis": "our route data",
+     "distance_km": 105.6,
+     "drive_band_minutes": [
+      90,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1452,25 +1992,37 @@
     {
      "iata": "INL",
      "name": "Falls International Airport",
-     "distance_km": 30.9,
-     "approx_drive_minutes": 30,
-     "basis": "our route data",
+     "distance_km": 43.3,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "YAG",
      "name": "Fort Frances Municipal Airport",
-     "distance_km": 38.9,
-     "approx_drive_minutes": 30,
-     "basis": "our route data",
+     "distance_km": 50.1,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "HIB",
      "name": "Range Regional Airport",
-     "distance_km": 117.7,
-     "approx_drive_minutes": 105,
-     "basis": "our route data",
+     "distance_km": 116.9,
+     "drive_band_minutes": [
+      120,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1484,25 +2036,37 @@
     {
      "iata": "LRU",
      "name": "Las Cruces International Airport",
-     "distance_km": 25.8,
-     "approx_drive_minutes": 15,
-     "basis": "our route data",
+     "distance_km": 88.9,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "ELP",
      "name": "El Paso International Airport",
-     "distance_km": 71.3,
-     "approx_drive_minutes": 60,
-     "basis": "our route data",
+     "distance_km": 109.4,
+     "drive_band_minutes": [
+      90,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "SVC",
-     "name": "Grant County Airport",
-     "distance_km": 140.9,
-     "approx_drive_minutes": 120,
-     "basis": "our route data",
+     "iata": "ROW",
+     "name": "Roswell Air Center Airport",
+     "distance_km": 163.6,
+     "drive_band_minutes": [
+      150,
+      210
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1514,27 +2078,39 @@
    ],
    "airports": [
     {
-     "iata": "CDR",
-     "name": "Chadron Municipal Airport",
-     "distance_km": 59.5,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
+     "iata": "RAP",
+     "name": "Rapid City Regional Airport",
+     "distance_km": 64.1,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "RAP",
-     "name": "Rapid City Regional Airport",
-     "distance_km": 83.3,
-     "approx_drive_minutes": 75,
-     "basis": "our route data",
+     "iata": "CDR",
+     "name": "Chadron Municipal Airport",
+     "distance_km": 85.7,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "AIA",
      "name": "Alliance Municipal Airport",
-     "distance_km": 149.7,
-     "approx_drive_minutes": 135,
-     "basis": "our route data",
+     "distance_km": 176.0,
+     "drive_band_minutes": [
+      150,
+      240
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1546,27 +2122,39 @@
    ],
    "airports": [
     {
-     "iata": "GKN",
-     "name": "Gulkana Airport",
-     "distance_km": 87.1,
-     "approx_drive_minutes": 75,
-     "basis": "our route data",
-     "estimate": true
-    },
-    {
      "iata": "MYK",
      "name": "May Creek Airport",
-     "distance_km": 89.8,
-     "approx_drive_minutes": 75,
-     "basis": "our route data",
+     "distance_km": 18.0,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "VDZ",
-     "name": "Valdez Pioneer Field",
-     "distance_km": 116.6,
-     "approx_drive_minutes": 105,
-     "basis": "our route data",
+     "iata": "CYT",
+     "name": "Yakataga Airport",
+     "distance_km": 152.6,
+     "drive_band_minutes": [
+      150,
+      210
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
+     "estimate": true
+    },
+    {
+     "iata": "GKN",
+     "name": "Gulkana Airport",
+     "distance_km": 153.9,
+     "drive_band_minutes": [
+      150,
+      210
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1578,27 +2166,39 @@
    ],
    "airports": [
     {
-     "iata": "BZN",
-     "name": "Bozeman Yellowstone International Airport",
-     "distance_km": 55.0,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
-     "estimate": true
-    },
-    {
      "iata": "WYS",
      "name": "Yellowstone Airport",
-     "distance_km": 66.5,
-     "approx_drive_minutes": 60,
-     "basis": "our route data",
+     "distance_km": 3.5,
+     "drive_band_minutes": [
+      30,
+      60
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "BTM",
-     "name": "Bert Mooney Airport",
-     "distance_km": 126.6,
-     "approx_drive_minutes": 105,
-     "basis": "our route data",
+     "iata": "JAC",
+     "name": "Jackson Hole Airport",
+     "distance_km": 120.6,
+     "drive_band_minutes": [
+      120,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
+     "estimate": true
+    },
+    {
+     "iata": "BZN",
+     "name": "Bozeman Yellowstone International Airport",
+     "distance_km": 124.5,
+     "drive_band_minutes": [
+      120,
+      180
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1610,27 +2210,39 @@
    ],
    "airports": [
     {
-     "iata": "FAT",
-     "name": "Fresno Yosemite International Airport",
-     "distance_km": 74.1,
-     "approx_drive_minutes": 60,
-     "basis": "our route data",
+     "iata": "MMH",
+     "name": "Mammoth Yosemite Airport",
+     "distance_km": 67.4,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "MCE",
      "name": "Merced Regional Macready Field",
-     "distance_km": 76.1,
-     "approx_drive_minutes": 60,
-     "basis": "our route data",
+     "distance_km": 96.0,
+     "drive_band_minutes": [
+      90,
+      120
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
-     "iata": "MMH",
-     "name": "Mammoth Yosemite Airport",
-     "distance_km": 76.2,
-     "approx_drive_minutes": 60,
-     "basis": "our route data",
+     "iata": "FAT",
+     "name": "Fresno Yosemite International Airport",
+     "distance_km": 108.4,
+     "drive_band_minutes": [
+      90,
+      150
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]
@@ -1644,25 +2256,37 @@
     {
      "iata": "SGU",
      "name": "St George Regional Airport",
-     "distance_km": 30.3,
-     "approx_drive_minutes": 30,
-     "basis": "our route data",
+     "distance_km": 49.8,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "CDC",
      "name": "Cedar City Regional Airport",
-     "distance_km": 60.7,
-     "approx_drive_minutes": 45,
-     "basis": "our route data",
+     "distance_km": 56.6,
+     "drive_band_minutes": [
+      60,
+      90
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     },
     {
      "iata": "PGA",
      "name": "Page Municipal Airport",
-     "distance_km": 158.3,
-     "approx_drive_minutes": 135,
-     "basis": "our route data",
+     "distance_km": 140.0,
+     "drive_band_minutes": [
+      120,
+      180
+     ],
+     "long_haul": false,
+     "basis": "our stored place coordinates",
      "estimate": true
     }
    ]

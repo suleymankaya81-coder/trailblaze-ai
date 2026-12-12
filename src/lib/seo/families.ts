@@ -72,6 +72,11 @@ export function noReservationFamily(d: GuideDest): FamilyDecision {
   return ix.exists ? present(`/no-reservation/${d.slug}`, ix.indexable, ix.reason) : absent(ix.reason ?? "not eligible");
 }
 
+/** airport-guide-1-fix: the static "/no-reservation" hub itself (EN + DE, the access-rules table). Always exists and is indexable. */
+export function noReservationHubFamily(locale: "en" | "de" = "en"): FamilyDecision {
+  return present(locale === "en" ? "/no-reservation" : "/de/no-reservation", true);
+}
+
 /** airport-guide-1: the static "/airport-to-park" hub (EN + DE, no FR twin). Always exists and is indexable. */
 export function airportToParkFamily(locale: "en" | "de" = "en"): FamilyDecision {
   return present(locale === "en" ? "/airport-to-park" : "/de/airport-to-park", true);

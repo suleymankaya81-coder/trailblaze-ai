@@ -1,21 +1,38 @@
 /**
  * airport-guide-1: "which airport to fly into for each US national park" -- src/data/airport-park.json
  * (built once by scripts/airport-park/build_airport_park.py from data already in the repo: park location
- * from the stored route points, airport location/scheduled-service from the OurAirports scheduled-service
- * table used elsewhere by airports.server.ts; see scripts/audits/airport-guide-1/report.md for the STEP 1
- * audit of what the repo does and doesn't have).
- * Every drive-minutes figure is a disclosed estimate (never a stored real drive time -- the repo has none
- * for US parks), rounded to the nearest 15 minutes, never claiming 0 minutes. This module is browser-safe:
- * types and the pure row builder; the raw file is read only by airportPark.server.ts.
+ * from the place's own stored coordinate, airport location/scheduled-service from the OurAirports
+ * scheduled-service table used elsewhere by airports.server.ts; see scripts/audits/airport-guide-1/report.md
+ * for the STEP 1 audit of what the repo does and doesn't have).
+ * The drive figure is a disclosed estimate band (never a stored real drive time -- the repo has none for
+ * US parks), rounded to the nearest 30 minutes, never claiming 0 minutes; a long-haul pair (>300 km
+ * great-circle) is flagged so the page shows an open-ended phrase instead of a tight band. This module is
+ * browser-safe: types and the pure row builder; the raw file is read only by airportPark.server.ts.
  */
 import { FEATURED_PARKS } from "@/lib/seo/nationalParkPlanner";
 
-export type AirportStop = { iata: string; name: string; distanceKm: number; approxDriveMinutes: number; basis: string; estimate: true };
+export type AirportStop = {
+  iata: string;
+  name: string;
+  distanceKm: number;
+  driveBandMinutes: [number, number];
+  longHaul: boolean;
+  basis: string;
+  estimate: true;
+};
 
 export type AirportParkFileRow = {
   nps_code: string;
   slugs: string[];
-  airports: { iata: string; name: string; distance_km: number; approx_drive_minutes: number; basis: string; estimate: true }[];
+  airports: {
+    iata: string;
+    name: string;
+    distance_km: number;
+    drive_band_minutes: [number, number];
+    long_haul: boolean;
+    basis: string;
+    estimate: true;
+  }[];
 };
 
 export type NeedsDataRow = { nps_code: string; slugs: string[]; missing: string };
@@ -53,7 +70,15 @@ export function buildAirportParkRows(names: Record<string, string>, file: Airpor
     return {
       npsCode: p.nps_code,
       places,
-      airports: p.airports.map((a) => ({ iata: a.iata, name: a.name, distanceKm: a.distance_km, approxDriveMinutes: a.approx_drive_minutes, basis: a.basis, estimate: true as const })),
+      airports: p.airports.map((a) => ({
+        iata: a.iata,
+        name: a.name,
+        distanceKm: a.distance_km,
+        driveBandMinutes: a.drive_band_minutes,
+        longHaul: a.long_haul,
+        basis: a.basis,
+        estimate: true as const,
+      })),
       plannerLinkable: isPlannerFeatured(primaryName),
     };
   });

@@ -1,8 +1,8 @@
 /**
  * airport-guide-1: the "/airport-to-park" page's table -- one row per US national park, derived from
  * src/data/airport-park.json (see scripts/audits/airport-guide-1/report.md for how; every drive time is
- * a disclosed estimate, never a stored real drive time or live traffic figure). Shared by the EN and DE
- * routes via a `locale` prop (the data and row set are identical; only the surrounding text differs).
+ * a disclosed estimate band, never a stored real drive time or live traffic figure). Shared by the EN and
+ * DE routes via a `locale` prop (the data and row set are identical; only the surrounding text differs).
  * Server-rendered plain HTML, no client JS.
  */
 import { Link } from "@/components/site/LocalLink";
@@ -11,11 +11,22 @@ import type { AirportParkRow } from "@/lib/data/airportPark";
 
 const linkCls = "font-semibold text-primary underline underline-offset-4";
 
-function formatDrive(minutes: number, locale: "en" | "de"): string {
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  if (locale === "de") return h ? `${h} Std${m ? ` ${m} Min` : ""}` : `${m} Min`;
-  return h ? `${h} h${m ? ` ${m} min` : ""}` : `${m} min`;
+/** minutes is always a multiple of 30 (see build_airport_park.py): "1½", "2", "½" ... */
+function hourLabel(minutes: number): string {
+  const whole = Math.floor(minutes / 60);
+  const half = minutes % 60 === 30;
+  if (whole === 0) return "½";
+  return half ? `${whole}½` : `${String(whole)}`;
+}
+
+function formatDrive(a: { driveBandMinutes: [number, number]; longHaul: boolean }, locale: "en" | "de"): string {
+  const [low, high] = a.driveBandMinutes;
+  const unit = locale === "de" ? "Std." : "h";
+  if (a.longHaul) {
+    const hours = Math.max(1, Math.floor(low / 60));
+    return locale === "de" ? `mehr als ${hours} Stunden` : `more than ${hours} hours`;
+  }
+  return `${hourLabel(low)}–${hourLabel(high)} ${unit}`;
 }
 
 const TEXT = {
@@ -52,7 +63,12 @@ function AirportsCell({ row }: { row: AirportParkRow }) {
 
 function DriveCell({ row, locale }: { row: AirportParkRow; locale: "en" | "de" }) {
   const t = TEXT[locale];
-  return <>{row.airports.map((a) => formatDrive(a.approxDriveMinutes, locale)).join("; ")} <span className="text-muted-foreground">({t.estimate})</span></>;
+  return (
+    <>
+      {row.airports.map((a) => `${a.iata}: ${formatDrive(a, locale)}`).join("; ")}{" "}
+      <span className="text-muted-foreground">({t.estimate})</span>
+    </>
+  );
 }
 
 function PlannerCell({ row, locale }: { row: AirportParkRow; locale: "en" | "de" }) {

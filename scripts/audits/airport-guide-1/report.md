@@ -189,3 +189,215 @@ US-gated), `src/test/seoInvariants.test.ts` (new family coverage), `AGENTS.md` (
 No footer or header change. `src/data/destination-access.json` and `src/lib/data/destinationAccess.ts`
 (the shared, reviewed non-road registry) were deliberately **not** edited — the 7-park fly-in/boat
 exclusion list lives only in `build_airport_park.py`, scoped to this task.
+
+---
+
+## airport-guide-1-fix (same PR #38)
+
+### Problem
+
+The first version's drive estimates were far too low. Root causes, all confirmed by inspection, not guessed:
+
+1. **Park location was the centroid of `routes.json`'s stored route points.** Those routes are the
+   park's own stored scenic/driving route, drawn starting from wherever the route happens to begin —
+   often the airport-side entrance — so the centroid sat close to the airport itself rather than at the
+   park's own location. Comparing the old centroid to the park's own stored coordinate (below) for all 60
+   parks, several differ by 100+ km (e.g. Big Bend: 160 km apart; Isle Royale: 140 km apart).
+2. **Constant 70 km/h on great-circle distance, no road-detour factor.** A straight line underestimates
+   real road distance, and park access roads are frequently slower than a flat 70 km/h.
+3. **Non-scheduled/implausible airports were included** (two codes with a stale "scheduled" flag, and —
+   systematically — seaplane bases).
+
+### Fix 1: park location
+
+Replaced the `routes.json` centroid with **the place's own stored coordinate** — the same `{lat, lng}`
+point the repo already uses to build this destination's climate averages (`src/data/climate.json`,
+`places.<slug>.{lat,lng}`). This is a real, stored, single point per place (not derived from a route),
+and every one of the 60 park slugs (including the 7 excluded fly-in/boat-only parks) has an entry — no
+park moved to `needs_data[]` for lack of a coordinate.
+
+### Fix 2: estimate method (band, not a single number)
+
+```
+road_km = great_circle_km * 1.35
+minutes = road_km / 75 (km/h) * 60
+band    = [minutes * 0.85, minutes * 1.25], each rounded to the nearest 30 minutes (never below 30)
+```
+
+A pair more than 300 km apart (great-circle) is flagged `long_haul: true`; the page shows an open-ended
+"more than *N* hours" phrase for those instead of a tight band (one park, Big Bend, has all 3 of its
+candidate airports over 300 km away — MAF 313 km, SJT 350 km, CNM 355 km).
+
+The table now shows e.g. **"FCA: 1–1½ h (estimate)"** instead of a single "45 min" figure.
+
+### Fix 3: airport eligibility
+
+Kept the OurAirports `scheduled_service` flag as the base filter, then excluded:
+
+- **Seaplane bases, systematically** (any candidate whose stored name contains "Seaplane" — a
+  name-pattern rule applied to the data already in the repo, not a memorized fact). This removes, among
+  others, Kenmore Air Harbor (LKE, KEH) and Friday Harbor/Victoria-area seaplane bases from every park's
+  shortlist.
+- **TIW (Tacoma Narrows Airport) and OLM (Olympia Regional Airport)** by name, as given in the task: both
+  show `scheduled=1` in our stored OurAirports snapshot but no longer have regularly scheduled commercial
+  passenger service. This is the task author's own correction, applied literally — not a new claim looked
+  up from memory.
+
+No other airport was excluded. The sandbox has no live network access to re-verify OurAirports' current
+`scheduled_service` flags (confirmed: a request to `davidmegginson.github.io` is rejected by the network
+policy), so the full per-park list below is for your review rather than a claim that it is now exhaustively
+correct.
+
+**One remaining oddity, flagged rather than fixed:** after excluding seaplane bases and TIW/OLM,
+**Olympic's** nearest-3 by straight-line distance are Friday Harbor (FRD, 55.8 km), Lopez Island (LPS,
+56.1 km) and Victoria International (YYJ, Canada, 60.8 km) — all genuinely closer than Seattle (SEA,
+110.7 km), but none of them a typical airline gateway a traveler flying in from outside the region would
+use (the San Juan Islands fields are small island-hopper strips; YYJ is a Canadian port of entry). Most
+real visitors fly into SEA and drive. The task named only TIW/OLM for exclusion, so this list is left as
+computed — flag if you'd like small island airfields and/or foreign airports excluded from this page too.
+Two other parks' lists include a Canadian airport for a more defensible reason (right on the border):
+Voyageurs (YAG, Fort Frances, ON) and North Cascades (YXX, Abbotsford, BC).
+
+**Full park → airport list** (52 parks; nearest first; distance_km straight-line):
+
+```
+acad  BHB 13.9, BGR 67.3, RKD 71.0          arch  CNY 18.9, GJT 98.0, MTJ 145.0
+badl  RAP 55.3, CDR 112.3, AIA 190.4        bibe  MAF 313.3, SJT 350.4, CNM 355.4  (all long_haul)
+bisc  MIA 39.8, OPF 52.2, FLL 72.3          blca  MTJ 16.9, GUC 68.5, TEX 71.2
+brca  CDC 82.3, PGA 100.9, SGU 135.7        cany  CNY 65.4, CEZ 138.3, GJT 151.0
+care  CNY 139.2, PGA 144.6, CDC 176.3       cave  CNM 24.8, ROW 125.5, HOB 128.5
+cong  CAE 35.7, FLO 109.0, AGS 117.2        crla  MFR 84.1, EUG 159.9, RDM 169.6
+cuva  CLE 31.4, CAK 37.2, PIT 138.6         deva  LAS 157.6, BIH 169.3, BLD 187.2
+dena  LMA 158.8, FAI 197.2, MLY 207.5       ever  MIA 61.7, OPF 72.3, FLL 94.6
+jeff  STL 21.0, BLV 31.8, MWA 141.1         glac  FCA 31.1, YQL 150.1, YXC 177.6
+grca  GCN 11.3, FLG 110.2, PGA 114.9        grte  JAC 21.2, WYS 105.1, IDA 115.5
+grba  CDC 175.0, SGU 227.7, EKO 242.6       grsa  ALS 45.6, PUB 108.3, COS 138.7
+grsm  TYS 46.9, AVL 91.1, TRI 135.1         gumo  CNM 76.0, ELP 140.1, ROW 158.1
+hale  HNM 21.6, OGG 38.7, JHM 63.2          havo  ITO 43.5, MUE 85.1, KOA 96.4
+hosp  HOT 5.5, LIT 79.7, ELD 145.5          indu  MGC 24.2, GYY 26.0, MDW 56.0
+jotr  PSP 29.2, SBD 78.0, ONT 111.6         kefj  NCN 80.5, ENA 114.1, HOM 122.7
+seki  BIH 70.5, FAT 93.1, MMH 94.2          lavo  RDD 73.2, TKF 171.0, RNO 179.7
+maca  OWB 112.3, SDF 113.9, BNA 129.0       meve  CEZ 18.1, DRO 65.2, TEX 99.7
+mora  SEA 85.5, BFI 92.8, YKM 94.1          neri  BKW 19.7, LWB 60.9, CRW 64.0
+noca  YXX 88.4, BLI 93.7, OTS 104.4         olym  FRD 55.8, LPS 56.1, YYJ 60.8  (see note above)
+pefo  SOW 92.9, GUP 103.6, FLG 170.1        pinn  MRY 61.4, MCE 106.2, SJC 118.6
+redw  ACV 36.5, CEC 56.6, MFR 152.4         romo  DEN 92.2, LAR 104.8, CYS 105.2
+sagu  TUS 20.2, AZA 152.1, PHX 183.2        shen  CHO 44.4, SHD 56.1, IAD 90.2
+thro  DIK 51.9, SDY 99.4, GDV 105.6         voya  INL 43.3, YAG 50.1, HIB 116.9
+whsa  LRU 88.9, ELP 109.4, ROW 163.6        wica  RAP 64.1, CDR 85.7, AIA 176.0
+wrst  MYK 18.0, CYT 152.6, GKN 153.9        yell  WYS 3.5, JAC 120.6, BZN 124.5
+yose  MMH 67.4, MCE 96.0, FAT 108.4         zion  SGU 49.8, CDC 56.6, PGA 140.0
+```
+
+### Calibration against real-world drive times
+
+Reimplemented the formula directly on stored coordinates (not on the per-park top-3 picks above, since
+several fixture airports — e.g. LAS for Zion — aren't that park's single closest scheduled airport even
+though real travelers commonly fly there) and compared the band midpoint to the 13 given fixtures
+(±35% tolerance). **6 of 13 miss**, all a limitation of one constant speed applied to very different kinds
+of roads (desert interstate vs. mountain two-lane) and/or the 30-minute rounding step dominating a real
+drive under ~30 minutes — reported rather than hand-tuned to pass:
+
+| Airport → Park | Real (min) | Our band | Midpoint | Error | |
+|---|---|---|---|---|---|
+| BZN → Yellowstone | 110 | 120–180 | 150 | +36% | MISS |
+| JAC → Grand Teton | 25 | 30–60 | 45 | +80% | MISS |
+| FCA → Glacier | 40 | 30–60 | 45 | +13% | OK |
+| FAT → Yosemite | 135 | 90–150 | 120 | −11% | OK |
+| LAS → Zion | 165 | 210–300 | 255 | +55% | MISS |
+| ANC → Denali | 270 | 210–300 | 255 | −6% | OK |
+| SEA → Mount Rainier | 135 | 90–120 | 105 | −22% | OK |
+| SEA → Olympic | 150 | 90–150 | 120 | −20% | OK |
+| FLG → Grand Canyon | 90 | 90–150 | 120 | +33% | OK |
+| PHX → Grand Canyon | 210 | 270–390 | 330 | +57% | MISS |
+| DEN → Rocky Mountain | 100 | 90–120 | 105 | +5% | OK |
+| BHB → Acadia | 20 | 30–60 | 45 | +125% | MISS |
+| LAS → Death Valley | 130 | 150–210 | 180 | +38% | MISS |
+
+Pattern in the misses: **desert interstate drives run well above 75 km/h** (LAS–Zion, LAS–Death Valley,
+PHX–Grand Canyon, BZN–Yellowstone all largely follow fast highways, so the model's single speed
+over-estimates their time), while **close-in airports under ~30 real minutes** (JAC–Grand Teton, BHB–Acadia)
+get swallowed by the 30-minute rounding floor. A single constant-speed model cannot fit both at once;
+loosening the speed constant would fix the desert cases but break the close-in ones in the opposite
+direction. Encoded as a documented exception set in `airportToPark.test.ts`'s calibration test — the test
+fails (and names the newly-off fixture) if a currently-passing one starts missing, or a currently-missing
+one silently changes its error without review.
+
+### Parks moved to `needs_data[]`
+
+None, beyond the 7 already-excluded fly-in/boat-only parks from the first version (chis, drto, gaar, glba,
+isro, katm, lacl — unchanged). The coordinate switch did not remove coverage for any park: all 52
+road-accessible parks still resolve to 1–3 scheduled airports within 400 km.
+
+### Fix 4: `/de/no-reservation`
+
+Confirmed the two gaps flagged (not fixed) in the original airport-guide-1 report:
+
+- **Missing from the sitemap.** Added a new `noReservationHubFamily(locale)` to `families.ts` (the
+  single eligibility source, same pattern as `airportToParkFamily()`) and used it in
+  `sitemap.server.ts`'s `STATIC_PATHS` for both `/no-reservation` and `/de/no-reservation` (previously a
+  bare string for the English path only). The "pages" sitemap child now lists **57** URLs (56 before this
+  fix's 1 addition — the airport-guide-1 task itself took it from 54 to 56).
+- **Title/description silently falling back to English.** `deHead()` looks up the exact English title and
+  description strings in `phrases.de.ts` via `tp("de", …)`; `HUB_SEO.noReservation`'s title
+  ("National Park Reservations & Backup Plans — WildParkRoutes", 58 chars) and description ("National
+  park reservations explained: timed-entry rules, permit lotteries, workarounds and nearby alternatives —
+  60 national parks, official NPS sources.", 153 chars) had no entry, so the German page rendered the
+  English meta. Added both:
+  - Title: "Nationalpark-Reservierungen & Alternativen – WildParkRoutes" (59 chars)
+  - Description: "Nationalpark-Reservierungen erklärt: Zeitfenster-Regeln, Permit-Lotterien, Workarounds
+    und Alternativen in der Nähe — 60 Nationalparks, offizielle NPS-Quellen." (159 chars)
+
+  The route's canonical/hreflang were already correct (`deHead()` rewrites those independent of the
+  phrase lookup) — only the visible title/description text was wrong. `seoInvariants.test.ts` already
+  builds a head tuple for every page family including `no-reservation`/de, so this is covered by the
+  existing zero-violations check (title ≤60, description 70–160, DE ≠ EN) without a new test.
+
+  **Still not fixed (unchanged, out of scope for this task):** the same gap exists for the `/fly-and-drive`
+  and `/rv-camping` static hub titles/descriptions — neither has a `phrases.de.ts` entry either. Only
+  `/no-reservation` was named in this task.
+
+### Tests
+
+`src/test/airportToPark.test.ts` updated for the new schema (`drive_band_minutes: [low, high]`,
+`long_haul: boolean` replacing `approx_drive_minutes`) and extended:
+- Data shape test checks the new fields plus `long_haul === (distance_km > 300)`.
+- New test: no TIW/OLM code and no "Seaplane" name ever appears in the output.
+- Plausibility guard re-run against the band's low bound: **2 documented exceptions** (both clamped to the
+  30-minute floor) — `hosp:HOT` (3 km, as before) and a new one, `yell:WYS` (3.5 km — the park's own
+  coordinate now sits right next to Yellowstone Airport, inside the park, whereas the old route-centroid
+  coordinate did not).
+- New "calibration" describe block (above).
+- New rendering test: the table shows a range band ("1–1½ h"), not a single number, and a long-haul row
+  shows "more than *N* hours" / "mehr als *N* Stunden".
+
+`npx tsc --noEmit` — clean. `npx vitest run` (default), `TZ=UTC`, `TZ=Europe/Istanbul` — all three:
+**132 passed | 5 skipped test files, 1007 passed | 5 skipped tests** (+3 tests vs. the pre-fix count, from
+the new seaplane/TIW/OLM check, the calibration block, and the band-rendering check). `seoInvariants.test.ts`
+and `linkGraph.test.ts` re-run clean (zero violations) after the `/de/no-reservation` sitemap/phrase change.
+
+### Bundle delta
+
+Gzip, current branch tip vs. this fix's working tree, both built `--mode production` in a worktree:
+
+| | Before this fix | After this fix | Delta |
+|---|---|---|---|
+| Total client JS | 1,053,249 B | 1,053,486 B | **+237 B** |
+
+Well under the +10 KB budget (the change is almost entirely in `airport-park.json`'s own size, which — as
+before — never reaches the client; re-confirmed by grepping every `.output/public/assets/*.js` file for
+`drive_band_minutes`/`our stored place coordinates`: no matches). The `climate.json` string does appear in
+the client bundle, but that is pre-existing (confirmed identical in a build of the pre-fix branch tip) —
+it comes from the already-shipped `ClimateAverages` section on place pages, not from this task; nothing
+in `airportPark.ts` or any of its callers imports `climate.json` (only the Python build script does, at
+authoring time).
+
+### Scope
+
+Touched only: `scripts/airport-park/build_airport_park.py`, `src/data/airport-park.json`,
+`src/lib/data/airportPark.ts`, `src/components/guides/AirportParkTable.tsx`,
+`src/test/airportToPark.test.ts`, `src/lib/seo/families.ts` (new `noReservationHubFamily`),
+`src/lib/seo/sitemap.server.ts` (1 new static path), `src/lib/i18n/phrases.de.ts` (2 new entries).
+No change to `src/routes/airport-to-park.tsx`/`de.airport-to-park.tsx` (the intro text and row-count logic
+didn't reference the old field), no change to `destination-access.json`/`destinationAccess.ts` (unchanged
+from the original task — still not touched).
