@@ -108,6 +108,9 @@ export const AUTHORITY_COUNTRY: Record<string, string> = {
 const LIVE_AUTHORITY_COUNTRIES = new Set(Object.values(destinationGeo).map((location) => location.split("/")[0]));
 
 export function authorityTarget(path: string, onAuthorityHost: boolean): string | null {
+  // old-links-map-1: the archive's own homepage file, not a generic page -- answer with the real homepage,
+  // not the generic /destinations fallback the broader `.html?|asp` rule below gives every other page.
+  if (/^\/index\.html?$/i.test(path)) return "/";
   const p = path.toLowerCase().replace(/\.html?$/, "");
   for (const [prefix, cc] of Object.entries(AUTHORITY_COUNTRY)) {
     if (p === prefix || p.startsWith(prefix + "/") || p.startsWith(prefix + ".")) {
