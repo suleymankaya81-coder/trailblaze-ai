@@ -10,6 +10,8 @@ import {
   KNOWN_STATUSES,
   seasonNoteFor,
   slugsFor,
+  totalParkSlugs,
+  yearSuffixFor,
   type AccessRulesFile,
 } from "@/lib/data/accessRules";
 import { US_PARK_SLUGS } from "@/lib/official/usParks";
@@ -22,7 +24,7 @@ vi.mock("@tanstack/react-router", async (orig) => ({
 }));
 
 import { AccessTable } from "@/components/guides/AccessTable";
-import { AccessTableDE } from "@/components/guides/AccessTableDE";
+import { AccessTableDE, APPLIES_TO_FALLBACK_EN, appliesToDe } from "@/components/guides/AccessTableDE";
 
 const FILE = accessRulesRaw as unknown as AccessRulesFile;
 const ALL_SLUGS = [...new Set(FILE.parks.flatMap((p) => slugsFor(p)))];
@@ -140,6 +142,64 @@ describe("buildAccessSections: classification matches the task's own park lists"
     const row = unpub.notRequired.find((r) => r.npsCode === "yose")!;
     expect(row.places[0].name).toBeNull();
     expect(row.places[0].fallbackLabel).toBe("Yosemite");
+  });
+});
+
+describe("access-table-1-fix2: season year in the label, slug-counted total, DE applies_to translation", () => {
+  const sections = buildAccessSections(PUBLISHED_ALL, FILE);
+  const htmlEn = renderToStaticMarkup(createElement(AccessTable, { sections }));
+  const htmlDe = renderToStaticMarkup(createElement(AccessTableDE, { sections }));
+
+  it("yearSuffixFor: not_required -> 'in <year>' mode; required/recommended -> '<year> season' mode; null -> no suffix", () => {
+    expect(yearSuffixFor({ status: "not_required", season_year: 2026 })).toEqual({ year: 2026, mode: "in" });
+    expect(yearSuffixFor({ status: "required", season_year: 2026 })).toEqual({ year: 2026, mode: "season" });
+    expect(yearSuffixFor({ status: "not_required", season_year: null })).toBeNull();
+  });
+
+  it("romo (required, timed_entry, season 2026) shows the year in its entry-rule label, EN and DE", () => {
+    expect(htmlEn).toMatch(/Timed entry reservation \(2026 season\)/);
+    expect(htmlDe).toMatch(/Zeitfenster-Reservierung \(Saison 2026\)/);
+  });
+
+  it("a not_required row with season_year set (arch/mora/yose) reads 'in <year>', EN and DE, and never implies 2027", () => {
+    expect(htmlEn).toMatch(/Not required in 2026/);
+    expect(htmlDe).toMatch(/Nicht erforderlich in 2026/);
+    expect(htmlEn).not.toMatch(/Not required in 2027/);
+    expect(htmlEn).not.toMatch(/required in 2027/i);
+  });
+
+  it("a row with no season_year never gets a year suffix (e.g. carlsbad's timed-entry label)", () => {
+    const rowHtml = (html: string, code: string) => { const i = html.indexOf(`data-access-row="${code}"`); return html.slice(i, html.indexOf("</tr>", i)); };
+    const caveEn = rowHtml(htmlEn, "cave");
+    expect(caveEn).toContain("Timed entry reservation");
+    expect(caveEn).not.toMatch(/\(\d{4} season\)/);
+    expect(caveEn).not.toMatch(/\bin \d{4}\b/);
+  });
+
+  it("the heading and intro count every place slug (Kings Canyon + Sequoia = 2), excluding the seashore, derived from the data -- 60", () => {
+    const total = totalParkSlugs(sections);
+    expect(total).toBe(60);
+    expect(ALL_SLUGS.length - 1).toBe(total); // 61 US_PARK_SLUGS minus Padre Island
+    expect(htmlEn).toContain("Entry &amp; reservation rules for 60 US national parks");
+    expect(htmlEn).toContain("National Park Service states for 60 US national parks");
+    expect(htmlDe).toContain("Einreise- und Reservierungsregeln für 60 US-Nationalparks");
+    expect(htmlDe).toContain("National Park Service für 60 US-Nationalparks");
+  });
+
+  it("every applies_to value in the data either has a DE translation or is in the documented fallback list -- nothing silently falls back", () => {
+    const uniqueAppliesTo = [...new Set(FILE.parks.flatMap((p) => p.rules.map((r) => r.applies_to)))];
+    const actualFallbacks = uniqueAppliesTo.filter((en) => appliesToDe(en) === en);
+    expect(actualFallbacks.sort()).toEqual([...APPLIES_TO_FALLBACK_EN].sort());
+  });
+
+  it("a translated applies_to label never appears in English on the DE page; a fallback proper noun does", () => {
+    expect(htmlDe).not.toContain("Cave tours");
+    expect(htmlDe).toContain("Höhlentouren");
+    expect(htmlDe).not.toContain("Ranger-guided tours");
+    expect(htmlDe).toContain("Ranger-geführte Touren");
+    // Fallback proper nouns stay in English on purpose.
+    expect(htmlDe).toContain("Half Dome");
+    expect(htmlDe).toContain("Angels Landing");
   });
 });
 

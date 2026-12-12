@@ -6,7 +6,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/components/site/LocalLink";
 import { destinationPath } from "@/lib/routes/paths";
-import { activityLine, type AccessRow, type AccessSections, type AccessRule, seasonNoteFor } from "@/lib/data/accessRules";
+import { activityLine, totalParkSlugs, type AccessRow, type AccessSections, type AccessRule, seasonNoteFor, yearSuffixFor } from "@/lib/data/accessRules";
 
 const ext = { target: "_blank", rel: "noopener" } as const;
 const linkCls = "font-semibold text-primary underline underline-offset-4";
@@ -24,10 +24,71 @@ const ACTIVITY_VERB_DE: Record<string, string> = {
   required: "erforderlich",
 };
 
+/**
+ * access-table-1-fix2: German translations for the applies_to values in access-rules.json, kept in code
+ * (never in the JSON). Official/proper names with nothing generic to translate (a cave, a rock formation,
+ * a road) are left as English fallbacks on purpose -- there is no German name to substitute. A named
+ * feature embedded inside a longer phrase (Keys Ranch, Going-to-the-Sun Road, Denali, Old Rag, Lehman
+ * Caves, Gulpha Gorge, the Colorado River) keeps its own name untouched while the surrounding words are
+ * translated. src/test/accessTable1.test.ts asserts the exact fallback set below, so a new applies_to
+ * value that nobody added a translation for is caught instead of silently rendering in English.
+ */
+export const APPLIES_TO_FALLBACK_EN = ["Angels Landing", "Cadillac Summit Road", "Carlsbad Cavern", "Fiery Furnace", "Half Dome"] as const;
+
+const APPLIES_TO_DE: Record<string, string> = {
+  "All areas except Cadillac Summit Road": "Alle Bereiche außer Cadillac Summit Road",
+  "Backcountry camping": "Camping im Backcountry",
+  Backpacking: "Rucksacktouren",
+  "Boat tours and programs": "Bootstouren und Programme",
+  "Boat transport to the islands (concessioner)": "Bootstransfer zu den Inseln (Konzessionär)",
+  "Campgrounds and backcountry": "Campingplätze und Backcountry",
+  "Camping and boating": "Camping und Bootfahren",
+  "Camping and lodging": "Camping und Unterkünfte",
+  "Canyoneering, rock climbing, bouldering": "Canyoneering, Klettern, Bouldern",
+  "Cave tours": "Höhlentouren",
+  "Cliff dwelling tours": "Führungen zu den Klippenwohnungen",
+  "Colorado River trips (12–25 days)": "Colorado-River-Touren (12–25 Tage)",
+  "Denali Park Road beyond mile 15": "Denali Park Road ab Meile 15",
+  "Entry 3–7 a.m. (summit sunrise)": "Einreise 3–7 Uhr (Sonnenaufgang am Gipfel)",
+  "Ferry (concessioner)": "Fähre (Konzessionär)",
+  "Going-to-the-Sun Road corridor, North Fork, Many Glacier": "Going-to-the-Sun-Road-Korridor, North Fork, Many Glacier",
+  "Gulpha Gorge Campground": "Gulpha-Gorge-Campingplatz",
+  "Hiking and backcountry camping": "Wandern und Camping im Backcountry",
+  "Keys Ranch tours": "Keys-Ranch-Touren",
+  "Lehman Caves tours": "Lehman-Caves-Touren",
+  "Most campgrounds": "Die meisten Campingplätze",
+  "Museum under the Arch": "Museum unter dem Arch",
+  "Old Rag area trails": "Wanderwege im Old-Rag-Gebiet",
+  "Overnight camping (1–6 people)": "Übernachtungscamping (1–6 Personen)",
+  "Park entry": "Einreise in den Park",
+  "Park entry 9 a.m.–2 p.m.": "Einreise 9–14 Uhr",
+  "Park entry and Zion Canyon shuttle": "Einreise und Zion-Canyon-Shuttle",
+  "Park entry, campgrounds, backcountry": "Einreise, Campingplätze, Backcountry",
+  "Parking (no entrance fee)": "Parken (keine Eintrittsgebühr)",
+  "Public Use Cabins": "Öffentliche Hütten",
+  "Ranger-guided tours": "Ranger-geführte Touren",
+  "Some areas (see NPS page)": "Einige Bereiche (siehe NPS-Seite)",
+  "Summit sunrise": "Sonnenaufgang am Gipfel",
+  "Tour and transit buses": "Tour- und Linienbusse",
+  "Tram ride to the top of the Arch": "Fahrt mit der Bahn zur Spitze des Arch",
+  "Vessels entering the bay": "Schiffe, die in die Bucht einfahren",
+};
+
+export function appliesToDe(en: string): string {
+  return APPLIES_TO_DE[en] ?? en;
+}
+
 function activityLineDe(rule: AccessRule): string {
   const en = activityLine(rule);
-  const [label, verb] = en.split(/: (.+)/);
-  return `${label}: ${ACTIVITY_VERB_DE[verb.toLowerCase()] ?? verb}`;
+  const verb = en.slice(en.indexOf(": ") + 2);
+  return `${appliesToDe(rule.applies_to)}: ${ACTIVITY_VERB_DE[verb.toLowerCase()] ?? verb}`;
+}
+
+/** "Nicht erforderlich" + 2026 (not_required) -> "Nicht erforderlich in 2026"; else "<label> (Saison <year>)". */
+function withYearDe(label: string, rule: Pick<AccessRule, "status" | "season_year">): string {
+  const s = yearSuffixFor(rule);
+  if (!s) return label;
+  return s.mode === "in" ? `${label} in ${s.year}` : `${label} (Saison ${s.year})`;
 }
 
 /** "2026-12-12" -> "12.12.2026" (German date order, matching the rest of the DE site). */
@@ -62,9 +123,9 @@ function ParkCell({ row }: { row: AccessRow }) {
 
 function quoteItems(row: AccessRow): { label: string; rule: AccessRule }[] {
   return [
-    ...(row.entryRule?.quote ? [{ label: "Park entry", rule: row.entryRule }] : []),
-    ...row.activities.filter((r) => r.quote).map((r) => ({ label: r.applies_to, rule: r })),
-    ...row.camping.filter((r) => r.quote).map((r) => ({ label: r.applies_to, rule: r })),
+    ...(row.entryRule?.quote ? [{ label: appliesToDe(row.entryRule.applies_to), rule: row.entryRule }] : []),
+    ...row.activities.filter((r) => r.quote).map((r) => ({ label: appliesToDe(r.applies_to), rule: r })),
+    ...row.camping.filter((r) => r.quote).map((r) => ({ label: appliesToDe(r.applies_to), rule: r })),
   ];
 }
 
@@ -121,9 +182,10 @@ function EntryCellDe({ row }: { row: AccessRow }) {
       </div>
     );
   }
+  const label = ENTRY_LABEL_DE[row.entryLabel] ?? row.entryLabel;
   return (
     <div>
-      <span>{ENTRY_LABEL_DE[row.entryLabel] ?? row.entryLabel}</span>
+      <span>{row.entryRule ? withYearDe(label, row.entryRule) : label}</span>
       <QuoteDetailsDe row={row} />
     </div>
   );
@@ -131,7 +193,7 @@ function EntryCellDe({ row }: { row: AccessRow }) {
 
 function ActivityCellDe({ rules }: { rules: AccessRule[] }) {
   if (!rules.length) return <span className="text-muted-foreground">—</span>;
-  return <>{rules.map((r) => activityLineDe(r)).join("; ")}</>;
+  return <>{rules.map((r) => withYearDe(activityLineDe(r), r)).join("; ")}</>;
 }
 
 function SourceCellDe({ row }: { row: AccessRow }) {
@@ -196,7 +258,7 @@ function SeashoreNoteDe({ row }: { row: AccessRow }) {
 }
 
 export function AccessTableDE({ sections }: { sections: AccessSections }) {
-  const total = sections.required.length + sections.conflicting.length + sections.notRequired.length + sections.noneListed.length;
+  const total = totalParkSlugs(sections);
   if (!total) return null;
   return (
     <section id="access-rules" className="mb-12 border-b border-border pb-10">
