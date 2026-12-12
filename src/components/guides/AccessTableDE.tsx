@@ -271,6 +271,9 @@ export function AccessTableDE({ sections }: { sections: AccessSections }) {
       <SectionDe id="access-not-required" heading="NPS: keine Reservierung zur Einreise nötig" rows={sections.notRequired} />
       <SectionDe id="access-none-listed" heading="Auf den gelesenen NPS-Seiten nicht angegeben — vor der Reise prüfen" rows={sections.noneListed} />
       {sections.seashore && <SeashoreNoteDe row={sections.seashore} />}
+      <p className="mt-6 text-sm">
+        <Link to="/airport-to-park" className={linkCls}>Welcher Flughafen für jeden Nationalpark →</Link>
+      </p>
     </section>
   );
 }

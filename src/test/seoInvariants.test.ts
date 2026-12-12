@@ -24,6 +24,10 @@ import { Route as CorEn } from "@/routes/corridors.$slug";
 import { Route as CorDe } from "@/routes/de.corridors.$slug";
 import { Route as LoopEn } from "@/routes/road-trips.$slug";
 import { Route as LoopDe } from "@/routes/de.road-trips.$slug";
+import { Route as AirportEn } from "@/routes/airport-to-park";
+import { Route as AirportDe } from "@/routes/de.airport-to-park";
+import { buildAirportParkRows } from "@/lib/data/airportPark";
+import airportParkRaw from "@/data/airport-park.json";
 import { CHILDREN, buildChildSitemap } from "@/lib/seo/sitemap.server";
 import { placeMetaDescription } from "@/lib/seo/placeMeta.server";
 import { areaBestTimeFamily, flyDriveFamily, noReservationFamily, rvCampingFamily } from "@/lib/seo/families";
@@ -134,6 +138,15 @@ beforeAll(async () => {
     const view = buildAreaView(geo, climate, country, region, l, {}, dests)!;
     add("best-time", l, `${SITE}${f.path}`, areaBestTimeHead(view, l));
   }
+  // airport-guide-1: the static /airport-to-park hub, EN + DE (one page pair, same row set).
+  {
+    const names: Record<string, string> = {};
+    for (const r of rows) names[r.slug] = r.name;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const apRows = buildAirportParkRows(names, airportParkRaw as any);
+    add("airport-to-park", "en", `${SITE}/airport-to-park`, head(AirportEn, { rows: apRows }));
+    add("airport-to-park", "de", `${SITE}/de/airport-to-park`, head(AirportDe, { rows: apRows }));
+  }
   vi.stubEnv("SUPABASE_URL", "https://example.invalid");
   vi.stubEnv("SUPABASE_PUBLISHABLE_KEY", "sb_publishable_test");
   vi.stubGlobal("fetch", vi.fn(async (u: string) => fakeFetch(u)));
@@ -227,6 +240,8 @@ describe("SEO invariants (all page families, en/de/fr, repo data)", () => {
     expect(n("best-time", "en")).toBe(bestTimeAreas.countries.length + bestTimeAreas.regions.length);
     expect(n("best-time", "de")).toBeGreaterThan(70);
     expect(n("best-time", "fr")).toBeGreaterThan(70);
+    expect(n("airport-to-park", "en")).toBe(1);
+    expect(n("airport-to-park", "de")).toBe(1);
   });
   it("has zero violations", () => {
     const out = check();
