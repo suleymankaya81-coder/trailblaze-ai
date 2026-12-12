@@ -82,6 +82,7 @@ export const HUB_SEO = {
     "national park reservations",
     [`National Park Reservations & Backup Plans${BRAND}`, `Park Reservations & Backup Plans${BRAND}`],
     [
+      "National park reservations explained: timed-entry rules, permit lotteries, workarounds and nearby alternatives — 60 national parks, official NPS sources.",
       "National park reservations explained: timed-entry rules, permit lotteries, workarounds and nearby alternatives when you can't get a spot.",
       "National park reservations explained: timed-entry rules, workarounds and nearby alternatives when you can't get a spot.",
     ],

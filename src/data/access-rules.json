@@ -1,0 +1,2003 @@
+{
+ "generated": "2026-12-12",
+ "source": "nps.gov (official park pages only)",
+ "parks": [
+  {
+   "nps_code": "acad",
+   "slugs": [
+    "acadia"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/acad/planyourvisit/special-use-permits.htm",
+    "https://www.nps.gov/acad/planyourvisit/vehicle_reservations.htm",
+    "https://www.nps.gov/acad/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/acad/planyourvisit/fees.htm",
+    "https://www.nps.gov/acad/planyourvisit/index.htm",
+    "https://www.nps.gov/acad/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "All areas except Cadillac Summit Road",
+     "season_year": null,
+     "quote": "Vehicle reservations are not required for any other areas of the park, or for visitors who enter the area by foot, bike, or taxi.",
+     "source_url": "https://www.nps.gov/acad/planyourvisit/vehicle_reservations.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "specific_feature",
+     "rule_type": "vehicle_reservation",
+     "status": "required",
+     "applies_to": "Cadillac Summit Road",
+     "season_year": 2026,
+     "quote": "Vehicle reservations are required for Cadillac Summit Road from Wed May 20 through Sun Oct 25, 2026.",
+     "source_url": "https://www.nps.gov/acad/planyourvisit/vehicle_reservations.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "arch",
+   "slugs": [
+    "arches-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/arch/planyourvisit/fiery-furnace-hike.htm",
+    "https://www.nps.gov/arch/planyourvisit/fiery-furnace-permit.htm",
+    "https://www.nps.gov/arch/planyourvisit/permitsandreservations.htm",
+    "https://www.nps.gov/arch/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/arch/planyourvisit/fees.htm",
+    "https://www.nps.gov/arch/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": 2026,
+     "quote": "In 2026, advanced timed-entry reservations will not be required at Arches.",
+     "source_url": "https://www.nps.gov/arch/planyourvisit/index.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "specific_feature",
+     "rule_type": "permit",
+     "status": "required",
+     "applies_to": "Fiery Furnace",
+     "season_year": null,
+     "quote": "The only way to go into the Fiery Furnace is with a ranger-guided tour or with an individual hiking permit.",
+     "source_url": "https://www.nps.gov/arch/planyourvisit/fiery-furnace-hike.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "badl",
+   "slugs": [
+    "badlands-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/badl/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/badl/planyourvisit/fees.htm",
+    "https://www.nps.gov/badl/planyourvisit/index.htm",
+    "https://www.nps.gov/badl/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "nps_code": "bibe",
+   "slugs": [
+    "big-bend-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/bibe/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/bibe/planyourvisit/fees.htm",
+    "https://www.nps.gov/bibe/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": "There are no reservations required for entering Big Bend National Park.",
+     "source_url": "https://www.nps.gov/bibe/planyourvisit/fees.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "camping",
+     "rule_type": "advance_booking_campground",
+     "status": "required",
+     "applies_to": "Camping and lodging",
+     "season_year": null,
+     "quote": "Advance reservations for camping and lodging are required.",
+     "source_url": "https://www.nps.gov/bibe/planyourvisit/basicinfo.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "bisc",
+   "slugs": [
+    "biscayne-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/bisc/planyourvisit/permitsandreservations.htm",
+    "https://www.nps.gov/bisc/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/bisc/planyourvisit/fees.htm",
+    "https://www.nps.gov/bisc/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "nps_code": "blca",
+   "slugs": [
+    "black-canyon-of-the-gunnison"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/blca/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/blca/planyourvisit/fees.htm",
+    "https://www.nps.gov/blca/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": "No reservations are required to enter Black Canyon of the Gunnison National Park.",
+     "source_url": "https://www.nps.gov/blca/planyourvisit/basicinfo.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "brca",
+   "slugs": [
+    "bryce-canyon"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/brca/planyourvisit/shuttle.htm",
+    "https://www.nps.gov/brca/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/brca/planyourvisit/fees.htm",
+    "https://www.nps.gov/brca/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": "You don't need a reservation to enter the park but information on other permits and reservations can be found here.",
+     "source_url": "https://www.nps.gov/brca/planyourvisit/basicinfo.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "cany",
+   "slugs": [
+    "canyonlands-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/cany/planyourvisit/permitsandreservations.htm",
+    "https://www.nps.gov/cany/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/cany/planyourvisit/fees.htm",
+    "https://www.nps.gov/cany/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": "Timed entry reservations are not required to enter Canyonlands National Park.",
+     "source_url": "https://www.nps.gov/cany/planyourvisit/basicinfo.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "care",
+   "slugs": [
+    "capitol-reef-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/care/planyourvisit/permitsandreservations.htm",
+    "https://www.nps.gov/care/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/care/planyourvisit/fees.htm",
+    "https://www.nps.gov/care/planyourvisit/index.htm",
+    "https://www.nps.gov/care/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    },
+    {
+     "conflict": false,
+     "scope": "backcountry",
+     "rule_type": "permit",
+     "status": "required",
+     "applies_to": "Backpacking",
+     "season_year": null,
+     "quote": "A backcountry permit is required for backpacking in Capitol Reef National Park.",
+     "source_url": "https://www.nps.gov/care/planyourvisit/fees.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "specific_feature",
+     "rule_type": "permit",
+     "status": "required",
+     "applies_to": "Canyoneering, rock climbing, bouldering",
+     "season_year": null,
+     "quote": "All canyoneering, rock climbing, and bouldering groups are required to obtain a free day-use permit in person at the visitor center, or online via email.",
+     "source_url": "https://www.nps.gov/care/planyourvisit/fees.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "cave",
+   "slugs": [
+    "carlsbad-caverns-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/cave/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/cave/planyourvisit/fees.htm",
+    "https://www.nps.gov/cave/planyourvisit/index.htm",
+    "https://www.nps.gov/cave/planyourvisit/reservations.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "timed_entry",
+     "status": "required",
+     "applies_to": "Carlsbad Cavern",
+     "season_year": null,
+     "quote": "A timed entry reservation must be purchased to access Carlsbad Cavern.",
+     "source_url": "https://www.nps.gov/cave/planyourvisit/fees.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "specific_feature",
+     "rule_type": "tour_ticket",
+     "status": "recommended",
+     "applies_to": "Ranger-guided tours",
+     "season_year": null,
+     "quote": "Reservations are highly recommended for all ranger-guided tours.",
+     "source_url": "https://www.nps.gov/cave/planyourvisit/basicinfo.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "chis",
+   "slugs": [
+    "channel-islands-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/chis/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/chis/planyourvisit/fees.htm",
+    "https://www.nps.gov/chis/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    },
+    {
+     "conflict": false,
+     "scope": "transport",
+     "rule_type": "tour_ticket",
+     "status": "required",
+     "applies_to": "Boat transport to the islands (concessioner)",
+     "season_year": null,
+     "quote": "Contact the concessionaires for Island Transportation information and make your reservation.",
+     "source_url": "https://www.nps.gov/chis/planyourvisit/basicinfo.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "cong",
+   "slugs": [
+    "congaree-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/cong/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/cong/planyourvisit/fees.htm",
+    "https://www.nps.gov/cong/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "nps_code": "crla",
+   "slugs": [
+    "crater-lake-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/crla/planyourvisit/boat-and-trolley-tours.htm",
+    "https://www.nps.gov/crla/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/crla/planyourvisit/fees.htm",
+    "https://www.nps.gov/crla/planyourvisit/index.htm",
+    "https://www.nps.gov/crla/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": "No reservations are needed to enter the park.",
+     "source_url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "cuva",
+   "slugs": [
+    "cuyahoga-valley-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/cuva/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/cuva/planyourvisit/fees.htm",
+    "https://www.nps.gov/cuva/planyourvisit/index.htm",
+    "https://www.nps.gov/cuva/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "nps_code": "deva",
+   "slugs": [
+    "death-valley-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/deva/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/deva/planyourvisit/fees.htm",
+    "https://www.nps.gov/deva/planyourvisit/index.htm",
+    "https://www.nps.gov/deva/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": "No reservation is required to enter the park.",
+     "source_url": "https://www.nps.gov/deva/planyourvisit/fees.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "dena",
+   "slugs": [
+    "denali-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/dena/planyourvisit/bus-tours.htm",
+    "https://www.nps.gov/dena/planyourvisit/courtesy-shuttle-buses.htm",
+    "https://www.nps.gov/dena/planyourvisit/shuttles.htm",
+    "https://www.nps.gov/dena/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/dena/planyourvisit/fees.htm",
+    "https://www.nps.gov/dena/planyourvisit/index.htm",
+    "https://www.nps.gov/dena/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    },
+    {
+     "conflict": false,
+     "scope": "transport",
+     "rule_type": "shuttle_required",
+     "status": "required",
+     "applies_to": "Denali Park Road beyond mile 15",
+     "season_year": null,
+     "quote": "In the summer, the first 15 miles are open for public (non-commercial) vehicles to drive and buses provide transportation along the rest of the road.",
+     "source_url": "https://www.nps.gov/dena/planyourvisit/basicinfo.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "transport",
+     "rule_type": "tour_ticket",
+     "status": "required",
+     "applies_to": "Tour and transit buses",
+     "season_year": null,
+     "quote": "Tour and transit buses require a reservation.",
+     "source_url": "https://www.nps.gov/dena/planyourvisit/permits.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "drto",
+   "slugs": [
+    "dry-tortugas-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/drto/planyourvisit/permitted-tour-guides.htm",
+    "https://www.nps.gov/drto/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/drto/planyourvisit/fees.htm",
+    "https://www.nps.gov/drto/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "transport",
+     "rule_type": "tour_ticket",
+     "status": "required",
+     "applies_to": "Ferry (concessioner)",
+     "season_year": null,
+     "quote": "Ferry tickets include the cost of entrance to the park, but NOT camping fees.",
+     "source_url": "https://www.nps.gov/drto/planyourvisit/fees.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "nps_code": "ever",
+   "slugs": [
+    "everglades-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/ever/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/ever/planyourvisit/fees.htm",
+    "https://www.nps.gov/ever/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "nps_code": "gaar",
+   "slugs": [
+    "gates-of-the-arctic-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/gaar/planyourvisit/film-photography-permits.htm",
+    "https://www.nps.gov/gaar/planyourvisit/special-use-permits.htm",
+    "https://www.nps.gov/gaar/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/gaar/planyourvisit/fees.htm",
+    "https://www.nps.gov/gaar/planyourvisit/index.htm",
+    "https://www.nps.gov/gaar/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": "Reservations are not required for any areas or activities within the park & preserve, except for organized groups.",
+     "source_url": "https://www.nps.gov/gaar/planyourvisit/permits.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "jeff",
+   "slugs": [
+    "gateway-arch-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/jeff/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/jeff/planyourvisit/fees.htm",
+    "https://www.nps.gov/jeff/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Museum under the Arch",
+     "season_year": null,
+     "quote": "The museum under the Gateway Arch is always free for all visitors and does not require any tickets.",
+     "source_url": "https://www.nps.gov/jeff/planyourvisit/fees.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "transport",
+     "rule_type": "tour_ticket",
+     "status": "required",
+     "applies_to": "Tram ride to the top of the Arch",
+     "season_year": null,
+     "quote": "Tickets are available at the entrance to Gateway Arch National Park, over the phone at (877) 982-1410, or online at www.gatewayarch.com/buy-tickets .",
+     "source_url": "https://www.nps.gov/jeff/planyourvisit/fees.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "glac",
+   "slugs": [
+    "glacier"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/glac/planyourvisit/guidedtours.htm",
+    "https://www.nps.gov/glac/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/glac/planyourvisit/fees.htm",
+    "https://www.nps.gov/glac/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": true,
+     "scope": "park_entry",
+     "rule_type": "vehicle_reservation",
+     "status": "conflict",
+     "applies_to": "Going-to-the-Sun Road corridor, North Fork, Many Glacier",
+     "season_year": null,
+     "quote": "Glacier National Park requires a vehicle reservation for the Going-to-the-Sun Road corridor, the North Fork, and Many Glacier to reduce congestion, improve the visitor experience, and protect park resources during peak season.",
+     "source_url": "https://www.nps.gov/glac/planyourvisit/basicinfo.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": true,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "conflict",
+     "applies_to": "Park entry",
+     "season_year": 2026,
+     "quote": "No vehicle reservations are required in any areas of the park in 2026.",
+     "source_url": "https://www.nps.gov/glac/planyourvisit/fees.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "glba",
+   "slugs": [
+    "glacier-bay-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/glba/planyourvisit/permitsandreservations.htm",
+    "https://www.nps.gov/glba/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/glba/planyourvisit/fees.htm",
+    "https://www.nps.gov/glba/planyourvisit/index.htm",
+    "https://www.nps.gov/glba/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    },
+    {
+     "conflict": false,
+     "scope": "backcountry",
+     "rule_type": "permit",
+     "status": "required",
+     "applies_to": "Camping and boating",
+     "season_year": null,
+     "quote": "All campers and boaters are required to have a free permit during Glacier Bay National Park's peak season.",
+     "source_url": "https://www.nps.gov/glba/planyourvisit/permitsandreservations.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "specific_feature",
+     "rule_type": "permit",
+     "status": "required",
+     "applies_to": "Vessels entering the bay",
+     "season_year": null,
+     "quote": "All vessels entering the bay from June 1 through August 31 are required to have a permit.",
+     "source_url": "https://www.nps.gov/glba/planyourvisit/permitsandreservations.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "grca",
+   "slugs": [
+    "grand-canyon"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/grca/planyourvisit/com_tour_fees.htm",
+    "https://www.nps.gov/grca/planyourvisit/guidedtours.htm",
+    "https://www.nps.gov/grca/planyourvisit/permitsandreservations.htm",
+    "https://www.nps.gov/grca/planyourvisit/shuttle-buses.htm",
+    "https://www.nps.gov/grca/planyourvisit/sunrise_set_moon.htm",
+    "https://www.nps.gov/grca/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/grca/planyourvisit/fees.htm",
+    "https://www.nps.gov/grca/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": "Grand Canyon National Park does not require reservations for entry at this time",
+     "source_url": "https://www.nps.gov/grca/planyourvisit/fees.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "specific_feature",
+     "rule_type": "permit",
+     "status": "required",
+     "applies_to": "Colorado River trips (12–25 days)",
+     "season_year": null,
+     "quote": "Permits for 12-25 Day Trips that launch from Lees Ferry are made available to the public through a WEIGHTED LOTTERY .",
+     "source_url": "https://www.nps.gov/grca/planyourvisit/permitsandreservations.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "grte",
+   "slugs": [
+    "grand-teton"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/grte/planyourvisit/commercial-group-tours.htm",
+    "https://www.nps.gov/grte/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/grte/planyourvisit/fees.htm",
+    "https://www.nps.gov/grte/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": "Reservations are not needed to enter the park.",
+     "source_url": "https://www.nps.gov/grte/planyourvisit/fees.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "grba",
+   "slugs": [
+    "great-basin-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/grba/planyourvisit/lehman-caves-tours.htm",
+    "https://www.nps.gov/grba/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/grba/planyourvisit/fees.htm",
+    "https://www.nps.gov/grba/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    },
+    {
+     "conflict": false,
+     "scope": "specific_feature",
+     "rule_type": "tour_ticket",
+     "status": "required",
+     "applies_to": "Lehman Caves tours",
+     "season_year": null,
+     "quote": "All visitors, including children/toddlers/infants, are required to have a ticket to visit the cave.",
+     "source_url": "https://www.nps.gov/grba/planyourvisit/lehman-caves-tours.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "grsa",
+   "slugs": [
+    "great-sand-dunes-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/grsa/planyourvisit/guidedtours.htm",
+    "https://www.nps.gov/grsa/planyourvisit/permitsandreservations.htm",
+    "https://www.nps.gov/grsa/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/grsa/planyourvisit/fees.htm",
+    "https://www.nps.gov/grsa/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": "There are no advance reservations, timed entries, or visitor limits at Great Sand Dunes.",
+     "source_url": "https://www.nps.gov/grsa/planyourvisit/fees.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "camping",
+     "rule_type": "advance_booking_campground",
+     "status": "required",
+     "applies_to": "Campgrounds and backcountry",
+     "season_year": null,
+     "quote": "Campground and Backcountry reservations are required in Great Sand Dunes National Park.",
+     "source_url": "https://www.nps.gov/grsa/planyourvisit/index.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "grsm",
+   "slugs": [
+    "great-smoky-mountains"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/grsm/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/grsm/planyourvisit/fees.htm",
+    "https://www.nps.gov/grsm/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "parking_tag",
+     "status": "required",
+     "applies_to": "Parking (no entrance fee)",
+     "season_year": null,
+     "quote": "A parking tag is required to park anywhere within the boundaries of the Smokies.",
+     "source_url": "https://www.nps.gov/grsm/planyourvisit/fees.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "gumo",
+   "slugs": [
+    "guadalupe-mountains-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/gumo/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/gumo/planyourvisit/fees.htm",
+    "https://www.nps.gov/gumo/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "nps_code": "hale",
+   "slugs": [
+    "haleakala-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/hale/planyourvisit/sunrise.htm",
+    "https://www.nps.gov/hale/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/hale/planyourvisit/fees.htm",
+    "https://www.nps.gov/hale/planyourvisit/index.htm",
+    "https://www.nps.gov/hale/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "timed_entry",
+     "status": "required",
+     "applies_to": "Entry 3–7 a.m. (summit sunrise)",
+     "season_year": null,
+     "quote": "A reservation is required for each vehicle entering the park from 3:00 a.m. to 7:00 a.m.",
+     "source_url": "https://www.nps.gov/hale/planyourvisit/fees.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "specific_feature",
+     "rule_type": "timed_entry",
+     "status": "required",
+     "applies_to": "Summit sunrise",
+     "season_year": null,
+     "quote": "In order to view sunrise at Haleakalā National Park, you will need to make a reservation ahead of time.",
+     "source_url": "https://www.nps.gov/hale/planyourvisit/sunrise.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "havo",
+   "slugs": [
+    "hawaii-volcanoes-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/havo/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/havo/planyourvisit/fees.htm",
+    "https://www.nps.gov/havo/planyourvisit/index.htm",
+    "https://www.nps.gov/havo/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "nps_code": "hosp",
+   "slugs": [
+    "hot-springs-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/hosp/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/hosp/planyourvisit/fees.htm",
+    "https://www.nps.gov/hosp/planyourvisit/index.htm",
+    "https://www.nps.gov/hosp/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    },
+    {
+     "conflict": false,
+     "scope": "camping",
+     "rule_type": "advance_booking_campground",
+     "status": "required",
+     "applies_to": "Gulpha Gorge Campground",
+     "season_year": null,
+     "quote": "Reservations are required at Gulpha Gorge Campground.",
+     "source_url": "https://www.nps.gov/hosp/planyourvisit/index.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "indu",
+   "slugs": [
+    "indiana-dunes-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/indu/planyourvisit/permitsandreservations.htm",
+    "https://www.nps.gov/indu/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/indu/planyourvisit/fees.htm",
+    "https://www.nps.gov/indu/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "nps_code": "isro",
+   "slugs": [
+    "isle-royale-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/isro/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/isro/planyourvisit/fees.htm",
+    "https://www.nps.gov/isro/planyourvisit/index.htm",
+    "https://www.nps.gov/isro/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    },
+    {
+     "conflict": false,
+     "scope": "backcountry",
+     "rule_type": "permit",
+     "status": "required",
+     "applies_to": "Overnight camping (1–6 people)",
+     "season_year": null,
+     "quote": "A small-party (1-6 people) permit is required for all who stay overnight in campgrounds.",
+     "source_url": "https://www.nps.gov/isro/planyourvisit/permits.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "jotr",
+   "slugs": [
+    "joshua-tree"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/jotr/planyourvisit/permitsandreservations.htm",
+    "https://www.nps.gov/jotr/planyourvisit/ranchtour.htm",
+    "https://www.nps.gov/jotr/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/jotr/planyourvisit/fees.htm",
+    "https://www.nps.gov/jotr/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": "No advance reservations are needed to enter Joshua Tree National Park.",
+     "source_url": "https://www.nps.gov/jotr/planyourvisit/permitsandreservations.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "specific_feature",
+     "rule_type": "tour_ticket",
+     "status": "required",
+     "applies_to": "Keys Ranch tours",
+     "season_year": null,
+     "quote": "Reservations are required for Keys Ranch tours and can be made on recreation.gov .",
+     "source_url": "https://www.nps.gov/jotr/planyourvisit/permitsandreservations.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "camping",
+     "rule_type": "advance_booking_campground",
+     "status": "required",
+     "applies_to": "Most campgrounds",
+     "season_year": null,
+     "quote": "Reservations are required in most campgrounds and can be made on recreation.gov .",
+     "source_url": "https://www.nps.gov/jotr/planyourvisit/permitsandreservations.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "katm",
+   "slugs": [
+    "katmai-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/katm/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/katm/planyourvisit/fees.htm",
+    "https://www.nps.gov/katm/planyourvisit/index.htm",
+    "https://www.nps.gov/katm/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "nps_code": "kefj",
+   "slugs": [
+    "kenai-fjords-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/kefj/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/kefj/planyourvisit/fees.htm",
+    "https://www.nps.gov/kefj/planyourvisit/index.htm",
+    "https://www.nps.gov/kefj/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry, campgrounds, backcountry",
+     "season_year": null,
+     "quote": "No permits or reservations are required to access the park, camp in campgrounds, or stay in the backcountry.",
+     "source_url": "https://www.nps.gov/kefj/planyourvisit/permits.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "camping",
+     "rule_type": "advance_booking_campground",
+     "status": "required",
+     "applies_to": "Public Use Cabins",
+     "season_year": null,
+     "quote": "Reservations are required for Public Use Cabins .",
+     "source_url": "https://www.nps.gov/kefj/planyourvisit/permits.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "seki",
+   "slugs": [
+    "kings-canyon-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/seki/planyourvisit/oversized-vehicle.htm",
+    "https://www.nps.gov/seki/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/seki/planyourvisit/fees.htm",
+    "https://www.nps.gov/seki/planyourvisit/index.htm",
+    "https://www.nps.gov/seki/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": "No reservation is required to enter Sequoia and Kings Canyon National Parks.",
+     "source_url": "https://www.nps.gov/seki/planyourvisit/basicinfo.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "lacl",
+   "slugs": [
+    "lake-clark-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/lacl/planyourvisit/permitsandreservations.htm",
+    "https://www.nps.gov/lacl/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/lacl/planyourvisit/fees.htm",
+    "https://www.nps.gov/lacl/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    },
+    {
+     "conflict": false,
+     "scope": "camping",
+     "rule_type": "advance_booking_campground",
+     "status": "required",
+     "applies_to": "Public Use Cabins",
+     "season_year": null,
+     "quote": "However, reservations are required for staying at the two Public Use Cabins and can be obtained at Recreation.gov",
+     "source_url": "https://www.nps.gov/lacl/planyourvisit/permitsandreservations.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "lavo",
+   "slugs": [
+    "lassen-volcanic-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/lavo/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+    "https://www.nps.gov/lavo/planyourvisit/index.htm",
+    "https://www.nps.gov/lavo/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": "Lassen Volcanic National Park does not require a reservation for park entry.",
+     "source_url": "https://www.nps.gov/lavo/planyourvisit/permits.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "camping",
+     "rule_type": "advance_booking_campground",
+     "status": "required",
+     "applies_to": "Most campgrounds",
+     "season_year": null,
+     "quote": "Reservations are required for all park campground except Juniper Lake, Warner Valley, and Southwest campgrounds, including group campsites and stock corrals.",
+     "source_url": "https://www.nps.gov/lavo/planyourvisit/permits.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "maca",
+   "slugs": [
+    "mammoth-cave-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/maca/planyourvisit/cave-tours.htm",
+    "https://www.nps.gov/maca/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/maca/planyourvisit/fees.htm",
+    "https://www.nps.gov/maca/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "specific_feature",
+     "rule_type": "tour_ticket",
+     "status": "required",
+     "applies_to": "Cave tours",
+     "season_year": null,
+     "quote": "Tickets are required for cave tours.",
+     "source_url": "https://www.nps.gov/maca/planyourvisit/fees.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "nps_code": "meve",
+   "slugs": [
+    "mesa-verde-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/meve/planyourvisit/cliff_dwelling_tours.htm",
+    "https://www.nps.gov/meve/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/meve/planyourvisit/fees.htm",
+    "https://www.nps.gov/meve/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": "Reservations are not required to enter the park, however an entry fee or pass is necessary.",
+     "source_url": "https://www.nps.gov/meve/planyourvisit/basicinfo.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "specific_feature",
+     "rule_type": "tour_ticket",
+     "status": "required",
+     "applies_to": "Cliff dwelling tours",
+     "season_year": null,
+     "quote": "To enter all cliff dwellings, you must have a reservation on a ranger-led tour, with the exception of Step House on Wetherill Mesa.",
+     "source_url": "https://www.nps.gov/meve/planyourvisit/cliff_dwelling_tours.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "mora",
+   "slugs": [
+    "mount-rainier"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/mora/planyourvisit/meadow-preservation.htm",
+    "https://www.nps.gov/mora/planyourvisit/permitsandreservations.htm",
+    "https://www.nps.gov/mora/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/mora/planyourvisit/fees.htm",
+    "https://www.nps.gov/mora/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": 2026,
+     "quote": "Mount Rainier National Park will not implement a timed entry reservation for any portion of the park in 2026 (News Release, 2/25/26) .",
+     "source_url": "https://www.nps.gov/mora/planyourvisit/fees.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "neri",
+   "slugs": [
+    "new-river-gorge-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/neri/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/neri/planyourvisit/fees.htm",
+    "https://www.nps.gov/neri/planyourvisit/index.htm",
+    "https://www.nps.gov/neri/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "nps_code": "noca",
+   "slugs": [
+    "north-cascades-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/noca/planyourvisit/backcountry-reservations.htm",
+    "https://www.nps.gov/noca/planyourvisit/permitsandreservations.htm",
+    "https://www.nps.gov/noca/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/noca/planyourvisit/fees.htm",
+    "https://www.nps.gov/noca/planyourvisit/index.htm",
+    "https://www.nps.gov/noca/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    },
+    {
+     "conflict": false,
+     "scope": "backcountry",
+     "rule_type": "permit",
+     "status": "required",
+     "applies_to": "Backcountry camping",
+     "season_year": null,
+     "quote": "All backcountry reservations are processed through Recreation.gov and approved by North Cascades National Park wilderness rangers before permits can be picked up.",
+     "source_url": "https://www.nps.gov/noca/planyourvisit/backcountry-reservations.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "olym",
+   "slugs": [
+    "olympic"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/olym/planyourvisit/special-use-permits-commercial-permits-overnight-reservations.htm",
+    "https://www.nps.gov/olym/planyourvisit/wilderness-reservations.htm",
+    "https://www.nps.gov/olym/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/olym/planyourvisit/fees.htm",
+    "https://www.nps.gov/olym/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "nps_code": "pais",
+   "slugs": [
+    "padre-island-national-seashore"
+   ],
+   "designation": "national_seashore",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/pais/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/pais/planyourvisit/fees.htm",
+    "https://www.nps.gov/pais/planyourvisit/index.htm",
+    "https://www.nps.gov/pais/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "nps_code": "pefo",
+   "slugs": [
+    "petrified-forest-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/pefo/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/pefo/planyourvisit/fees.htm",
+    "https://www.nps.gov/pefo/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "nps_code": "pinn",
+   "slugs": [
+    "pinnacles-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/pinn/planyourvisit/permitsandreservations.htm",
+    "https://www.nps.gov/pinn/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/pinn/planyourvisit/fees.htm",
+    "https://www.nps.gov/pinn/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": "No advance reservations are required to enter Pinnacles National Park.",
+     "source_url": "https://www.nps.gov/pinn/planyourvisit/permitsandreservations.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "redw",
+   "slugs": [
+    "redwood-national-and-state-parks"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/redw/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/redw/planyourvisit/fees.htm",
+    "https://www.nps.gov/redw/planyourvisit/index.htm",
+    "https://www.nps.gov/redw/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    },
+    {
+     "conflict": false,
+     "scope": "specific_feature",
+     "rule_type": "permit",
+     "status": "required",
+     "applies_to": "Some areas (see NPS page)",
+     "season_year": null,
+     "quote": "Some areas of Redwood National and State Parks require reservations or permits to help protect the landscape and ensure visitor access.",
+     "source_url": "https://www.nps.gov/redw/planyourvisit/permits.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "romo",
+   "slugs": [
+    "rocky-mountain"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/romo/planyourvisit/shuttle-buses-and-public-transit.htm",
+    "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+    "https://www.nps.gov/romo/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/romo/planyourvisit/fees.htm",
+    "https://www.nps.gov/romo/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "timed_entry",
+     "status": "required",
+     "applies_to": "Park entry 9 a.m.–2 p.m.",
+     "season_year": 2026,
+     "quote": "Timed Entry reservations are needed to enter Rocky Mountain National Park between the hours of 9 a.m. to 2 p.m. daily beginning on Friday, May 22 through Monday, October 12, 2026.",
+     "source_url": "https://www.nps.gov/romo/planyourvisit/timed-entry-permit-system.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "sagu",
+   "slugs": [
+    "saguaro-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/sagu/planyourvisit/permitsandreservations.htm",
+    "https://www.nps.gov/sagu/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/sagu/planyourvisit/fees.htm",
+    "https://www.nps.gov/sagu/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "nps_code": "shen",
+   "slugs": [
+    "shenandoah"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/shen/planyourvisit/permitsandreservations.htm",
+    "https://www.nps.gov/shen/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/shen/planyourvisit/fees.htm",
+    "https://www.nps.gov/shen/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "specific_feature",
+     "rule_type": "tour_ticket",
+     "status": "required",
+     "applies_to": "Old Rag area trails",
+     "season_year": null,
+     "quote": "From March 1 to November 30, visitors who wish to use trails in the Old Rag Area (Saddle, Ridge, and Ridge Access trails) will need to obtain an Old Rag day-use ticket in advance, in addition to an entrance pass.",
+     "source_url": "https://www.nps.gov/shen/planyourvisit/fees.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "nps_code": "thro",
+   "slugs": [
+    "theodore-roosevelt-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/thro/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/thro/planyourvisit/fees.htm",
+    "https://www.nps.gov/thro/planyourvisit/index.htm",
+    "https://www.nps.gov/thro/planyourvisit/permits.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": "The park does not issue timed entry permits.",
+     "source_url": "https://www.nps.gov/thro/planyourvisit/basicinfo.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "voya",
+   "slugs": [
+    "voyageurs-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/voya/planyourvisit/guided-tours.htm",
+    "https://www.nps.gov/voya/planyourvisit/permitsandreservations.htm",
+    "https://www.nps.gov/voya/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/voya/planyourvisit/fees.htm",
+    "https://www.nps.gov/voya/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    },
+    {
+     "conflict": false,
+     "scope": "specific_feature",
+     "rule_type": "tour_ticket",
+     "status": "recommended",
+     "applies_to": "Boat tours and programs",
+     "season_year": null,
+     "quote": "Reservations are strongly encouraged as boat tours and programs do fill up.",
+     "source_url": "https://www.nps.gov/voya/planyourvisit/guided-tours.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "whsa",
+   "slugs": [
+    "white-sands-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/whsa/planyourvisit/permitsandreservations.htm",
+    "https://www.nps.gov/whsa/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/whsa/planyourvisit/fees.htm",
+    "https://www.nps.gov/whsa/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": "Reservations are not needed to enter the park; however, some of our interpretive programs require advance reservations.",
+     "source_url": "https://www.nps.gov/whsa/planyourvisit/basicinfo.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "wica",
+   "slugs": [
+    "wind-cave-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/wica/planyourvisit/guidedtours.htm",
+    "https://www.nps.gov/wica/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/wica/planyourvisit/fees.htm",
+    "https://www.nps.gov/wica/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    },
+    {
+     "conflict": false,
+     "scope": "specific_feature",
+     "rule_type": "tour_ticket",
+     "status": "recommended",
+     "applies_to": "Cave tours",
+     "season_year": null,
+     "quote": "Reservations are highly recommended as tours often sell out March through October and on holiday weekends throughout winter.",
+     "source_url": "https://www.nps.gov/wica/planyourvisit/guidedtours.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "wrst",
+   "slugs": [
+    "wrangell-st-elias-national-park"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/wrst/planyourvisit/permitsandreservations.htm",
+    "https://www.nps.gov/wrst/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/wrst/planyourvisit/fees.htm",
+    "https://www.nps.gov/wrst/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "backcountry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Hiking and backcountry camping",
+     "season_year": null,
+     "quote": "Permits are not required to hike or camp in the backcountry.",
+     "source_url": "https://www.nps.gov/wrst/planyourvisit/permitsandreservations.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "none_listed",
+     "status": "none_listed",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": null,
+     "source_url": null
+    }
+   ]
+  },
+  {
+   "nps_code": "yell",
+   "slugs": [
+    "yellowstone"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/yell/planyourvisit/permitsandreservations.htm",
+    "https://www.nps.gov/yell/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/yell/planyourvisit/fees.htm",
+    "https://www.nps.gov/yell/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": null,
+     "quote": "Visiting Yellowstone does not require a reservation to enter, but planning ahead is essential for overnight accommodations, as lodging and campground reservations are required and often fill months in advance due to high demand.",
+     "source_url": "https://www.nps.gov/yell/planyourvisit/permitsandreservations.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "yose",
+   "slugs": [
+    "yosemite"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/yose/planyourvisit/permitsandreservations.htm",
+    "https://www.nps.gov/yose/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/yose/planyourvisit/fees.htm",
+    "https://www.nps.gov/yose/planyourvisit/index.htm",
+    "https://www.nps.gov/yose/planyourvisit/permits.htm",
+    "https://www.nps.gov/yose/planyourvisit/reservations.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry",
+     "season_year": 2026,
+     "quote": "A reservation is not required to enter Yosemite in 2026.",
+     "source_url": "https://www.nps.gov/yose/planyourvisit/permitsandreservations.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "specific_feature",
+     "rule_type": "permit",
+     "status": "required",
+     "applies_to": "Half Dome",
+     "season_year": null,
+     "quote": "Permit required to hike Half Dome when the cables are up",
+     "source_url": "https://www.nps.gov/yose/planyourvisit/permitsandreservations.htm",
+     "quote_truncated": false
+    }
+   ]
+  },
+  {
+   "nps_code": "zion",
+   "slugs": [
+    "zion"
+   ],
+   "designation": "national_park",
+   "checked_at": "2026-12-12",
+   "pages_read": [
+    "https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.htm",
+    "https://www.nps.gov/zion/planyourvisit/commercial-tours.htm",
+    "https://www.nps.gov/zion/planyourvisit/wildernesspermitinfo.htm",
+    "https://www.nps.gov/zion/planyourvisit/zion-canyon-shuttle-system.htm",
+    "https://www.nps.gov/zion/planyourvisit/basicinfo.htm",
+    "https://www.nps.gov/zion/planyourvisit/fees.htm",
+    "https://www.nps.gov/zion/planyourvisit/index.htm"
+   ],
+   "rules": [
+    {
+     "conflict": false,
+     "scope": "park_entry",
+     "rule_type": "stated_not_required",
+     "status": "not_required",
+     "applies_to": "Park entry and Zion Canyon shuttle",
+     "season_year": null,
+     "quote": "You do not need a permit or reservation to enter the park.",
+     "source_url": "https://www.nps.gov/zion/planyourvisit/zion-canyon-shuttle-system.htm",
+     "quote_truncated": false
+    },
+    {
+     "conflict": false,
+     "scope": "specific_feature",
+     "rule_type": "permit",
+     "status": "required",
+     "applies_to": "Angels Landing",
+     "season_year": null,
+     "quote": "Everyone who hikes Angels Landing needs to have a permit.",
+     "source_url": "https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.htm",
+     "quote_truncated": false
+    }
+   ]
+  }
+ ]
+}
