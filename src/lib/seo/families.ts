@@ -72,6 +72,11 @@ export function noReservationFamily(d: GuideDest): FamilyDecision {
   return ix.exists ? present(`/no-reservation/${d.slug}`, ix.indexable, ix.reason) : absent(ix.reason ?? "not eligible");
 }
 
+/** de-nores-seo-fix: the static "/no-reservation" hub itself (EN + DE, the access-rules table). Always exists and is indexable. */
+export function noReservationHubFamily(locale: "en" | "de" = "en"): FamilyDecision {
+  return present(locale === "en" ? "/no-reservation" : "/de/no-reservation", true);
+}
+
 export type PlaceGuideRow = { pageType: string; published: boolean; storedIndexable: boolean; destinationSlug: string; destinationPublished: boolean; path: string };
 
 /**

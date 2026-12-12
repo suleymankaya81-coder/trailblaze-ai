@@ -8,10 +8,12 @@ import { landingCoverAssets } from "@/lib/data/landingCoverAssets";
 import { toAbsoluteImageUrl } from "./imageCredit";
 import { LOOPS, guideDestFromRow } from "./guides";
 import { hreflangLocales, localeIndexing } from "./localeGate";
-import { areaBestTimeFamily, flyDriveFamily, noReservationFamily, placeGuideFamily, placePageFamily, rvCampingFamily } from "./families";
+import { areaBestTimeFamily, flyDriveFamily, noReservationFamily, noReservationHubFamily, placeGuideFamily, placePageFamily, rvCampingFamily } from "./families";
 import bestTimeAreas from "@/data/best-time-areas.json";
 
-const STATIC_PATHS = ["/", "/destinations", "/about", "/contact", "/privacy", "/terms", "/affiliate-disclosure", "/data-sources", "/road-trips", "/corridors", "/trip-guides", "/national-park-trip-planner", "/fly-and-drive", "/rv-camping", "/no-reservation", ...CORRIDORS.filter((c) => !c.pilot).map((c) => `/corridors/${c.slug}`), "/gear", "/gear/7-bikepacking-essentials", "/gear/best-cycling-accessories", "/gear/bike-repair-kit-essentials", ...["camping", "hiking", "cycling", "lights", "apparel", "eyewear", "bags"].map((k) => `/gear/category/${k}`)];
+const STATIC_PATHS = ["/", "/destinations", "/about", "/contact", "/privacy", "/terms", "/affiliate-disclosure", "/data-sources", "/road-trips", "/corridors", "/trip-guides", "/national-park-trip-planner", "/fly-and-drive", "/rv-camping", noReservationHubFamily("en").path!, noReservationHubFamily("de").path!, ...CORRIDORS.filter((c) => !c.pilot).map((c) => `/corridors/${c.slug}`), "/gear", "/gear/7-bikepacking-essentials", "/gear/best-cycling-accessories", "/gear/bike-repair-kit-essentials", ...["camping", "hiking", "cycling", "lights", "apparel", "eyewear", "bags"].map((k) => `/gear/category/${k}`)];
+// de-nores-seo-fix: /de/no-reservation is now listed too (it previously was not, so it never reached the
+// sitemap even though the route itself answers 200 with a correct canonical and hreflang pair).
 const BASE_URL = SITE_ORIGIN;
 const GUIDE_TYPES = ["best-time-to-visit", "things-to-do", "itinerary", "glamping"] as const;
 
