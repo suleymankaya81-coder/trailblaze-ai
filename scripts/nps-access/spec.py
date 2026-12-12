@@ -39,7 +39,7 @@ a('glac','No vehicle reservations are required in any areas of the park in 2026.
 a('glba',None,'park_entry',NE,NE,'Park entry',None,'')
 a('glba',"All campers and boaters are required to have a free permit during Glacier Bay National Park's peak season.",'backcountry','permit','required','Camping and boating',None,'permits')
 a('glba','All vessels entering the bay from June 1 through August 31 are required to have a permit.','specific_feature','permit','required','Vessels entering the bay',None,'permits')
-a('grca','Grand Canyon National Park does not require reservations for entry','park_entry','stated_not_required','not_required','Park entry',None,'fees')
+a('grca','=Grand Canyon National Park does not require reservations for entry at this time','park_entry','stated_not_required','not_required','Park entry',None,'fees')
 a('grca','Permits for 12-25 Day Trips that launch from Lees Ferry are made available to the public through a WEIGHTED LOTTERY','specific_feature','permit','required','Colorado River trips (12–25 days)',None,'permits')
 a('grte','Reservations are not needed to enter the park.','park_entry','stated_not_required','not_required','Park entry',None,'fees')
 a('grba',None,'park_entry',NE,NE,'Park entry',None,'')

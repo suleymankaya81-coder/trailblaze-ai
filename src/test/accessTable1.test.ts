@@ -67,6 +67,18 @@ describe("access-rules.json: data shape", () => {
     expect(ALL_SLUGS.length).toBe(61);
     expect([...ALL_SLUGS].sort()).toEqual([...US_PARK_SLUGS].sort());
   });
+
+  // access-table-1-fix: Grand Canyon's quote used to run on into unrelated page text ("...at this time
+  // Paying with Cash Park Entrance Stations Do Not Accept Cash.") because build.py's sentence-boundary
+  // extension kept going past the intended phrase. No quote should run this long; the allow-list stays
+  // empty on purpose, so a future run-on fails loudly instead of being silently accepted.
+  const LONG_QUOTE_EXCEPTIONS: string[] = [];
+  it("no quote is longer than 300 characters (a run-on sentence from build.py's extension), with no allowed exceptions", () => {
+    for (const p of FILE.parks) for (const r of p.rules) if (r.quote) {
+      if (LONG_QUOTE_EXCEPTIONS.includes(`${p.nps_code}:${r.rule_type}`)) continue;
+      expect(r.quote.length, `${p.nps_code} ${r.rule_type}: "${r.quote}"`).toBeLessThanOrEqual(300);
+    }
+  });
 });
 
 describe("isSeasonalQuote / seasonNoteFor: season footnotes never invent a year", () => {

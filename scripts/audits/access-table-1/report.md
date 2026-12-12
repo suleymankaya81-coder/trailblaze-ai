@@ -66,12 +66,16 @@ redirects are untouched.
    touch it or the DB. **Flagging for the owner**: there are now two independent efforts toward the same
    goal (official NPS entry/reservation rules on the site) using different mechanisms and different
    coverage — worth reconciling so a future refresh doesn't maintain both.
-3. **`grca`'s (Grand Canyon) stored `not_required` quote is slightly garbled**: `"Grand Canyon National
-   Park does not require reservations for entry at this time Paying with Cash Park Entrance Stations Do
-   Not Accept Cash."` — this looks like two unrelated sentences on the source page were concatenated by
-   `build.py`'s sentence-boundary heuristic (it extends to the next ". "), not something I edited. It is
-   still a verbatim excerpt of the fetched page text and its source URL/date are correct, so it is shown
-   as-is inside the `<details>` block rather than hand-trimmed.
+3. **Fixed (access-table-1-fix): `grca`'s (Grand Canyon) stored `not_required` quote ran on into
+   unrelated page text** — `"Grand Canyon National Park does not require reservations for entry at this
+   time Paying with Cash Park Entrance Stations Do Not Accept Cash."` — because `spec.py`'s phrase for
+   `grca` had no `=` exact-match prefix, so `build.py`'s sentence-boundary heuristic kept extending past
+   the intended sentence into the next, unrelated one. Both the stored quote and `spec.py`'s phrase are
+   now `"Grand Canyon National Park does not require reservations for entry at this time"` (an `=`-exact
+   phrase in `spec.py`, so a future rebuild reproduces exactly this, not the run-on); `source_url`, `status`
+   and every other field are unchanged. Added a data-shape test (`no quote is longer than 300 characters`,
+   with a deliberately empty exceptions list) so a future run-on from the same heuristic fails loudly
+   instead of being silently accepted.
 4. **Applies-to labels (e.g. "Half Dome", "Hiking and backcountry camping") are not translated on the
    German page** — only the surrounding sentence, status words and the NPS quotes' framing are localized;
    these short category phrases, sourced from `spec.py`, stay in English on `/de/no-reservation` to avoid
@@ -80,11 +84,13 @@ redirects are untouched.
 
 ## Tests
 
-New file `src/test/accessTable1.test.ts` (20 tests), behavior only, no file-list/scope checks:
+New file `src/test/accessTable1.test.ts` (21 tests, including the access-table-1-fix addition below),
+behavior only, no file-list/scope checks:
 - **Data shape**: every quoted rule has an `https://www.nps.gov` source; `none_listed` rules have neither
   quote nor source; `not_required`/`required` rules always have a quote; conflict rows come in pairs
   (Glacier only); every `rule_type`/`status` is in the known set; the full 61-slug set matches
-  `US_PARK_SLUGS` exactly.
+  `US_PARK_SLUGS` exactly; **(access-table-1-fix)** no quote exceeds 300 characters, with a deliberately
+  empty exceptions list (the longest real quote today is 228 characters).
 - **Season-footnote heuristic**: `isSeasonalQuote`/`seasonNoteFor` unit tests (a calendar season or month
   range is seasonal; a daily clock-time window, e.g. Haleakalā's 3–7 a.m., is not).
 - **Classification**: required/conflicting/notRequired/noneListed counts and membership match the table
@@ -105,7 +111,7 @@ the fixture stays a faithful "what the live route would now return" snapshot, sa
 `.json` fixtures already use.
 
 - `npx tsc --noEmit` — clean.
-- `npx vitest run` (default) — 131 passed | 5 skipped test files, **979 passed | 5 skipped tests**.
+- `npx vitest run` (default) — 131 passed | 5 skipped test files, **980 passed | 5 skipped tests**.
 - `TZ=UTC npx vitest run` / `TZ=Europe/Istanbul npx vitest run` — identical counts, all green.
 - `src/test/seoInvariants.test.ts` and `src/test/linkGraph.test.ts` — unmodified, both pass (zero
   violations; every emitted URL still resolves).
