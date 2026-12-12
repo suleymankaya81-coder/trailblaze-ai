@@ -329,33 +329,13 @@ None, beyond the 7 already-excluded fly-in/boat-only parks from the first versio
 isro, katm, lacl — unchanged). The coordinate switch did not remove coverage for any park: all 52
 road-accessible parks still resolve to 1–3 scheduled airports within 400 km.
 
-### Fix 4: `/de/no-reservation`
+### `/de/no-reservation` (split out)
 
-Confirmed the two gaps flagged (not fixed) in the original airport-guide-1 report:
-
-- **Missing from the sitemap.** Added a new `noReservationHubFamily(locale)` to `families.ts` (the
-  single eligibility source, same pattern as `airportToParkFamily()`) and used it in
-  `sitemap.server.ts`'s `STATIC_PATHS` for both `/no-reservation` and `/de/no-reservation` (previously a
-  bare string for the English path only). The "pages" sitemap child now lists **57** URLs (56 before this
-  fix's 1 addition — the airport-guide-1 task itself took it from 54 to 56).
-- **Title/description silently falling back to English.** `deHead()` looks up the exact English title and
-  description strings in `phrases.de.ts` via `tp("de", …)`; `HUB_SEO.noReservation`'s title
-  ("National Park Reservations & Backup Plans — WildParkRoutes", 58 chars) and description ("National
-  park reservations explained: timed-entry rules, permit lotteries, workarounds and nearby alternatives —
-  60 national parks, official NPS sources.", 153 chars) had no entry, so the German page rendered the
-  English meta. Added both:
-  - Title: "Nationalpark-Reservierungen & Alternativen – WildParkRoutes" (59 chars)
-  - Description: "Nationalpark-Reservierungen erklärt: Zeitfenster-Regeln, Permit-Lotterien, Workarounds
-    und Alternativen in der Nähe — 60 Nationalparks, offizielle NPS-Quellen." (159 chars)
-
-  The route's canonical/hreflang were already correct (`deHead()` rewrites those independent of the
-  phrase lookup) — only the visible title/description text was wrong. `seoInvariants.test.ts` already
-  builds a head tuple for every page family including `no-reservation`/de, so this is covered by the
-  existing zero-violations check (title ≤60, description 70–160, DE ≠ EN) without a new test.
-
-  **Still not fixed (unchanged, out of scope for this task):** the same gap exists for the `/fly-and-drive`
-  and `/rv-camping` static hub titles/descriptions — neither has a `phrases.de.ts` entry either. Only
-  `/no-reservation` was named in this task.
+The two gaps flagged (not fixed) in the original airport-guide-1 report — missing from the sitemap, and
+title/description silently falling back to English — were fixed, then **split out of this PR into its
+own PR (#39, `de-nores-seo-fix`)** since the fix is small and entirely unrelated to the airport-to-park
+page. See that PR / `scripts/audits/de-nores-seo-fix/report.md` for the full writeup. Nothing in this PR
+touches `/de/no-reservation` any more.
 
 ### Tests
 
@@ -374,7 +354,7 @@ Confirmed the two gaps flagged (not fixed) in the original airport-guide-1 repor
 `npx tsc --noEmit` — clean. `npx vitest run` (default), `TZ=UTC`, `TZ=Europe/Istanbul` — all three:
 **132 passed | 5 skipped test files, 1007 passed | 5 skipped tests** (+3 tests vs. the pre-fix count, from
 the new seaplane/TIW/OLM check, the calibration block, and the band-rendering check). `seoInvariants.test.ts`
-and `linkGraph.test.ts` re-run clean (zero violations) after the `/de/no-reservation` sitemap/phrase change.
+and `linkGraph.test.ts` re-run clean (zero violations).
 
 ### Bundle delta
 
@@ -396,8 +376,8 @@ authoring time).
 
 Touched only: `scripts/airport-park/build_airport_park.py`, `src/data/airport-park.json`,
 `src/lib/data/airportPark.ts`, `src/components/guides/AirportParkTable.tsx`,
-`src/test/airportToPark.test.ts`, `src/lib/seo/families.ts` (new `noReservationHubFamily`),
-`src/lib/seo/sitemap.server.ts` (1 new static path), `src/lib/i18n/phrases.de.ts` (2 new entries).
-No change to `src/routes/airport-to-park.tsx`/`de.airport-to-park.tsx` (the intro text and row-count logic
-didn't reference the old field), no change to `destination-access.json`/`destinationAccess.ts` (unchanged
-from the original task — still not touched).
+`src/test/airportToPark.test.ts`. The `/de/no-reservation` sitemap/phrase fix (`families.ts`,
+`sitemap.server.ts`, `phrases.de.ts`) was moved to its own PR, #39 (`de-nores-seo-fix`) — none of those
+files are touched by this PR any more. No change to `src/routes/airport-to-park.tsx`/`de.airport-to-park.tsx`
+(the intro text and row-count logic didn't reference the old field), no change to
+`destination-access.json`/`destinationAccess.ts` (unchanged from the original task — still not touched).
