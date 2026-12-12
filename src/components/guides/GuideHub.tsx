@@ -1,4 +1,4 @@
-import { T, useLocale } from "@/lib/i18n";
+import { T, tp, useLocale } from "@/lib/i18n";
 import { Link } from "@/components/site/LocalLink";
 import { familyLead } from "@/lib/seo/hubSummary";
 import { useMemo, useState, type ReactNode } from "react";
@@ -46,7 +46,7 @@ export function GuideHub({ family, kicker, title, intro, entries, extra }: { fam
       <PageHero image={heroImage} crumbs={hubCrumbs(title, `/${family}`)} kicker={kicker} title={title} intro={intro}>
         <label className="relative block max-w-xl">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <input value={q} onChange={(e) => { setQ(e.target.value); reset(); }} placeholder={family === "fly-and-drive" ? "Search a place or airport code" : "Search a place"} aria-label="Search guides" className="h-14 w-full rounded-full border border-border bg-card pl-11 pr-4 text-sm text-foreground shadow-soft outline-none focus:border-forest" />
+          <input value={q} onChange={(e) => { setQ(e.target.value); reset(); }} placeholder={tp(locale, family === "fly-and-drive" ? "Search a place or airport code" : "Search a place")} aria-label="Search guides" className="h-14 w-full rounded-full border border-border bg-card pl-11 pr-4 text-sm text-foreground shadow-soft outline-none focus:border-forest" />
         </label>
       </PageHero>
       <main className="container-page py-10 md:py-14">

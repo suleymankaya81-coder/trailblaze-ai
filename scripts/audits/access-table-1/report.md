@@ -157,3 +157,49 @@ Touched: `src/data/access-rules.json` (new), `scripts/nps-access/*` (new), `src/
 Removed: `src/lib/data/reservationOverview.ts`, `reservationOverview.functions.ts`,
 `src/components/guides/ReservationOverviewDE.tsx`, `src/test/deAsset1.test.ts`.
 `families.ts`, the sitemap, and redirects were not touched.
+
+## access-table-1-fix2: season year in the label, slug-counted total, DE applies_to translation
+
+1. **Season visible in the row.** The short entry-rule label (and every activity/camping line that has its
+   own `season_year`) now carries the year: `"Not required in 2026"` when `status` is `not_required`,
+   `"Timed entry reservation (2026 season)"` otherwise (DE: `"Nicht erforderlich in 2026"` /
+   `"Zeitfenster-Reservierung (Saison 2026)"`). A row with `season_year: null` gets no suffix. The existing
+   season footnote inside the `<details>` block ("NPS page names season 2026; 2027 dates may not be
+   published yet." / "Year not stated on the NPS page") is unchanged — this adds the year to the visible
+   short label too, it doesn't replace the footnote. New pure function `yearSuffixFor()` in
+   `accessRules.ts`; applied in `AccessTable.tsx`/`AccessTableDE.tsx`'s entry and activity cells.
+2. **Heading/intro count fixed to count slugs, not rows.** Was `sections.required.length + ... = 59` (one
+   row per NPS unit); now `totalParkSlugs()` sums `places.length` per row across the 4 national-park
+   sections (excluding the seashore), giving **60** — Kings Canyon and Sequoia count as 2, derived from the
+   data every render, never hard-coded.
+3. **German `applies_to` translations.** All 41 distinct `applies_to` values in `access-rules.json` are
+   now translated via a map in `AccessTableDE.tsx` (`APPLIES_TO_DE`), kept in code, never in the JSON. 5
+   are deliberately left as English fallbacks — the ones that are *entirely* a named feature with nothing
+   generic to translate (`Angels Landing`, `Cadillac Summit Road`, `Carlsbad Cavern`, `Fiery Furnace`,
+   `Half Dome`; exported as `APPLIES_TO_FALLBACK_EN` and asserted exactly by a test). A named feature
+   embedded *inside* a longer descriptive phrase keeps its own name untouched while the rest is translated
+   — e.g. `"Keys Ranch tours"` → `"Keys-Ranch-Touren"`, `"Going-to-the-Sun Road corridor, North Fork, Many
+   Glacier"` → `"Going-to-the-Sun-Road-Korridor, North Fork, Many Glacier"`. This is a judgment call beyond
+   the task's own short example list (which named only 4 standalone proper nouns plus 2 names that appear
+   inside longer phrases); flagging it here so the owner can adjust the map if a stricter "leave the whole
+   phrase in English" rule was intended for those two.
+   - Also fixed an unrelated gap this surfaced: the `<details>` quote label for a park's own entry rule was
+     hard-coded to the literal string `"Park entry"` instead of the rule's real `applies_to` (so, e.g.,
+     Carlsbad's entry quote was mislabelled "Park entry" instead of "Carlsbad Cavern", and Grand Canyon's
+     own more specific wording was lost). Now uses `rule.applies_to` directly, which also means these
+     labels flow through the same DE translation map.
+   - Translated the leftover English `"Search a place"` / `"Search a place or airport code"` search-box
+     placeholder in `GuideHub.tsx` (via `tp()`, added to `phrases.de.ts`) — this placeholder is shared by
+     every hub family (fly-and-drive, no-reservation, rv-camping), so all three now show it in German, not
+     just this page.
+4. **Tests** (in `src/test/accessTable1.test.ts`, 7 new, 28 total): a `yearSuffixFor` unit test; Rocky
+   Mountain's and the 3 not-required-with-year parks' rendered labels show the year (EN+DE), never 2027;
+   Carlsbad's label (no `season_year`) gets no suffix; the heading/intro read "60" in both languages,
+   derived from `totalParkSlugs()`; every `applies_to` value either translates or is in the documented
+   fallback list (exhaustive — a future untranslated value fails the test); a translated label never
+   appears in English on the DE page while a fallback proper noun does.
+
+Typecheck clean; `npx vitest run` (default, `TZ=UTC`, `TZ=Europe/Istanbul`) — all green, identical counts:
+131 passed | 5 skipped test files, **987 passed | 5 skipped tests**. `phrasesIntegrity.test.ts` (guards the
+German phrase table) still passes. No bundle-size re-check was requested for this follow-up; the change is
+a small label/translation addition to the same client components already measured above.

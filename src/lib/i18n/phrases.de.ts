@@ -430,6 +430,10 @@ export const DE_PHRASES: Record<string, string> = {
   "High": "Hoch",
   "Lower": "Niedriger",
   "Reservations": "Reservierungen",
+  // access-table-1-fix2: GuideHub's search placeholder was a literal string, never wrapped in <T>/tp(),
+  // so it stayed in English on every /de hub page (fly-and-drive, no-reservation, rv-camping).
+  "Search a place": "Reiseziel suchen",
+  "Search a place or airport code": "Reiseziel oder Flughafencode suchen",
 };
 
 // Phrases with a variable part ($1, $2 are kept as-is).

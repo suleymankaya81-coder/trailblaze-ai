@@ -7,7 +7,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/components/site/LocalLink";
 import { destinationPath } from "@/lib/routes/paths";
-import { activityLine, type AccessRow, type AccessSections, type AccessRule, seasonNoteFor } from "@/lib/data/accessRules";
+import { activityLine, totalParkSlugs, type AccessRow, type AccessSections, type AccessRule, seasonNoteFor, yearSuffixFor } from "@/lib/data/accessRules";
 
 const ext = { target: "_blank", rel: "noopener" } as const;
 const linkCls = "font-semibold text-primary underline underline-offset-4";
@@ -21,6 +21,13 @@ function formatChecked(iso: string): string {
 
 function hostOf(url: string): string {
   return new URL(url).host.replace(/^www\./, "");
+}
+
+/** "Not required" + 2026 (not_required) -> "Not required in 2026"; "Timed entry reservation" + 2026 (required) -> "Timed entry reservation (2026 season)". */
+function withYear(label: string, rule: Pick<AccessRule, "status" | "season_year">): string {
+  const s = yearSuffixFor(rule);
+  if (!s) return label;
+  return s.mode === "in" ? `${label} in ${s.year}` : `${label} (${s.year} season)`;
 }
 
 function SeasonFootnote({ rule }: { rule: AccessRule }) {
@@ -46,7 +53,7 @@ function ParkCell({ row }: { row: AccessRow }) {
 /** The park_entry quote, if any, plus every activity/camping quote -- all of a row's sourced wording in one place. */
 function quoteItems(row: AccessRow): { label: string; rule: AccessRule }[] {
   return [
-    ...(row.entryRule?.quote ? [{ label: "Park entry", rule: row.entryRule }] : []),
+    ...(row.entryRule?.quote ? [{ label: row.entryRule.applies_to, rule: row.entryRule }] : []),
     ...row.activities.filter((r) => r.quote).map((r) => ({ label: r.applies_to, rule: r })),
     ...row.camping.filter((r) => r.quote).map((r) => ({ label: r.applies_to, rule: r })),
   ];
@@ -93,7 +100,7 @@ function EntryCell({ row }: { row: AccessRow }) {
   }
   return (
     <div>
-      <span>{row.entryLabel}</span>
+      <span>{row.entryRule ? withYear(row.entryLabel, row.entryRule) : row.entryLabel}</span>
       <QuoteDetails row={row} />
     </div>
   );
@@ -101,7 +108,7 @@ function EntryCell({ row }: { row: AccessRow }) {
 
 function ActivityCell({ rules }: { rules: AccessRule[] }) {
   if (!rules.length) return <span className="text-muted-foreground">—</span>;
-  return <>{rules.map((r) => activityLine(r)).join("; ")}</>;
+  return <>{rules.map((r) => withYear(activityLine(r), r)).join("; ")}</>;
 }
 
 function SourceCell({ row }: { row: AccessRow }) {
@@ -166,7 +173,7 @@ function SeashoreNote({ row }: { row: AccessRow }) {
 }
 
 export function AccessTable({ sections }: { sections: AccessSections }) {
-  const total = sections.required.length + sections.conflicting.length + sections.notRequired.length + sections.noneListed.length;
+  const total = totalParkSlugs(sections);
   if (!total) return null;
   return (
     <section id="access-rules" className="mb-12 border-b border-border pb-10">

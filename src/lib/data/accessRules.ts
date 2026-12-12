@@ -113,6 +113,19 @@ export function seasonNoteFor(rule: AccessRule): SeasonNote {
   return null;
 }
 
+export type YearSuffix = { year: number; mode: "in" | "season" } | null;
+
+/**
+ * access-table-1-fix2: the short label itself (not just the footnote) must show a season_year when the
+ * data has one, so the row's current-ness is visible without opening the quote -- "in <year>" for a
+ * not_required rule ("Not required in 2026"), "(<year> season)" for everything else ("Timed entry
+ * reservation (2026 season)"). Season_year null -> no suffix, and this never claims the following year.
+ */
+export function yearSuffixFor(rule: Pick<AccessRule, "status" | "season_year">): YearSuffix {
+  if (rule.season_year == null) return null;
+  return { year: rule.season_year, mode: rule.status === "not_required" ? "in" : "season" };
+}
+
 // ---- Row + section model ------------------------------------------------------------------------------
 
 export type AccessPlace = { slug: string; name: string | null; fallbackLabel: string };
@@ -192,4 +205,14 @@ export function buildAccessSections(names: Record<string, string>, file: AccessR
   notRequired.sort(byName);
   noneListed.sort(byName);
   return { required, conflicting, notRequired, noneListed, seashore };
+}
+
+/**
+ * access-table-1-fix2: the number of national parks the table covers, counted by place slug (Kings
+ * Canyon and Sequoia count as 2, since both have their own place page), never the seashore. Derived from
+ * the built sections every render -- never hard-coded -- so it can't drift from the data.
+ */
+export function totalParkSlugs(sections: AccessSections): number {
+  return [...sections.required, ...sections.conflicting, ...sections.notRequired, ...sections.noneListed]
+    .reduce((n, r) => n + r.places.length, 0);
 }
