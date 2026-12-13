@@ -1,6 +1,11 @@
 # pilot-wave-1 — generalizing the Yellowstone "trust pilot" template to wave 1
 
-Branch: `pilot-wave-1`. Draft PR only, not merged.
+Branch: `pilot-wave-1`. Draft PR #40, not merged.
+
+**Update (pilot-wave-1-fix, same PR): see the addendum at the bottom of this file.** It supersedes this
+report's section 3 (the EN-only titles/descriptions/FAQ list below used "Fly into" wording and assumed
+every pilot park has car+RV rental, in-park lodges and an entrance fee — none of that was actually true
+for most wave-1 parks). Sections 1, 2, 4 and 5 below are unaffected and still accurate.
 
 ## 1. Hardcoded Yellowstone values found (STEP 1 audit) and how each was generalized
 
@@ -178,3 +183,131 @@ server-only pattern as `parkFacts.server.ts`).
   same `PILOT_HIDDEN_STAY_PARTNERS`/no-gear-block behavior Yellowstone
   already exhibits, now correctly triggered for Acadia as a wave-1 park for
   the first time.
+
+---
+
+# Addendum: pilot-wave-1-fix (same PR #40)
+
+The first draft above generated the same shape of title/description/FAQ for every pilot park regardless
+of what that park's own data and page actually have. Two concrete bugs this fix removes:
+
+- **Every park's description claimed "in-park lodges," but only Yellowstone has sourced lodging data.**
+  The other 9 wave-1 parks' `park-facts/<slug>.json` has no `lodging` block at all (confirmed by reading
+  every file directly), so their place pages never render `InsideThePark.tsx`'s lodging line — the old
+  description was naming content the page does not show.
+- **Every park's description/FAQ claimed an "entrance fee," but Great Smoky Mountains charges no
+  per-vehicle entrance fee** — its access rule's own `rule_type` is `parking_tag`, and its park-facts fee
+  rows are themselves labelled "Parking tag (daily/weekly/annual)," not an entrance fee. The old fee FAQ
+  and description wording would have told a Smokies visitor an entrance fee applies when NPS's own data
+  says the opposite.
+
+## 1. Per-part data source (what backs each clause, and what drops it)
+
+| Part | Backing field | Rendered-on-page check | Dropped when |
+|---|---|---|---|
+| "Nearest airport: {name} ({IATA})" | `airport-park.json` row (`PilotFactsBundle.airport`) | n/a (required to build anything) | No row → `pilotSearchText` returns `null` entirely (unchanged from pilot-wave-1) |
+| "car rental" | `vehicleBlocks(slug, accessType).car` (`placeChrome.ts`) — the exact function `TopShowcase.tsx`'s vehicle-decision card renders from | Only true for road-access parks with a car partner link | Non-road access, or no car partner link |
+| "RV" / "car and RV rental" | `vehicleBlocks(slug, accessType).rv` **and** `hasSourcedRvData(parkFacts)` (a campground with a sourced `rv_limit` fact) | Vehicle card must show the RV option *and* park-facts must source an RV/campground-length fact | Arches (0/1 campgrounds sourced) and Great Smoky Mountains (0/10) — both correctly drop "RV" |
+| "park campgrounds" | `parkFacts.campgrounds.length > 0` | n/a — gate already requires ≥ 1 | Never for a gate-qualified park (all 10 have ≥ 1) |
+| "in-park lodges" | `parkFacts.lodging.items.length > 0` — identical condition to `InsideThePark.tsx`'s own render check | Same component the place page renders | Every wave-1 park except Yellowstone (9 of 10) — none of the others have a sourced `lodging` block |
+| "entrance fees" / "parking tag fees" | `pilotFeeKind(accessRow, parkFacts)`: `"parking_tag"` when `accessRow.entryRule.rule_type === "parking_tag"`, else `"entrance"` when `parkFacts.fees.entries.length > 0`, else `"none"` | n/a | Great Smoky Mountains gets "parking tag fees," not "entrance fees"; no wave-1 park hits `"none"` |
+
+## 2. Final titles and descriptions, en/de/fr (all 10 parks)
+
+Lengths shown as `(EN/DE/FR)`; all ≤ 60 (title) / 70–160 (description); all 30 strings are unique (every
+one embeds the park's own name).
+
+| Park | Title EN (len) | Title DE (len) | Title FR (len) |
+|---|---|---|---|
+| Yellowstone | Yellowstone Trip Planner: BZN Airport, Car & RV, Map (52) | Yellowstone: Flughafen BZN, Auto & Wohnmobil, Karte (51) | Yellowstone: Aéroport BZN, Voiture & camping-car, Carte (55) |
+| Yosemite | Yosemite Trip Planner: FAT Airport, Car & RV, Map (49) | Yosemite Reiseplaner: Flughafen FAT, Auto & Wohnmobil, Karte (60) | Yosemite: Aéroport FAT, Voiture & camping-car, Carte (52) |
+| Zion | Zion Trip Planner: SGU Airport, Car & RV, Map (45) | Zion Reiseplaner: Flughafen SGU, Auto & Wohnmobil, Karte (56) | Zion: Aéroport SGU, Voiture & camping-car, Carte (48) |
+| Grand Canyon | Grand Canyon Trip Planner: FLG Airport, Car & RV, Map (53) | Grand Canyon: Flughafen FLG, Auto & Wohnmobil, Karte (52) | Grand Canyon: Aéroport FLG, Voiture & camping-car, Carte (56) |
+| Glacier | Glacier Trip Planner: FCA Airport, Car & RV, Map (48) | Glacier Reiseplaner: Flughafen FCA, Auto & Wohnmobil, Karte (59) | Glacier: Aéroport FCA, Voiture & camping-car, Carte (51) |
+| Acadia | Acadia Trip Planner: BHB Airport, Car & RV, Map (47) | Acadia Reiseplaner: Flughafen BHB, Auto & Wohnmobil, Karte (58) | Acadia: Aéroport BHB, Voiture & camping-car, Carte (50) |
+| Rocky Mountain | Rocky Mountain Trip Planner: DEN Airport, Car & RV, Map (55) | Rocky Mountain: Flughafen DEN, Auto & Wohnmobil, Karte (54) | Rocky Mountain: Aéroport DEN, Voiture & camping-car, Carte (58) |
+| Grand Teton | Grand Teton Trip Planner: JAC Airport, Car & RV, Map (52) | Grand Teton: Flughafen JAC, Auto & Wohnmobil, Karte (51) | Grand Teton: Aéroport JAC, Voiture & camping-car, Carte (55) |
+| Arches | Arches Trip Planner: CNY Airport, Car, Map (42) | Arches Reiseplaner: Flughafen CNY, Auto, Karte (46) | Planificateur de voyage Arches: Aéroport CNY, Voiture, Carte (60) |
+| Great Smoky Mountains | Great Smoky Mountains Trip Planner: TYS Airport, Car, Map (57) | Great Smoky Mountains: Flughafen TYS, Auto, Karte (49) | Great Smoky Mountains: Aéroport TYS, Voiture, Carte (51) |
+
+| Park | Description EN (len) | Description DE (len) | Description FR (len) |
+|---|---|---|---|
+| Yellowstone | Nearest airport BZN for Yellowstone: route map, car and RV rental, park campgrounds, in-park lodges and entrance fees. (118) | Nächster Flughafen BZN für Yellowstone: Routenkarte, Auto- und Wohnmobilverleih, Campingplätze im Park, Lodges im Park und Eintrittsgebühren. (141) | Aéroport le plus proche BZN pour Yellowstone : location de voiture et de camping-car et frais d'entrée. (103) |
+| Yosemite | Nearest airport: Fresno Yosemite International Airport (FAT) for Yosemite: route map, car and RV rental, park campgrounds and entrance fees. (140) | Nächster Flughafen FAT für Yosemite: Routenkarte, Auto- und Wohnmobilverleih, Campingplätze im Park und Eintrittsgebühren. (122) | Aéroport le plus proche FAT pour Yosemite : carte d'itinéraire, location de voiture et de camping-car, campings du parc et frais d'entrée. (138) |
+| Zion | Nearest airport: St. George Regional Airport (SGU) for Zion: route map, car and RV rental, park campgrounds and entrance fees. (126) | Nächster Flughafen: St. George Regional Airport (SGU) für Zion: Routenkarte, Auto- und Wohnmobilverleih, Campingplätze im Park und Eintrittsgebühren. (149) | Aéroport le plus proche SGU pour Zion : carte d'itinéraire, location de voiture et de camping-car, campings du parc et frais d'entrée. (134) |
+| Grand Canyon | Nearest airport: Flagstaff Pulliam Airport (FLG) for Grand Canyon: route map, car and RV rental, park campgrounds and entrance fees. (132) | Nächster Flughafen: Flagstaff Pulliam Airport (FLG) für Grand Canyon: Routenkarte, Auto- und Wohnmobilverleih, Campingplätze im Park und Eintrittsgebühren. (155) | Aéroport le plus proche FLG pour Grand Canyon : carte d'itinéraire, location de voiture et de camping-car, campings du parc et frais d'entrée. (142) |
+| Glacier | Nearest airport: Glacier Park International Airport (FCA) for Glacier: route map, car and RV rental, park campgrounds and entrance fees. (136) | Nächster Flughafen: Glacier Park International Airport (FCA) für Glacier: Routenkarte, Auto- und Wohnmobilverleih, Campingplätze im Park und Eintrittsgebühren. (159) | Aéroport le plus proche FCA pour Glacier : carte d'itinéraire, location de voiture et de camping-car, campings du parc et frais d'entrée. (137) |
+| Acadia | Nearest airport: Hancock County–Bar Harbor Airport (BHB) for Acadia: route map, car and RV rental, park campgrounds and entrance fees. (134) | Nächster Flughafen: Hancock County–Bar Harbor Airport (BHB) für Acadia: Routenkarte, Auto- und Wohnmobilverleih, Campingplätze im Park und Eintrittsgebühren. (157) | Aéroport le plus proche BHB pour Acadia : carte d'itinéraire, location de voiture et de camping-car, campings du parc et frais d'entrée. (136) |
+| Rocky Mountain | Nearest airport: Denver International Airport (DEN) for Rocky Mountain: route map, car and RV rental, park campgrounds and entrance fees. (137) | Nächster Flughafen: Denver International Airport (DEN) für Rocky Mountain: Routenkarte, Auto- und Wohnmobilverleih, Campingplätze im Park und Eintrittsgebühren. (160) | Aéroport le plus proche DEN pour Rocky Mountain : carte d'itinéraire, location de voiture et de camping-car, campings du parc et frais d'entrée. (144) |
+| Grand Teton | Nearest airport: Jackson Hole Airport (JAC) for Grand Teton: route map, car and RV rental, park campgrounds and entrance fees. (126) | Nächster Flughafen: Jackson Hole Airport (JAC) für Grand Teton: Routenkarte, Auto- und Wohnmobilverleih, Campingplätze im Park und Eintrittsgebühren. (149) | Aéroport le plus proche JAC pour Grand Teton : carte d'itinéraire, location de voiture et de camping-car, campings du parc et frais d'entrée. (141) |
+| Arches | Nearest airport: Canyonlands Regional Airport (CNY) for Arches: route map, car rental, park campgrounds and entrance fees. (122) | Nächster Flughafen: Canyonlands Regional Airport (CNY) für Arches: Routenkarte, Mietwagen, Campingplätze im Park und Eintrittsgebühren. (135) | Aéroport le plus proche : Canyonlands Regional Airport (CNY) pour Arches : carte d'itinéraire, location de voiture, campings du parc et frais d'entrée. (151) |
+| Great Smoky Mountains | Nearest airport: McGhee Tyson Airport (Knoxville) (TYS) for Great Smoky Mountains: route map, car rental, park campgrounds and parking tag fees. (144) | Nächster Flughafen: McGhee Tyson Airport (Knoxville) (TYS) für Great Smoky Mountains: Routenkarte, Mietwagen, Campingplätze im Park und Parkausweis-Gebühren. (157) | Aéroport le plus proche TYS pour Great Smoky Mountains : carte d'itinéraire, location de voiture, campings du parc et frais de vignette de stationnement. (153) |
+
+Note: Yellowstone and Arches' shortest-fitting candidate drops the full airport name in favor of the bare
+IATA code ("Nearest airport BZN for Yellowstone:") because the full-airport-name candidates ran past 160
+characters once every available clause (route, vehicle, campgrounds, lodging, fees) is included — `fitText`
+picked the next candidate down rather than truncating mid-word.
+
+## 3. FAQ questions (same 3-category shape; a category is skipped when data is missing or this park's own
+editorial Q&A already covers the topic)
+
+Every pilot park shows the same 3 question templates in en/de/fr (localized; the quoted NPS sentence
+itself stays in English on every locale, labelled "(NPS, English)"/"(NPS, Englisch)"/"(NPS, anglais)" on
+de/fr, since translating an official quote would mean claiming NPS said something it did not say in that
+language — the same rule `AccessTableDE.tsx` already follows for the `/no-reservation` table):
+
+- "Do I need a reservation to enter {Park}?"
+- "Which airport should I fly into for {Park}?"
+- "What does it cost to enter {Park}?"
+
+Exceptions:
+- **Yellowstone**: the entry-rule question is dropped — its own editorial Q&A already asks "Do I need a
+  reservation to enter Yellowstone?" verbatim. The airport and fee questions still generate normally.
+- **Grand Canyon**: the entry-rule question is dropped too, even though its editorial question is a
+  paraphrase ("Does Grand Canyon entry require a reservation?") rather than an exact-text match — dedupe
+  matches by topic (a small keyword pattern: "reservation" + "enter"/"entry"), not literal string equality,
+  specifically so a differently-worded editorial question still suppresses the duplicate.
+- **Glacier**: its entry-rule answer states both NPS pages disagree and quotes both verbatim, with
+  **two** source links (`sourceUrl`/`sourceUrl2`) rendered as two separate "Official park information" /
+  "Second official NPS page" links — never a single yes/no.
+- **Great Smoky Mountains**: its fee answer says "No per-vehicle entrance fee. A parking tag is required
+  instead: Parking tag (daily) $5 · Parking tag (weekly) $15 · Parking tag (annual) $40." — never
+  "entrance fees."
+
+## 4. Rollback
+
+Unchanged from the base report: remove a slug from `PLACE_TRUST_PILOT`, or empty the array, in
+`src/lib/data/placePilot.ts`.
+
+## 5. Photos (criterion e) — still unverified, must be checked visually after publish
+
+As in the base report, this sandbox cannot reach the live Supabase `official_media_public` table, so
+whether every wave-1 park has at least one official photo remains **unverified**, not failing, for all 10
+pilot parks. **Before this goes live, someone with database/site access should open each of the 9 new
+pilot pages and visually confirm a photo renders** (the page already degrades gracefully to no photo if
+one is missing, same as any other non-pilot US park page, so this is a quality check, not a blocker).
+
+## 6. Bundle delta (this fix, on top of pilot-wave-1)
+
+Built production once on the pilot-wave-1 commit (before this fix) and once with this fix, summed gzip
+size of every `.output/public/assets/*.js`:
+
+- Before (pilot-wave-1, unfixed): 1,054,245 bytes gzip
+- After (pilot-wave-1-fix): 1,056,343 bytes gzip
+- **Delta: +2,098 bytes gzip** — within the +10 KB budget (combined with pilot-wave-1's own +551 bytes,
+  the pilot feature's total delta over `main` is +2,649 bytes gzip).
+
+No new raw-data leakage into the client bundle: the only new strings found in `index-*.js` beyond what
+pilot-wave-1 already had are the DE/FR *phrase-table* translations themselves ("entrance fees," "parking
+tag fees," etc. — the same kind of already-bundled UI string as "Park campgrounds"/"Park lodges"), never
+raw `park-facts`/`access-rules`/`airport-park` JSON content.
+
+## Verification run (this fix)
+
+- `npx tsc --noEmit` — clean.
+- `npx vitest run` (default TZ) — 135 passed, 5 skipped (1049 tests).
+- `TZ=UTC npx vitest run` — same.
+- `TZ=Europe/Istanbul npx vitest run` — same.
+- New/updated tests: `pilotFaqs.test.ts` (parking-tag wording, dedupe for Yellowstone/Grand Canyon, Glacier
+  dual source links, de/fr localization), `placeTrustPilot.test.ts` (per-part gating, no-English-fallback
+  on de/fr for all 10 pilot parks).

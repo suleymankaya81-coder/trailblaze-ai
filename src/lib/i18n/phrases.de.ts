@@ -4,8 +4,9 @@ import generated from "./phrases.de.generated.json";
 export const DE_PHRASES: Record<string, string> = {
   ...(generated as Record<string, string>),
   // place trust pilot, round 2 (2026-12-11): vehicle decision card, compact in-park box, two more answers.
-  "Can I fly into Bozeman for Yellowstone?": "Kann ich für den Yellowstone nach Bozeman fliegen?",
-  "Can I camp in an RV inside Yellowstone?": "Kann ich mit dem Wohnmobil im Yellowstone campen?",
+  // pilot-wave-1-fix (2026-12-13): the two Yellowstone-only hand-written FAQ questions these translated
+  // are gone from destinationAnswers.ts (pilot-wave-1 replaced them with pilotFaqs.ts's generated FAQs
+  // for every pilot park) -- removed here as dead phrase-table entries.
   "Car or SUV": "Pkw oder SUV",
   "For trips staying in lodges, hotels or cabins": "Für Reisen mit Übernachtung in Lodges, Hotels oder Hütten",
   "RV or campervan": "Wohnmobil oder Campervan",
@@ -444,6 +445,35 @@ export const DE_PHRASES: Record<string, string> = {
   "Airport to National Park: Where to Fly and Drive Times": "Flughafen zum Nationalpark: wohin fliegen und Fahrzeiten",
   "Which airport to fly into for each US national park, with approximate drive times and links to trip guides.":
     "Welcher Flughafen für jeden US-Nationalpark am nächsten liegt, mit ungefähren Fahrzeiten und Links zu Reiseführern.",
+
+  // pilot-wave-1-fix: generated trust-pilot title/description/FAQ template pieces (src/lib/data/placePilot.ts,
+  // pilotFaqs.ts). Small, locale-translated pieces assembled around each park's own data, never one
+  // hand-written sentence per park -- see src/lib/data/AGENTS.md.
+  "Map": "Karte",
+  "RV": "Wohnmobil",
+  "route map": "Routenkarte",
+  "car rental": "Mietwagen",
+  "car and RV rental": "Auto- und Wohnmobilverleih",
+  "park campgrounds": "Campingplätze im Park",
+  "in-park lodges": "Lodges im Park",
+  "entrance fees": "Eintrittsgebühren",
+  "parking tag fees": "Parkausweis-Gebühren",
+  "(NPS, English)": "(NPS, Englisch)",
+  "No — a reservation is not required to enter": "Nein — eine Reservierung ist für den Eintritt nicht erforderlich",
+  "Not required, but recommended": "Nicht erforderlich, aber empfohlen",
+  "Yes — a reservation is required": "Ja — eine Reservierung ist erforderlich",
+  "NPS states:": "Der NPS gibt an:",
+  "Not stated on the NPS pages we read — check before you go.": "Auf den von uns gelesenen NPS-Seiten nicht angegeben — vor der Reise prüfen.",
+  "NPS pages disagree on this.": "Die NPS-Seiten widersprechen sich hierzu.",
+  "One page states:": "Eine Seite gibt an:",
+  "Another states:": "Eine andere gibt an:",
+  "Check the official NPS page before you go.": "Vor der Reise die offizielle NPS-Seite prüfen.",
+  "Entrance fees:": "Eintrittsgebühren:",
+  "Annual park pass:": "Jahreskarte:",
+  "No per-vehicle entrance fee.": "Keine Eintrittsgebühr pro Fahrzeug.",
+  "A parking tag is required instead:": "Stattdessen ist ein Parkausweis erforderlich:",
+  "A parking tag is required instead.": "Stattdessen ist ein Parkausweis erforderlich.",
+  "Second official NPS page": "Zweite offizielle NPS-Seite",
 };
 
 // Phrases with a variable part ($1, $2 are kept as-is).
@@ -536,4 +566,16 @@ export const DE_PATTERNS: [RegExp, string][] = [
   [/^(\d+)–(\d+) days$/, "$1–$2 Tage"],
   [/^(\d+) days$/, "$1 Tage"],
   [/^(\d+) stops$/, "$1 Stopps"],
+  // pilot-wave-1-fix: generated trust-pilot title/description/FAQ templates (placePilot.ts, pilotFaqs.ts).
+  [/^(.+) Trip Planner$/, "$1 Reiseplaner"],
+  [/^([A-Z]{3}) Airport$/, "Flughafen $1"],
+  [/^Nearest airport: (.+) \(([A-Z]{3})\) for (.+):$/, "Nächster Flughafen: $1 ($2) für $3:"],
+  [/^Nearest airport ([A-Z]{3}) for (.+):$/, "Nächster Flughafen $1 für $2:"],
+  [/^(.+) \(([A-Z]{3})\) is about (.+) away by car \(estimate — times vary with traffic, season and the entrance you use\)\.$/, "$1 ($2) ist etwa $3 mit dem Auto entfernt (Schätzung — die Zeit hängt von Verkehr, Jahreszeit und dem genutzten Eingang ab)."],
+  [/^(\d+)-day core route map$/, "$1-tägige Kernroute"],
+  [/^Do I need a reservation to enter (.+)\?$/, "Brauche ich eine Reservierung für den Eintritt in $1?"],
+  [/^Which airport should I fly into for (.+)\?$/, "In welchen Flughafen sollte ich für $1 fliegen?"],
+  [/^What does it cost to enter (.+)\?$/, "Was kostet der Eintritt in $1?"],
+  [/^in (\d{4})$/, "im $1"],
+  [/^\((\d{4}) season\)$/, "(Saison $1)"],
 ];

@@ -160,25 +160,79 @@ describe("place trust pilot", () => {
   });
 
   it("uses the generated airport and car/RV search title and description, with an input built from real data", () => {
-    const input = { parkName: "Yellowstone", airportIata: "BZN", airportName: "Bozeman Yellowstone International Airport", dayCount: 3, hasRvData: true };
+    const input = { parkName: "Yellowstone", airportIata: "BZN", airportName: "Bozeman Yellowstone International Airport", dayCount: 3, hasCarRental: true, hasRvRental: true, hasCampgrounds: true, hasLodging: true, feeKind: "entrance" as const };
     for (const locale of ["en", "de", "fr"] as const) {
       const t = pilotSearchText("yellowstone", input, locale);
       expect(t?.title).toContain("BZN");
-      expect(t?.title).toContain("RV");
       expect(t?.title.length).toBeLessThanOrEqual(60);
       expect(t?.description.length).toBeGreaterThanOrEqual(70);
       expect(t?.description.length).toBeLessThanOrEqual(160);
     }
+    expect(pilotSearchText("yellowstone", input, "en")?.title).toContain("RV");
     // No stored airport -> no title (never a half-built one).
     expect(pilotSearchText("yellowstone", { ...input, airportIata: null })).toBeNull();
     // Not a pilot park -> no title, even with a full input.
     expect(pilotSearchText("denali-national-park", input)).toBeNull();
   });
 
-  it("drops the RV wording from the title when the park has no sourced RV/campground-length data", () => {
-    const input = { parkName: "Arches", airportIata: "CNY", airportName: "Canyonlands Regional Airport", dayCount: 3, hasRvData: false };
+  it("drops the RV wording from the title/description when the park has no sourced RV/campground-length data", () => {
+    const input = { parkName: "Arches", airportIata: "CNY", airportName: "Canyonlands Regional Airport", dayCount: 3, hasCarRental: true, hasRvRental: false, hasCampgrounds: true, hasLodging: false, feeKind: "entrance" as const };
     const t = pilotSearchText("arches-national-park", input);
     expect(t?.title).not.toContain("RV");
-    expect(t?.description).not.toContain(" RV ");
+    expect(t?.description).not.toContain("RV");
+  });
+
+  it("drops car/RV wording entirely when the place page renders no vehicle-decision block at all", () => {
+    const input = { parkName: "Arches", airportIata: "CNY", airportName: "Canyonlands Regional Airport", dayCount: null, hasCarRental: false, hasRvRental: false, hasCampgrounds: true, hasLodging: false, feeKind: "entrance" as const };
+    const t = pilotSearchText("arches-national-park", input);
+    expect(t?.title).not.toContain("Car");
+    expect(t?.title).not.toContain("RV");
+    expect(t?.description).not.toContain("car rental");
+  });
+
+  it("mentions in-park lodges only when park-facts has sourced lodging", () => {
+    const base = { airportIata: "BZN", airportName: "Bozeman Yellowstone International Airport", dayCount: 3, hasCarRental: true, hasRvRental: true, hasCampgrounds: true, feeKind: "entrance" as const };
+    expect(pilotSearchText("yellowstone", { ...base, parkName: "Yellowstone", hasLodging: true })?.description).toContain("lodges");
+    expect(pilotSearchText("yellowstone", { ...base, parkName: "Yellowstone", hasLodging: false })?.description).not.toContain("lodges");
+  });
+
+  it("says parking tag fees, never entrance fees, for a parking-tag park (Great Smoky Mountains)", () => {
+    const input = { parkName: "Great Smoky Mountains", airportIata: "TYS", airportName: "McGhee Tyson Airport (Knoxville)", dayCount: 3, hasCarRental: true, hasRvRental: false, hasCampgrounds: true, hasLodging: false, feeKind: "parking_tag" as const };
+    const t = pilotSearchText("great-smoky-mountains", input);
+    expect(t?.description).toContain("parking tag fees");
+    expect(t?.description).not.toContain("entrance fees");
+  });
+
+  it("omits the fee clause entirely when feeKind is none", () => {
+    const input = { parkName: "Yellowstone", airportIata: "BZN", airportName: "Bozeman Yellowstone International Airport", dayCount: 3, hasCarRental: true, hasRvRental: true, hasCampgrounds: true, hasLodging: true, feeKind: "none" as const };
+    const t = pilotSearchText("yellowstone", input);
+    expect(t?.description).not.toContain("fees");
+  });
+
+  describe("pilot-wave-1-fix: no pilot park falls back to English title/description on /de or /fr", () => {
+    const PARKS: { slug: string; parkName: string; airportIata: string; airportName: string; hasRv: boolean; feeKind: "entrance" | "parking_tag" }[] = [
+      { slug: "yellowstone", parkName: "Yellowstone", airportIata: "BZN", airportName: "Bozeman Yellowstone International Airport", hasRv: true, feeKind: "entrance" },
+      { slug: "yosemite", parkName: "Yosemite", airportIata: "FAT", airportName: "Fresno Yosemite International Airport", hasRv: true, feeKind: "entrance" },
+      { slug: "zion", parkName: "Zion", airportIata: "SGU", airportName: "St. George Regional Airport", hasRv: true, feeKind: "entrance" },
+      { slug: "grand-canyon", parkName: "Grand Canyon", airportIata: "FLG", airportName: "Flagstaff Pulliam Airport", hasRv: true, feeKind: "entrance" },
+      { slug: "glacier", parkName: "Glacier", airportIata: "FCA", airportName: "Glacier Park International Airport", hasRv: true, feeKind: "entrance" },
+      { slug: "acadia", parkName: "Acadia", airportIata: "BHB", airportName: "Hancock County–Bar Harbor Airport", hasRv: true, feeKind: "entrance" },
+      { slug: "rocky-mountain", parkName: "Rocky Mountain", airportIata: "DEN", airportName: "Denver International Airport", hasRv: true, feeKind: "entrance" },
+      { slug: "grand-teton", parkName: "Grand Teton", airportIata: "JAC", airportName: "Jackson Hole Airport", hasRv: true, feeKind: "entrance" },
+      { slug: "arches-national-park", parkName: "Arches", airportIata: "CNY", airportName: "Canyonlands Regional Airport", hasRv: false, feeKind: "entrance" },
+      { slug: "great-smoky-mountains", parkName: "Great Smoky Mountains", airportIata: "TYS", airportName: "McGhee Tyson Airport (Knoxville)", hasRv: false, feeKind: "parking_tag" },
+    ];
+    for (const p of PARKS) {
+      it(p.slug, () => {
+        const input = { parkName: p.parkName, airportIata: p.airportIata, airportName: p.airportName, dayCount: 3, hasCarRental: true, hasRvRental: p.hasRv, hasCampgrounds: true, hasLodging: p.slug === "yellowstone", feeKind: p.feeKind };
+        const en = pilotSearchText(p.slug, input, "en")!;
+        const de = pilotSearchText(p.slug, input, "de")!;
+        const fr = pilotSearchText(p.slug, input, "fr")!;
+        expect(de.title).not.toBe(en.title);
+        expect(de.description).not.toBe(en.description);
+        expect(fr.title).not.toBe(en.title);
+        expect(fr.description).not.toBe(en.description);
+      });
+    }
   });
 });

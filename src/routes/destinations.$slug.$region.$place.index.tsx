@@ -93,7 +93,7 @@ import { ROAD_PREPARATION_PARTNERS, preparationLink } from "@/lib/affiliates/tra
 import { commonsFilePage, parsePhotoCredit } from "@/lib/seo/imageCredit";
 
 import { pilotSearchText } from "@/lib/data/placePilot";
-import { hasSourcedRvData } from "@/lib/data/parkFacts";
+import { pilotContentFlags } from "@/lib/data/pilotFacts";
 import { destinationSearchDescription, destinationSearchTitle, titleName } from "@/lib/seo/routeSeo";
 import { placePageFamily } from "@/lib/seo/families";
 import { placePageAnswerFaqs } from "@/lib/seo/visibleAnswers";
@@ -116,19 +116,20 @@ export const Route = createFileRoute("/destinations/$slug/$region/$place/")({
   head: ({ loaderData }) => {
     const d = loaderData?.dest;
     if (!d) return { meta: [{ title: "Destination — WildParkRoutes" }] };
+    const pilotFlags = pilotContentFlags(d.slug, d.accessType, d.pilotFacts, d.parkFacts);
     const reviewed = pilotSearchText(d.slug, {
       parkName: d.name,
       airportIata: d.pilotFacts?.airport?.iata ?? null,
       airportName: d.pilotFacts?.airport?.name ?? null,
       dayCount: d.travelPlan?.days.length ?? null,
-      hasRvData: hasSourcedRvData(d.parkFacts),
+      ...pilotFlags,
     });
     const title = reviewed?.title ?? destinationSearchTitle(titleName(d.name, d.slug));
     // A reviewed description written from the place's own plan wins over the fact-line template.
     const description = reviewed?.description ?? d.metaDescription ?? travelDescription(d, "destination", destinationSearchDescription(d.name, d.tagline, d.bestSeason));
     const pageUrl = `${SITE_ORIGIN}${destinationPath(d.slug)}`;
     // FAQPage only for the reviewed answers rendered by <DestinationAnswers> on this page.
-    const jsonLd = buildDestinationJsonLd(d, pageUrl, placePageAnswerFaqs(d.slug, "en", { parkName: d.name, npsUrl: d.parkFacts?.park.nps_url ?? "", facts: d.pilotFacts, parkFacts: d.parkFacts }));
+    const jsonLd = buildDestinationJsonLd(d, pageUrl, placePageAnswerFaqs(d.slug, "en", { parkName: d.name, npsUrl: d.parkFacts?.park.nps_url ?? "", accessType: d.accessType, facts: d.pilotFacts, parkFacts: d.parkFacts }));
     return {
       meta: [
         { title },

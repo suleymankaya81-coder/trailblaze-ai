@@ -82,14 +82,17 @@ function hourLabel(minutes: number): string {
 
 /**
  * pilot-wave-1: the same band-to-text formatting AirportParkTable.tsx uses, reused by the destination
- * page's generated FAQ so the two surfaces never disagree on how a drive estimate reads.
+ * page's generated FAQ so the two surfaces never disagree on how a drive estimate reads. French added
+ * for pilot-wave-1-fix (AirportParkTable itself has no /fr route, so it keeps passing only "en"/"de").
  */
-export function formatDriveBand(a: { driveBandMinutes: [number, number]; longHaul: boolean }, locale: "en" | "de" = "en"): string {
+export function formatDriveBand(a: { driveBandMinutes: [number, number]; longHaul: boolean }, locale: "en" | "de" | "fr" = "en"): string {
   const [low, high] = a.driveBandMinutes;
   const unit = locale === "de" ? "Std." : "h";
   if (a.longHaul) {
     const hours = Math.max(1, Math.floor(low / 60));
-    return locale === "de" ? `mehr als ${hours} Stunden` : `more than ${hours} hours`;
+    if (locale === "de") return `mehr als ${hours} Stunden`;
+    if (locale === "fr") return `plus de ${hours} heures`;
+    return `more than ${hours} hours`;
   }
   return `${hourLabel(low)}–${hourLabel(high)} ${unit}`;
 }

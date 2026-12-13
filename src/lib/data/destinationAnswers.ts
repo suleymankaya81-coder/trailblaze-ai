@@ -1,4 +1,6 @@
-export type TravelAnswer = { question: string; answer: string; sourceUrl: string };
+/** sourceUrl2: a second official source, shown alongside the first only when two NPS pages disagree
+ *  (pilot-wave-1-fix: Glacier's conflicting entry-rule pages) -- never set for a single-source answer. */
+export type TravelAnswer = { question: string; answer: string; sourceUrl: string; sourceUrl2?: string };
 type PilotGuide = {
   checkedOn: string;
   reservation: { headline: string; note: string; sourceUrl: string };

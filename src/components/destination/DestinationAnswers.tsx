@@ -6,7 +6,7 @@ import type { DestinationView } from "@/lib/data/destinations.functions";
 // The same helper feeds the FAQPage JSON-LD, so the markup mirrors exactly what is shown here.
 export function DestinationAnswers({ dest }: { dest: DestinationView }) {
   const locale = useLocale();
-  const guide = placePageAnswers(dest.slug, locale, { parkName: dest.name, npsUrl: dest.parkFacts?.park.nps_url ?? "", facts: dest.pilotFacts, parkFacts: dest.parkFacts });
+  const guide = placePageAnswers(dest.slug, locale, { parkName: dest.name, npsUrl: dest.parkFacts?.park.nps_url ?? "", accessType: dest.accessType, facts: dest.pilotFacts, parkFacts: dest.parkFacts });
   if (!guide) return null;
   return <section aria-labelledby="travel-answers" className="border-y border-border py-7">
     <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
@@ -19,6 +19,7 @@ export function DestinationAnswers({ dest }: { dest: DestinationView }) {
         <dd className="mt-3 text-sm leading-relaxed text-muted-foreground">
           {answer.a}
           <a href={answer.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-3 flex w-fit items-center gap-1 text-xs font-semibold text-primary underline underline-offset-4"><T>Official park information</T><ExternalLink className="h-3 w-3" /></a>
+          {answer.sourceUrl2 && <a href={answer.sourceUrl2} target="_blank" rel="noopener noreferrer" className="mt-2 flex w-fit items-center gap-1 text-xs font-semibold text-primary underline underline-offset-4"><T>Second official NPS page</T><ExternalLink className="h-3 w-3" /></a>}
         </dd>
       </div>)}
     </dl>

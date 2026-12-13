@@ -1,5 +1,5 @@
 import { pilotSearchText } from "@/lib/data/placePilot";
-import { hasSourcedRvData } from "@/lib/data/parkFacts";
+import { pilotContentFlags } from "@/lib/data/pilotFacts";
 import { SITE_ORIGIN } from "@/config/site";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { destinationPath } from "@/lib/routes/paths";
@@ -43,12 +43,13 @@ export const Route = createFileRoute("/de/destinations/$slug/$region/$place/")({
     const { tr, dest } = loaderData;
     const url = `${SITE_ORIGIN}${destinationPath(dest.slug, "de")}`;
     const crumbs = placeCrumbsDe(dest.slug, tr.name);
+    const pilotFlags = pilotContentFlags(dest.slug, dest.accessType, dest.pilotFacts, dest.parkFacts);
     const reviewed = pilotSearchText(dest.slug, {
       parkName: dest.name,
       airportIata: dest.pilotFacts?.airport?.iata ?? null,
       airportName: dest.pilotFacts?.airport?.name ?? null,
       dayCount: dest.travelPlan?.days.length ?? null,
-      hasRvData: hasSourcedRvData(dest.parkFacts),
+      ...pilotFlags,
     }, "de");
     return {
       meta: [
@@ -60,7 +61,7 @@ export const Route = createFileRoute("/de/destinations/$slug/$region/$place/")({
       ],
       links: [{ rel: "canonical", href: url }, ...hreflangLinks(destinationPath(dest.slug), hreflangLocales(dest.slug, ["en", ...loaderData.locales.filter(isLocale)]))],
       // Same types as the English page (TouristDestination, WebPage, TouristTrip, BreadcrumbList, FAQPage where shown), in de.
-      scripts: [{ id: "destination-jsonld", type: "application/ld+json", children: JSON.stringify(buildDestinationJsonLd(dest, url, placePageAnswerFaqs(dest.slug, "de", { parkName: dest.name, npsUrl: dest.parkFacts?.park.nps_url ?? "", facts: dest.pilotFacts, parkFacts: dest.parkFacts }), { locale: "de", crumbs })).replace(/</g, "\\u003c") }],
+      scripts: [{ id: "destination-jsonld", type: "application/ld+json", children: JSON.stringify(buildDestinationJsonLd(dest, url, placePageAnswerFaqs(dest.slug, "de", { parkName: dest.name, npsUrl: dest.parkFacts?.park.nps_url ?? "", accessType: dest.accessType, facts: dest.pilotFacts, parkFacts: dest.parkFacts }), { locale: "de", crumbs })).replace(/</g, "\\u003c") }],
     };
   },
   component: Page,
