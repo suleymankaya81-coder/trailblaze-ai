@@ -1,0 +1,545 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "seki",
+  "name": "Sequoia & Kings Canyon National Parks",
+  "nps_url": "https://www.nps.gov/seki/"
+ },
+ "slugs": [
+  "sequoia-national-park",
+  "kings-canyon-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/seki/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/seki/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/seki/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$35.00",
+     "source_url": "https://www.nps.gov/seki/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "This pass is valid for 1-7 days and includes everyone traveling in a single vehicle for Sequoia & Kings Canyon National Parks and Hume Lake District of Sequoia National Forest/Giant Sequoia National Monument.",
+     "source_url": "https://www.nps.gov/seki/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/seki/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/seki/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles, scooters, or similar motorized vehicles with up to 4 total passengers to Sequoia & Kings Canyon National Parks and Hume Lake District of Sequoia National Forest/Giant Sequoia National Monument.",
+     "source_url": "https://www.nps.gov/seki/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/seki/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$20.00",
+     "source_url": "https://www.nps.gov/seki/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "This entry fee is for a single person traveling on foot or by bicycle. It is valid for 1-7 days in Sequoia & Kings Canyon National Parks and Hume Lake District of Sequoia National Forest/Giant Sequoia National Monument.",
+     "source_url": "https://www.nps.gov/seki/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$70.00",
+    "source_url": "https://www.nps.gov/seki/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "This pass is valid for Sequoia & Kings Canyon National Parks and Hume Lake Ranger District of Sequoia National Forest/Giant Sequoia National Monument for one year from the month of purchase.",
+    "source_url": "https://www.nps.gov/seki/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "10044710",
+   "name": {
+    "value": "Atwell Mill Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10044710",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10044710",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 19,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10044710",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 19 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10044710",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10044710",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10044710",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "10124502",
+   "name": {
+    "value": "Azalea Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10124502",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10124502",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 102,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10124502",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 102 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10124502",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10124502",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10124502",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "249982",
+   "name": {
+    "value": "Buckeye Flat Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/249982",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 26,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/249982",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 26 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/249982",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/249982",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/249982",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "246864",
+   "name": {
+    "value": "Cold Springs Campground (CA)",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/246864",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/246864",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 38,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/246864",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 38 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/246864",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/246864",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/246864",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "10124445",
+   "name": {
+    "value": "Crystal Springs Campground (CA)",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10124445",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10124445",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 34,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10124445",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 34 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10124445",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10124445",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10124445",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "232460",
+   "name": {
+    "value": "Dorst Creek Campground-Sequoia and Kings Canyon National Park",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232460",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 204,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232460",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 204 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232460",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232460",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "Winter storms may cause temporary closures from Grant Grove to Lodgepole.</strong></p> <ul> <li>It takes about 1 1/4 hours to drive to the campground from the south park entrance (198E) or 45 minutes from the north park entrance (180E).</li> <li><strong>Notice: Vehicles longer than 22 feet (including trailers) are not advised between Potwisha Campground and the Giant Forest Museum.</strong> Visitors with vehicles over 22 feet in total length hoping to visit the Giant Forest or camp at Lodgepole and Dorst Creek Campgrounds are advised to enter via the northern, Highway 180, entrance to these parks.</li> </ul> <p><strong>Arriving from the south (Highway 198):</strong></p> <ul> <li>From Highways 65 or 99, go east on Highway 198E.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232460",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/232460",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232460",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "10044761",
+   "name": {
+    "value": "Moraine Campground (CA)",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10044761",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10044761",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 117,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10044761",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 117 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10044761",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10044761",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10044761",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "249979",
+   "name": {
+    "value": "Potwisha Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/249979",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/249979",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 37,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/249979",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 37 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/249979",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "Vehicles longer than 22 feet (including trailers) are not advised between Potwisha Campground and the Giant Forest Museum.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/249979",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "season": {
+    "value": "Potwisha Campground is open year-round to tents, RVs, and trailers.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/249979",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/249979",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/249979",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "234752",
+   "name": {
+    "value": "Sunset Campground (CA)",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234752",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234752",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 149,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234752",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 149 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234752",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/234752",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234752",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "253917",
+   "name": {
+    "value": "Sentinel Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/253917",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/253917",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 78,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/253917",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 78 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/253917",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/253917",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/253917",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "10044765",
+   "name": {
+    "value": "Sheep Creek Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10044765",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10044765",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 107,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10044765",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 107 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10044765",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10044765",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10044765",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/seki/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "sha256": "28557a419de0beaf0d0596e9cd19d40ed22681bb68f458bdcdbf51e32f86dbe1",
+   "page_last_updated": "April 17, 2026"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10044710",
+   "retrieved_on": "2026-12-13",
+   "sha256": "4aef854816ce82f8118a386d49de9a67628828b9b34d963e9bba3249a1c16ad3"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10044761",
+   "retrieved_on": "2026-12-13",
+   "sha256": "2c48aa2b2e2d5396e39072a60f3ec754a4756a05ca9ea44a8ed0f23138d23eea"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10044765",
+   "retrieved_on": "2026-12-13",
+   "sha256": "8a112106b027efcbdccbbd6e56ad03123f67402e644b3bae27db157eefe31afa"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10124445",
+   "retrieved_on": "2026-12-13",
+   "sha256": "dfccfd0769e09675bc4fc230c7eebdd12387f4b7eeb869a6822357ce16d7410b"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10124502",
+   "retrieved_on": "2026-12-13",
+   "sha256": "ef7cff6dcd656c6a6dc62c9ced589a9470c80f607fafaaede3e63c287b18d3d1"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/232460",
+   "retrieved_on": "2026-12-13",
+   "sha256": "414bd082294386325cb3b6b4fdf0ca6a236f41f4869d9059905c1fc31988b052"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/234752",
+   "retrieved_on": "2026-12-13",
+   "sha256": "cb9cfea7b5e13b28c668b7e5cf804d39fae77784033f7b2c3db70b922a73c21b"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/246864",
+   "retrieved_on": "2026-12-13",
+   "sha256": "79c726a31541dd6d7e399a5d9eaaf164ee9f3b952a051744a3e7bebd23d3800a"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/249979",
+   "retrieved_on": "2026-12-13",
+   "sha256": "2398e6ddde6ac4071c8de542dfc7e41bc205745bd2d0cd023e4f23cf9682ed90"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/249982",
+   "retrieved_on": "2026-12-13",
+   "sha256": "421c34a14287c9f7bb5d2faebf087d03dd8e7d8ea6e8e4943d28d4c15c4ce2df"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/253917",
+   "retrieved_on": "2026-12-13",
+   "sha256": "c0fdf027d6b831fbb3fbb7b9ddf3df48dec27e93b599ace3e06f5e731bcefc42"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2931",
+   "retrieved_on": "2026-12-13",
+   "sha256": "24d3dbe3b2ac0cf6a5d9855831dba2cc9126f03ef06845f8feb106d425d02092"
+  }
+ ],
+ "retrieved_on": "2026-12-13",
+ "slug": "sequoia-national-park"
+}

@@ -1,0 +1,196 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "brca",
+  "name": "Bryce Canyon National Park",
+  "nps_url": "https://www.nps.gov/brca/"
+ },
+ "slugs": [
+  "bryce-canyon"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/brca/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/brca/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/brca/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$35.00",
+     "source_url": "https://www.nps.gov/brca/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Admits one private, non-commercial vehicle (15 passenger capacity or less) and all occupants.",
+     "source_url": "https://www.nps.gov/brca/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/brca/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/brca/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/brca/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/brca/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$20.00",
+     "source_url": "https://www.nps.gov/brca/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Admits one individual with no car to the park - typically used for bicyclists and walk-ins. Youth 15 and under are admitted free.",
+     "source_url": "https://www.nps.gov/brca/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$70.00",
+    "source_url": "https://www.nps.gov/brca/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "As US citizens and residents, valid for entry into Bryce Canyon National Park for 12 months from purchase date.",
+    "source_url": "https://www.nps.gov/brca/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "234058",
+   "name": {
+    "value": "North Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234058",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234058",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 98,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234058",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 98 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234058",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234058",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/234058",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234058",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "234079",
+   "name": {
+    "value": "Sunset Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234079",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234079",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 101,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234079",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 101 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234079",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/234079",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234079",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/brca/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "sha256": "03e378ab6d241e34680bc29fac61e395b73a30d42f991460e1d4ca20960811c6",
+   "page_last_updated": "May 14, 2026"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/234058",
+   "retrieved_on": "2026-12-13",
+   "sha256": "3c576f35aad49858b11bec44c5fe7dcb51388e49b9ce674d9c30548fd2c7f711"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/234079",
+   "retrieved_on": "2026-12-13",
+   "sha256": "6f34b2843b0a430d0bdfeebb831ca4e874f781f9d9c39373b498c90494866d6e"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2599",
+   "retrieved_on": "2026-12-13",
+   "sha256": "c0c87261350595e42e5ce1f84e9e06b2ba0ce8497261ee89579b7f89426bc70b"
+  }
+ ],
+ "retrieved_on": "2026-12-13",
+ "slug": "bryce-canyon"
+}

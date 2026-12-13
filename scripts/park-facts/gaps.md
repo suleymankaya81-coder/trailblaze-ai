@@ -146,3 +146,201 @@ Fields a rule could not fill with certainty (left empty; nothing is shown for th
 - **Devils Garden Campground.season**: not stated in a parseable form on the listing or the park table
 - **Devils Garden Campground.reservation_window**: not stated in a parseable form on the listing or the park table
 - **Devils Garden Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+
+## Olympic National Park (olympic)
+
+- **reservations**: no reservation or timed-entry system on the fetched official pages
+- **Fairholme Campground.season**: not stated in a parseable form on the listing or the park table
+- **Fairholme Campground.reservation_window**: not stated in a parseable form on the listing or the park table
+- **Fairholme Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **Hoh Rainforest Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **Kalaloch.rv_limit**: not stated in a parseable form on the listing or the park table
+- **Sol Duc Hot Springs Resort Campground.season**: not stated in a parseable form on the listing or the park table
+- **Sol Duc Hot Springs Resort Campground.reservation_window**: not stated in a parseable form on the listing or the park table
+- **Sol Duc Hot Springs Resort Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **Staircase Campground.season**: not stated in a parseable form on the listing or the park table
+- **Staircase Campground.reservation_window**: not stated in a parseable form on the listing or the park table
+- **Staircase Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **access**: no seasonal road or shuttle sentence extracted
+
+## Joshua Tree National Park (joshua-tree)
+
+- **reservations**: no reservation or timed-entry system on the fetched official pages
+- **Black Rock Campground.season**: not stated in a parseable form on the listing or the park table
+- **Black Rock Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **Cottonwood Campground (CA).season**: not stated in a parseable form on the listing or the park table
+- **Cottonwood Campground (CA).rv_limit**: not stated in a parseable form on the listing or the park table
+- **Indian Cove Campground.season**: not stated in a parseable form on the listing or the park table
+- **Indian Cove Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **Jumbo Rocks Campground.season**: not stated in a parseable form on the listing or the park table
+- **Jumbo Rocks Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **Ryan Campground.season**: not stated in a parseable form on the listing or the park table
+- **Ryan Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **access**: no seasonal road or shuttle sentence extracted
+
+## Bryce Canyon National Park (bryce-canyon)
+
+- **reservations**: no reservation or timed-entry system on the fetched official pages
+- **North Campground.season**: not stated in a parseable form on the listing or the park table
+- **North Campground.reservation_window**: not stated in a parseable form on the listing or the park table
+- **North Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **Sunset Campground.season**: not stated in a parseable form on the listing or the park table
+- **Sunset Campground.reservation_window**: not stated in a parseable form on the listing or the park table
+- **Sunset Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **access**: no seasonal road or shuttle sentence extracted
+
+## Mount Rainier National Park (mount-rainier)
+
+- **reservations**: no reservation or timed-entry system on the fetched official pages
+- **Ohanapecosh Campground.reservation_system**: no Recreation.gov offer in the listing
+- **White River Campground.reservation_system**: no Recreation.gov offer in the listing
+- **Cougar Rock Campground.season**: not stated in a parseable form on the listing or the park table
+- **Cougar Rock Campground.reservation_window**: not stated in a parseable form on the listing or the park table
+- **Ohanapecosh Campground.season**: not stated in a parseable form on the listing or the park table
+- **Ohanapecosh Campground.reservation_window**: not stated in a parseable form on the listing or the park table
+- **White River Campground.season**: not stated in a parseable form on the listing or the park table
+- **White River Campground.reservation_window**: not stated in a parseable form on the listing or the park table
+- **White River Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **access**: no seasonal road or shuttle sentence extracted
+
+## Shenandoah National Park (shenandoah)
+
+- **reservations**: no reservation or timed-entry system on the fetched official pages
+- **Big Meadows Campground - Shenandoah (VA).reservation_system**: no Recreation.gov offer in the listing
+- **Lewis Mountain Campground.reservation_system**: no Recreation.gov offer in the listing
+- **Loft Mountain Campground.reservation_system**: no Recreation.gov offer in the listing
+- **Mathews Arm Campground.reservation_system**: no Recreation.gov offer in the listing
+- **Big Meadows Campground - Shenandoah (VA).season**: not stated in a parseable form on the listing or the park table
+- **Lewis Mountain Campground.season**: not stated in a parseable form on the listing or the park table
+- **Lewis Mountain Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **Loft Mountain Campground.season**: not stated in a parseable form on the listing or the park table
+- **Loft Mountain Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **Mathews Arm Campground.season**: not stated in a parseable form on the listing or the park table
+- **Mathews Arm Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **access**: no seasonal road or shuttle sentence extracted
+
+## Haleakalā National Park (haleakala-national-park)
+
+- **reservations**: no reservation or timed-entry system on the fetched official pages
+- **Hosmer Grove Campground.season**: not stated in a parseable form on the listing or the park table
+- **Hosmer Grove Campground.reservation_window**: not stated in a parseable form on the listing or the park table
+- **Hosmer Grove Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **Kipahulu Campground.season**: not stated in a parseable form on the listing or the park table
+- **Kipahulu Campground.reservation_window**: not stated in a parseable form on the listing or the park table
+- **Kipahulu Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **access**: no seasonal road or shuttle sentence extracted
+
+## Hawaiʻi Volcanoes National Park (hawaii-volcanoes-national-park)
+
+- **fees.annual_pass**: no park annual pass item on the fees page
+- **reservations**: no reservation or timed-entry system on the fetched official pages
+- **access**: no seasonal road or shuttle sentence extracted
+
+## Death Valley National Park (death-valley-national-park)
+
+- **reservations**: no reservation or timed-entry system on the fetched official pages
+- **Furnace Creek Campground.season**: not stated in a parseable form on the listing or the park table
+- **Furnace Creek Campground.reservation_window**: not stated in a parseable form on the listing or the park table
+- **Furnace Creek Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **access**: no seasonal road or shuttle sentence extracted
+
+## Canyonlands National Park (canyonlands-national-park)
+
+- **reservations**: no reservation or timed-entry system on the fetched official pages
+- **Canyonlands National Park Needles District Campground.season**: not stated in a parseable form on the listing or the park table
+- **access**: no seasonal road or shuttle sentence extracted
+
+## Capitol Reef National Park (capitol-reef-national-park)
+
+- **reservations**: no reservation or timed-entry system on the fetched official pages
+- **Fruita Campground.season**: not stated in a parseable form on the listing or the park table
+- **Fruita Campground.reservation_window**: not stated in a parseable form on the listing or the park table
+- **Fruita Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **access**: no seasonal road or shuttle sentence extracted
+
+## Sequoia & Kings Canyon National Parks (sequoia-national-park, kings-canyon-national-park)
+
+- **reservations**: no reservation or timed-entry system on the fetched official pages
+- **Buckeye Flat Campground.reservation_system**: no Recreation.gov offer in the listing
+- **Dorst Creek Campground-Sequoia and Kings Canyon National Park.reservation_system**: no Recreation.gov offer in the listing
+- **Atwell Mill Campground.season**: not stated in a parseable form on the listing or the park table
+- **Atwell Mill Campground.reservation_window**: not stated in a parseable form on the listing or the park table
+- **Atwell Mill Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **Azalea Campground.season**: not stated in a parseable form on the listing or the park table
+- **Azalea Campground.reservation_window**: not stated in a parseable form on the listing or the park table
+- **Azalea Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **Buckeye Flat Campground.season**: not stated in a parseable form on the listing or the park table
+- **Buckeye Flat Campground.reservation_window**: not stated in a parseable form on the listing or the park table
+- **Buckeye Flat Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **Cold Springs Campground (CA).season**: not stated in a parseable form on the listing or the park table
+- **Cold Springs Campground (CA).reservation_window**: not stated in a parseable form on the listing or the park table
+- **Cold Springs Campground (CA).rv_limit**: not stated in a parseable form on the listing or the park table
+- **Crystal Springs Campground (CA).season**: not stated in a parseable form on the listing or the park table
+- **Crystal Springs Campground (CA).reservation_window**: not stated in a parseable form on the listing or the park table
+- **Crystal Springs Campground (CA).rv_limit**: not stated in a parseable form on the listing or the park table
+- **Dorst Creek Campground-Sequoia and Kings Canyon National Park.season**: not stated in a parseable form on the listing or the park table
+- **Dorst Creek Campground-Sequoia and Kings Canyon National Park.reservation_window**: not stated in a parseable form on the listing or the park table
+- **Moraine Campground (CA).season**: not stated in a parseable form on the listing or the park table
+- **Moraine Campground (CA).reservation_window**: not stated in a parseable form on the listing or the park table
+- **Moraine Campground (CA).rv_limit**: not stated in a parseable form on the listing or the park table
+- **Potwisha Campground.reservation_window**: not stated in a parseable form on the listing or the park table
+- **Sunset Campground (CA).season**: not stated in a parseable form on the listing or the park table
+- **Sunset Campground (CA).reservation_window**: not stated in a parseable form on the listing or the park table
+- **Sunset Campground (CA).rv_limit**: not stated in a parseable form on the listing or the park table
+- **Sentinel Campground.season**: not stated in a parseable form on the listing or the park table
+- **Sentinel Campground.reservation_window**: not stated in a parseable form on the listing or the park table
+- **Sentinel Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **Sheep Creek Campground.season**: not stated in a parseable form on the listing or the park table
+- **Sheep Creek Campground.reservation_window**: not stated in a parseable form on the listing or the park table
+- **Sheep Creek Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **access**: no seasonal road or shuttle sentence extracted
+
+## Mesa Verde National Park (mesa-verde-national-park)
+
+- **fees**: no fee items on the fees page
+- **reservations**: no reservation or timed-entry system on the fetched official pages
+- **access**: no seasonal road or shuttle sentence extracted
+
+## Badlands National Park (badlands-national-park)
+
+- **reservations**: no reservation or timed-entry system on the fetched official pages
+- **Cedar Pass Campground.season**: not stated in a parseable form on the listing or the park table
+- **Cedar Pass Campground.reservation_window**: not stated in a parseable form on the listing or the park table
+- **Cedar Pass Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **access**: no seasonal road or shuttle sentence extracted
+
+## Big Bend National Park (big-bend-national-park)
+
+- **reservations**: no reservation or timed-entry system on the fetched official pages
+- **Chisos Basin Campground (Big Bend, TX).season**: not stated in a parseable form on the listing or the park table
+- **Chisos Basin Campground (Big Bend, TX).rv_limit**: not stated in a parseable form on the listing or the park table
+- **Cottonwood (Big Bend, TX).season**: not stated in a parseable form on the listing or the park table
+- **Cottonwood (Big Bend, TX).reservation_window**: not stated in a parseable form on the listing or the park table
+- **Cottonwood (Big Bend, TX).rv_limit**: not stated in a parseable form on the listing or the park table
+- **Rio Grande Village (Big Bend, TX).season**: not stated in a parseable form on the listing or the park table
+- **Rio Grande Village (Big Bend, TX).rv_limit**: not stated in a parseable form on the listing or the park table
+- **access**: no seasonal road or shuttle sentence extracted
+
+## Everglades National Park (everglades-national-park)
+
+- **reservations**: no reservation or timed-entry system on the fetched official pages
+- **access**: no seasonal road or shuttle sentence extracted
+
+## Denali National Park & Preserve (denali-national-park)
+
+- **reservations**: no reservation or timed-entry system on the fetched official pages
+- **access**: no seasonal road or shuttle sentence extracted
+
+## Redwood National and State Parks (redwood-national-and-state-parks)
+
+- **fees**: no fee items on the fees page
+- **reservations**: no reservation or timed-entry system on the fetched official pages
+- **access**: no seasonal road or shuttle sentence extracted
+
+## Crater Lake National Park (crater-lake-national-park)
+
+- **reservations**: no reservation or timed-entry system on the fetched official pages
+- **Mazama Village Campground.season**: not stated in a parseable form on the listing or the park table
+- **Mazama Village Campground.reservation_window**: not stated in a parseable form on the listing or the park table
+- **Mazama Village Campground.rv_limit**: not stated in a parseable form on the listing or the park table
+- **access**: no seasonal road or shuttle sentence extracted

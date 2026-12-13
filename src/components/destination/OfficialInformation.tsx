@@ -73,8 +73,11 @@ export function OfficialInformation({ data, parkFacts, placeName }: { data: Offi
       )}
 
       {local && local.campgrounds.length > 0 && (
+        // park-facts-wave2-data: the label says where this list comes from (Recreation.gov's gateway page for
+        // this park, never a verified park-wide total); CampgroundFactsTable's own FactsSourceLine carries the
+        // correctly host-labelled source link(s).
         <div data-official="campgrounds" className="rounded-xl border border-border bg-card p-5">
-          <h3 className="text-lg font-semibold text-foreground"><T>Campgrounds inside the park</T></h3>
+          <h3 className="text-lg font-semibold text-foreground"><T>Campgrounds listed on Recreation.gov</T></h3>
           <div className="mt-3"><CampgroundFactsTable view={local} initial={3} /></div>
         </div>
       )}

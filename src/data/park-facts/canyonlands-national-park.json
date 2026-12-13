@@ -1,0 +1,164 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "cany",
+  "name": "Canyonlands National Park",
+  "nps_url": "https://www.nps.gov/cany/"
+ },
+ "slugs": [
+  "canyonlands-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/cany/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/cany/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/cany/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/cany/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Admits one private, non-commercial vehicle (15 passenger capacity or less) and all its occupants.",
+     "source_url": "https://www.nps.gov/cany/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/cany/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/cany/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/cany/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/cany/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/cany/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Admits one individual with no car. Typically used for bicyclists, hikers, and pedestrians. Youth 15 and under are admitted free.",
+     "source_url": "https://www.nps.gov/cany/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$55.00",
+    "source_url": "https://www.nps.gov/cany/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "Valid for one year through the month of purchase.",
+    "source_url": "https://www.nps.gov/cany/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "251535",
+   "name": {
+    "value": "Canyonlands National Park Needles District Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251535",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251535",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "You may book individual campsites in Loop B up to six months in advance mid-March through mid-November.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251535",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 25,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251535",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 25 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251535",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "Maximum combined length limit is 28 ft (8.5 m) in most sites.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251535",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/251535",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251535",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/cany/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "sha256": "dadcf92eaba20c2155a08fd9faae016d68f5f329fe233062b48a44ee2a999509",
+   "page_last_updated": "April 18, 2025"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/251535",
+   "retrieved_on": "2026-12-13",
+   "sha256": "9a5ab5fb6a92fc6f9abe643047a21452faf9e708549639e39e07104b769b08ab"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2616",
+   "retrieved_on": "2026-12-13",
+   "sha256": "ff7c1ef8f8ce9230184ee9a1ba76d745c84886fca715b42f23f91c9bd8cce7b9"
+  }
+ ],
+ "retrieved_on": "2026-12-13",
+ "slug": "canyonlands-national-park"
+}

@@ -1,0 +1,152 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "deva",
+  "name": "Death Valley National Park",
+  "nps_url": "https://www.nps.gov/deva/"
+ },
+ "slugs": [
+  "death-valley-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/deva/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/deva/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/deva/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/deva/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "All visitors, including Non-US residents, may purchase and utilize this entrance fee. Purchasing this entrance fee allows all persons traveling in one single private, non-commercial vehicle (car/truck/van/RV/aircraft) to leave and re-enter the park as many times as they wish during the 7-day period from the date of purchase.",
+     "source_url": "https://www.nps.gov/deva/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/deva/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/deva/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "All visitors, including Non-US residents, may purchase and utilize this entrance fee. Purchasing this entrance fee allows all persons traveling on 2 private, non-commercial motorcycles to leave and re-enter the park as many times as they wish during the 7-day period from the date of purchase.",
+     "source_url": "https://www.nps.gov/deva/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/deva/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/deva/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "All visitors, including Non-US residents, may purchase and utilize this entrance fee. Purchasing this entrance fee allows a single individual traveling on foot or individuals traveling on one bicycle to leave and re-enter the park as many times as they wish during the 7-day period from the date of purchase.",
+     "source_url": "https://www.nps.gov/deva/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$55.00",
+    "source_url": "https://www.nps.gov/deva/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "This pass allows all persons traveling with the pass holder in one single private, non-commercial vehicle (car/truck/van) or those on a motorcycle to leave and re-enter the park as many times as they wish for 12 months from the month of purchase.",
+    "source_url": "https://www.nps.gov/deva/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "232496",
+   "name": {
+    "value": "Furnace Creek Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232496",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232496",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 129,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232496",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "17 of 129 listed sites are electric sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232496",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/232496",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232496",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/deva/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "sha256": "0666eb89cbf474767a8fc4d7a7968ee0d3a987fde911e1d81862958bb2669925",
+   "page_last_updated": "January 1, 2026"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/232496",
+   "retrieved_on": "2026-12-13",
+   "sha256": "149a8a49954a5a8313a32cc8d1aaeea00435bcda9d095a153b77105d6b0c9cb0"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2662",
+   "retrieved_on": "2026-12-13",
+   "sha256": "b1390921891be6f0d1d902dc00ebc78b0dbf6d0b09d67320f0b09f9178930f9d"
+  }
+ ],
+ "retrieved_on": "2026-12-13",
+ "slug": "death-valley-national-park"
+}

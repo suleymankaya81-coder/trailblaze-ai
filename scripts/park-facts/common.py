@@ -12,8 +12,10 @@ HERE = Path(__file__).resolve().parent
 CACHE = HERE / "cache"
 
 # Campground listings on a recreation.gov gateway page that are NOT individual-site car campgrounds are skipped:
-# group sites, horse camps, marina slips, clubhouses, tent villages, picnic pavilions, cabins.
-CAMPGROUND_EXCLUDE = re.compile(r"group|horse|marina|end ties|clubhouse|tent village|pavilion|picnic|cabin|lodge", re.I)
+# group sites, horse camps, marina slips, clubhouses, tent villages, picnic pavilions, cabins, backcountry/
+# wilderness permits and stock/equestrian camps (park-facts-wave2-data: these are permits/horse camps, not
+# drive-up campgrounds, found while sourcing the wave-2 parks).
+CAMPGROUND_EXCLUDE = re.compile(r"group|horse|marina|end ties|clubhouse|tent village|pavilion|picnic|cabin|lodge|backcountry|wilderness|permit|stock|equestrian", re.I)
 
 
 def cache_key(url: str) -> str:

@@ -147,8 +147,10 @@ export function CampgroundFactsTable({ view, initial }: { view: ParkFactsView | 
       </table>
       {rest.length > 0 && (
         <details data-campgrounds-more className="group mt-2">
+          {/* park-facts-wave2-data: never state a total count -- this list is only what Recreation.gov's
+              gateway page lists for the park, not a verified count of every campground in it. */}
           <summary className="flex min-h-11 cursor-pointer items-center text-sm font-semibold text-primary underline underline-offset-4">
-            <T>{`Show all ${view.campgrounds.length} campgrounds`}</T>
+            <T>Show all campgrounds</T>
           </summary>
           <table className={tableCls}><CampgroundRows rows={rest} /></table>
         </details>

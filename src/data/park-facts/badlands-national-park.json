@@ -1,0 +1,158 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "badl",
+  "name": "Badlands National Park",
+  "nps_url": "https://www.nps.gov/badl/"
+ },
+ "slugs": [
+  "badlands-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/badl/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/badl/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/badl/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/badl/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Fee covers the entry of a private vehicle and its occupants for 7 days",
+     "source_url": "https://www.nps.gov/badl/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/badl/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/badl/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/badl/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/badl/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/badl/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Fee covers the entry of an individual that is hiking, bicycling, etc... for 7 days",
+     "source_url": "https://www.nps.gov/badl/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$55.00",
+    "source_url": "https://www.nps.gov/badl/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "This pass admits a single, private, non commercial vehicle and its occupants into the park.",
+    "source_url": "https://www.nps.gov/badl/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "10288228",
+   "name": {
+    "value": "Cedar Pass Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10288228",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10288228",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 83,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10288228",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "23 of 83 listed sites are electric sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10288228",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10288228",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10288228",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10288228",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/badl/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "sha256": "669dacb42df0769b0aa1d2945d35961a9ef20407a73cea247c01043322bb1839",
+   "page_last_updated": "June 4, 2024"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10288228",
+   "retrieved_on": "2026-12-13",
+   "sha256": "44c6e36e29f377bd93c61a8e2ea8a1cb944847928b16aac403a61e6efd4e9c06"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2578",
+   "retrieved_on": "2026-12-13",
+   "sha256": "298530b92d5466962374c79d52fdb2a8e25aaec7ac87bf8305e88fe4bd03bb11"
+  }
+ ],
+ "retrieved_on": "2026-12-13",
+ "slug": "badlands-national-park"
+}

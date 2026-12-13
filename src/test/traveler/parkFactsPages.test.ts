@@ -85,7 +85,7 @@ describe("C1 no-reservation: Reservation facts table", () => {
 describe("C2 rv-camping: Campgrounds table", () => {
   it("lists the park's campgrounds with sourced season, system/window, RV limit and hookups", () => {
     expect(after.rv).toContain('data-park-facts="campgrounds"');
-    const t = section(after.rv, "Campgrounds in the park");
+    const t = section(after.rv, "Campgrounds listed on Recreation.gov");
     for (const s of ["Blackwoods Campground", "May 1 to Oct 19 @ 10 am (2026)", "released six months in advance", "Seawall Campground", "RVs up to 35 ft.", "Schoodic Woods Campground", "79 of 90 listed sites are electric sites", "Dump station listed", "281 sites listed on Recreation.gov"]) expect(t, s).toContain(s);
     expect(after.rv.match(/data-campground="/g)).toHaveLength(4);
   });

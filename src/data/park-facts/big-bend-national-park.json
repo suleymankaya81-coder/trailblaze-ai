@@ -1,0 +1,246 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "bibe",
+  "name": "Big Bend National Park",
+  "nps_url": "https://www.nps.gov/bibe/"
+ },
+ "slugs": [
+  "big-bend-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/bibe/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/bibe/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/bibe/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/bibe/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Admits one private, non-commercial vehicle (15 passenger capacity or less); valid for 7 days.",
+     "source_url": "https://www.nps.gov/bibe/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/bibe/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/bibe/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 1 private, non-commercial motorcycle with up to 2 total passengers.",
+     "source_url": "https://www.nps.gov/bibe/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/bibe/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/bibe/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Admits one individual. Typically used for bicyclists and pedestrians; valid for 7 days.",
+     "source_url": "https://www.nps.gov/bibe/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$55.00",
+    "source_url": "https://www.nps.gov/bibe/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "Big Bend National Park Annual Pass Covers entrance fees to Big Bend National Park.",
+    "source_url": "https://www.nps.gov/bibe/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "234038",
+   "name": {
+    "value": "Chisos Basin Campground (Big Bend, TX)",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234038",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234038",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "The campground is reservable year-round, some sites six months in advance, some two weeks in advance (Sites 8 - 10, 12 - 15, 31, 37 (accessible), and 48 - 60.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234038",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 56,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234038",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 56 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234038",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/234038",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234038",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "234078",
+   "name": {
+    "value": "Cottonwood (Big Bend, TX)",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234078",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234078",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 29,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234078",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 29 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234078",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/234078",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234078",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "234035",
+   "name": {
+    "value": "Rio Grande Village (Big Bend, TX)",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234035",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234035",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "All campsites are reservable, some six months in advance, some two weeks in advance (campsites #14 (accessible), 20-25, 34, 61-65, 67-70, 72, 74-75, 87-100).",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234035",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 93,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234035",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 93 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234035",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234035",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/234035",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234035",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/bibe/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "sha256": "665a9de36b64c9dbc8e28eec481441965888797d1b8e6e9369da94fd146d590c",
+   "page_last_updated": "September 23, 2024"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/234035",
+   "retrieved_on": "2026-12-13",
+   "sha256": "1b364c902a864198bb7981b20b7fa0c70250a4deb82f0d02a8df5bbcf2776b76"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/234038",
+   "retrieved_on": "2026-12-13",
+   "sha256": "cfe124f5c227fd899870975c2e5ae5bc49526a3964ed58e168fcd2e9f0c9de14"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/234078",
+   "retrieved_on": "2026-12-13",
+   "sha256": "5a7b3d19a2aa597cbd18096578e791c7f977da9e2b3d6fb13fba9a2dfbd26d6b"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2584",
+   "retrieved_on": "2026-12-13",
+   "sha256": "ab9e35ac85f10136d52d8d64cf972df558cce52abd06ded81ec3005be63555cb"
+  }
+ ],
+ "retrieved_on": "2026-12-13",
+ "slug": "big-bend-national-park"
+}

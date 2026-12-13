@@ -1,0 +1,228 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "mora",
+  "name": "Mount Rainier National Park",
+  "nps_url": "https://www.nps.gov/mora/"
+ },
+ "slugs": [
+  "mount-rainier"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/mora/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/mora/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/mora/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/mora/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Grants unlimited entry for one vehicle and passengers for seven consecutive days. Vehicle must be private, noncommercial, and with a seating capacity of 15 or less.",
+     "source_url": "https://www.nps.gov/mora/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/mora/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/mora/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/mora/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/mora/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/mora/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Walk-up or single bicycle fee. Grants unlimited entry for seven consecutive days.",
+     "source_url": "https://www.nps.gov/mora/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$55.00",
+    "source_url": "https://www.nps.gov/mora/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "Grants unlimited entry for one year to pass owner and passengers in a single, private, non-commercial vehicle.",
+    "source_url": "https://www.nps.gov/mora/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "232466",
+   "name": {
+    "value": "Cougar Rock Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232466",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232466",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 176,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232466",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 176 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232466",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "Motor homes over 35 feet and trailers over 27 feet are not allowed to enter the campground.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232466",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/232466",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232466",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "232465",
+   "name": {
+    "value": "Ohanapecosh Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232465",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 154,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232465",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 154 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232465",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "Motor homes over 32 feet and trailers over 27 feet are not allowed to enter the campground.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232465",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/232465",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232465",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "259031",
+   "name": {
+    "value": "White River Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259031",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 107,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259031",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 107 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259031",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/259031",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259031",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/mora/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "sha256": "af6fa65e1b3acbf2dc585ca61c4bb73247f6966815b7c187d67c6121617a75d5",
+   "page_last_updated": "September 1, 2026"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/232465",
+   "retrieved_on": "2026-12-13",
+   "sha256": "8fbb7752228e94cb85234ecea2f6a99eb375b1e6eeff20f169ade5733e7a733e"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/232466",
+   "retrieved_on": "2026-12-13",
+   "sha256": "2185628be5993d17430d9ae78506a40680b55bac426791b79f898f760d937076"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/259031",
+   "retrieved_on": "2026-12-13",
+   "sha256": "3f1ac9e9b7ef6998f2baa5dedead3ba239594a8929fb699571bd47a4c1caa40e"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2835",
+   "retrieved_on": "2026-12-13",
+   "sha256": "91071a1455e10df0930aad78a646d4c7a9c3d4f18f249faecf28c2071051538e"
+  }
+ ],
+ "retrieved_on": "2026-12-13",
+ "slug": "mount-rainier"
+}

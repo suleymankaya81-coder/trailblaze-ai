@@ -27,10 +27,12 @@ export function InsideThePark({ view }: { view: ParkFactsView | null | undefined
         </p>
       )}
       {campgrounds.length > 0 && (
+        // park-facts-wave2-data: never state a campground total (the extracted list is only what the park's
+        // Recreation.gov gateway page lists, not a verified park-wide count); the real source link, correctly
+        // labelled nps.gov or recreation.gov, is in FactsSourceLine below instead of a hardcoded "nps.gov" here.
         <p data-inside-park-campgrounds className="mt-2 text-sm leading-relaxed text-foreground/90">
-          <span className="font-semibold"><T>Campgrounds listed here</T>:</span> {campgrounds.length}.{" "}
+          <span className="font-semibold"><T>Campgrounds listed on Recreation.gov</T>.</span>{" "}
           <a href="#official-information" className={linkCls}><T>Seasons, RV limits and hookups</T></a>
-          {campgroundPage && <>{" · "}<a href={campgroundPage} {...ext} className={linkCls}>nps.gov<ArrowUpRight className="ml-0.5 inline h-3.5 w-3.5" aria-hidden /></a></>}
         </p>
       )}
       <FactsSourceLine view={view} urls={[...new Set(urls)]} />

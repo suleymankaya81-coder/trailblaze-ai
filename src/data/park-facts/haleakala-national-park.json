@@ -1,0 +1,190 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "hale",
+  "name": "Haleakalā National Park",
+  "nps_url": "https://www.nps.gov/hale/"
+ },
+ "slugs": [
+  "haleakala-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/hale/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/hale/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/hale/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/hale/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 3 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers to Haleakalā National Park, including both the Summit and Kīpahulu Districts.",
+     "source_url": "https://www.nps.gov/hale/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/hale/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/hale/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for three days. Admits private, non-commercial vehicle (14 max capacity or less) and all occupants to Haleakalā National Park including both the Summit and Kīpahulu Districts.",
+     "source_url": "https://www.nps.gov/hale/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/hale/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/hale/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Admits one individual with no car to Haleakalā National Park including both the Summit and Kīpahulu Areas. Youth 15 and under are admitted free.",
+     "source_url": "https://www.nps.gov/hale/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$55.00",
+    "source_url": "https://www.nps.gov/hale/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "Valid for 12 months from purchase date.",
+    "source_url": "https://www.nps.gov/hale/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "10068557",
+   "name": {
+    "value": "Hosmer Grove Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10068557",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10068557",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 6,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10068557",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 6 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10068557",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10068557",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10068557",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "10068563",
+   "name": {
+    "value": "Kipahulu Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10068563",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10068563",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 21,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10068563",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 21 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10068563",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10068563",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10068563",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/hale/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "sha256": "ef7ba0f4264800090be32f8c5885b18e009395070fed2917e1f1324cca9fe508",
+   "page_last_updated": "December 18, 2025"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10068557",
+   "retrieved_on": "2026-12-13",
+   "sha256": "89b136ea92ffc60d7057a6fff1a800c1935818813a62ceb35e9c49c2eb28833a"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10068563",
+   "retrieved_on": "2026-12-13",
+   "sha256": "edb96ac16d3aaa52b07fc63dca6b0172e34695a7dd0fed1ebf2a8200c112a727"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2751",
+   "retrieved_on": "2026-12-13",
+   "sha256": "574bdf3268c1cb235954e9177e957a2e9e3ec8be0a73c0ecf41f24a304572246"
+  }
+ ],
+ "retrieved_on": "2026-12-13",
+ "slug": "haleakala-national-park"
+}
