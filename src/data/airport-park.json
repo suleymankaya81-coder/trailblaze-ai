@@ -1,0 +1,607 @@
+{
+ "generated": "2026-12-13",
+ "method": "Per-slug airport and drive_minutes come from one of three sources, recorded per row: 'site_database' (public.destinations, a Supabase export committed as destinations-drive-export-2026-12-13.csv -- the table has no column recording how this number was produced, so this is site data of unknown provenance, not a verified fact); 'editorial_estimate_2026-12-13' (this task's own typical-drive-time estimate for 9 slugs where the DB row was missing or looked wrong); or the slug is excluded (no road) or held in needs_review (a data-quality concern, listed in the audit report, not shown on the page). The display band (-15%/+25%, rounded to 30 minutes, long-haul phrasing) is computed from the single `minutes` value here by src/lib/data/airportPark.ts, not stored in this file. Each row's distance_km is only for the plausibility-guard test (site_database: the DB's own drive_km, a real road distance; editorial_estimate: a straight-line approximation from the park's stored coordinate to the override airport) -- never shown on the page.",
+ "parks": [
+  {
+   "slug": "acadia",
+   "airport": {
+    "iata": "BHB",
+    "name": "Hancock County–Bar Harbor Airport",
+    "minutes": 17,
+    "source": "site_database",
+    "distance_km": 15.9
+   },
+   "note": null
+  },
+  {
+   "slug": "arches-national-park",
+   "airport": {
+    "iata": "CNY",
+    "name": "Canyonlands Regional Airport",
+    "minutes": 44,
+    "source": "site_database",
+    "distance_km": 41.4
+   },
+   "note": null
+  },
+  {
+   "slug": "badlands-national-park",
+   "airport": {
+    "iata": "RAP",
+    "name": "Rapid City Regional Airport",
+    "minutes": 78,
+    "source": "site_database",
+    "distance_km": 64.9
+   },
+   "note": null
+  },
+  {
+   "slug": "big-bend-national-park",
+   "airport": {
+    "iata": "MAF",
+    "name": "Midland International Air and Space Port",
+    "minutes": 341,
+    "source": "site_database",
+    "distance_km": 377.7
+   },
+   "note": null
+  },
+  {
+   "slug": "biscayne-national-park",
+   "airport": {
+    "iata": "MIA",
+    "name": "Miami International Airport",
+    "minutes": 69,
+    "source": "site_database",
+    "distance_km": 57.0
+   },
+   "note": null
+  },
+  {
+   "slug": "black-canyon-of-the-gunnison",
+   "airport": {
+    "iata": "MTJ",
+    "name": "Montrose Regional Airport",
+    "minutes": 45,
+    "source": "site_database",
+    "distance_km": 35.7
+   },
+   "note": null
+  },
+  {
+   "slug": "bryce-canyon",
+   "airport": {
+    "iata": "CDC",
+    "name": "Cedar City Regional Airport",
+    "minutes": 115,
+    "source": "site_database",
+    "distance_km": 149.0
+   },
+   "note": null
+  },
+  {
+   "slug": "canyonlands-national-park",
+   "airport": {
+    "iata": "CNY",
+    "name": "Canyonlands Regional Airport",
+    "minutes": 133,
+    "source": "site_database",
+    "distance_km": 148.1
+   },
+   "note": "Needles district"
+  },
+  {
+   "slug": "capitol-reef-national-park",
+   "airport": {
+    "iata": "CNY",
+    "name": "Canyonlands Regional Airport",
+    "minutes": 189,
+    "source": "site_database",
+    "distance_km": 221.0
+   },
+   "note": null
+  },
+  {
+   "slug": "carlsbad-caverns-national-park",
+   "airport": {
+    "iata": "CNM",
+    "name": "Cavern City Air Terminal",
+    "minutes": 38,
+    "source": "site_database",
+    "distance_km": 38.3
+   },
+   "note": null
+  },
+  {
+   "slug": "congaree-national-park",
+   "airport": {
+    "iata": "CAE",
+    "name": "Columbia Metropolitan Airport",
+    "minutes": 68,
+    "source": "site_database",
+    "distance_km": 51.2
+   },
+   "note": null
+  },
+  {
+   "slug": "crater-lake-national-park",
+   "airport": {
+    "iata": "MFR",
+    "name": "Rogue Valley International-Medford Airport",
+    "minutes": 119,
+    "source": "site_database",
+    "distance_km": 122.0
+   },
+   "note": null
+  },
+  {
+   "slug": "cuyahoga-valley-national-park",
+   "airport": {
+    "iata": "CAK",
+    "name": "Akron Canton Regional Airport",
+    "minutes": 39,
+    "source": "site_database",
+    "distance_km": 45.4
+   },
+   "note": null
+  },
+  {
+   "slug": "death-valley-national-park",
+   "airport": {
+    "iata": "LAS",
+    "name": "Harry Reid International",
+    "minutes": 135,
+    "source": "editorial_estimate_2026-12-13",
+    "distance_km": 157.6
+   },
+   "note": null
+  },
+  {
+   "slug": "denali-national-park",
+   "airport": {
+    "iata": "FAI",
+    "name": "Fairbanks International",
+    "minutes": 150,
+    "source": "editorial_estimate_2026-12-13",
+    "distance_km": 195.0
+   },
+   "note": null
+  },
+  {
+   "slug": "everglades-national-park",
+   "airport": {
+    "iata": "MIA",
+    "name": "Miami International Airport",
+    "minutes": 96,
+    "source": "site_database",
+    "distance_km": 81.1
+   },
+   "note": null
+  },
+  {
+   "slug": "gateway-arch-national-park",
+   "airport": {
+    "iata": "STL",
+    "name": "St. Louis Lambert International Airport",
+    "minutes": 25,
+    "source": "site_database",
+    "distance_km": 27.7
+   },
+   "note": null
+  },
+  {
+   "slug": "glacier",
+   "airport": {
+    "iata": "FCA",
+    "name": "Glacier Park International Airport",
+    "minutes": 42,
+    "source": "site_database",
+    "distance_km": 42.8
+   },
+   "note": null
+  },
+  {
+   "slug": "glacier-bay-national-park",
+   "airport": {
+    "iata": "GST",
+    "name": "Gustavus Airport",
+    "minutes": 25,
+    "source": "site_database",
+    "distance_km": 15.8
+   },
+   "note": null
+  },
+  {
+   "slug": "grand-canyon",
+   "airport": {
+    "iata": "FLG",
+    "name": "Flagstaff Pulliam Airport",
+    "minutes": 111,
+    "source": "site_database",
+    "distance_km": 144.4
+   },
+   "note": null
+  },
+  {
+   "slug": "grand-teton",
+   "airport": {
+    "iata": "JAC",
+    "name": "Jackson Hole Airport",
+    "minutes": 30,
+    "source": "site_database",
+    "distance_km": 26.2
+   },
+   "note": null
+  },
+  {
+   "slug": "great-sand-dunes-national-park",
+   "airport": {
+    "iata": "ALS",
+    "name": "San Luis Valley Regional Airport/Bergman Field",
+    "minutes": 54,
+    "source": "site_database",
+    "distance_km": 59.4
+   },
+   "note": null
+  },
+  {
+   "slug": "great-smoky-mountains",
+   "airport": {
+    "iata": "TYS",
+    "name": "McGhee Tyson Airport (Knoxville)",
+    "minutes": 87,
+    "source": "site_database",
+    "distance_km": 74.8
+   },
+   "note": null
+  },
+  {
+   "slug": "guadalupe-mountains-national-park",
+   "airport": {
+    "iata": "ELP",
+    "name": "El Paso International",
+    "minutes": 110,
+    "source": "editorial_estimate_2026-12-13",
+    "distance_km": 143.0
+   },
+   "note": null
+  },
+  {
+   "slug": "haleakala-national-park",
+   "airport": {
+    "iata": "OGG",
+    "name": "Kahului",
+    "minutes": 90,
+    "source": "editorial_estimate_2026-12-13",
+    "distance_km": 34.0
+   },
+   "note": null
+  },
+  {
+   "slug": "hawaii-volcanoes-national-park",
+   "airport": {
+    "iata": "ITO",
+    "name": "Hilo International Airport",
+    "minutes": 73,
+    "source": "site_database",
+    "distance_km": 60.4
+   },
+   "note": null
+  },
+  {
+   "slug": "hot-springs-national-park",
+   "airport": {
+    "iata": "LIT",
+    "name": "Little Rock Clinton National",
+    "minutes": 75,
+    "source": "editorial_estimate_2026-12-13",
+    "distance_km": 79.6
+   },
+   "note": null
+  },
+  {
+   "slug": "indiana-dunes-national-park",
+   "airport": {
+    "iata": "ORD",
+    "name": "Chicago O'Hare",
+    "minutes": 75,
+    "source": "editorial_estimate_2026-12-13",
+    "distance_km": 75.6
+   },
+   "note": null
+  },
+  {
+   "slug": "joshua-tree",
+   "airport": {
+    "iata": "PSP",
+    "name": "Palm Springs International Airport",
+    "minutes": 55,
+    "source": "site_database",
+    "distance_km": 57.8
+   },
+   "note": null
+  },
+  {
+   "slug": "kenai-fjords-national-park",
+   "airport": {
+    "iata": "ENA",
+    "name": "Kenai Municipal Airport",
+    "minutes": 174,
+    "source": "site_database",
+    "distance_km": 176.4
+   },
+   "note": null
+  },
+  {
+   "slug": "kings-canyon-national-park",
+   "airport": {
+    "iata": "FAT",
+    "name": "Fresno Yosemite International Airport",
+    "minutes": 127,
+    "source": "site_database",
+    "distance_km": 132.6
+   },
+   "note": null
+  },
+  {
+   "slug": "sequoia-national-park",
+   "airport": {
+    "iata": "FAT",
+    "name": "Fresno Yosemite International Airport",
+    "minutes": 125,
+    "source": "site_database",
+    "distance_km": 130.5
+   },
+   "note": null
+  },
+  {
+   "slug": "lassen-volcanic-national-park",
+   "airport": {
+    "iata": "RDD",
+    "name": "Redding Municipal Airport",
+    "minutes": 95,
+    "source": "site_database",
+    "distance_km": 95.0
+   },
+   "note": null
+  },
+  {
+   "slug": "mammoth-cave-national-park",
+   "airport": {
+    "iata": "SDF",
+    "name": "Louisville Muhammad Ali International Airport",
+    "minutes": 104,
+    "source": "site_database",
+    "distance_km": 139.5
+   },
+   "note": null
+  },
+  {
+   "slug": "mesa-verde-national-park",
+   "airport": {
+    "iata": "CEZ",
+    "name": "Cortez Municipal Airport",
+    "minutes": 71,
+    "source": "site_database",
+    "distance_km": 57.9
+   },
+   "note": null
+  },
+  {
+   "slug": "mount-rainier",
+   "airport": {
+    "iata": "SEA",
+    "name": "Seattle-Tacoma International Airport",
+    "minutes": 159,
+    "source": "site_database",
+    "distance_km": 146.8
+   },
+   "note": null
+  },
+  {
+   "slug": "new-river-gorge-national-park",
+   "airport": {
+    "iata": "BKW",
+    "name": "Raleigh County Memorial Airport",
+    "minutes": 53,
+    "source": "site_database",
+    "distance_km": 40.2
+   },
+   "note": null
+  },
+  {
+   "slug": "north-cascades-national-park",
+   "airport": {
+    "iata": "BLI",
+    "name": "Bellingham International Airport",
+    "minutes": 128,
+    "source": "site_database",
+    "distance_km": 139.0
+   },
+   "note": null
+  },
+  {
+   "slug": "olympic",
+   "airport": {
+    "iata": "SEA",
+    "name": "Seattle-Tacoma International Airport",
+    "minutes": 182,
+    "source": "site_database",
+    "distance_km": 204.5
+   },
+   "note": null
+  },
+  {
+   "slug": "pinnacles-national-park",
+   "airport": {
+    "iata": "MRY",
+    "name": "Monterey Regional Airport",
+    "minutes": 106,
+    "source": "site_database",
+    "distance_km": 117.3
+   },
+   "note": null
+  },
+  {
+   "slug": "redwood-national-and-state-parks",
+   "airport": {
+    "iata": "ACV",
+    "name": "California Redwood Coast-Humboldt County Airport",
+    "minutes": 50,
+    "source": "site_database",
+    "distance_km": 52.5
+   },
+   "note": null
+  },
+  {
+   "slug": "rocky-mountain",
+   "airport": {
+    "iata": "DEN",
+    "name": "Denver International Airport",
+    "minutes": 102,
+    "source": "site_database",
+    "distance_km": 121.5
+   },
+   "note": null
+  },
+  {
+   "slug": "saguaro-national-park",
+   "airport": {
+    "iata": "TUS",
+    "name": "Tucson International Airport",
+    "minutes": 29,
+    "source": "site_database",
+    "distance_km": 26.1
+   },
+   "note": null
+  },
+  {
+   "slug": "shenandoah",
+   "airport": {
+    "iata": "CHO",
+    "name": "Charlottesville–Albemarle Airport",
+    "minutes": 63,
+    "source": "site_database",
+    "distance_km": 54.7
+   },
+   "note": null
+  },
+  {
+   "slug": "theodore-roosevelt-national-park",
+   "airport": {
+    "iata": "DIK",
+    "name": "Dickinson Theodore Roosevelt Regional",
+    "minutes": 40,
+    "source": "editorial_estimate_2026-12-13",
+    "distance_km": 52.7
+   },
+   "note": null
+  },
+  {
+   "slug": "voyageurs-national-park",
+   "airport": {
+    "iata": "INL",
+    "name": "Falls International Airport",
+    "minutes": 57,
+    "source": "site_database",
+    "distance_km": 59.7
+   },
+   "note": null
+  },
+  {
+   "slug": "white-sands-national-park",
+   "airport": {
+    "iata": "ELP",
+    "name": "El Paso International",
+    "minutes": 90,
+    "source": "editorial_estimate_2026-12-13",
+    "distance_km": 109.5
+   },
+   "note": null
+  },
+  {
+   "slug": "wind-cave-national-park",
+   "airport": {
+    "iata": "RAP",
+    "name": "Rapid City Regional",
+    "minutes": 60,
+    "source": "editorial_estimate_2026-12-13",
+    "distance_km": 64.0
+   },
+   "note": null
+  },
+  {
+   "slug": "yellowstone",
+   "airport": {
+    "iata": "BZN",
+    "name": "Bozeman Yellowstone International Airport",
+    "minutes": 116,
+    "source": "site_database",
+    "distance_km": 145.3
+   },
+   "note": null
+  },
+  {
+   "slug": "yosemite",
+   "airport": {
+    "iata": "FAT",
+    "name": "Fresno Yosemite International Airport",
+    "minutes": 150,
+    "source": "site_database",
+    "distance_km": 149.5
+   },
+   "note": null
+  },
+  {
+   "slug": "zion",
+   "airport": {
+    "iata": "SGU",
+    "name": "St. George Regional Airport",
+    "minutes": 71,
+    "source": "site_database",
+    "distance_km": 76.0
+   },
+   "note": null
+  }
+ ],
+ "excluded": [
+  {
+   "slug": "channel-islands-national-park",
+   "reason": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)"
+  },
+  {
+   "slug": "dry-tortugas-national-park",
+   "reason": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)"
+  },
+  {
+   "slug": "gates-of-the-arctic-national-park",
+   "reason": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)"
+  },
+  {
+   "slug": "isle-royale-national-park",
+   "reason": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)"
+  },
+  {
+   "slug": "katmai-national-park",
+   "reason": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)"
+  },
+  {
+   "slug": "lake-clark-national-park",
+   "reason": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)"
+  }
+ ],
+ "needs_review": [
+  {
+   "slug": "great-basin-national-park",
+   "reason": "flagged for review (task author)"
+  },
+  {
+   "slug": "petrified-forest-national-park",
+   "reason": "flagged for review (task author)"
+  },
+  {
+   "slug": "wrangell-st-elias-national-park",
+   "reason": "flagged for review (task author)"
+  }
+ ]
+}

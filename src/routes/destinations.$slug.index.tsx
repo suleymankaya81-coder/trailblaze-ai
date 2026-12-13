@@ -1,3 +1,4 @@
+import { Link } from "@/components/site/LocalLink";
 import { areaBestTimeFamily } from "@/lib/seo/families";
 import { countryLabel } from "@/lib/data/countryDirectory";
 import { directoryLocales } from "@/lib/i18n/geoLocales";
@@ -87,6 +88,11 @@ function CountryPage() {
     >
       <CountryExplorationMap country={country} places={places} regions={regions} />
       {featuredParks.length > 0 && <PopularNationalParks parks={featuredParks} />}
+      {country === "us" && (
+        <p className="mt-6 text-sm">
+          <Link to="/airport-to-park" className="font-semibold text-primary underline underline-offset-4">Which airport to fly into for each national park →</Link>
+        </p>
+      )}
     </GeoDirectory>
   );
 }
