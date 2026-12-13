@@ -454,39 +454,63 @@ export type Database = {
       official_access_rules: {
         Row: {
           applies_to: string | null
+          conflict: boolean
+          conflict_source_url: string | null
+          conflict_text: string | null
+          designation: string
           fetched_at: string
           id: string
           notes: string | null
+          park_code: string | null
           place_slug: string
           required_text: string | null
           reviewed: boolean
           rule_type: string
+          scope: string | null
           season_text: string | null
+          season_year: number | null
+          shared_place_slugs: string[] | null
           source_url: string | null
         }
         ComputedFields: never
         Insert: {
           applies_to?: string | null
+          conflict?: boolean
+          conflict_source_url?: string | null
+          conflict_text?: string | null
+          designation?: string
           fetched_at?: string
           id?: string
           notes?: string | null
+          park_code?: string | null
           place_slug: string
           required_text?: string | null
           reviewed?: boolean
           rule_type: string
+          scope?: string | null
           season_text?: string | null
+          season_year?: number | null
+          shared_place_slugs?: string[] | null
           source_url?: string | null
         }
         Update: {
           applies_to?: string | null
+          conflict?: boolean
+          conflict_source_url?: string | null
+          conflict_text?: string | null
+          designation?: string
           fetched_at?: string
           id?: string
           notes?: string | null
+          park_code?: string | null
           place_slug?: string
           required_text?: string | null
           reviewed?: boolean
           rule_type?: string
+          scope?: string | null
           season_text?: string | null
+          season_year?: number | null
+          shared_place_slugs?: string[] | null
           source_url?: string | null
         }
         Relationships: []
