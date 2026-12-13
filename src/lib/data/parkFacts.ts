@@ -215,3 +215,9 @@ export function feesOneLine(f: ParkFactsView): { text: string; annual: string | 
 export function seasonalAccess(f: ParkFactsView): ParkAccess[] {
   return f.access.filter((a) => a.topic === "road" || a.topic === "shuttle");
 }
+
+/** pilot-wave-1: true only when at least one sourced campground names an RV/vehicle length fact -- the
+ * signal pilotSearchText() uses to decide whether "& RV" belongs in the generated title. */
+export function hasSourcedRvData(f: ParkFactsView | null | undefined): boolean {
+  return !!f?.campgrounds.some((c) => !!c.rv_limit);
+}

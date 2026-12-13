@@ -18,6 +18,9 @@ import { climateForPlace } from "@/lib/data/climate.functions";
 import { arrivalService, type ArrivalService } from "@/lib/data/airports.server";
 import { parkFactsFor } from "@/lib/data/parkFacts.server";
 import type { ParkFactsView } from "@/lib/data/parkFacts";
+import { pilotFactsFor } from "@/lib/data/pilotFacts.server";
+import type { PilotFactsBundle } from "@/lib/data/pilotFacts";
+import { isTrustPilot } from "@/lib/data/placePilot";
 import { getOfficialPlace, type OfficialPlace } from "@/lib/official/officialPlace.server";
 import { isUsParkSlug } from "@/lib/official/usParks";
 import { storedDayPoints } from "@/lib/routes/dayRoutePoints.server";
@@ -92,6 +95,9 @@ export type DestinationView = {
   arrival?: ArrivalService | null;
   /** Official nps.gov / recreation.gov facts for this place (pilot parks only; server-side lookup), else null. */
   parkFacts?: ParkFactsView | null;
+  /** pilot-wave-1: this place's airport-park.json row + access-rules.json row (trust-pilot parks only;
+   *  server-side lookup), the generated title/FAQ inputs. Null fields when the place has no such row. */
+  pilotFacts?: PilotFactsBundle | null;
   /** DB-backed NPS fees/campgrounds/visitor-centers/photos (official_* tables), fills gaps parkFacts leaves
    *  open; US park pages only (server-side lookup). See src/lib/official/officialPlace.server.ts. */
   officialPlace?: OfficialPlace | null;
@@ -228,6 +234,8 @@ export const getDestinationPageData = createServerFn({ method: "GET" })
     // US park pages only (official_place_map's 61 reviewed NPS mappings); everywhere else this stays null
     // without a DB round-trip. getOfficialPlace itself also returns null when there is simply no data.
     const officialPlace = isUsParkSlug(dest.slug) ? await getOfficialPlace(dest.slug, localParkFacts) : null;
+    // pilot-wave-1: trust-pilot parks only, same no-DB-round-trip pattern as parkFacts above.
+    const pilotFacts = isTrustPilot(dest.slug) ? pilotFactsFor(dest.slug) : null;
 
     return {
       slug: dest.slug,
@@ -258,6 +266,7 @@ export const getDestinationPageData = createServerFn({ method: "GET" })
       arrival: arrivalService(dest.nearest_airport_code, dest.lat, dest.lng),
       parkFacts: localParkFacts,
       officialPlace,
+      pilotFacts,
       dayRoutePoints: storedDayPoints(dest.slug),
       cardPhotos: placeCardPhotos(dest.slug),
       metaDescription: placeMetaDescription(dest.slug),

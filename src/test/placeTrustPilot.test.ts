@@ -23,9 +23,12 @@ const view = parkFactsFor("yellowstone", new Date("2026-12-11"));
 const page = readFileSync("src/components/destination/DestinationPageView.tsx", "utf8");
 
 describe("place trust pilot", () => {
-  it("covers Yellowstone only until the owner approves the page", () => {
-    expect(PLACE_TRUST_PILOT).toEqual(["yellowstone"]);
-    expect(isTrustPilot("yosemite")).toBe(false);
+  it("covers Yellowstone plus wave 1 (pilot-wave-1); wave 2/3 stay empty", () => {
+    expect(PLACE_TRUST_PILOT).toEqual([
+      "yellowstone", "yosemite", "zion", "grand-canyon", "glacier", "acadia", "rocky-mountain", "grand-teton", "arches-national-park", "great-smoky-mountains",
+    ]);
+    expect(isTrustPilot("yosemite")).toBe(true);
+    expect(isTrustPilot("denali-national-park")).toBe(false);
   });
 
   it("shows entrance fees and in-park campgrounds on the place page, each with its source line", () => {
@@ -143,26 +146,39 @@ describe("place trust pilot", () => {
     }
   });
 
-  it("answers the Bozeman and RV questions with the stored campground figures", () => {
+  // pilot-wave-1: the airport and RV-camping answers that used to be hand-written here are now generated
+  // for every trust-pilot park from stored data (see src/test/pilotFaqs.test.ts) instead of being written
+  // per park; destinationAnswers.ts keeps only Yellowstone's 3 pre-existing editorial suggestions.
+  it("keeps only Yellowstone's original 3 editorial answers in destinationAnswers.ts (the generated ones live elsewhere)", () => {
     const answers = getDestinationAnswers("yellowstone")?.answers ?? [];
-    expect(answers.map((a) => a.question)).toEqual(expect.arrayContaining(["Can I fly into Bozeman for Yellowstone?", "Can I camp in an RV inside Yellowstone?"]));
-    const rv = answers.find((a) => a.question.includes("RV"))?.answer ?? "";
-    const limits = (view?.campgrounds ?? []).map((c) => ({ name: c.name.value, ft: Number(/(\d+) ft/.exec(String(c.rv_limit?.value ?? ""))?.[1]), hookups: String(c.hookups?.value ?? "") }));
-    const min = limits.reduce((a, b) => (b.ft < a.ft ? b : a));
-    const max = limits.reduce((a, b) => (b.ft > a.ft ? b : a));
-    expect(rv).toContain(`${min.ft} ft at ${min.name}`);
-    expect(rv).toContain(`${max.ft} ft at ${max.name}`);
-    expect(limits.filter((l) => /full hookups/i.test(l.hookups)).map((l) => l.name)).toEqual([max.name]);
+    expect(answers).toHaveLength(3);
+    expect(answers.map((a) => a.question)).toEqual([
+      "How many days should I spend in Yellowstone?",
+      "Which Yellowstone sights fit a three-day trip?",
+      "Do I need a reservation to enter Yellowstone?",
+    ]);
   });
 
-  it("uses the airport and car/RV search title and description in every language", () => {
+  it("uses the generated airport and car/RV search title and description, with an input built from real data", () => {
+    const input = { parkName: "Yellowstone", airportIata: "BZN", airportName: "Bozeman Yellowstone International Airport", dayCount: 3, hasRvData: true };
     for (const locale of ["en", "de", "fr"] as const) {
-      const t = pilotSearchText("yellowstone", locale);
+      const t = pilotSearchText("yellowstone", input, locale);
       expect(t?.title).toContain("BZN");
+      expect(t?.title).toContain("RV");
       expect(t?.title.length).toBeLessThanOrEqual(60);
       expect(t?.description.length).toBeGreaterThanOrEqual(70);
       expect(t?.description.length).toBeLessThanOrEqual(160);
     }
-    expect(pilotSearchText("yosemite")).toBeNull();
+    // No stored airport -> no title (never a half-built one).
+    expect(pilotSearchText("yellowstone", { ...input, airportIata: null })).toBeNull();
+    // Not a pilot park -> no title, even with a full input.
+    expect(pilotSearchText("denali-national-park", input)).toBeNull();
+  });
+
+  it("drops the RV wording from the title when the park has no sourced RV/campground-length data", () => {
+    const input = { parkName: "Arches", airportIata: "CNY", airportName: "Canyonlands Regional Airport", dayCount: 3, hasRvData: false };
+    const t = pilotSearchText("arches-national-park", input);
+    expect(t?.title).not.toContain("RV");
+    expect(t?.description).not.toContain(" RV ");
   });
 });

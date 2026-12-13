@@ -8,27 +8,9 @@
  */
 import { Link } from "@/components/site/LocalLink";
 import { destinationPath } from "@/lib/routes/paths";
-import type { AirportParkRow } from "@/lib/data/airportPark";
+import { formatDriveBand, type AirportParkRow } from "@/lib/data/airportPark";
 
 const linkCls = "font-semibold text-primary underline underline-offset-4";
-
-/** minutes is always a multiple of 30 (see driveBand() in airportPark.ts): "1½", "2", "½" ... */
-function hourLabel(minutes: number): string {
-  const whole = Math.floor(minutes / 60);
-  const half = minutes % 60 === 30;
-  if (whole === 0) return "½";
-  return half ? `${whole}½` : `${String(whole)}`;
-}
-
-function formatDrive(a: { driveBandMinutes: [number, number]; longHaul: boolean }, locale: "en" | "de"): string {
-  const [low, high] = a.driveBandMinutes;
-  const unit = locale === "de" ? "Std." : "h";
-  if (a.longHaul) {
-    const hours = Math.max(1, Math.floor(low / 60));
-    return locale === "de" ? `mehr als ${hours} Stunden` : `more than ${hours} hours`;
-  }
-  return `${hourLabel(low)}–${hourLabel(high)} ${unit}`;
-}
 
 const TEXT = {
   en: {
@@ -60,7 +42,7 @@ function DriveCell({ row, locale }: { row: AirportParkRow; locale: "en" | "de" }
   const t = TEXT[locale];
   return (
     <>
-      {formatDrive(row.airport, locale)} <span className="text-muted-foreground">({t.estimate})</span>
+      {formatDriveBand(row.airport, locale)} <span className="text-muted-foreground">({t.estimate})</span>
     </>
   );
 }

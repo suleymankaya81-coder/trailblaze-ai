@@ -178,6 +178,15 @@ function buildRow(park: AccessPark, names: Record<string, string>): AccessRow {
   };
 }
 
+/** pilot-wave-1: this one place's row (whichever national park unit it belongs to), or null if the slug
+ * is not in the file at all. Reuses the exact same row-building logic the `/no-reservation` table uses, so
+ * a generated per-place FAQ can never disagree with that table. `names` may be `{}` -- the place's own
+ * link/name is not needed by a caller that only wants `entryRule`/`conflictRules`/`sourceUrl`. */
+export function rowForSlug(slug: string, file: AccessRulesFile, names: Record<string, string> = {}): AccessRow | null {
+  const park = file.parks.find((p) => slugsFor(p).includes(slug));
+  return park ? buildRow(park, names) : null;
+}
+
 /**
  * `names`: slug -> published destination name, for every slug that currently has a published page (so an
  * unpublished park's name is never linked, only shown as plain text). `file`: the raw access-rules.json.

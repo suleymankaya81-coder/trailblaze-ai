@@ -1,11 +1,12 @@
 import { T, useLocale } from "@/lib/i18n";
 import { ExternalLink } from "lucide-react";
-import { visibleDestinationAnswers } from "@/lib/seo/visibleAnswers";
+import { placePageAnswers } from "@/lib/seo/visibleAnswers";
+import type { DestinationView } from "@/lib/data/destinations.functions";
 
 // The same helper feeds the FAQPage JSON-LD, so the markup mirrors exactly what is shown here.
-export function DestinationAnswers({ slug }: { slug: string }) {
+export function DestinationAnswers({ dest }: { dest: DestinationView }) {
   const locale = useLocale();
-  const guide = visibleDestinationAnswers(slug, locale);
+  const guide = placePageAnswers(dest.slug, locale, { parkName: dest.name, npsUrl: dest.parkFacts?.park.nps_url ?? "", facts: dest.pilotFacts, parkFacts: dest.parkFacts });
   if (!guide) return null;
   return <section aria-labelledby="travel-answers" className="border-y border-border py-7">
     <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
