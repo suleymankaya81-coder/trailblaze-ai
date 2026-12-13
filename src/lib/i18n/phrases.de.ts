@@ -434,6 +434,11 @@ export const DE_PHRASES: Record<string, string> = {
   // so it stayed in English on every /de hub page (fly-and-drive, no-reservation, rv-camping).
   "Search a place": "Reiseziel suchen",
   "Search a place or airport code": "Reiseziel oder Flughafencode suchen",
+  // de-nores-seo-fix: /de/no-reservation's title/description had no entry here, so deHead() was silently
+  // falling back to the English text (canonical/hreflang were already correct via deHead()'s own path rewrite).
+  "National Park Reservations & Backup Plans — WildParkRoutes": "Nationalpark-Reservierungen & Alternativen – WildParkRoutes",
+  "National park reservations explained: timed-entry rules, permit lotteries, workarounds and nearby alternatives — 60 national parks, official NPS sources.":
+    "Nationalpark-Reservierungen erklärt: Zeitfenster-Regeln, Permit-Lotterien, Workarounds und Alternativen in der Nähe — 60 Nationalparks, offizielle NPS-Quellen.",
   // airport-guide-1: /de/airport-to-park's title/description (deHead() looks these up by their exact
   // English text; without an entry here the German page would show the English meta).
   "Airport to National Park: Where to Fly and Drive Times": "Flughafen zum Nationalpark: wohin fliegen und Fahrzeiten",
