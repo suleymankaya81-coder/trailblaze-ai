@@ -434,6 +434,11 @@ export const DE_PHRASES: Record<string, string> = {
   // so it stayed in English on every /de hub page (fly-and-drive, no-reservation, rv-camping).
   "Search a place": "Reiseziel suchen",
   "Search a place or airport code": "Reiseziel oder Flughafencode suchen",
+  // airport-guide-1: /de/airport-to-park's title/description (deHead() looks these up by their exact
+  // English text; without an entry here the German page would show the English meta).
+  "Airport to National Park: Where to Fly and Drive Times": "Flughafen zum Nationalpark: wohin fliegen und Fahrzeiten",
+  "Which airport to fly into for each US national park, with approximate drive times and links to trip guides.":
+    "Welcher Flughafen für jeden US-Nationalpark am nächsten liegt, mit ungefähren Fahrzeiten und Links zu Reiseführern.",
 };
 
 // Phrases with a variable part ($1, $2 are kept as-is).

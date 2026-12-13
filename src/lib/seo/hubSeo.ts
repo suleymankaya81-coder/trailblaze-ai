@@ -87,6 +87,16 @@ export const HUB_SEO = {
       "National park reservations explained: timed-entry rules, workarounds and nearby alternatives when you can't get a spot.",
     ],
   ),
+  // airport-guide-1: "airport to national park" ~ low but exact-match volume; a distinct phrase from
+  // fly-and-drive (which targets "closest airport to <place>" per place, not a cross-park overview table).
+  airportToPark: hub(
+    "airport to national park",
+    [`Airport to National Park: Where to Fly and Drive Times${BRAND}`, "Airport to National Park: Where to Fly and Drive Times"],
+    [
+      "Which airport to fly into for each US national park, with approximate drive times and links to trip guides.",
+      "The nearest airport for each US national park, with approximate drive times -- estimates, not live traffic.",
+    ],
+  ),
   // "cycling gear" 5.4k/mo; "bike gear" 6.6k/mo.
   gear: hub(
     "cycling gear",

@@ -186,6 +186,9 @@ export function AccessTable({ sections }: { sections: AccessSections }) {
       <Section id="access-not-required" heading="NPS states no reservation is needed to enter" rows={sections.notRequired} />
       <Section id="access-none-listed" heading="Not stated on the NPS pages we read — check before you go" rows={sections.noneListed} />
       {sections.seashore && <SeashoreNote row={sections.seashore} />}
+      <p className="mt-6 text-sm">
+        <Link to="/airport-to-park" className={linkCls}>Which airport to fly into for each national park →</Link>
+      </p>
     </section>
   );
 }

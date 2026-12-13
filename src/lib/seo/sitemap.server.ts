@@ -11,7 +11,9 @@ import { hreflangLocales, localeIndexing } from "./localeGate";
 import { areaBestTimeFamily, flyDriveFamily, noReservationFamily, placeGuideFamily, placePageFamily, rvCampingFamily } from "./families";
 import bestTimeAreas from "@/data/best-time-areas.json";
 
-const STATIC_PATHS = ["/", "/destinations", "/about", "/contact", "/privacy", "/terms", "/affiliate-disclosure", "/data-sources", "/road-trips", "/corridors", "/trip-guides", "/national-park-trip-planner", "/fly-and-drive", "/rv-camping", "/no-reservation", ...CORRIDORS.filter((c) => !c.pilot).map((c) => `/corridors/${c.slug}`), "/gear", "/gear/7-bikepacking-essentials", "/gear/best-cycling-accessories", "/gear/bike-repair-kit-essentials", ...["camping", "hiking", "cycling", "lights", "apparel", "eyewear", "bags"].map((k) => `/gear/category/${k}`)];
+const STATIC_PATHS = ["/", "/destinations", "/about", "/contact", "/privacy", "/terms", "/affiliate-disclosure", "/data-sources", "/road-trips", "/corridors", "/trip-guides", "/national-park-trip-planner", "/fly-and-drive", "/rv-camping", "/no-reservation", "/airport-to-park", "/de/airport-to-park", ...CORRIDORS.filter((c) => !c.pilot).map((c) => `/corridors/${c.slug}`), "/gear", "/gear/7-bikepacking-essentials", "/gear/best-cycling-accessories", "/gear/bike-repair-kit-essentials", ...["camping", "hiking", "cycling", "lights", "apparel", "eyewear", "bags"].map((k) => `/gear/category/${k}`)];
+// airport-guide-1: /de/airport-to-park is listed explicitly (unlike /de/no-reservation, fixed separately
+// in PR #39 / de-nores-seo-fix) so this page's German version is actually discoverable in the sitemap.
 const BASE_URL = SITE_ORIGIN;
 const GUIDE_TYPES = ["best-time-to-visit", "things-to-do", "itinerary", "glamping"] as const;
 

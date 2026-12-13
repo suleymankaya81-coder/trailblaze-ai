@@ -95,6 +95,11 @@ export function Page(): React.ReactElement {
             </Link>
           </p>
         )}
+        {locale === "en" && (
+          <p className="mt-6 text-sm">
+            <Link to="/airport-to-park" className="font-semibold text-primary underline underline-offset-4">Which airport to fly into for each national park →</Link>
+          </p>
+        )}
       </main>
       <Footer />
     </div>
