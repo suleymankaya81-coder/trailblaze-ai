@@ -127,7 +127,7 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
         <section id="trip-plan" aria-label={tp("Know before you go")} className="scroll-mt-40 space-y-8">
           <OfficialAlerts slug={dest.slug} />
           {dest.travelPlan && <LocalIntel plan={dest.travelPlan} {...(pilot && dest.officialPlace ? { omit: ["access"] } : {})} />}
-          <DestinationAnswers slug={dest.slug} />
+          <DestinationAnswers dest={dest} />
         </section>
 
         <div id="trip-booking" className="scroll-mt-40"><BookingStepsStrip slug={dest.slug} name={dest.name} airportCode={dest.airportCode} anchors access={accessKind(dest.slug, dest.accessType)} gear={!pilot} /></div>

@@ -1,4 +1,5 @@
 import { pilotSearchText } from "@/lib/data/placePilot";
+import { pilotContentFlags } from "@/lib/data/pilotFacts";
 import { SITE_ORIGIN } from "@/config/site";
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { destinationPath } from "@/lib/routes/paths";
@@ -12,7 +13,7 @@ import { deGeoCrumbs, deMeta } from "@/lib/i18n/deSeo";
 import { destinationGeo } from "@/lib/routes/paths";
 import { regionName } from "@/lib/seo/breadcrumbs";
 import { buildDestinationJsonLd } from "@/lib/seo/destinationJsonLd";
-import { visibleAnswerFaqs } from "@/lib/seo/visibleAnswers";
+import { placePageAnswerFaqs } from "@/lib/seo/visibleAnswers";
 import { hreflangLinks } from "@/lib/seo/hreflang";
 import { hreflangLocales, localeIndexing } from "@/lib/seo/localeGate";
 import { translateDest } from "@/lib/i18n/translateDest";
@@ -42,9 +43,17 @@ export const Route = createFileRoute("/de/destinations/$slug/$region/$place/")({
     const { tr, dest } = loaderData;
     const url = `${SITE_ORIGIN}${destinationPath(dest.slug, "de")}`;
     const crumbs = placeCrumbsDe(dest.slug, tr.name);
+    const pilotFlags = pilotContentFlags(dest.slug, dest.accessType, dest.pilotFacts, dest.parkFacts);
+    const reviewed = pilotSearchText(dest.slug, {
+      parkName: dest.name,
+      airportIata: dest.pilotFacts?.airport?.iata ?? null,
+      airportName: dest.pilotFacts?.airport?.name ?? null,
+      dayCount: dest.travelPlan?.days.length ?? null,
+      ...pilotFlags,
+    }, "de");
     return {
       meta: [
-        ...deMeta(pilotSearchText(dest.slug, "de")?.title ?? placeTitle(titleName(tr.name || dest.name, dest.slug), "de"), pilotSearchText(dest.slug, "de")?.description ?? travelDescription(dest, "destination", tr.metaDescription, "de"), url),
+        ...deMeta(reviewed?.title ?? placeTitle(titleName(tr.name || dest.name, dest.slug), "de"), reviewed?.description ?? travelDescription(dest, "destination", tr.metaDescription, "de"), url),
         ...(localeIndexing(dest.slug, "de").robots ? [{ name: "robots", content: localeIndexing(dest.slug, "de").robots! }] : []),
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary_large_image" },
@@ -52,7 +61,7 @@ export const Route = createFileRoute("/de/destinations/$slug/$region/$place/")({
       ],
       links: [{ rel: "canonical", href: url }, ...hreflangLinks(destinationPath(dest.slug), hreflangLocales(dest.slug, ["en", ...loaderData.locales.filter(isLocale)]))],
       // Same types as the English page (TouristDestination, WebPage, TouristTrip, BreadcrumbList, FAQPage where shown), in de.
-      scripts: [{ id: "destination-jsonld", type: "application/ld+json", children: JSON.stringify(buildDestinationJsonLd(dest, url, visibleAnswerFaqs(dest.slug, "de"), { locale: "de", crumbs })).replace(/</g, "\\u003c") }],
+      scripts: [{ id: "destination-jsonld", type: "application/ld+json", children: JSON.stringify(buildDestinationJsonLd(dest, url, placePageAnswerFaqs(dest.slug, "de", { parkName: dest.name, npsUrl: dest.parkFacts?.park.nps_url ?? "", accessType: dest.accessType, facts: dest.pilotFacts, parkFacts: dest.parkFacts }), { locale: "de", crumbs })).replace(/</g, "\\u003c") }],
     };
   },
   component: Page,
