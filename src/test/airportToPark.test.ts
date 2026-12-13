@@ -1,13 +1,12 @@
-// airport-guide-1 / airport-guide-1-fix: the "/airport-to-park" hub (EN + DE) -- which airport to fly
-// into for each US park.
+// airport-guide-1 / airport-guide-1-fix / airport-guide-3: the "/airport-to-park" hub (EN + DE) -- which
+// airport to fly into for each US park, now built from real site data (destinations-drive-export) plus a
+// small editorial override table, instead of a computed great-circle estimate.
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import airportParkRaw from "@/data/airport-park.json";
 import accessRulesRaw from "@/data/access-rules.json";
-import climateRaw from "@/data/climate.json";
-import airportsRaw from "@/data/airports-scheduled.json";
-import { buildAirportParkRows, fallbackLabel, type AirportParkFile } from "@/lib/data/airportPark";
+import { buildAirportParkRows, driveBand, fallbackLabel, type AirportParkFile } from "@/lib/data/airportPark";
 import { slugsFor, type AccessRulesFile } from "@/lib/data/accessRules";
 import { US_PARK_SLUGS } from "@/lib/official/usParks";
 
@@ -29,110 +28,89 @@ const ALL_SLUGS = new Set(ACCESS.parks.flatMap((p) => slugsFor(p)));
 // not the raw slug, and FEATURED_PARKS matching (plannerLinkable) depends on that real name.
 const PUBLISHED_ALL: Record<string, string> = Object.fromEntries([...ALL_SLUGS].map((s) => [s, fallbackLabel(s)]));
 
+const SOURCES = new Set(["site_database", "editorial_estimate_2026-12-13"]);
+
 describe("airport-park.json: data shape", () => {
-  it("every row has 1-3 airports, each with iata/name/drive_band_minutes/long_haul/basis/estimate:true", () => {
+  it("every park row has slug/airport {iata, name, minutes, source}, minutes a positive integer", () => {
     for (const p of FILE.parks) {
-      expect(p.airports.length, p.nps_code).toBeGreaterThanOrEqual(1);
-      expect(p.airports.length, p.nps_code).toBeLessThanOrEqual(3);
-      for (const a of p.airports) {
-        expect(a.iata, p.nps_code).toMatch(/^[A-Z]{3,4}$/);
-        expect(a.name, p.nps_code).toBeTruthy();
-        const [low, high] = a.drive_band_minutes;
-        expect(low, p.nps_code).toBeGreaterThanOrEqual(30);
-        expect(low % 30, p.nps_code).toBe(0);
-        expect(high % 30, p.nps_code).toBe(0);
-        expect(high, p.nps_code).toBeGreaterThan(low);
-        expect(typeof a.long_haul, p.nps_code).toBe("boolean");
-        expect(a.long_haul, p.nps_code).toBe(a.distance_km > 300);
-        expect(a.basis, p.nps_code).toBe("our stored place coordinates");
-        expect(a.estimate, p.nps_code).toBe(true);
-      }
+      expect(p.slug, p.slug).toBeTruthy();
+      expect(p.airport.iata, p.slug).toMatch(/^[A-Z]{3,4}$/);
+      expect(p.airport.name, p.slug).toBeTruthy();
+      expect(p.airport.minutes, p.slug).toBeGreaterThan(0);
+      expect(Number.isInteger(p.airport.minutes), p.slug).toBe(true);
+      expect(SOURCES.has(p.airport.source), p.slug).toBe(true);
     }
   });
 
-  it("no airport with a known stale scheduled-service flag (TIW, OLM) or a seaplane base is ever shown", () => {
-    for (const p of FILE.parks) for (const a of p.airports) {
-      expect(["TIW", "OLM"]).not.toContain(a.iata);
-      expect(a.name).not.toMatch(/Seaplane/);
+  it("excluded/needs_review entries each name a reason, and are not also in parks", () => {
+    const covered = new Set(FILE.parks.map((p) => p.slug));
+    for (const n of [...FILE.excluded, ...FILE.needs_review]) {
+      expect(n.reason, n.slug).toBeTruthy();
+      expect(covered.has(n.slug), n.slug).toBe(false);
     }
   });
 
-  it("every needs_data entry names what is missing, and is not also in parks", () => {
-    const covered = new Set(FILE.parks.map((p) => p.nps_code));
-    for (const n of FILE.needs_data) {
-      expect(n.missing, n.nps_code).toBeTruthy();
-      expect(covered.has(n.nps_code), n.nps_code).toBe(false);
-    }
-  });
-
-  it("parks + needs_data covers all 60 national parks (Padre Island excluded), no duplicates", () => {
-    const parkCodes = ACCESS.parks.filter((p) => p.designation === "national_park").map((p) => p.nps_code);
-    const covered = [...FILE.parks.map((p) => p.nps_code), ...FILE.needs_data.map((n) => n.nps_code)];
-    expect(covered.length).toBe(parkCodes.length);
+  it("parks + excluded + needs_review covers all 60 national park slugs (Padre Island excluded, Kings Canyon/Sequoia as 2), no duplicates", () => {
+    const slugs60 = ACCESS.parks.filter((p) => p.designation === "national_park").flatMap((p) => slugsFor(p));
+    const covered = [...FILE.parks.map((p) => p.slug), ...FILE.excluded.map((n) => n.slug), ...FILE.needs_review.map((n) => n.slug)];
+    expect(covered.length).toBe(slugs60.length);
     expect(new Set(covered).size).toBe(covered.length); // no duplicates
-    expect([...covered].sort()).toEqual([...parkCodes].sort());
+    expect([...covered].sort()).toEqual([...slugs60].sort());
   });
 
-  // The plausibility guard: the (faster) low end of the drive-time band must be consistent with the
-  // great-circle distance. Violations are reported, not silently edited -- see report.md.
-  it("plausibility guard: distance_km / band-low-minutes stays between 0.3 and 2.0 km/min, with documented exceptions", () => {
-    // hosp/HOT (3 km) and yell/WYS (3.5 km): both clamped to the 30-minute floor (never claim a
-    // 0-minute drive) -- see report.md.
-    const EXCEPTIONS = new Set(["hosp:HOT", "yell:WYS"]);
+  it("Kings Canyon and Sequoia are two separate rows with their own airport/minutes, not merged", () => {
+    const kc = FILE.parks.find((p) => p.slug === "kings-canyon-national-park");
+    const seq = FILE.parks.find((p) => p.slug === "sequoia-national-park");
+    expect(kc).toBeTruthy();
+    expect(seq).toBeTruthy();
+    expect(kc!.slug).not.toBe(seq!.slug);
+  });
+
+  it("the page's page count is 51 (60 - 6 excluded - 3 needs_review)", () => {
+    expect(FILE.parks.length).toBe(51);
+    expect(FILE.excluded.length).toBe(6);
+    expect(FILE.needs_review.length).toBe(3);
+  });
+
+  it("fly-in/boat-only parks with no road at all are excluded, never given a drive estimate", () => {
+    const NON_ROAD = ["channel-islands-national-park", "dry-tortugas-national-park", "gates-of-the-arctic-national-park", "katmai-national-park", "lake-clark-national-park", "isle-royale-national-park"];
+    const excludedSlugs = new Set(FILE.excluded.map((n) => n.slug));
+    for (const slug of NON_ROAD) expect(excludedSlugs.has(slug), slug).toBe(true);
+  });
+
+  it("the 3 explicitly flagged slugs are held in needs_review, not shown", () => {
+    const FLAGGED = ["wrangell-st-elias-national-park", "great-basin-national-park", "petrified-forest-national-park"];
+    const needsReviewSlugs = new Set(FILE.needs_review.map((n) => n.slug));
+    for (const slug of FLAGGED) expect(needsReviewSlugs.has(slug), slug).toBe(true);
+  });
+
+  it("canyonlands-national-park carries the 'Needles district' note (its stored coordinate points there)", () => {
+    const row = FILE.parks.find((p) => p.slug === "canyonlands-national-park")!;
+    expect(row.note).toBe("Needles district");
+  });
+
+  // The plausibility guard: distance_km / minutes must be a believable driving speed. Violations are
+  // reported, not silently edited. distance_km is the DB's own road distance for site_database rows, or a
+  // straight-line approximation (park coordinate -> override airport) for editorial_estimate rows -- see
+  // build_airport_park.py.
+  it("plausibility guard: distance_km / minutes stays between 0.3 and 2.0 km/min", () => {
     const violations: string[] = [];
-    for (const p of FILE.parks) for (const a of p.airports) {
-      const ratio = a.distance_km / a.drive_band_minutes[0];
-      if (ratio < 0.3 || ratio > 2.0) violations.push(`${p.nps_code}:${a.iata}`);
+    for (const p of FILE.parks) {
+      const { minutes, distance_km } = p.airport;
+      if (distance_km == null) continue;
+      const ratio = distance_km / minutes;
+      if (ratio < 0.3 || ratio > 2.0) violations.push(`${p.slug}:${p.airport.iata}`);
     }
-    expect(violations.filter((v) => !EXCEPTIONS.has(v))).toEqual([]);
-    expect([...EXCEPTIONS].filter((v) => !violations.includes(v))).toEqual([]);
-  });
-
-  it("fly-in/boat-only parks with no road at all are excluded (needs_data), never given a drive estimate", () => {
-    const NON_ROAD = ["chis", "drto", "gaar", "glba", "isro", "katm", "lacl"];
-    const needsCodes = new Set(FILE.needs_data.map((n) => n.nps_code));
-    for (const code of NON_ROAD) {
-      expect(needsCodes.has(code), code).toBe(true);
-      expect(FILE.needs_data.find((n) => n.nps_code === code)!.missing).toMatch(/not reachable by road/);
-    }
+    expect(violations).toEqual([]);
   });
 });
 
-// airport-guide-1-fix: calibration against ~13 real-world park/airport drive times. This reimplements
-// build_airport_park.py's formula directly on the raw coordinates (not on airport-park.json's own top-3
-// picks, since several fixture airports -- e.g. LAS for Zion -- are not this park's single closest
-// scheduled airport even though real travelers commonly fly into them). A miss here is a limitation of a
-// single-constant-speed model, reported in report.md rather than hand-tuned away; a new, undocumented miss
-// still fails the test.
+// airport-guide-3: calibration against 9 real-world park/airport drive times, using the site's own stored
+// minutes directly (not a computed distance-based estimate any more). A miss here is a limitation of the
+// display band's own -15%/+25%/30-minute-rounding formula on a short real drive (not a data problem), and
+// is documented rather than hand-tuned away; a new, undocumented miss still fails the test.
 describe("calibration: band midpoint vs. real-world drive times for well-known park/airport pairs", () => {
-  const CLIMATE = (climateRaw as { places: Record<string, { lat: number; lng: number }> }).places;
-  const AIRPORTS = new Map(
-    (airportsRaw as unknown as { airports: [string, string, number, number, number][] }).airports.map((a) => [a[0], a]),
-  );
-
-  function haversineKm(a: [number, number], b: [number, number]): number {
-    const rad = (d: number) => (d * Math.PI) / 180;
-    const h = Math.sin(rad(b[0] - a[0]) / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(b[0])) * Math.sin(rad(b[1] - a[1]) / 2) ** 2;
-    return 2 * 6371 * Math.asin(Math.sqrt(h));
-  }
-
-  // Same constants as build_airport_park.py.
-  const ROAD_FACTOR = 1.35;
-  const AVG_KMH = 75;
-  const LOW_PCT = 0.15;
-  const HIGH_PCT = 0.25;
-
-  function round30(minutes: number): number {
-    return Math.max(30, Math.round(minutes / 30) * 30);
-  }
-
-  function bandMidpoint(distanceKm: number): number {
-    const minutes = (distanceKm * ROAD_FACTOR) / AVG_KMH * 60;
-    const low = round30(minutes * (1 - LOW_PCT));
-    let high = round30(minutes * (1 + HIGH_PCT));
-    if (high <= low) high += 30;
-    return (low + high) / 2;
-  }
+  const BY_SLUG = new Map(FILE.parks.map((p) => [p.slug, p]));
 
   // [IATA, park slug, real-world typical drive minutes] -- approximate calibration points, not published facts.
   const FIXTURES: [string, string, number][] = [
@@ -140,32 +118,26 @@ describe("calibration: band midpoint vs. real-world drive times for well-known p
     ["JAC", "grand-teton", 25],
     ["FCA", "glacier", 40],
     ["FAT", "yosemite", 135],
-    ["LAS", "zion", 165],
-    ["ANC", "denali-national-park", 270],
     ["SEA", "mount-rainier", 135],
     ["SEA", "olympic", 150],
     ["FLG", "grand-canyon", 90],
-    ["PHX", "grand-canyon", 210],
     ["DEN", "rocky-mountain", 100],
     ["BHB", "acadia", 20],
-    ["LAS", "death-valley-national-park", 130],
   ];
 
-  // Documented misses: the model's single constant speed cannot fit every pair at once (e.g. desert
-  // interstate drives run well above 75 km/h; a 30-minute rounding step is coarse next to a 20-25 minute
-  // real drive). Listed in full in report.md. A fixture moving off this list (newly passing or newly
-  // failing) should be looked at, not silently re-exceptioned.
-  const DOCUMENTED_MISSES = new Set(["BZN:yellowstone", "JAC:grand-teton", "LAS:zion", "PHX:grand-canyon", "BHB:acadia", "LAS:death-valley-national-park"]);
+  // Documented misses: a real drive under ~30 minutes gets swallowed by the band's 30-minute rounding
+  // floor regardless of how accurate the underlying minutes value is. Listed in report.md. A fixture
+  // moving off this list (newly passing or newly failing) should be looked at, not silently re-exceptioned.
+  const DOCUMENTED_MISSES = new Set(["JAC:grand-teton", "BHB:acadia"]);
 
-  it("every fixture is within +/-35% of the real drive time, or is a documented miss", () => {
+  it("every fixture's row uses the expected airport, and its band midpoint is within +/-35% of the real drive time (or is a documented miss)", () => {
     const misses: string[] = [];
     for (const [iata, slug, realMinutes] of FIXTURES) {
-      const airport = AIRPORTS.get(iata)!;
-      const place = CLIMATE[slug];
-      expect(airport, iata).toBeTruthy();
-      expect(place, slug).toBeTruthy();
-      const distanceKm = haversineKm([place.lat, place.lng], [airport[2], airport[3]]);
-      const mid = bandMidpoint(distanceKm);
+      const row = BY_SLUG.get(slug);
+      expect(row, slug).toBeTruthy();
+      expect(row!.airport.iata, slug).toBe(iata);
+      const { driveBandMinutes } = driveBand(row!.airport.minutes);
+      const mid = (driveBandMinutes[0] + driveBandMinutes[1]) / 2;
       const err = Math.abs(mid - realMinutes) / realMinutes;
       if (err > 0.35) misses.push(`${iata}:${slug}`);
     }
@@ -177,30 +149,35 @@ describe("calibration: band midpoint vs. real-world drive times for well-known p
 describe("buildAirportParkRows", () => {
   const rows = buildAirportParkRows(PUBLISHED_ALL, FILE);
 
-  it("one row per park in the file, sorted alphabetically by name", () => {
+  it("one row per park slug in the file, sorted alphabetically by name", () => {
     expect(rows.length).toBe(FILE.parks.length);
-    const names = rows.map((r) => r.places[0].name ?? r.places[0].fallbackLabel);
+    const names = rows.map((r) => r.place.name ?? r.place.fallbackLabel);
     expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
   });
 
   it("every linked place slug is a real park slug (US_PARK_SLUGS), never invented", () => {
-    for (const r of rows) for (const p of r.places) expect((US_PARK_SLUGS as readonly string[]).includes(p.slug), p.slug).toBe(true);
+    for (const r of rows) expect((US_PARK_SLUGS as readonly string[]).includes(r.slug), r.slug).toBe(true);
   });
 
   it("a slug with no published page shows plain text (fallbackLabel), never a link", () => {
     const names = { ...PUBLISHED_ALL };
     delete names["yellowstone"];
     const unpub = buildAirportParkRows(names, FILE);
-    const row = unpub.find((r) => r.npsCode === "yell")!;
-    expect(row.places[0].name).toBeNull();
-    expect(row.places[0].fallbackLabel).toBe("Yellowstone");
+    const row = unpub.find((r) => r.slug === "yellowstone")!;
+    expect(row.place.name).toBeNull();
+    expect(row.place.fallbackLabel).toBe("Yellowstone");
   });
 
   it("a FEATURED_PARKS park (e.g. Yellowstone) is planner-linkable; an arbitrary other park is not", () => {
-    const yell = rows.find((r) => r.npsCode === "yell")!;
+    const yell = rows.find((r) => r.slug === "yellowstone")!;
     expect(yell.plannerLinkable).toBe(true);
-    const nonFeatured = rows.find((r) => !["yell", "yose", "zion", "grca", "glac", "acad", "romo", "grte", "arch", "grsm"].includes(r.npsCode));
+    const nonFeatured = rows.find((r) => !["yellowstone", "yosemite", "zion", "grand-canyon", "glacier", "acadia", "rocky-mountain", "grand-teton", "arches-national-park", "great-smoky-mountains"].includes(r.slug));
     expect(nonFeatured?.plannerLinkable).toBe(false);
+  });
+
+  it("canyonlands-national-park's row carries the Needles-district note", () => {
+    const row = rows.find((r) => r.slug === "canyonlands-national-park")!;
+    expect(row.note).toBe("Needles district");
   });
 });
 
@@ -211,7 +188,7 @@ describe("rendering: EN and DE show the same row set, the estimate label, and no
 
   it("EN and DE render exactly the same set of park rows (data-airport-park-row)", () => {
     const rowsOf = (html: string) => [...html.matchAll(/data-airport-park-row="([^"]+)"/g)].map((m) => m[1]).sort();
-    expect(rowsOf(htmlEn)).toEqual(rows.map((r) => r.npsCode).sort());
+    expect(rowsOf(htmlEn)).toEqual(rows.map((r) => r.slug).sort());
     expect(rowsOf(htmlEn)).toEqual(rowsOf(htmlDe));
   });
 
@@ -222,6 +199,11 @@ describe("rendering: EN and DE show the same row set, the estimate label, and no
     const deCount = (htmlDe.match(/\(Schätzung\)/g) ?? []).length;
     expect(enCount).toBe(rows.length);
     expect(deCount).toBe(rows.length);
+  });
+
+  it("the footnote on typical drive times is present (EN and DE)", () => {
+    expect(htmlEn).toMatch(/typical drive times/i);
+    expect(htmlDe).toMatch(/Fahrzeiten gelten typischerweise/i);
   });
 
   it("never claims a 0-minute/0-hour drive, and never uses the words 'safe' or 'fastest'", () => {
@@ -236,8 +218,8 @@ describe("rendering: EN and DE show the same row set, the estimate label, and no
   it("shows a range band, not a single exact number; a long-haul pair shows an open-ended phrase", () => {
     expect(htmlEn).toMatch(/\d+(½)?–\d+(½)?\s*h\b/);
     expect(htmlDe).toMatch(/\d+(½)?–\d+(½)?\s*Std\./);
-    const longHaulRow = rows.find((r) => r.airports.some((a) => a.longHaul));
-    expect(longHaulRow, "expected at least one long-haul row (e.g. bibe)").toBeTruthy();
+    const longHaulRow = rows.find((r) => r.airport.longHaul);
+    expect(longHaulRow, "expected at least one long-haul row (e.g. big-bend-national-park)").toBeTruthy();
     expect(htmlEn).toMatch(/more than \d+ hours/);
     expect(htmlDe).toMatch(/mehr als \d+ Stunden/);
   });

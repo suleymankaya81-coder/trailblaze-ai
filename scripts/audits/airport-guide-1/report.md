@@ -381,3 +381,133 @@ Touched only: `scripts/airport-park/build_airport_park.py`, `src/data/airport-pa
 files are touched by this PR any more. No change to `src/routes/airport-to-park.tsx`/`de.airport-to-park.tsx`
 (the intro text and row-count logic didn't reference the old field), no change to
 `destination-access.json`/`destinationAccess.ts` (unchanged from the original task — still not touched).
+
+---
+
+## airport-guide-3: real site data + editorial overrides (replaces the computed estimate)
+
+### Input
+
+You supplied a Supabase export of `public.destinations` for the 60 NPS park slugs (the same query from
+the Part B research turn), committed verbatim as
+`scripts/airport-park/destinations-drive-export-2026-12-13.csv`. As agreed there: `destinations` has no
+column recording how any row's `drive_minutes` was produced, so every DB-sourced row in this page is
+labelled **"site data of unknown provenance"**, not a verified fact — same as the page's existing
+"estimate" label and footnote already implied, now made explicit in the data's own `source` field
+(`site_database`).
+
+### Rebuild of `src/data/airport-park.json`
+
+The build script (`scripts/airport-park/build_airport_park.py`) no longer computes anything — it resolves
+one of four outcomes per slug and writes the real `airport`/`minutes`/`source` directly:
+
+- **Excluded (6, unchanged from airport-guide-1):** channel-islands, dry-tortugas, gates-of-the-arctic,
+  katmai, lake-clark, isle-royale — fly-in/boat-only, no road.
+- **Needs review (3, as given):** wrangell-st-elias, great-basin, petrified-forest — held out, not shown,
+  listed here for you to resolve.
+- **Editorial overrides (9, source `editorial_estimate_2026-12-13`):** death-valley (LAS, 135),
+  haleakala (OGG, 90), hot-springs (LIT, 75), indiana-dunes (ORD, 75), white-sands (ELP, 90),
+  wind-cave (RAP, 60), denali (FAI, 150), theodore-roosevelt (DIK, 40), guadalupe-mountains (ELP, 110) —
+  exactly as given, verbatim.
+- **Site database (42, source `site_database`):** the DB row as-is. Kings Canyon and Sequoia are kept as
+  **two separate rows** (FAT, 127 min and FAT, 125 min respectively) — not merged into one entry, per your
+  instruction. Canyonlands carries a `"Needles district"` note (its stored `park_lat/lng` is 38.17/-109.76,
+  which is the Needles district, not Island in the Sky) and the note is shown on the page in parentheses
+  after the park name.
+- **Scheduled-service check (step 1e):** all 42 site-database airports are flagged `scheduled: 1` in
+  `src/data/airports-scheduled.json` — **zero** slugs moved to needs_review for this reason. (The 9
+  override airports are also all scheduled, as a bonus sanity check, though the task only asked to check
+  DB-sourced rows.)
+
+**Page row count: 51** (60 − 6 excluded − 3 needs_review), exactly as expected.
+
+### Display
+
+Unchanged mechanism, re-grounded on real data: `src/lib/data/airportPark.ts`'s `driveBand(minutes)` takes
+the single stored `minutes` value (real DB figure or editorial estimate — the formula doesn't know or care
+which) and produces a `-15%/+25%` band rounded to the nearest 30 minutes (never below 30), flagging
+`longHaul: true` past 300 minutes so the page shows an open-ended "more than *N* hours" phrase instead of
+a tight range. Only one row crosses that line: **big-bend-national-park** (MAF, 341 min → "more than 5
+hours"). Every row still shows the **"(estimate)"** label — the band itself, plus the label, is how the
+page discloses that even a real DB number isn't a live-traffic figure. Added the required footnote under
+the table (both languages):
+> "Times are typical drive times to the main entrance area; they vary with season, traffic and entrance
+> used. Check NPS for road closures."
+
+### Plausibility guard (kept, re-grounded)
+
+Each row now carries a `distance_km` used **only** by the test, never displayed: for `site_database` rows
+it's the DB's own `drive_km` (a real road distance, converted from the stored `drive_miles`); for
+`editorial_estimate` rows it's a straight-line distance from the park's own stored coordinate (also in the
+CSV) to the override airport's coordinate (`airports-scheduled.json`). Checked `distance_km / minutes`
+stays within 0.3–2.0 km/min for all 51 rows: **zero violations** — the real/editorial data is well inside
+the sane-speed band (no artificial 30-minute floor distorting a very-close airport the way the old
+computed method did for hosp/HOT and yell/WYS).
+
+### Calibration (replaced)
+
+Reimplemented against the 9 new fixtures, using each slug's actual stored airport + minutes (not a
+recomputed distance):
+
+| Airport → Park | Stored airport | Stored minutes | Band | Midpoint | Real (min) | Error | |
+|---|---|---|---|---|---|---|---|
+| BZN → Yellowstone | BZN ✓ | 116 | 90–150 | 120.0 | 110 | +9% | OK |
+| JAC → Grand Teton | JAC ✓ | 30 | 30–60 | 45.0 | 25 | +80% | MISS |
+| FCA → Glacier | FCA ✓ | 42 | 30–60 | 45.0 | 40 | +13% | OK |
+| FAT → Yosemite | FAT ✓ | 150 | 120–180 | 150.0 | 135 | +11% | OK |
+| SEA → Mount Rainier | SEA ✓ | 159 | 150–210 | 180.0 | 135 | +33% | OK |
+| SEA → Olympic | SEA ✓ | 182 | 150–240 | 195.0 | 150 | +30% | OK |
+| FLG → Grand Canyon | FLG ✓ | 111 | 90–150 | 120.0 | 90 | +33% | OK |
+| DEN → Rocky Mountain | DEN ✓ | 102 | 90–120 | 105.0 | 100 | +5% | OK |
+| BHB → Acadia | BHB ✓ | 17 | 30–60 | 45.0 | 20 | +125% | MISS |
+
+**7 of 9 pass; 2 documented misses** (Grand Teton, Acadia) — both for the same structural reason as before:
+a real drive under ~30 minutes is swallowed by the band's own 30-minute rounding floor, regardless of how
+accurate the underlying number is. This is a limitation of the *display* formula, not of the data, and the
+task said not to loosen it — so these two stay as documented exceptions in the test (which fails if either
+one quietly starts passing or a third fixture starts missing). Every fixture's stored airport matched the
+expected IATA code exactly — unlike the old computed-nearest-airport approach, the real DB data already
+uses the well-known gateway airport in all 9 cases.
+
+### Code removed
+
+Deleted from `build_airport_park.py`: the great-circle/haversine-distance-to-70-km/h-at-1.35-road-factor
+estimate, the `MAX_RADIUS_KM`/`MAX_AIRPORTS` nearest-airport search, and the seaplane-name/TIW/OLM
+exclusion heuristics — none of that is needed once the airport is simply the one the site already
+stores (or the editorial override). `src/lib/data/airportPark.ts` lost `isPlannerFeatured`'s neighbors
+(`distanceKm`, `basis` fields) in favor of the simpler `minutes`/`source` shape; `driveBand()` is now the
+one place the band formula lives.
+
+### Tests
+
+`src/test/airportToPark.test.ts` rewritten for the new schema: data-shape checks for
+`slug`/`airport.{iata,name,minutes,source}`, `excluded`/`needs_review` (replacing `needs_data`), the
+51/6/3 split, Kings Canyon + Sequoia as two distinct rows, the Needles-district note, the plausibility
+guard (now against `distance_km`), the new 9-fixture calibration block, and rendering checks (band not a
+single number, long-haul phrase, the new footnote text, same EN/DE row set).
+
+`npx tsc --noEmit` — clean. `npx vitest run` (default), `TZ=UTC`, `TZ=Europe/Istanbul` — all three:
+**132 passed | 5 skipped test files, 1012 passed | 5 skipped tests**, identical across all three timezones.
+`seoInvariants.test.ts` and `linkGraph.test.ts` re-run clean (zero violations); `familyConsumers.test.ts`
+clean.
+
+### Bundle delta
+
+Gzip, current branch tip vs. this task's working tree, both built `--mode production` in a worktree:
+
+| | Before | After | Delta |
+|---|---|---|---|
+| Total client JS | 1,053,303 B | 1,053,523 B | **+220 B** |
+
+Well under the +10 KB budget. Grepped every `.output/public/assets/*.js` file for `site_database`,
+`editorial_estimate_2026-12-13` and `destinations-drive-export`: no matches — the CSV and the raw JSON
+file never reach the client, same `airportPark.server.ts`-only-reader pattern as before.
+
+### Scope
+
+Touched: `scripts/airport-park/build_airport_park.py` (rewritten), `scripts/airport-park/destinations-drive-export-2026-12-13.csv`
+(new, the committed source export), `src/data/airport-park.json` (rebuilt), `src/lib/data/airportPark.ts`
+(new schema + `driveBand()`), `src/components/guides/AirportParkTable.tsx` (singular place/airport per
+row, note rendering, footnote), `src/test/airportToPark.test.ts` (rewritten), `AGENTS.md` (bullet updated).
+No change to the EN/DE route files, `families.ts`, `sitemap.server.ts` or `phrases.de.ts` — the page's
+URL, SEO plumbing and internal links are unaffected by this swap from computed to real data.

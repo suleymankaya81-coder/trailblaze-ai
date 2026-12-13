@@ -1,53 +1,76 @@
 /**
- * airport-guide-1: "which airport to fly into for each US national park" -- src/data/airport-park.json
- * (built once by scripts/airport-park/build_airport_park.py from data already in the repo: park location
- * from the place's own stored coordinate, airport location/scheduled-service from the OurAirports
- * scheduled-service table used elsewhere by airports.server.ts; see scripts/audits/airport-guide-1/report.md
- * for the STEP 1 audit of what the repo does and doesn't have).
- * The drive figure is a disclosed estimate band (never a stored real drive time -- the repo has none for
- * US parks), rounded to the nearest 30 minutes, never claiming 0 minutes; a long-haul pair (>300 km
- * great-circle) is flagged so the page shows an open-ended phrase instead of a tight band. This module is
- * browser-safe: types and the pure row builder; the raw file is read only by airportPark.server.ts.
+ * airport-guide-3: "which airport to fly into for each US national park" -- src/data/airport-park.json
+ * (built once by scripts/airport-park/build_airport_park.py, mostly from a one-off Supabase export of
+ * public.destinations committed as destinations-drive-export-2026-12-13.csv; source "site_database".
+ * A handful of slugs instead use this task's own typical-drive-time estimate, source
+ * "editorial_estimate_2026-12-13"; see scripts/audits/airport-guide-1/report.md for which and why).
+ * destinations has no column recording how a DB drive_minutes value was produced, so a "site_database"
+ * row is site data of unknown provenance, not a verified fact -- every row still carries the "estimate"
+ * label and the page's footnote on typical drive times.
+ * The display band (-15%/+25%, rounded to the nearest 30 minutes, never below 30) and the long-haul
+ * "more than N hours" phrasing are computed here, from the single stored `minutes` value, so the formula
+ * lives in one place. This module is browser-safe: types, the band formula and the pure row builder; the
+ * raw file is read only by airportPark.server.ts.
  */
 import { FEATURED_PARKS } from "@/lib/seo/nationalParkPlanner";
+
+export type DriveSource = "site_database" | "editorial_estimate_2026-12-13";
+
+export type AirportParkFileRow = {
+  slug: string;
+  /** distance_km is for the plausibility-guard test only (airportToPark.test.ts) -- never shown on the page. */
+  airport: { iata: string; name: string; minutes: number; source: DriveSource; distance_km: number | null };
+  note?: string | null;
+};
+
+export type ExcludedRow = { slug: string; reason: string };
+export type NeedsReviewRow = { slug: string; reason: string };
+
+export type AirportParkFile = {
+  generated: string;
+  method: string;
+  parks: AirportParkFileRow[];
+  excluded: ExcludedRow[];
+  needs_review: NeedsReviewRow[];
+};
 
 export type AirportStop = {
   iata: string;
   name: string;
-  distanceKm: number;
+  minutes: number;
+  source: DriveSource;
   driveBandMinutes: [number, number];
   longHaul: boolean;
-  basis: string;
-  estimate: true;
 };
-
-export type AirportParkFileRow = {
-  nps_code: string;
-  slugs: string[];
-  airports: {
-    iata: string;
-    name: string;
-    distance_km: number;
-    drive_band_minutes: [number, number];
-    long_haul: boolean;
-    basis: string;
-    estimate: true;
-  }[];
-};
-
-export type NeedsDataRow = { nps_code: string; slugs: string[]; missing: string };
-
-export type AirportParkFile = { generated: string; method: string; parks: AirportParkFileRow[]; needs_data: NeedsDataRow[] };
 
 export type AirportParkPlace = { slug: string; name: string | null; fallbackLabel: string };
 
 export type AirportParkRow = {
-  npsCode: string;
-  places: AirportParkPlace[];
-  airports: AirportStop[];
+  slug: string;
+  place: AirportParkPlace;
+  airport: AirportStop;
+  note: string | null;
   /** True when this park is one of the curated FEATURED_PARKS (national-park-trip-planner), same name rule resolveFeatured() uses. */
   plannerLinkable: boolean;
 };
+
+const LOW_PCT = 0.15;
+const HIGH_PCT = 0.25;
+const BAND_STEP_MIN = 30;
+/** Past this many minutes, the page shows an open-ended "more than N hours" phrase instead of a tight band. */
+const LONG_HAUL_MINUTES = 300;
+
+function roundStep(minutes: number, step: number = BAND_STEP_MIN): number {
+  return Math.max(step, Math.round(minutes / step) * step);
+}
+
+/** The -15%/+25%/30-minute-rounding band around a single real or editorial minutes value. */
+export function driveBand(minutes: number): { driveBandMinutes: [number, number]; longHaul: boolean } {
+  const low = roundStep(minutes * (1 - LOW_PCT));
+  let high = roundStep(minutes * (1 + HIGH_PCT));
+  if (high <= low) high += BAND_STEP_MIN;
+  return { driveBandMinutes: [low, high], longHaul: minutes > LONG_HAUL_MINUTES };
+}
 
 /** "kings-canyon-national-park" -> "Kings Canyon National Park" (only shown when a slug has no published page). */
 export function fallbackLabel(slug: string): string {
@@ -62,26 +85,21 @@ function isPlannerFeatured(name: string): boolean {
 /**
  * `names`: slug -> published destination name, for every slug that currently has a published page (so an
  * unpublished park's name is never linked, only shown as plain text). `file`: the raw airport-park.json.
+ * One row per slug (kings-canyon-national-park and sequoia-national-park stay two separate rows, each with
+ * its own airport/minutes -- they are not merged).
  */
 export function buildAirportParkRows(names: Record<string, string>, file: AirportParkFile): AirportParkRow[] {
   const rows = file.parks.map((p) => {
-    const places: AirportParkPlace[] = p.slugs.map((slug) => ({ slug, name: names[slug] ?? null, fallbackLabel: fallbackLabel(slug) }));
-    const primaryName = places[0].name ?? places[0].fallbackLabel;
+    const place: AirportParkPlace = { slug: p.slug, name: names[p.slug] ?? null, fallbackLabel: fallbackLabel(p.slug) };
+    const displayName = place.name ?? place.fallbackLabel;
     return {
-      npsCode: p.nps_code,
-      places,
-      airports: p.airports.map((a) => ({
-        iata: a.iata,
-        name: a.name,
-        distanceKm: a.distance_km,
-        driveBandMinutes: a.drive_band_minutes,
-        longHaul: a.long_haul,
-        basis: a.basis,
-        estimate: true as const,
-      })),
-      plannerLinkable: isPlannerFeatured(primaryName),
+      slug: p.slug,
+      place,
+      airport: { iata: p.airport.iata, name: p.airport.name, minutes: p.airport.minutes, source: p.airport.source, ...driveBand(p.airport.minutes) },
+      note: p.note ?? null,
+      plannerLinkable: isPlannerFeatured(displayName),
     };
   });
-  rows.sort((a, b) => (a.places[0].name ?? a.places[0].fallbackLabel).localeCompare(b.places[0].name ?? b.places[0].fallbackLabel));
+  rows.sort((a, b) => (a.place.name ?? a.place.fallbackLabel).localeCompare(b.place.name ?? b.place.fallbackLabel));
   return rows;
 }

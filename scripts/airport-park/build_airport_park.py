@@ -1,74 +1,74 @@
 #!/usr/bin/env python3
 """
-airport-guide-1 / airport-guide-1-fix: builds src/data/airport-park.json from data already in the repo --
-no web lookup, no values recalled from training knowledge. Two real, stored coordinates feed every number
-here:
+airport-guide-3: builds src/data/airport-park.json from real site data instead of a computed estimate.
 
-  - this park's own location: the place's own stored coordinate (the same point used to build this
-    destination's climate averages -- the closest thing the repo has to "where this park is", and, unlike
-    the route-point centroid used by the first version of this script, not biased toward wherever the
-    stored scenic route happens to start).
-  - each candidate airport's location: src/data/airports-scheduled.json (OurAirports, scheduled-service
-    flag only -- see AGENTS.md "Arrival airports").
+Source for most rows: scripts/airport-park/destinations-drive-export-2026-12-13.csv, a Supabase export of
+public.destinations for the 60 NPS national park slugs (airport_iata/name, drive_minutes, park/airport
+lat-lng). This is "site data of unknown provenance" -- the destinations table has no column recording how
+drive_minutes was produced for any row, so this script (and the report) call it exactly that, not a
+verified fact.
 
-The first version of this script used the centroid of the park's src/data/routes.json points as "the
-park's location". Those routes start at the airport the route was drawn from, so the centroid sat close to
-the airport itself and produced drive times that were far too low. This version uses the park's own
-stored coordinate instead.
+A park slug is one of:
+  - EXCLUDED: no meaningful drive exists (fly-in/boat-only parks) -- never shown on the page.
+  - NEEDS_REVIEW: a real data-quality concern (explicitly flagged, or the DB's airport_iata is not a
+    scheduled-commercial-service airport in src/data/airports-scheduled.json) -- not shown on the page,
+    listed in the audit report for the owner to resolve.
+  - OVERRIDES: the site owner's assistant's own editorial estimate (source "editorial_estimate_2026-12-13"),
+    used instead of the DB row for a handful of slugs where the DB value looked wrong or was missing a
+    sane airport.
+  - everything else: the DB row as-is (source "site_database").
 
-The drive estimate is a *computed band*, not a stored real drive time (the repo has none for US national
-parks -- see scripts/audits/airport-guide-1/report.md "STEP 1 audit" for why):
-  road_km   = great_circle_km * ROAD_FACTOR   (roads are never a straight line)
-  minutes   = road_km / AVG_KMH * 60           (a single, disclosed constant speed)
-  band      = [minutes * (1 - LOW_PCT), minutes * (1 + HIGH_PCT)], rounded to the nearest BAND_STEP_MIN
-A park/airport pair more than LONG_HAUL_KM apart (great-circle) is marked long_haul=true so the page shows
-an open-ended "more than N hours" phrase instead of a tight band -- a single constant-speed model is least
-reliable over a long, mixed-road trip. Every row is written with estimate=true. A calibration test
-(src/test/airportToPark.test.ts) checks this method's band midpoint against ~13 real-world drive times for
-well-known park/airport pairs and lists any miss in the audit report rather than hand-tuning the constants
-to fit them.
+This script only resolves "which airport, how many minutes, from where" per slug -- it does not compute a
+display band. The -15%/+25%/30-minute-rounding band and the "more than N hours" long-haul phrasing are
+computed in src/lib/data/airportPark.ts from the single `minutes` value this script writes, so the display
+formula lives in one place, in code, not duplicated between Python and TypeScript.
 
 Run: python3 scripts/airport-park/build_airport_park.py
 """
+import csv
 import json
 import math
 from datetime import date
 
 ROOT = __file__.rsplit("/scripts/", 1)[0]
-ROAD_FACTOR = 1.35  # a straight line underestimates real road distance; disclosed, not tuned per park
-AVG_KMH = 75.0  # a single, disclosed constant; see report.md for why this value
-LOW_PCT = 0.15
-HIGH_PCT = 0.25
-BAND_STEP_MIN = 30
-LONG_HAUL_KM = 300.0  # beyond this, show an open-ended band instead of a tight one
-MAX_RADIUS_KM = 400.0  # matches the existing arrivalService() cap in airports.server.ts
-MAX_AIRPORTS = 3
+CSV_PATH = f"{ROOT}/scripts/airport-park/destinations-drive-export-2026-12-13.csv"
 
 EXTRA_SLUGS = {"seki": ["kings-canyon-national-park", "sequoia-national-park"]}
 
-# airport-guide-1: a straight-line "drive" estimate is actively misleading for a park with no road
-# connection at all -- the park has no road for a visitor to drive on, by air taxi/floatplane/ferry only.
-# Each entry is sourced from this repo's own scripts/content-pipeline/travel-content/<slug>.json
-# (NPS-derived reservation/plan text), quoted in full in scripts/audits/airport-guide-1/report.md.
-# This is a narrow, task-scoped list kept here, not a change to the shared destination-access.json.
-NON_ROAD_PARKS = {
-    "chis": "Channel Islands: all 5 islands are reached only by boat or small plane from the mainland; no island has any road connection.",
-    "drto": "Dry Tortugas: \"Reach the park by reserved concession ferry or seaplane, private vessel, or permitted tour operator.\"",
-    "gaar": "Gates of the Arctic: \"Commercial air taxis and private lodges require independent bookings... [no road]\"",
-    "glba": "Glacier Bay: \"visitors arriving by air or ferry only need to coordinate their stay at Bartlett Cove or Gustavus.\"",
-    "isro": "Isle Royale: \"one for transportation (ferry or seaplane)...\"",
-    "katm": "Katmai: \"Walking only within Brooks Camp; floatplane arrival from King Salmon is required.\"",
-    "lacl": "Lake Clark: \"There is no road connection to Lake Clark; arrange suitable air or boat access...\"",
+# Fly-in/boat-only: no road connection exists, so no "drive time" -- never estimated, never shown.
+EXCLUDED = {
+    "channel-islands-national-park": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)",
+    "dry-tortugas-national-park": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)",
+    "gates-of-the-arctic-national-park": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)",
+    "katmai-national-park": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)",
+    "lake-clark-national-park": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)",
+    "isle-royale-national-park": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)",
 }
 
-# airport-guide-1-fix: our stored scheduled-service flag is a public dataset snapshot and is, in these two
-# cases, stale -- both fields show scheduled=1 but no longer have regularly scheduled commercial passenger
-# service (named by the task author, not looked up here). Reported in full in report.md; the rest of the
-# per-park airport list is printed below for manual review rather than hand-excluding more codes from memory.
-EXCLUDED_AIRPORTS = {
-    "TIW": "Tacoma Narrows Airport -- no longer has regularly scheduled commercial passenger service",
-    "OLM": "Olympia Regional Airport -- no longer has regularly scheduled commercial passenger service",
+# Flagged by the task author for a data-quality review -- not shown until resolved.
+NEEDS_REVIEW_EXPLICIT = {
+    "wrangell-st-elias-national-park": "flagged for review (task author)",
+    "great-basin-national-park": "flagged for review (task author)",
+    "petrified-forest-national-park": "flagged for review (task author)",
 }
+
+# Editorial estimates (this task's author, not a lookup from memory): typical drive time, airport to the
+# park's main entrance/visitor area. Used in place of the DB row for these 9 slugs.
+OVERRIDES = {
+    "death-valley-national-park": ("LAS", "Harry Reid International", 135),
+    "haleakala-national-park": ("OGG", "Kahului", 90),
+    "hot-springs-national-park": ("LIT", "Little Rock Clinton National", 75),
+    "indiana-dunes-national-park": ("ORD", "Chicago O'Hare", 75),
+    "white-sands-national-park": ("ELP", "El Paso International", 90),
+    "wind-cave-national-park": ("RAP", "Rapid City Regional", 60),
+    "denali-national-park": ("FAI", "Fairbanks International", 150),
+    "theodore-roosevelt-national-park": ("DIK", "Dickinson Theodore Roosevelt Regional", 40),
+    "guadalupe-mountains-national-park": ("ELP", "El Paso International", 110),
+}
+
+# Canyonlands' stored park_lat/lng point at the Needles district, not the Island in the Sky entrance most
+# visitors use -- so its DB drive time is specifically to Needles, not "the park" in general.
+NOTES = {"canyonlands-national-park": "Needles district"}
 
 
 def haversine_km(a, b):
@@ -82,101 +82,96 @@ def haversine_km(a, b):
     return 2 * r * math.asin(math.sqrt(h))
 
 
-def round_step(minutes, step=BAND_STEP_MIN):
-    return max(step, int(round(minutes / step)) * step)
-
-
-def drive_band(distance_km):
-    road_km = distance_km * ROAD_FACTOR
-    minutes = road_km / AVG_KMH * 60
-    low = round_step(minutes * (1 - LOW_PCT))
-    high = round_step(minutes * (1 + HIGH_PCT))
-    if high <= low:
-        high = low + BAND_STEP_MIN
-    return low, high
+def load_csv_rows():
+    rows = {}
+    with open(CSV_PATH, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f, delimiter=";"):
+            row = {k: v.strip() for k, v in row.items()}
+            rows[row["slug"]] = row
+    return rows
 
 
 def main():
     access = json.load(open(f"{ROOT}/src/data/access-rules.json"))
-    climate = json.load(open(f"{ROOT}/src/data/climate.json"))["places"]
-    airports_file = json.load(open(f"{ROOT}/src/data/airports-scheduled.json"))
-    airports_retrieved = airports_file["retrieved"]
-    scheduled = [
-        a for a in airports_file["airports"]
-        if a[4] == 1 and "Seaplane" not in a[1] and a[0] not in EXCLUDED_AIRPORTS
-    ]
+    csv_rows = load_csv_rows()
+    airports_file = json.load(open(f"{ROOT}/src/data/airports-scheduled.json"))["airports"]
+    scheduled = {a[0]: a[4] == 1 for a in airports_file}
+    airport_latlng = {a[0]: (a[2], a[3]) for a in airports_file}
 
-    parks = []
-    needs_data = []
-    audit_list = []  # for the report: every park -> the airports we kept, nearest first
+    all_slugs = []
     for p in access["parks"]:
         if p["designation"] != "national_park":
-            continue  # Padre Island (seashore) excluded, per task instructions
-        slugs = EXTRA_SLUGS.get(p["nps_code"], p["slugs"])
-        if p["nps_code"] in NON_ROAD_PARKS:
-            needs_data.append({"nps_code": p["nps_code"], "slugs": slugs, "missing": f"not reachable by road (fly-in/boat only) -- {NON_ROAD_PARKS[p['nps_code']]}"})
-            continue
-        place = climate.get(slugs[0]) or next((climate.get(s) for s in slugs if climate.get(s)), None)
-        if not place:
-            needs_data.append({"nps_code": p["nps_code"], "slugs": slugs, "missing": "no stored place coordinate (climate data) for this park's slug(s)"})
-            continue
-        park_latlng = (place["lat"], place["lng"])
+            continue  # Padre Island (seashore) excluded, per the original airport-guide-1 task
+        all_slugs.extend(EXTRA_SLUGS.get(p["nps_code"], p["slugs"]))
 
-        candidates = []
-        for a in scheduled:
-            code, name, lat, lng, _ = a
-            d = haversine_km(park_latlng, (lat, lng))
-            if d <= MAX_RADIUS_KM:
-                candidates.append((d, code, name))
-        candidates.sort()
-        top = candidates[:MAX_AIRPORTS]
-        if not top:
-            needs_data.append({"nps_code": p["nps_code"], "slugs": slugs, "missing": f"no scheduled-service airport within {int(MAX_RADIUS_KM)} km of our stored place coordinate"})
-            continue
+    parks = []
+    excluded = []
+    needs_review = []
 
-        airport_rows = []
-        for d, code, name in top:
-            low, high = drive_band(d)
-            airport_rows.append({
-                "iata": code,
-                "name": name,
-                "distance_km": round(d, 1),
-                "drive_band_minutes": [low, high],
-                "long_haul": d > LONG_HAUL_KM,
-                "basis": "our stored place coordinates",
-                "estimate": True,
+    for slug in all_slugs:
+        if slug in EXCLUDED:
+            excluded.append({"slug": slug, "reason": EXCLUDED[slug]})
+            continue
+        if slug in NEEDS_REVIEW_EXPLICIT:
+            needs_review.append({"slug": slug, "reason": NEEDS_REVIEW_EXPLICIT[slug]})
+            continue
+        csv_row = csv_rows.get(slug)
+        if slug in OVERRIDES:
+            iata, name, minutes = OVERRIDES[slug]
+            # distance_km here is a straight-line approximation (park's own stored coordinate -> the
+            # override airport's coordinate), used only by the plausibility guard test, not displayed.
+            distance_km = None
+            if csv_row and iata in airport_latlng:
+                park_latlng = (float(csv_row["park_lat"]), float(csv_row["park_lng"]))
+                distance_km = round(haversine_km(park_latlng, airport_latlng[iata]), 1)
+            parks.append({
+                "slug": slug,
+                "airport": {"iata": iata, "name": name, "minutes": minutes, "source": "editorial_estimate_2026-12-13", "distance_km": distance_km},
+                "note": NOTES.get(slug),
             })
-        parks.append({"nps_code": p["nps_code"], "slugs": slugs, "airports": airport_rows})
-        audit_list.append((p["nps_code"], [(r["iata"], r["name"], r["distance_km"]) for r in airport_rows]))
+            continue
+        if not csv_row:
+            needs_review.append({"slug": slug, "reason": "no row in the destinations export"})
+            continue
+        code = csv_row["airport_iata"]
+        if not scheduled.get(code):
+            needs_review.append({"slug": slug, "reason": f"DB airport {code} is not flagged as scheduled commercial service in airports-scheduled.json"})
+            continue
+        parks.append({
+            "slug": slug,
+            # distance_km is the DB's own drive_km (a real road distance, not a straight line) -- a better
+            # plausibility check than haversine for a row the DB already measured by road.
+            "airport": {"iata": code, "name": csv_row["airport_name"], "minutes": int(csv_row["drive_minutes"]), "source": "site_database", "distance_km": float(csv_row["drive_km"])},
+            "note": NOTES.get(slug),
+        })
 
     out = {
         "generated": date.today().isoformat(),
         "method": (
-            f"Park location = this place's own stored coordinate (the same point its climate averages "
-            f"are built from). Airport location/scheduled-service flag = src/data/airports-scheduled.json "
-            f"(OurAirports, retrieved {airports_retrieved}); seaplane bases and two codes with a stale "
-            f"scheduled-service flag ({', '.join(sorted(EXCLUDED_AIRPORTS))}) are excluded (see report.md). "
-            f"road_km = great_circle_km * {ROAD_FACTOR}; minutes = road_km / {AVG_KMH} km/h * 60. "
-            f"drive_band_minutes = [minutes * {1 - LOW_PCT}, minutes * {1 + HIGH_PCT}], rounded to the "
-            f"nearest {BAND_STEP_MIN} minutes (never below {BAND_STEP_MIN}). A pair more than {int(LONG_HAUL_KM)} km "
-            f"apart (great-circle) is marked long_haul=true so the page shows an open-ended band instead "
-            f"of a tight one. Every row is an estimate (estimate=true), not a stored real drive time -- "
-            f"the repo has none for US national parks. Up to {MAX_AIRPORTS} airports within "
-            f"{int(MAX_RADIUS_KM)} km, nearest first. Parks with no road connection at all (fly-in/boat "
-            f"only, see NON_ROAD_PARKS in this script) are excluded, not estimated."
+            "Per-slug airport and drive_minutes come from one of three sources, recorded per row: "
+            "'site_database' (public.destinations, a Supabase export committed as "
+            "destinations-drive-export-2026-12-13.csv -- the table has no column recording how this number "
+            "was produced, so this is site data of unknown provenance, not a verified fact); "
+            "'editorial_estimate_2026-12-13' (this task's own typical-drive-time estimate for 9 slugs where "
+            "the DB row was missing or looked wrong); or the slug is excluded (no road) or held in "
+            "needs_review (a data-quality concern, listed in the audit report, not shown on the page). "
+            "The display band (-15%/+25%, rounded to 30 minutes, long-haul phrasing) is computed from the "
+            "single `minutes` value here by src/lib/data/airportPark.ts, not stored in this file. Each "
+            "row's distance_km is only for the plausibility-guard test (site_database: the DB's own "
+            "drive_km, a real road distance; editorial_estimate: a straight-line approximation from the "
+            "park's stored coordinate to the override airport) -- never shown on the page."
         ),
         "parks": parks,
-        "needs_data": needs_data,
+        "excluded": excluded,
+        "needs_review": needs_review,
     }
     with open(f"{ROOT}/src/data/airport-park.json", "w") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
-    print(f"parks with data: {len(parks)}, needs_data: {len(needs_data)}")
-    for n in needs_data:
-        print(" -", n["nps_code"], n["missing"])
-    print()
-    print("full park -> airport list (for review):")
-    for code, rows in audit_list:
-        print(" ", code, rows)
+    print(f"parks: {len(parks)}, excluded: {len(excluded)}, needs_review: {len(needs_review)}")
+    for n in needs_review:
+        print(" - needs_review:", n["slug"], "--", n["reason"])
+    for n in excluded:
+        print(" - excluded:", n["slug"])
 
 
 if __name__ == "__main__":
