@@ -1,0 +1,3210 @@
+{
+ "rows": [
+  {
+   "slug": "acadia",
+   "nps_code": "acad",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "BHB",
+    "name": "Hancock County–Bar Harbor Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "acadia",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "arches-national-park",
+   "nps_code": "arch",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "CNY",
+    "name": "Canyonlands Regional Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "arches-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "badlands-national-park",
+   "nps_code": "badl",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "RAP",
+    "name": "Rapid City Regional Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "badlands-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "big-bend-national-park",
+   "nps_code": "bibe",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "MAF",
+    "name": "Midland International Air and Space Port",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "big-bend-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "biscayne-national-park",
+   "nps_code": "bisc",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "MIA",
+    "name": "Miami International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "biscayne-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "black-canyon-of-the-gunnison",
+   "nps_code": "blca",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "MTJ",
+    "name": "Montrose Regional Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "black-canyon-of-the-gunnison",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "bryce-canyon",
+   "nps_code": "brca",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "CDC",
+    "name": "Cedar City Regional Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "bryce-canyon",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "canyonlands-national-park",
+   "nps_code": "cany",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "CNY",
+    "name": "Canyonlands Regional Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "canyonlands-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "capitol-reef-national-park",
+   "nps_code": "care",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "CNY",
+    "name": "Canyonlands Regional Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "capitol-reef-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "carlsbad-caverns-national-park",
+   "nps_code": "cave",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "CNM",
+    "name": "Cavern City Air Terminal",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "timed_entry",
+    "status": "required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "carlsbad-caverns-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "channel-islands-national-park",
+   "nps_code": "chis",
+   "designation": "national_park",
+   "airport": {
+    "status": "excluded",
+    "reason": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "channel-islands-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "congaree-national-park",
+   "nps_code": "cong",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "CAE",
+    "name": "Columbia Metropolitan Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "congaree-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "crater-lake-national-park",
+   "nps_code": "crla",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "MFR",
+    "name": "Rogue Valley International-Medford Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "crater-lake-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "cuyahoga-valley-national-park",
+   "nps_code": "cuva",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "CAK",
+    "name": "Akron Canton Regional Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "cuyahoga-valley-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "death-valley-national-park",
+   "nps_code": "deva",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "LAS",
+    "name": "Harry Reid International",
+    "source": "editorial_estimate_2026-12-13"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "death-valley-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "denali-national-park",
+   "nps_code": "dena",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "FAI",
+    "name": "Fairbanks International",
+    "source": "editorial_estimate_2026-12-13"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "denali-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "dry-tortugas-national-park",
+   "nps_code": "drto",
+   "designation": "national_park",
+   "airport": {
+    "status": "excluded",
+    "reason": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "dry-tortugas-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "everglades-national-park",
+   "nps_code": "ever",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "MIA",
+    "name": "Miami International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "everglades-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "gates-of-the-arctic-national-park",
+   "nps_code": "gaar",
+   "designation": "national_park",
+   "airport": {
+    "status": "excluded",
+    "reason": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "gates-of-the-arctic-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "gateway-arch-national-park",
+   "nps_code": "jeff",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "STL",
+    "name": "St. Louis Lambert International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "gateway-arch-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "glacier",
+   "nps_code": "glac",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "FCA",
+    "name": "Glacier Park International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": true,
+    "ruleType": "conflict",
+    "status": "conflict"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "glacier",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "glacier-bay-national-park",
+   "nps_code": "glba",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "GST",
+    "name": "Gustavus Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "glacier-bay-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "grand-canyon",
+   "nps_code": "grca",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "FLG",
+    "name": "Flagstaff Pulliam Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "grand-canyon",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "grand-teton",
+   "nps_code": "grte",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "JAC",
+    "name": "Jackson Hole Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "grand-teton",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "great-basin-national-park",
+   "nps_code": "grba",
+   "designation": "national_park",
+   "airport": {
+    "status": "needs_review",
+    "reason": "flagged for review (task author)"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "great-basin-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "great-sand-dunes-national-park",
+   "nps_code": "grsa",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "ALS",
+    "name": "San Luis Valley Regional Airport/Bergman Field",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "great-sand-dunes-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "great-smoky-mountains",
+   "nps_code": "grsm",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "TYS",
+    "name": "McGhee Tyson Airport (Knoxville)",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "parking_tag",
+    "status": "required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "great-smoky-mountains",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "guadalupe-mountains-national-park",
+   "nps_code": "gumo",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "ELP",
+    "name": "El Paso International",
+    "source": "editorial_estimate_2026-12-13"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "guadalupe-mountains-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "haleakala-national-park",
+   "nps_code": "hale",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "OGG",
+    "name": "Kahului",
+    "source": "editorial_estimate_2026-12-13"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "timed_entry",
+    "status": "required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "haleakala-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "hawaii-volcanoes-national-park",
+   "nps_code": "havo",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "ITO",
+    "name": "Hilo International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "hawaii-volcanoes-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "hot-springs-national-park",
+   "nps_code": "hosp",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "LIT",
+    "name": "Little Rock Clinton National",
+    "source": "editorial_estimate_2026-12-13"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "hot-springs-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "indiana-dunes-national-park",
+   "nps_code": "indu",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "ORD",
+    "name": "Chicago O'Hare",
+    "source": "editorial_estimate_2026-12-13"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "indiana-dunes-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "isle-royale-national-park",
+   "nps_code": "isro",
+   "designation": "national_park",
+   "airport": {
+    "status": "excluded",
+    "reason": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "isle-royale-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "joshua-tree",
+   "nps_code": "jotr",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "PSP",
+    "name": "Palm Springs International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "joshua-tree",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "katmai-national-park",
+   "nps_code": "katm",
+   "designation": "national_park",
+   "airport": {
+    "status": "excluded",
+    "reason": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "katmai-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "kenai-fjords-national-park",
+   "nps_code": "kefj",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "ENA",
+    "name": "Kenai Municipal Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "kenai-fjords-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "kings-canyon-national-park",
+   "nps_code": "seki",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "FAT",
+    "name": "Fresno Yosemite International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "kings-canyon-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "lake-clark-national-park",
+   "nps_code": "lacl",
+   "designation": "national_park",
+   "airport": {
+    "status": "excluded",
+    "reason": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "lake-clark-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "lassen-volcanic-national-park",
+   "nps_code": "lavo",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "RDD",
+    "name": "Redding Municipal Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "lassen-volcanic-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "mammoth-cave-national-park",
+   "nps_code": "maca",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "SDF",
+    "name": "Louisville Muhammad Ali International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "mammoth-cave-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "mesa-verde-national-park",
+   "nps_code": "meve",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "CEZ",
+    "name": "Cortez Municipal Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "mesa-verde-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "mount-rainier",
+   "nps_code": "mora",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "SEA",
+    "name": "Seattle-Tacoma International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "mount-rainier",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "new-river-gorge-national-park",
+   "nps_code": "neri",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "BKW",
+    "name": "Raleigh County Memorial Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "new-river-gorge-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "north-cascades-national-park",
+   "nps_code": "noca",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "BLI",
+    "name": "Bellingham International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "north-cascades-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "olympic",
+   "nps_code": "olym",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "SEA",
+    "name": "Seattle-Tacoma International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "olympic",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "padre-island-national-seashore",
+   "nps_code": "pais",
+   "designation": "national_seashore",
+   "airport": {
+    "status": "absent"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "padre-island-national-seashore",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "petrified-forest-national-park",
+   "nps_code": "pefo",
+   "designation": "national_park",
+   "airport": {
+    "status": "needs_review",
+    "reason": "flagged for review (task author)"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "petrified-forest-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "pinnacles-national-park",
+   "nps_code": "pinn",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "MRY",
+    "name": "Monterey Regional Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "pinnacles-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "redwood-national-and-state-parks",
+   "nps_code": "redw",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "ACV",
+    "name": "California Redwood Coast-Humboldt County Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "redwood-national-and-state-parks",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "rocky-mountain",
+   "nps_code": "romo",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "DEN",
+    "name": "Denver International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "timed_entry",
+    "status": "required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "rocky-mountain",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "saguaro-national-park",
+   "nps_code": "sagu",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "TUS",
+    "name": "Tucson International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "saguaro-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "sequoia-national-park",
+   "nps_code": "seki",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "FAT",
+    "name": "Fresno Yosemite International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "sequoia-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "shenandoah",
+   "nps_code": "shen",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "CHO",
+    "name": "Charlottesville–Albemarle Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "shenandoah",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "theodore-roosevelt-national-park",
+   "nps_code": "thro",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "DIK",
+    "name": "Dickinson Theodore Roosevelt Regional",
+    "source": "editorial_estimate_2026-12-13"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "theodore-roosevelt-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "voyageurs-national-park",
+   "nps_code": "voya",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "INL",
+    "name": "Falls International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "voyageurs-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "white-sands-national-park",
+   "nps_code": "whsa",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "ELP",
+    "name": "El Paso International",
+    "source": "editorial_estimate_2026-12-13"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "white-sands-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "wind-cave-national-park",
+   "nps_code": "wica",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "RAP",
+    "name": "Rapid City Regional",
+    "source": "editorial_estimate_2026-12-13"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "wind-cave-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "wrangell-st-elias-national-park",
+   "nps_code": "wrst",
+   "designation": "national_park",
+   "airport": {
+    "status": "needs_review",
+    "reason": "flagged for review (task author)"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "wrangell-st-elias-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "yellowstone",
+   "nps_code": "yell",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "BZN",
+    "name": "Bozeman Yellowstone International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasCampgrounds": true,
+    "hasLodging": true,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "yellowstone",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "yosemite",
+   "nps_code": "yose",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "FAT",
+    "name": "Fresno Yosemite International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "yosemite",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "zion",
+   "nps_code": "zion",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "SGU",
+    "name": "St. George Regional Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "zion",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  }
+ ],
+ "passing": [
+  "acadia",
+  "arches-national-park",
+  "glacier",
+  "grand-canyon",
+  "grand-teton",
+  "great-smoky-mountains",
+  "rocky-mountain",
+  "yellowstone",
+  "yosemite",
+  "zion"
+ ],
+ "wave2Candidates": [
+  {
+   "slug": "olympic",
+   "row": {
+    "slug": "olympic",
+    "nps_code": "olym",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "SEA",
+     "name": "Seattle-Tacoma International Airport",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "none_listed",
+     "status": "none_listed"
+    },
+    "parkFacts": {
+     "exists": false,
+     "hasFees": false,
+     "hasCampgrounds": false,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "olympic",
+     "passes": false,
+     "missing": [
+      "fees",
+      "campground"
+     ],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "feeKind": "none"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Olympic Trip Planner: SEA Airport, Car, Map",
+     "description": "Nearest airport: Seattle-Tacoma International Airport (SEA) for Olympic: route map and car rental."
+    },
+    "de": {
+     "title": "Olympic Reiseplaner: Flughafen SEA, Auto, Karte",
+     "description": "Nächster Flughafen: Seattle-Tacoma International Airport (SEA) für Olympic: Routenkarte und Mietwagen."
+    },
+    "fr": {
+     "title": "Olympic: Aéroport SEA, Voiture, Carte",
+     "description": "Aéroport le plus proche : Seattle-Tacoma International Airport (SEA) pour Olympic : carte d'itinéraire et location de voiture."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Olympic?",
+    "Which airport should I fly into for Olympic?"
+   ]
+  },
+  {
+   "slug": "joshua-tree",
+   "row": {
+    "slug": "joshua-tree",
+    "nps_code": "jotr",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "PSP",
+     "name": "Palm Springs International Airport",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "stated_not_required",
+     "status": "not_required"
+    },
+    "parkFacts": {
+     "exists": false,
+     "hasFees": false,
+     "hasCampgrounds": false,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "joshua-tree",
+     "passes": false,
+     "missing": [
+      "fees",
+      "campground"
+     ],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "feeKind": "none"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Joshua Tree Trip Planner: PSP Airport, Car, Map",
+     "description": "Nearest airport: Palm Springs International Airport (PSP) for Joshua Tree: route map and car rental."
+    },
+    "de": {
+     "title": "Joshua Tree Reiseplaner: Flughafen PSP, Auto, Karte",
+     "description": "Nächster Flughafen: Palm Springs International Airport (PSP) für Joshua Tree: Routenkarte und Mietwagen."
+    },
+    "fr": {
+     "title": "Joshua Tree: Aéroport PSP, Voiture, Carte",
+     "description": "Aéroport le plus proche : Palm Springs International Airport (PSP) pour Joshua Tree : carte d'itinéraire et location de voiture."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Joshua Tree?",
+    "Which airport should I fly into for Joshua Tree?"
+   ]
+  },
+  {
+   "slug": "bryce-canyon",
+   "row": {
+    "slug": "bryce-canyon",
+    "nps_code": "brca",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "CDC",
+     "name": "Cedar City Regional Airport",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "stated_not_required",
+     "status": "not_required"
+    },
+    "parkFacts": {
+     "exists": false,
+     "hasFees": false,
+     "hasCampgrounds": false,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "bryce-canyon",
+     "passes": false,
+     "missing": [
+      "fees",
+      "campground"
+     ],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "feeKind": "none"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Bryce Canyon Trip Planner: CDC Airport, Car, Map",
+     "description": "Nearest airport: Cedar City Regional Airport (CDC) for Bryce Canyon: route map and car rental."
+    },
+    "de": {
+     "title": "Bryce Canyon Reiseplaner: Flughafen CDC, Auto, Karte",
+     "description": "Nächster Flughafen: Cedar City Regional Airport (CDC) für Bryce Canyon: Routenkarte und Mietwagen."
+    },
+    "fr": {
+     "title": "Bryce Canyon: Aéroport CDC, Voiture, Carte",
+     "description": "Aéroport le plus proche : Cedar City Regional Airport (CDC) pour Bryce Canyon : carte d'itinéraire et location de voiture."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Bryce Canyon?",
+    "Which airport should I fly into for Bryce Canyon?"
+   ]
+  },
+  {
+   "slug": "mount-rainier",
+   "row": {
+    "slug": "mount-rainier",
+    "nps_code": "mora",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "SEA",
+     "name": "Seattle-Tacoma International Airport",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "stated_not_required",
+     "status": "not_required"
+    },
+    "parkFacts": {
+     "exists": false,
+     "hasFees": false,
+     "hasCampgrounds": false,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "mount-rainier",
+     "passes": false,
+     "missing": [
+      "fees",
+      "campground"
+     ],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "feeKind": "none"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Mount Rainier Trip Planner: SEA Airport, Car, Map",
+     "description": "Nearest airport: Seattle-Tacoma International Airport (SEA) for Mount Rainier: route map and car rental."
+    },
+    "de": {
+     "title": "Mount Rainier Reiseplaner: Flughafen SEA, Auto, Karte",
+     "description": "Nächster Flughafen: Seattle-Tacoma International Airport (SEA) für Mount Rainier: Routenkarte und Mietwagen."
+    },
+    "fr": {
+     "title": "Mount Rainier: Aéroport SEA, Voiture, Carte",
+     "description": "Aéroport le plus proche : Seattle-Tacoma International Airport (SEA) pour Mount Rainier : carte d'itinéraire et location de voiture."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Mount Rainier?",
+    "Which airport should I fly into for Mount Rainier?"
+   ]
+  },
+  {
+   "slug": "shenandoah",
+   "row": {
+    "slug": "shenandoah",
+    "nps_code": "shen",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "CHO",
+     "name": "Charlottesville–Albemarle Airport",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "none_listed",
+     "status": "none_listed"
+    },
+    "parkFacts": {
+     "exists": false,
+     "hasFees": false,
+     "hasCampgrounds": false,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "shenandoah",
+     "passes": false,
+     "missing": [
+      "fees",
+      "campground"
+     ],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "feeKind": "none"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Shenandoah Trip Planner: CHO Airport, Car, Map",
+     "description": "Nearest airport: Charlottesville–Albemarle Airport (CHO) for Shenandoah: route map and car rental."
+    },
+    "de": {
+     "title": "Shenandoah Reiseplaner: Flughafen CHO, Auto, Karte",
+     "description": "Nächster Flughafen: Charlottesville–Albemarle Airport (CHO) für Shenandoah: Routenkarte und Mietwagen."
+    },
+    "fr": {
+     "title": "Shenandoah: Aéroport CHO, Voiture, Carte",
+     "description": "Aéroport le plus proche : Charlottesville–Albemarle Airport (CHO) pour Shenandoah : carte d'itinéraire et location de voiture."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Shenandoah?",
+    "Which airport should I fly into for Shenandoah?"
+   ]
+  },
+  {
+   "slug": "haleakala-national-park",
+   "row": {
+    "slug": "haleakala-national-park",
+    "nps_code": "hale",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "OGG",
+     "name": "Kahului",
+     "source": "editorial_estimate_2026-12-13"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "timed_entry",
+     "status": "required"
+    },
+    "parkFacts": {
+     "exists": false,
+     "hasFees": false,
+     "hasCampgrounds": false,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "haleakala-national-park",
+     "passes": false,
+     "missing": [
+      "fees",
+      "campground"
+     ],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "feeKind": "none"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Haleakala Trip Planner: OGG Airport, Car, Map",
+     "description": "Nearest airport: Kahului (OGG) for Haleakala: route map and car rental."
+    },
+    "de": {
+     "title": "Haleakala Reiseplaner: Flughafen OGG, Auto, Karte",
+     "description": "Nächster Flughafen: Kahului (OGG) für Haleakala: Routenkarte und Mietwagen."
+    },
+    "fr": {
+     "title": "Haleakala: Aéroport OGG, Voiture, Carte",
+     "description": "Aéroport le plus proche : Kahului (OGG) pour Haleakala : carte d'itinéraire et location de voiture."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Haleakala?",
+    "Which airport should I fly into for Haleakala?"
+   ]
+  },
+  {
+   "slug": "hawaii-volcanoes-national-park",
+   "row": {
+    "slug": "hawaii-volcanoes-national-park",
+    "nps_code": "havo",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "ITO",
+     "name": "Hilo International Airport",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "none_listed",
+     "status": "none_listed"
+    },
+    "parkFacts": {
+     "exists": false,
+     "hasFees": false,
+     "hasCampgrounds": false,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "hawaii-volcanoes-national-park",
+     "passes": false,
+     "missing": [
+      "fees",
+      "campground"
+     ],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "feeKind": "none"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Hawaii Volcanoes Trip Planner: ITO Airport, Car, Map",
+     "description": "Nearest airport: Hilo International Airport (ITO) for Hawaii Volcanoes: route map and car rental."
+    },
+    "de": {
+     "title": "Hawaii Volcanoes Reiseplaner: Flughafen ITO, Auto, Karte",
+     "description": "Nächster Flughafen: Hilo International Airport (ITO) für Hawaii Volcanoes: Routenkarte und Mietwagen."
+    },
+    "fr": {
+     "title": "Hawaii Volcanoes: Aéroport ITO, Voiture, Carte",
+     "description": "Aéroport le plus proche : Hilo International Airport (ITO) pour Hawaii Volcanoes : carte d'itinéraire et location de voiture."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Hawaii Volcanoes?",
+    "Which airport should I fly into for Hawaii Volcanoes?"
+   ]
+  },
+  {
+   "slug": "death-valley-national-park",
+   "row": {
+    "slug": "death-valley-national-park",
+    "nps_code": "deva",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "LAS",
+     "name": "Harry Reid International",
+     "source": "editorial_estimate_2026-12-13"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "stated_not_required",
+     "status": "not_required"
+    },
+    "parkFacts": {
+     "exists": false,
+     "hasFees": false,
+     "hasCampgrounds": false,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "death-valley-national-park",
+     "passes": false,
+     "missing": [
+      "fees",
+      "campground"
+     ],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "feeKind": "none"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Death Valley Trip Planner: LAS Airport, Car, Map",
+     "description": "Nearest airport: Harry Reid International (LAS) for Death Valley: route map and car rental."
+    },
+    "de": {
+     "title": "Death Valley Reiseplaner: Flughafen LAS, Auto, Karte",
+     "description": "Nächster Flughafen: Harry Reid International (LAS) für Death Valley: Routenkarte und Mietwagen."
+    },
+    "fr": {
+     "title": "Death Valley: Aéroport LAS, Voiture, Carte",
+     "description": "Aéroport le plus proche : Harry Reid International (LAS) pour Death Valley : carte d'itinéraire et location de voiture."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Death Valley?",
+    "Which airport should I fly into for Death Valley?"
+   ]
+  },
+  {
+   "slug": "canyonlands-national-park",
+   "row": {
+    "slug": "canyonlands-national-park",
+    "nps_code": "cany",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "CNY",
+     "name": "Canyonlands Regional Airport",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "stated_not_required",
+     "status": "not_required"
+    },
+    "parkFacts": {
+     "exists": false,
+     "hasFees": false,
+     "hasCampgrounds": false,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "canyonlands-national-park",
+     "passes": false,
+     "missing": [
+      "fees",
+      "campground"
+     ],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "feeKind": "none"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Canyonlands Trip Planner: CNY Airport, Car, Map",
+     "description": "Nearest airport: Canyonlands Regional Airport (CNY) for Canyonlands: route map and car rental."
+    },
+    "de": {
+     "title": "Canyonlands Reiseplaner: Flughafen CNY, Auto, Karte",
+     "description": "Nächster Flughafen: Canyonlands Regional Airport (CNY) für Canyonlands: Routenkarte und Mietwagen."
+    },
+    "fr": {
+     "title": "Canyonlands: Aéroport CNY, Voiture, Carte",
+     "description": "Aéroport le plus proche : Canyonlands Regional Airport (CNY) pour Canyonlands : carte d'itinéraire et location de voiture."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Canyonlands?",
+    "Which airport should I fly into for Canyonlands?"
+   ]
+  },
+  {
+   "slug": "capitol-reef-national-park",
+   "row": {
+    "slug": "capitol-reef-national-park",
+    "nps_code": "care",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "CNY",
+     "name": "Canyonlands Regional Airport",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "none_listed",
+     "status": "none_listed"
+    },
+    "parkFacts": {
+     "exists": false,
+     "hasFees": false,
+     "hasCampgrounds": false,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "capitol-reef-national-park",
+     "passes": false,
+     "missing": [
+      "fees",
+      "campground"
+     ],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "feeKind": "none"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Capitol Reef Trip Planner: CNY Airport, Car, Map",
+     "description": "Nearest airport: Canyonlands Regional Airport (CNY) for Capitol Reef: route map and car rental."
+    },
+    "de": {
+     "title": "Capitol Reef Reiseplaner: Flughafen CNY, Auto, Karte",
+     "description": "Nächster Flughafen: Canyonlands Regional Airport (CNY) für Capitol Reef: Routenkarte und Mietwagen."
+    },
+    "fr": {
+     "title": "Capitol Reef: Aéroport CNY, Voiture, Carte",
+     "description": "Aéroport le plus proche : Canyonlands Regional Airport (CNY) pour Capitol Reef : carte d'itinéraire et location de voiture."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Capitol Reef?",
+    "Which airport should I fly into for Capitol Reef?"
+   ]
+  },
+  {
+   "slug": "sequoia-national-park",
+   "row": {
+    "slug": "sequoia-national-park",
+    "nps_code": "seki",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "FAT",
+     "name": "Fresno Yosemite International Airport",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "stated_not_required",
+     "status": "not_required"
+    },
+    "parkFacts": {
+     "exists": false,
+     "hasFees": false,
+     "hasCampgrounds": false,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "sequoia-national-park",
+     "passes": false,
+     "missing": [
+      "fees",
+      "campground"
+     ],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "feeKind": "none"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Sequoia Trip Planner: FAT Airport, Car, Map",
+     "description": "Nearest airport: Fresno Yosemite International Airport (FAT) for Sequoia: route map and car rental."
+    },
+    "de": {
+     "title": "Sequoia Reiseplaner: Flughafen FAT, Auto, Karte",
+     "description": "Nächster Flughafen: Fresno Yosemite International Airport (FAT) für Sequoia: Routenkarte und Mietwagen."
+    },
+    "fr": {
+     "title": "Sequoia: Aéroport FAT, Voiture, Carte",
+     "description": "Aéroport le plus proche : Fresno Yosemite International Airport (FAT) pour Sequoia : carte d'itinéraire et location de voiture."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Sequoia?",
+    "Which airport should I fly into for Sequoia?"
+   ]
+  },
+  {
+   "slug": "kings-canyon-national-park",
+   "row": {
+    "slug": "kings-canyon-national-park",
+    "nps_code": "seki",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "FAT",
+     "name": "Fresno Yosemite International Airport",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "stated_not_required",
+     "status": "not_required"
+    },
+    "parkFacts": {
+     "exists": false,
+     "hasFees": false,
+     "hasCampgrounds": false,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "kings-canyon-national-park",
+     "passes": false,
+     "missing": [
+      "fees",
+      "campground"
+     ],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "feeKind": "none"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Kings Canyon Trip Planner: FAT Airport, Car, Map",
+     "description": "Nearest airport: Fresno Yosemite International Airport (FAT) for Kings Canyon: route map and car rental."
+    },
+    "de": {
+     "title": "Kings Canyon Reiseplaner: Flughafen FAT, Auto, Karte",
+     "description": "Nächster Flughafen: Fresno Yosemite International Airport (FAT) für Kings Canyon: Routenkarte und Mietwagen."
+    },
+    "fr": {
+     "title": "Kings Canyon: Aéroport FAT, Voiture, Carte",
+     "description": "Aéroport le plus proche : Fresno Yosemite International Airport (FAT) pour Kings Canyon : carte d'itinéraire et location de voiture."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Kings Canyon?",
+    "Which airport should I fly into for Kings Canyon?"
+   ]
+  },
+  {
+   "slug": "mesa-verde-national-park",
+   "row": {
+    "slug": "mesa-verde-national-park",
+    "nps_code": "meve",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "CEZ",
+     "name": "Cortez Municipal Airport",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "stated_not_required",
+     "status": "not_required"
+    },
+    "parkFacts": {
+     "exists": false,
+     "hasFees": false,
+     "hasCampgrounds": false,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "mesa-verde-national-park",
+     "passes": false,
+     "missing": [
+      "fees",
+      "campground"
+     ],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "feeKind": "none"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Mesa Verde Trip Planner: CEZ Airport, Car, Map",
+     "description": "Nearest airport: Cortez Municipal Airport (CEZ) for Mesa Verde: route map and car rental."
+    },
+    "de": {
+     "title": "Mesa Verde Reiseplaner: Flughafen CEZ, Auto, Karte",
+     "description": "Nächster Flughafen: Cortez Municipal Airport (CEZ) für Mesa Verde: Routenkarte und Mietwagen."
+    },
+    "fr": {
+     "title": "Mesa Verde: Aéroport CEZ, Voiture, Carte",
+     "description": "Aéroport le plus proche : Cortez Municipal Airport (CEZ) pour Mesa Verde : carte d'itinéraire et location de voiture."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Mesa Verde?",
+    "Which airport should I fly into for Mesa Verde?"
+   ]
+  },
+  {
+   "slug": "badlands-national-park",
+   "row": {
+    "slug": "badlands-national-park",
+    "nps_code": "badl",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "RAP",
+     "name": "Rapid City Regional Airport",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "none_listed",
+     "status": "none_listed"
+    },
+    "parkFacts": {
+     "exists": false,
+     "hasFees": false,
+     "hasCampgrounds": false,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "badlands-national-park",
+     "passes": false,
+     "missing": [
+      "fees",
+      "campground"
+     ],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "feeKind": "none"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Badlands Trip Planner: RAP Airport, Car, Map",
+     "description": "Nearest airport: Rapid City Regional Airport (RAP) for Badlands: route map and car rental."
+    },
+    "de": {
+     "title": "Badlands Reiseplaner: Flughafen RAP, Auto, Karte",
+     "description": "Nächster Flughafen: Rapid City Regional Airport (RAP) für Badlands: Routenkarte und Mietwagen."
+    },
+    "fr": {
+     "title": "Badlands: Aéroport RAP, Voiture, Carte",
+     "description": "Aéroport le plus proche : Rapid City Regional Airport (RAP) pour Badlands : carte d'itinéraire et location de voiture."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Badlands?",
+    "Which airport should I fly into for Badlands?"
+   ]
+  },
+  {
+   "slug": "big-bend-national-park",
+   "row": {
+    "slug": "big-bend-national-park",
+    "nps_code": "bibe",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "MAF",
+     "name": "Midland International Air and Space Port",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "stated_not_required",
+     "status": "not_required"
+    },
+    "parkFacts": {
+     "exists": false,
+     "hasFees": false,
+     "hasCampgrounds": false,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "big-bend-national-park",
+     "passes": false,
+     "missing": [
+      "fees",
+      "campground"
+     ],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "feeKind": "none"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Big Bend Trip Planner: MAF Airport, Car, Map",
+     "description": "Nearest airport: Midland International Air and Space Port (MAF) for Big Bend: route map and car rental."
+    },
+    "de": {
+     "title": "Big Bend Reiseplaner: Flughafen MAF, Auto, Karte",
+     "description": "Nächster Flughafen: Midland International Air and Space Port (MAF) für Big Bend: Routenkarte und Mietwagen."
+    },
+    "fr": {
+     "title": "Big Bend: Aéroport MAF, Voiture, Carte",
+     "description": "Aéroport le plus proche : Midland International Air and Space Port (MAF) pour Big Bend : carte d'itinéraire et location de voiture."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Big Bend?",
+    "Which airport should I fly into for Big Bend?"
+   ]
+  },
+  {
+   "slug": "everglades-national-park",
+   "row": {
+    "slug": "everglades-national-park",
+    "nps_code": "ever",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "MIA",
+     "name": "Miami International Airport",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "none_listed",
+     "status": "none_listed"
+    },
+    "parkFacts": {
+     "exists": false,
+     "hasFees": false,
+     "hasCampgrounds": false,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "everglades-national-park",
+     "passes": false,
+     "missing": [
+      "fees",
+      "campground"
+     ],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "feeKind": "none"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Everglades Trip Planner: MIA Airport, Car, Map",
+     "description": "Nearest airport: Miami International Airport (MIA) for Everglades: route map and car rental."
+    },
+    "de": {
+     "title": "Everglades Reiseplaner: Flughafen MIA, Auto, Karte",
+     "description": "Nächster Flughafen: Miami International Airport (MIA) für Everglades: Routenkarte und Mietwagen."
+    },
+    "fr": {
+     "title": "Everglades: Aéroport MIA, Voiture, Carte",
+     "description": "Aéroport le plus proche : Miami International Airport (MIA) pour Everglades : carte d'itinéraire et location de voiture."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Everglades?",
+    "Which airport should I fly into for Everglades?"
+   ]
+  },
+  {
+   "slug": "denali-national-park",
+   "row": {
+    "slug": "denali-national-park",
+    "nps_code": "dena",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "FAI",
+     "name": "Fairbanks International",
+     "source": "editorial_estimate_2026-12-13"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "none_listed",
+     "status": "none_listed"
+    },
+    "parkFacts": {
+     "exists": false,
+     "hasFees": false,
+     "hasCampgrounds": false,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "denali-national-park",
+     "passes": false,
+     "missing": [
+      "fees",
+      "campground"
+     ],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "feeKind": "none"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Denali Trip Planner: FAI Airport, Car, Map",
+     "description": "Nearest airport: Fairbanks International (FAI) for Denali: route map and car rental."
+    },
+    "de": {
+     "title": "Denali Reiseplaner: Flughafen FAI, Auto, Karte",
+     "description": "Nächster Flughafen: Fairbanks International (FAI) für Denali: Routenkarte und Mietwagen."
+    },
+    "fr": {
+     "title": "Planificateur de voyage Denali: Aéroport FAI, Voiture, Carte",
+     "description": "Aéroport le plus proche : Fairbanks International (FAI) pour Denali : carte d'itinéraire et location de voiture."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Denali?",
+    "Which airport should I fly into for Denali?"
+   ]
+  },
+  {
+   "slug": "carlsbad-caverns-national-park",
+   "row": {
+    "slug": "carlsbad-caverns-national-park",
+    "nps_code": "cave",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "CNM",
+     "name": "Cavern City Air Terminal",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "timed_entry",
+     "status": "required"
+    },
+    "parkFacts": {
+     "exists": false,
+     "hasFees": false,
+     "hasCampgrounds": false,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "carlsbad-caverns-national-park",
+     "passes": false,
+     "missing": [
+      "fees",
+      "campground"
+     ],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "feeKind": "none"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Carlsbad Caverns Trip Planner: CNM Airport, Car, Map",
+     "description": "Nearest airport: Cavern City Air Terminal (CNM) for Carlsbad Caverns: route map and car rental."
+    },
+    "de": {
+     "title": "Carlsbad Caverns Reiseplaner: Flughafen CNM, Auto, Karte",
+     "description": "Nächster Flughafen: Cavern City Air Terminal (CNM) für Carlsbad Caverns: Routenkarte und Mietwagen."
+    },
+    "fr": {
+     "title": "Carlsbad Caverns: Aéroport CNM, Voiture, Carte",
+     "description": "Aéroport le plus proche : Cavern City Air Terminal (CNM) pour Carlsbad Caverns : carte d'itinéraire et location de voiture."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Carlsbad Caverns?",
+    "Which airport should I fly into for Carlsbad Caverns?"
+   ]
+  },
+  {
+   "slug": "redwood-national-and-state-parks",
+   "row": {
+    "slug": "redwood-national-and-state-parks",
+    "nps_code": "redw",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "ACV",
+     "name": "California Redwood Coast-Humboldt County Airport",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "none_listed",
+     "status": "none_listed"
+    },
+    "parkFacts": {
+     "exists": false,
+     "hasFees": false,
+     "hasCampgrounds": false,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "redwood-national-and-state-parks",
+     "passes": false,
+     "missing": [
+      "fees",
+      "campground"
+     ],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "feeKind": "none"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Redwood Trip Planner: ACV Airport, Car, Map",
+     "description": "Nearest airport: California Redwood Coast-Humboldt County Airport (ACV) for Redwood: route map and car rental."
+    },
+    "de": {
+     "title": "Redwood Reiseplaner: Flughafen ACV, Auto, Karte",
+     "description": "Nächster Flughafen: California Redwood Coast-Humboldt County Airport (ACV) für Redwood: Routenkarte und Mietwagen."
+    },
+    "fr": {
+     "title": "Redwood: Aéroport ACV, Voiture, Carte",
+     "description": "Aéroport le plus proche : California Redwood Coast-Humboldt County Airport (ACV) pour Redwood : carte d'itinéraire et location de voiture."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Redwood?",
+    "Which airport should I fly into for Redwood?"
+   ]
+  },
+  {
+   "slug": "crater-lake-national-park",
+   "row": {
+    "slug": "crater-lake-national-park",
+    "nps_code": "crla",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "MFR",
+     "name": "Rogue Valley International-Medford Airport",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "stated_not_required",
+     "status": "not_required"
+    },
+    "parkFacts": {
+     "exists": false,
+     "hasFees": false,
+     "hasCampgrounds": false,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "crater-lake-national-park",
+     "passes": false,
+     "missing": [
+      "fees",
+      "campground"
+     ],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "feeKind": "none"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Crater Lake Trip Planner: MFR Airport, Car, Map",
+     "description": "Nearest airport: Rogue Valley International-Medford Airport (MFR) for Crater Lake: route map and car rental."
+    },
+    "de": {
+     "title": "Crater Lake Reiseplaner: Flughafen MFR, Auto, Karte",
+     "description": "Nächster Flughafen: Rogue Valley International-Medford Airport (MFR) für Crater Lake: Routenkarte und Mietwagen."
+    },
+    "fr": {
+     "title": "Crater Lake: Aéroport MFR, Voiture, Carte",
+     "description": "Aéroport le plus proche : Rogue Valley International-Medford Airport (MFR) pour Crater Lake : carte d'itinéraire et location de voiture."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Crater Lake?",
+    "Which airport should I fly into for Crater Lake?"
+   ]
+  }
+ ]
+}
