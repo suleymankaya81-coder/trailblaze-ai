@@ -1,0 +1,284 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "shen",
+  "name": "Shenandoah National Park",
+  "nps_url": "https://www.nps.gov/shen/"
+ },
+ "slugs": [
+  "shenandoah"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/shen/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/shen/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/shen/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/shen/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Unlimited entry for one vehicle and all passengers for seven consecutive days, beginning on the day of purchase. Admits the pass holder and occupants of a single, private non-commercial vehicle.",
+     "source_url": "https://www.nps.gov/shen/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/shen/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/shen/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/shen/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/shen/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/shen/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Entry for walk-up or bicycling visitors, when 16 years of age or older (children under 16 are admitted for free). Includes entering the Park by all means other than a private, non-commercial vehicle. A family traveling together shall pay no more than the vehicle fee.",
+     "source_url": "https://www.nps.gov/shen/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$55.00",
+    "source_url": "https://www.nps.gov/shen/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "Provides unlimited entry for one year to the pass holder and passengers in the same vehicle, not to exceed 4 total adults.",
+    "source_url": "https://www.nps.gov/shen/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "232459",
+   "name": {
+    "value": "Big Meadows Campground - Shenandoah (VA)",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232459",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Beginning on this date, visitors will be able to reserve a campsite up to six months in advance of their visit.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232459",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 215,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232459",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 215 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232459",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232459",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/232459",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232459",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "259237",
+   "name": {
+    "value": "Lewis Mountain Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259237",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Beginning on this date, visitors will be able to reserve a campsite up to six months in advance of their visit.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259237",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 30,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259237",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 30 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259237",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/259237",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259237",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "232433",
+   "name": {
+    "value": "Loft Mountain Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232433",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Beginning on this date, visitors will be able to reserve a campsite up to six months in advance of their visit.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232433",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 202,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232433",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "1 of 202 listed sites are electric sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232433",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232433",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/232433",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232433",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "232432",
+   "name": {
+    "value": "Mathews Arm Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232432",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Beginning on this date, visitors will be able to reserve a campsite up to six months in advance of their visit.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232432",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 164,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232432",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 164 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232432",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232432",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/232432",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232432",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/shen/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "sha256": "c0c17d4910a70c8e84c2d7542386abd9dcbfd32186c3ad55efacede098b16acc",
+   "page_last_updated": "September 17, 2026"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/232432",
+   "retrieved_on": "2026-12-13",
+   "sha256": "9c5165f6e498646e6b6ece3b117aa3e7e052b03bcd2265cacc4fccd0dff5da64"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/232433",
+   "retrieved_on": "2026-12-13",
+   "sha256": "1c28da5f1878c9b36f36af5bbf353fbce8ed7947fbea06417070e0e43c5bc99f"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/232459",
+   "retrieved_on": "2026-12-13",
+   "sha256": "260134409fa8533b3b95a203456945dac2dd2e00fb47f3c00fb31dd9766ac8a0"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/259237",
+   "retrieved_on": "2026-12-13",
+   "sha256": "83bfbc3224d7c9c578de5f657cebd15a3938aa65a212e92627e20b03f8a4b2c3"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2933",
+   "retrieved_on": "2026-12-13",
+   "sha256": "bffcf6bb516358a9238056b45b4cc6121e97b28ded6346b4f5b2885ece53edd2"
+  }
+ ],
+ "retrieved_on": "2026-12-13",
+ "slug": "shenandoah"
+}

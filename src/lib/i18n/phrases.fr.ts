@@ -15,9 +15,11 @@ export const FR_PHRASES: Record<string, string> = {
   "Compare RVs & campervans": "Comparer camping-cars et vans",
   "Check RV length limits at park campgrounds": "Vérifier les longueurs autorisées dans les campings du parc",
   "stored estimate": "estimation enregistrée",
-  "Show all 10 campgrounds": "Afficher les 10 campings",
-  "Show all 12 campgrounds": "Afficher les 12 campings",
-  "Campgrounds listed here": "Campings répertoriés ici",
+  // park-facts-wave2-data (2026-12-13): the campground block never states a total count, so these
+  // per-count phrases are replaced by a single count-free one below.
+  "Show all campgrounds": "Afficher tous les campings",
+  "Campgrounds listed on Recreation.gov": "Campings répertoriés sur Recreation.gov",
+  "Campgrounds listed on Recreation.gov.": "Campings répertoriés sur Recreation.gov.",
   "sites listed on nps.gov": "emplacements répertoriés sur nps.gov",
   "by car from the airport": "en voiture depuis l'aéroport",
   // place trust pilot (Yellowstone): sourced costs, in-park lodging, core-route wording.
@@ -28,7 +30,6 @@ export const FR_PHRASES: Record<string, string> = {
   "Park campgrounds": "Campings du parc",
   "Seasons, RV limits and hookups": "Saisons, longueurs de camping-car et raccordements",
   "Park annual pass": "Pass annuel du parc",
-  "Campgrounds inside the park": "Campings dans le parc",
   "Core route:": "Itinéraire de base :",
   "Suggested stay:": "Durée de séjour conseillée :",
   "This route covers the core sights within that stay.": "Cet itinéraire couvre les sites principaux au cours de ce séjour.",

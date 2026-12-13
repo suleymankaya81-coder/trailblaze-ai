@@ -1,0 +1,152 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "care",
+  "name": "Capitol Reef National Park",
+  "nps_url": "https://www.nps.gov/care/"
+ },
+ "slugs": [
+  "capitol-reef-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/care/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/care/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/care/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$20.00",
+     "source_url": "https://www.nps.gov/care/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "An entrance fee is charged per vehicle.",
+     "source_url": "https://www.nps.gov/care/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/care/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/care/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/care/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/care/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$10.00",
+     "source_url": "https://www.nps.gov/care/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Admits one individual with no car. Typically used for bicyclists and pedestrians.",
+     "source_url": "https://www.nps.gov/care/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$35.00",
+    "source_url": "https://www.nps.gov/care/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "Admits one private, non-commercial vehicle or motorcycle and all its occupants or riders.",
+    "source_url": "https://www.nps.gov/care/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "272245",
+   "name": {
+    "value": "Fruita Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/272245",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/272245",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 65,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/272245",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "3 of 65 listed sites are electric sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/272245",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/272245",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/272245",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/care/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "sha256": "80cbdb94dce398c7463f7fb894d022cb6cf8e3962422a1ecb3557a550b0c9983",
+   "page_last_updated": "December 29, 2025"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/272245",
+   "retrieved_on": "2026-12-13",
+   "sha256": "c2138add74280668381f618e475551def1769d20b4403bec11f8cfd4b78218f3"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2617",
+   "retrieved_on": "2026-12-13",
+   "sha256": "41479073633afcd53ad3dfc035cf56f8205f4e5e58ec1ca053cbeae108bcfa7b"
+  }
+ ],
+ "retrieved_on": "2026-12-13",
+ "slug": "capitol-reef-national-park"
+}

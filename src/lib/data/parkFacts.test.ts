@@ -11,7 +11,14 @@ const RAW: Record<string, ParkFacts> = Object.fromEntries(readdirSync(DIR).filte
 // smokies-merge-1: great-smoky-mountains-national-park's own facts file was removed along with its
 // destination-geo.json entry -- it was a second pilot file for the same park's other gateway side, now
 // merged into the canonical great-smoky-mountains (same park, one page; see scripts/audits/smokies-merge-1).
-const PILOT = ["acadia", "yellowstone", "grand-canyon", "yosemite", "zion", "glacier", "rocky-mountain", "great-smoky-mountains", "grand-teton", "arches-national-park"];
+// park-facts-wave2-data: 13 more parks' facts files added (see scripts/park-facts/WAVE2.md); none of
+// these are added to PLACE_TRUST_PILOT by this change -- having a facts file is necessary but not
+// sufficient (the pilot gate also needs the park's own airport-park.json/access-rules.json rows).
+const PILOT = [
+  "acadia", "yellowstone", "grand-canyon", "yosemite", "zion", "glacier", "rocky-mountain", "great-smoky-mountains", "grand-teton", "arches-national-park",
+  "badlands-national-park", "big-bend-national-park", "bryce-canyon", "canyonlands-national-park", "capitol-reef-national-park", "death-valley-national-park",
+  "haleakala-national-park", "joshua-tree", "kings-canyon-national-park", "mount-rainier", "olympic", "sequoia-national-park", "shenandoah",
+];
 const DAY = new Date("2026-12-01T12:00:00Z");
 
 describe("A1/A2 schema and storage", () => {

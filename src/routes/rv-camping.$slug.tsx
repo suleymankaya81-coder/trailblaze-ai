@@ -136,7 +136,10 @@ export function Page(): React.ReactElement {
             they exist; any non-campground reservation (e.g. a summit-road vehicle permit) stays a sourced one-liner. */}
         {dest.parkFacts && dest.parkFacts.campgrounds.length > 0 ? (
           <>
-            <GuideSection title="Campgrounds" intro="Campgrounds in the park as listed by the National Park Service and Recreation.gov.">
+            {/* park-facts-wave2-data: these campgrounds are only what Recreation.gov's gateway page lists for
+                the park (never a verified park-wide total), so the intro says exactly that rather than
+                implying NPS itself lists them. */}
+            <GuideSection title="Campgrounds" intro="Campgrounds listed on Recreation.gov.">
               <CampgroundFactsTable view={dest.parkFacts} />
             </GuideSection>
             {dest.parkFacts.reservations.length > 0 && <section className="container-page pb-6"><ReservationFactsLine view={dest.parkFacts} guidePath={noReservationFamily(dest).linkable ? noReservationFamily(dest).path : null} /></section>}

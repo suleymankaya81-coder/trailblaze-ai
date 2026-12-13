@@ -93,7 +93,7 @@ describe("place trust pilot", () => {
     expect(page).toContain('const PILOT_HIDDEN_STAY_PARTNERS = ["harvest_hosts", "campspot", "roverpass"]');
   });
 
-  it("shows the three largest campgrounds first and keeps all 12 in the page behind 'Show all'", () => {
+  it("shows the three largest campgrounds first and keeps all 12 in the page behind 'Show all' (never stating the total)", () => {
     const html = renderToStaticMarkup(createElement(OfficialInformation, { placeName: "Yellowstone National Park", data: null, parkFacts: view }));
     const cut = html.indexOf("data-campgrounds-more");
     expect(cut).toBeGreaterThan(0);
@@ -102,7 +102,9 @@ describe("place trust pilot", () => {
     expect(ids(html.slice(0, cut))).toEqual(bySites);
     expect(view?.campgrounds).toHaveLength(12);
     expect(ids(html)).toHaveLength(12);
-    expect(html).toContain("Show all 12 campgrounds");
+    // park-facts-wave2-data: the "show all" label never states a total campground count.
+    expect(html).toContain("Show all campgrounds");
+    expect(html).not.toMatch(/Show all \d+ campgrounds/);
   });
 
   it("includes Norris and Pebble Creek with their official sources and retrieval date without claiming an NPS park total", () => {
@@ -121,8 +123,10 @@ describe("place trust pilot", () => {
     expect(pebbleRow).toContain("sites listed on nps.gov");
     expect(pebbleRow).not.toContain("sites listed on Recreation.gov");
     const html = renderToStaticMarkup(createElement(InsideThePark, { view }));
-    expect(html).toContain("Campgrounds listed here");
+    // park-facts-wave2-data: the label names the real source (Recreation.gov) and never a total count.
+    expect(html).toContain("Campgrounds listed on Recreation.gov");
     expect(html).not.toContain("Park campgrounds");
+    expect(html).not.toMatch(/Campgrounds listed on Recreation\.gov\.\s*\d/);
   });
 
   it("gives every official gallery photo non-empty alt text containing the place name", () => {

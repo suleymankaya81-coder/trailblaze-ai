@@ -1,0 +1,340 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "jotr",
+  "name": "Joshua Tree National Park",
+  "nps_url": "https://www.nps.gov/jotr/"
+ },
+ "slugs": [
+  "joshua-tree"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/jotr/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/jotr/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/jotr/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/jotr/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "7-day vehicle permit, admitting the passengers of a single, non-commercial vehicle on the day of purchase and for the next six days.",
+     "source_url": "https://www.nps.gov/jotr/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/jotr/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/jotr/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/jotr/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/jotr/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/jotr/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "7-day entrance fee, per person on foot or bike.",
+     "source_url": "https://www.nps.gov/jotr/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$55.00",
+    "source_url": "https://www.nps.gov/jotr/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "This pass is valid for 12 months from the month of purchase.",
+    "source_url": "https://www.nps.gov/jotr/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "232473",
+   "name": {
+    "value": "Black Rock Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232473",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232473",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Reservations are required year round and can be made the same day or up to 6 months in advance.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232473",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 94,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232473",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 94 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232473",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232473",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/232473",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232473",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "272299",
+   "name": {
+    "value": "Cottonwood Campground (CA)",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/272299",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/272299",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Reservations are required year round and can be made the same day or up to 6 months in advance.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/272299",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 59,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/272299",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 59 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/272299",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/272299",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/272299",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "232472",
+   "name": {
+    "value": "Indian Cove Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232472",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232472",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Reservations are required year round and can be made the same day or up to 6 months in advance.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232472",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 97,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232472",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 97 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232472",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/232472",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232472",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "272300",
+   "name": {
+    "value": "Jumbo Rocks Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/272300",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/272300",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Reservations are required year round and can be made the same day or up to 6 months in advance.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/272300",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 119,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/272300",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 119 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/272300",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/272300",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/272300",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "10056207",
+   "name": {
+    "value": "Ryan Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10056207",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10056207",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Reservations are required year round and can be made the same day or up to 6 months in advance.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10056207",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 30,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10056207",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 30 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10056207",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10056207",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10056207",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/jotr/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "sha256": "005634444d3bc72ff0916bbcfd3b0170aab5f7d68c4a498eb48d0ba7c892f0f3",
+   "page_last_updated": "September 29, 2026"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10056207",
+   "retrieved_on": "2026-12-13",
+   "sha256": "5df44c0ee5b4b589e3c9711e1a0ce68c8db682d511fcc0057bdd02ba9e066bf4"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/232472",
+   "retrieved_on": "2026-12-13",
+   "sha256": "c01ba2fbacf95553c49966b04cb2181446522c65da0b3bdf9f79eb7c57b94e65"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/232473",
+   "retrieved_on": "2026-12-13",
+   "sha256": "9d0ebea2f90eb85d1697dd1dc8b0f53a6035c57f00173f1e82b4ed37c985b129"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/272299",
+   "retrieved_on": "2026-12-13",
+   "sha256": "0ab72e02425a692387fb1a65c3542eb500cd072d7d6a4f35383f8cdf701aa65b"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/272300",
+   "retrieved_on": "2026-12-13",
+   "sha256": "94790e1a40af475116944951a8fdb4991ee96fd5ba3afce6779b5ea06fa119b1"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2782",
+   "retrieved_on": "2026-12-13",
+   "sha256": "888df0360c5f127971f46dd2733354b6fbfbc8786a7ea468f0ddf58cf8298de4"
+  }
+ ],
+ "retrieved_on": "2026-12-13",
+ "slug": "joshua-tree"
+}

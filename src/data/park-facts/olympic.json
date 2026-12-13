@@ -1,0 +1,402 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "olym",
+  "name": "Olympic National Park",
+  "nps_url": "https://www.nps.gov/olym/"
+ },
+ "slugs": [
+  "olympic"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/olym/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/olym/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/olym/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/olym/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for seven consecutive days. Applies to private, non-commercial vehicles (15 passenger capacity or less). The pass covers all vehicle occupants.",
+     "source_url": "https://www.nps.gov/olym/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/olym/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/olym/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/olym/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/olym/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/olym/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for seven consecutive days. This fee admits one person without a vehicle, including hikers, bicyclists, and pedestrians. Individuals fifteen years or younger are admitted free of charge.",
+     "source_url": "https://www.nps.gov/olym/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$55.00",
+    "source_url": "https://www.nps.gov/olym/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "The Olympic National Park Annual Pass costs $55 and is good for entry into the park for one year from the month of purchase.",
+    "source_url": "https://www.nps.gov/olym/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "259084",
+   "name": {
+    "value": "Fairholme Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259084",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259084",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 78,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259084",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 78 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259084",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259084",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/259084",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/259084",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "247592",
+   "name": {
+    "value": "Hoh Rainforest Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247592",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247592",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "These block releases will be 6 months in advance, two weeks in advance, and 4 days in advance. • A loop campsites will be available for reservation 6 months in advance. • C loop campsites will be available for reservations two weeks in advance. • B loop campsites will be available for reservations 4 days in advance.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247592",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 74,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247592",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 74 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247592",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "Outside of the reservation season, Hoh Campground is open year-round (weather permitting) and operates on a first-come, first-serve basis.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247592",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/247592",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247592",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "232464",
+   "name": {
+    "value": "Kalaloch",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232464",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232464",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "A and B loop campsites will be available for reservation 6 months in advance.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232464",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 151,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232464",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 151 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232464",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232464",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "Outside of the reservation season, Kalaloch campground is open year-round (weather permitting) and operates on a first-come, first-serve basis.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232464",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/232464",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232464",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "247591",
+   "name": {
+    "value": "Mora Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247591",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247591",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "These block releases will be 6 months in advance, two weeks in advance, and 4 days in advance. • A, B and E loop campsites will be available for reservation 6 months in advance. • C loop campsites will be available for reservations two weeks in advance. • D loop campsites will be available for reservations 4 days in advance.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247591",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 89,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247591",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 89 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247591",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "Most campsites in Mora cannot accommodate large RVs or Trailers over 30 ft., with only a few sites able to accommodate RVs up to 35 ft.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247591",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "season": {
+    "value": "Outside of the reservation season, Mora campground is open year-round (weather permitting) and operates on a first-come, first-serve basis.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247591",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/247591",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247591",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "251906",
+   "name": {
+    "value": "Sol Duc Hot Springs Resort Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251906",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251906",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 96,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251906",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "17 of 96 listed sites are electric sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251906",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251906",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/251906",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251906",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "247586",
+   "name": {
+    "value": "Staircase Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247586",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247586",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 47,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247586",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 47 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247586",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/247586",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247586",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/olym/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "sha256": "9b6af60cbddc2bdb99430726cf006a1be5456a6a7eaf3e3de94a146612f98fb8",
+   "page_last_updated": "December 19, 2025"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/232464",
+   "retrieved_on": "2026-12-13",
+   "sha256": "23bd3add18faa4fbeb84eae6f200d30b775820edf16544c2586d4cbc8d08fa55"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/247586",
+   "retrieved_on": "2026-12-13",
+   "sha256": "a0b4fd5ea4aecb6b1f7e92e22e42ac88b7bde64846d19bdc3b5b42d587317a1d"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/247591",
+   "retrieved_on": "2026-12-13",
+   "sha256": "4971d8320309daca0291f729c327673f8b29e08243106d72558f269d70cc44e7"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/247592",
+   "retrieved_on": "2026-12-13",
+   "sha256": "82ba11a84aa079474c173f29b32adfef77d31fda8a8a494b3d6dbb6498bec4cb"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/251906",
+   "retrieved_on": "2026-12-13",
+   "sha256": "f00cb9a0f9f8416b9a54c26a94bf3b13e1e2bb630672ef82eb74e2d1320710ff"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/259084",
+   "retrieved_on": "2026-12-13",
+   "sha256": "0f6cb795dfaacf87f438827226693f28a6b3eb5c1242505027cc0604495038d2"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2881",
+   "retrieved_on": "2026-12-13",
+   "sha256": "05937e1e5917f2626160084a8fe0509030a23250b470f1c07b93cd087b2d49f5"
+  }
+ ],
+ "retrieved_on": "2026-12-13",
+ "slug": "olympic"
+}
