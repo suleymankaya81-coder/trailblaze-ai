@@ -441,6 +441,14 @@ export const DE_PHRASES: Record<string, string> = {
   "National Park Reservations & Backup Plans — WildParkRoutes": "Nationalpark-Reservierungen & Alternativen – WildParkRoutes",
   "National park reservations explained: timed-entry rules, permit lotteries, workarounds and nearby alternatives — 60 national parks, official NPS sources.":
     "Nationalpark-Reservierungen erklärt: Zeitfenster-Regeln, Permit-Lotterien, Workarounds und Alternativen in der Nähe — 60 Nationalparks, offizielle NPS-Quellen.",
+  // German hub metadata: deHead() translates these exact English HUB_SEO strings for /de/fly-and-drive
+  // and /de/rv-camping; without these entries both hubs silently kept their English search snippets.
+  "Fly & Drive: Closest Airports to US Parks — WildParkRoutes": "Fly & Drive: Nächste Flughäfen für US-Parks – WildParkRoutes",
+  "Fly and drive guides for 500 US destinations: the closest airport to fly into, drive times to the park and where to sleep the first night.":
+    "Fly-&-Drive-Ratgeber für 500 Reiseziele in den USA: der nächstgelegene Flughafen, Fahrzeiten zum Park und Unterkünfte für die erste Nacht.",
+  "RV Camping & RV Parks: National Park Guides — WildParkRoutes": "Wohnmobil & Camping: Nationalpark-Ratgeber – WildParkRoutes",
+  "RV camping guides for national parks and outdoor towns: campgrounds, RV parks, hookups and campervan or motorhome rental options across the USA.":
+    "Wohnmobil- und Camping-Ratgeber für Nationalparks und Outdoor-Orte: Campingplätze, Wohnmobilstellplätze, Anschlüsse und Mietoptionen in den USA.",
   // airport-guide-1: /de/airport-to-park's title/description (deHead() looks these up by their exact
   // English text; without an entry here the German page would show the English meta).
   "Airport to National Park: Where to Fly and Drive Times": "Flughafen zum Nationalpark: wohin fliegen und Fahrzeiten",
