@@ -15,7 +15,7 @@ def S(code,page,rx):
     for l in C[U(code,page)]['text'].split('\n'):
         for s in re.split(r'(?<=[.!?])\s+',l):
             if re.search(rx,s,re.I) and len(s)<=300: return s
-    raise SystemExit(f"S() no match {code}/{page}/{rx}")
+    print(f"S() no match {code}/{page}/{rx}"); return "<<NO MATCH>>"
 NY="year not stated"
 PE,SF,CA,TR,BC="park_entry","specific_feature","camping","transport","backcountry"
 def ent(code,page,q): return f'NPS entry statement ({page}.htm): "{q}"'
@@ -29,7 +29,7 @@ R=[
 ("grba","advance_booking_campground",CA,"Many campgrounds (not named in this sentence)","throughout the year",None,"All cave tour reservations and many campgrounds are reservation only throughout the year and are handled by Recreation.gov.","permits-reservations",""),
 ("grba","permit",BC,"Camping near Baker or Johnson Lakes",None,None,"Backcountry permits are required for camping near Baker or Johnson Lakes, and are available for free at either visitor center with no quota.","permits-reservations",""),
 ("grca","shuttle_required",TR,"Hermit Road","from March 1 to November 30",None,"Access to Hermit Road is by shuttle bus only from March 1 to November 30, or you can take a motorcoach tour.","sunrise_set_moon",ent("grca","fees","Grand Canyon National Park does not require reservations for entry at this time")),
-("grca","advance_booking_campground",CA,"Desert View Campground (South Rim)","Open April 10 through October 15, 2027",2027,"Reservations are Required.","camping",'Sentence stands under the heading "South Rim: Desert View". fees.htm still carries an older sentence: "Reservations are required for the Desert View Campground (April 12 through October 12, 2025)."'),
+("grca","advance_booking_campground",CA,"Desert View Campground (South Rim)","Open April 10 through October 15, 2027",2027,"Reservations are Required.","camping",'Sentence stands under the South Rim / Desert View heading. fees.htm still carries an older sentence: "Reservations are required for the Desert View Campground (April 12 through October 12, 2025)."'),
 ("grca","advance_booking_campground",CA,"North Rim Campground","May 15 through October 15, 2025",2025,"Reservations are required for the North Rim Campground (May 15 through October 15, 2025).","fees","Year on the page is 2025 (past)."),
 ("grca","permit",BC,"Camping outside developed campgrounds",None,None,("S","backcountry-permit",r"you must obtain a permit from the Backcountry"),"backcountry-permit",""),
 ("grsa","advance_booking_campground",CA,"Campground",None,None,"Campground and Backcountry reservations are required in Great Sand Dunes National Park.","index",ent("grsa","index","Great Sand Dunes does not use any timed entry or other reservation system at the Entrance Station.")+' pinonflatscampground.htm: "All sites are by reservation on recreation.gov or call 1-877-444-6777."'),
@@ -63,7 +63,17 @@ R=[
 ("mora","permit",BC,"Overnight backcountry stays","year-round",None,"A permit is required year-round for all overnight stays in the backcountry.","wilderness-permit",ent("mora","fees","Mount Rainier National Park will not implement a timed entry reservation for any portion of the park in 2026 (News Release, 2/25/26).")),
 ("mora","permit",BC,"Travel above 10,000 feet or on glaciers (climbing)",None,None,"A climbing permit is required for travel above 10,000 feet or on glaciers.","basicinfo","Activity permit."),
 ("mora","advance_booking_campground",CA,"Group sites at Cougar Rock Campground",None,None,"If you plan to use the group sites at Cougar Rock Campground, you must make reservations.","campgrounds",'Same page: "Reserve a campsite at Recreation.gov. First-come, first-served campsites also available."'),
+("havo","permit",BC,"Eight backcountry campsites",None,None,"All eight backcountry campsites (Ka‘aha, Halapē, Keauhou, ‘Āpua Point, Nāpau, Pepeiao Cabin, Red Hill Cabin and Mauna Loa Cabin) require a permit, with a stay limit of three consecutive nights at one site.","hike_bc",""),
 # ---- batch 3
+("redw","permit",SF,"Tall Trees Trailhead (access and parking)","year-round",None,"Tall Trees Trailhead reservations are required year-round to access and park at the Tall Trees Trailhead.","talltreespermits",'permits.htm: "Tall Trees Trailhead and the Gold Bluffs Beach Day-use Area (including the Fern Canyon Trailhead) require free permits." Booking page linked from nps.gov: https://redwoodparksconservancy.org/permits/tall-trees (not read).'),
+("redw","permit",SF,"Gold Bluffs Beach Day-use Area / Fern Canyon","from May 15 through September 15",None,"Reservations are required from May 15 through September 15.","ferncanyonpermits",'Sentence answers the page question "When will reservations be required?". things2do.htm: "Reservations are required for Fern Canyon and Gold Bluffs Beach Day-Use Area from May 15th to September 15th."'),
+("olym","advance_booking_campground",CA,"Fairholme Campground","May 18 - September 30, 2027",2027,"Reservations required May 18 - September 30, 2027","camping","Campground name is the heading above this line on the page."),
+("olym","advance_booking_campground",CA,"Hoh Rain Forest Campground","June 26 - September 7, 2027",2027,"Reservations required June 26 - September 7, 2027","camping","Campground name is the heading above this line on the page."),
+("olym","advance_booking_campground",CA,"Kalaloch Campground","May 18 - September 21, 2027",2027,"Reservations required May 18 - September 21, 2027","camping","Campground name is the heading above this line on the page."),
+("olym","advance_booking_campground",CA,"Mora Campground","May 21 - September 21, 2027",2027,"Reservations required May 21 - September 21, 2027","camping","Campground name is the heading above this line on the page."),
+("olym","advance_booking_campground",CA,"Staircase Campground","May 21 - September 6, 2027",2027,"Reservations required May 21 - September 6, 2027","camping","Campground name is the heading above this line on the page."),
+("olym","advance_booking_campground",CA,"Sol Duc Hot Springs RV Park & Campground","March 20, 2026 – Sunday November 1, 2026",2026,"Reservations required March 20, 2026 – Sunday November 1, 2026","camping","Campground name is the heading above this line on the page."),
+
 ("noca","permit",BC,"Overnight backcountry stays","year round",None,"Permits are required year round for all overnight stays in the backcountry within the North Cascades National Park Service Complex (North Cascades National Park, Ross Lake and Lake Chelan National Recreation Areas).","permitsandreservations",""),
 ("noca","advance_booking_campground",CA,"Drive-in campgrounds along State Route 20",None,None,"All drive-in campgrounds along State Route 20 are on a reservation system through recreation.gov.","camping",'Same page: "Reservations are not required starting September 7, 2026 and all sites are first-come, first-served as long as they remain open."'),
 ("noca","permit",BC,"Docks in Lake Chelan National Recreation Area (boaters)","Between May 1 and October 31 each year",None,"Between May 1 and October 31 each year, boaters must have a Dock Fee Permit in order to use the docks in Lake Chelan National Recreation Area.","fees","Activity permit."),
@@ -78,7 +88,7 @@ R=[
 ("sagu","permit",BC,"Backcountry camping",None,None,"Reservations for backcountry camping are required, and permits are available on Recreation.gov.","camping",""),
 ("seki","tour_ticket",SF,"Crystal Cave tours (and other services)",None,None,"Reservations are required for other services, such a lodging, camping, and cave tours.","permits",'crystal-cave.htm: "Tickets are not available at the cave." '+ent("seki","basicinfo","No reservation is required to enter Sequoia and Kings Canyon National Parks.")+" permitsandreservations.htm returned 404."),
 ("seki","advance_booking_campground",CA,"Nearly all campgrounds",None,None,"Nearly all campgrounds require advance reservations; sites fill quickly.","campgrounds",""),
-("seki","permit",BC,"Overnight wilderness trips",None,None,("S","wilderness",r"wilderness permit[s]? (is|are) required|require[s]? a wilderness permit|must (have|obtain) a (wilderness )?permit"),"wilderness",""),
+("seki","permit",BC,"Overnight wilderness trips",None,None,"Information about wilderness permits that are required for overnight hiking trips","permits",""),
 ("shen","tour_ticket",SF,"Old Rag Mountain (day-use ticket)","From March 1 - November 30",None,"From March 1 - November 30, visitors to Old Rag Mountain need to obtain an Old Rag day-use ticket in advance, in addition to a Park entrance pass.","faqs-oldrag",'A day-use ticket, not a tour (nearest category). Same page: "Day-use tickets are still required from March 1 through November 30 in addition to a park entrance fee."'),
 ("shen","permit",BC,"Overnight backcountry stays",None,None,("S","backcountry-camping",r"must purchase a permit through Recreation.gov"),"backcountry-camping",""),
 ("thro","advance_booking_campground",CA,"Park campgrounds",None,None,"All sites are by reservation at recreation.gov.","camping",ent("thro","basicinfo","The park does not issue timed entry permits.")),
@@ -92,7 +102,7 @@ R=[
 ("wrst","advance_booking_campground",CA,"Four public-use cabins",None,None,"However, there are currently four cabins that require a reservation.","permitsandreservations","Cabins, not a campground (nearest category)."),
 ("yell","advance_booking_campground",CA,"Lodging and campgrounds",None,None,"Visiting Yellowstone does not require a reservation to enter, but planning ahead is essential for overnight accommodations, as lodging and campground reservations are required and often fill months in advance due to high demand.","permitsandreservations","The same sentence carries the NPS entry statement."),
 ("yell","permit",BC,"Overnight backcountry stays","year-round",None,"A backcountry permit is required year-round for all overnight stays in Yellowstone’s backcountry.","backcountryhiking",""),
-("yose","permit",SF,"Half Dome cables",None,None,("S","hdpermits",r"permit[s]? (is|are) required|required to (have|hike)|must have a permit"),"hdpermits",ent("yose","permitsandreservations","A reservation is not required to enter Yosemite in 2026.")),
+("yose","permit",SF,"Half Dome cables","when the cables are up",None,"Permits to hike to the top of Half Dome are required seven days per week when the cables are up","hdpermits","Opening words of a longer sentence. "+ent("yose","permitsandreservations","A reservation is not required to enter Yosemite in 2026.")),
 ("yose","advance_booking_campground",CA,"Park campgrounds",None,None,("S","camping",r"reservations? (is|are) required"),"camping",""),
 ("yose","permit",BC,"Overnight stays in the Yosemite Wilderness","year-round",None,"A wilderness permit is required year-round for backpacking, overnight climbing, or any other overnight stay in the Yosemite Wilderness.","wildpermits",""),
 ("zion","permit",SF,"Angels Landing (chains section)",None,None,"Permits are required to hike the chains section from Scout Lookout to Angels Landing.","angels-landing-hiking-permits",ent("zion","index","You do not need a permit or reservation to enter the park.")),
@@ -116,6 +126,9 @@ for r in R:
     if isinstance(q,tuple): q=S(code,q[1],q[2]); print("S>",code,page,"|",q)
     ok=chk(q,code,page,"quote") and len(q)<=300
     if season: ok&=chk(season,code,page,"season")
+    if code=="olym" and q.startswith("Reservations required "):
+        L=C[U(code,page)]['text'].split('\n'); i=L.index(app); nxt=next(l for l in L[i+1:] if l.startswith("Reservations:"))
+        if q not in nxt: bad.append((code,page,"heading",app)); ok=False
     if year and str(year) not in (season or '')+q: bad.append((code,page,"year",year)); ok=False
     pt=park_text(code)
     for frag in re.findall(r'"([^"]{25,})"',notes):
@@ -139,3 +152,52 @@ for n in (2,3):
     json.dump(out[n],open(os.path.join(HERE,f"batch{n}.json"),"w"),indent=1,ensure_ascii=False)
     codes={r['park_code'] for r in out[n]}; want=set(B2 if n==2 else B3)
     print(f"batch{n}: {len(out[n])} rows, parks {len(codes)}/{len(want)}, missing {sorted(want-codes)}")
+
+# ---------- batch 1 re-label (rows already in the table, matched by place_slug + rule_type + applies_to)
+B1=json.load(open(os.path.join(HERE,"batch1.json"))); CODE={v:k for k,v in SLUG.items()}
+SC=[SF,CA,SF,SF,CA,BC,CA,BC,BC,CA,CA,BC,SF,BC,BC,BC,BC,SF,BC,TR,CA,SF,SF,CA,BC,BC,SF,CA,TR,TR,BC,BC,CA,BC,TR,PE,CA,BC,BC,None,None,None,None]
+assert len(SC)==len(B1)==43
+rel=[]
+for r,sc in zip(B1,SC):
+    n=(r['notes'] or '').replace("Page gives no year for this rule.","").replace("No year for the rule.","")
+    year=2026 if r['place_slug']=="acadia" and r['rule_type']=="vehicle_reservation" else None
+    d=dict(place_slug=r['place_slug'],rule_type=r['rule_type'],applies_to=r['applies_to'],scope=sc,season_year=year,conflict=False,conflict_text=None,conflict_source_url=None,designation="national_park",park_code=CODE[r['place_slug']])
+    if r['place_slug']=="crater-lake-national-park": n=n.split("CONFLICT")[0]+"The entry-reservation conflict between NPS pages is stored as a separate park_entry row."
+    if r['place_slug']=="glacier" and r['rule_type']=="vehicle_reservation":
+        ct="No vehicle reservations are required in any areas of the park in 2026."; assert ct in T("glac","fees")
+        n='CONFLICT between NPS pages: no single required / not required value. This sentence gives no year. Third page, vehicle-reservations.htm: "Vehicle reservations will not be required in 2026."'; assert "Vehicle reservations will not be required in 2026." in T("glac","vehicle-reservations")
+        d.update(conflict=True,conflict_text=ct,conflict_source_url=U("glac","fees"))
+    if sc==TR and r['rule_type']=="tour_ticket" and "nearest" not in n: n+=" rule_type is the nearest available category; scope is transport."
+    if r['place_slug']=="death-valley-national-park" and sc==CA: n+=" Not an entry rule."
+    if year is None: n+=" "+NY+"."
+    d['notes']=' '.join(n.split()); rel.append(d)
+a,b="Crater Lake National Park does require reservations to enter the park.","Crater Lake National Park does NOT offer or require reservations to enter the park."
+assert a in T("crla","permitsandreservations") and b in T("crla","permits")
+crla=dict(place_slug="crater-lake-national-park",park_code="crla",rule_type="timed_entry",scope=PE,applies_to="Park entry",season_text=None,season_year=None,required_text=a,source_url=U("crla","permitsandreservations"),fetched_at=C[U("crla","permitsandreservations")]['fetched_at'],reviewed=False,conflict=True,conflict_text=b,conflict_source_url=U("crla","permits"),designation="national_park",shared_place_slugs=None,notes="CONFLICT between NPS pages: no single required / not required value. rule_type is the nearest available category for an entry reservation; neither page names a system, a season or a year. "+NY+".")
+json.dump(dict(updates=rel,added=[crla]),open(os.path.join(HERE,"batch1_relabel.json"),"w"),indent=1,ensure_ascii=False)
+# ---------- SQL
+def q(v):
+    if v is None: return "NULL"
+    if isinstance(v,bool): return "true" if v else "false"
+    if isinstance(v,int): return str(v)
+    if isinstance(v,list): return "ARRAY["+",".join(q(x) for x in v)+"]::text[]"
+    return "'"+v.replace("'","''")+"'"
+COLS="place_slug park_code rule_type scope applies_to season_text season_year required_text source_url fetched_at reviewed conflict conflict_text conflict_source_url designation shared_place_slugs notes".split()
+sql=["DELETE FROM public.official_access_rules WHERE park_code IN ("+",".join(q(c) for c in B2+B3)+") OR (place_slug='crater-lake-national-park' AND scope='park_entry');"]
+for d in rel:
+    sql.append("UPDATE public.official_access_rules SET "+", ".join(f"{k}={q(d[k])}" for k in "scope season_year conflict conflict_text conflict_source_url designation park_code notes".split())+f" WHERE place_slug={q(d['place_slug'])} AND rule_type={q(d['rule_type'])} AND applies_to IS NOT DISTINCT FROM {q(d['applies_to'])};")
+allrows=[crla]+out[2]+out[3]
+if not bad:
+    sql.append("INSERT INTO public.official_access_rules ("+",".join(COLS)+") VALUES\n"+",\n".join("("+",".join(q(r[c]) for c in COLS)+")" for r in allrows)+";")
+    open("/tmp/access.sql","w").write("\n".join(sql)); print("sql bytes",sum(map(len,sql)),"inserts",len(allrows),"max quote",max(len(r['required_text'] or '') for r in allrows))
+# ---------- compact INSERT statements (run through the data-change tool): /tmp/ins_a.sql (crla + batch 2), /tmp/ins_b.sql (batch 3)
+def compact(rows):
+    def pg(u): return u.rsplit('/',1)[1][:-4] if u else None
+    vals=",\n".join("("+",".join(q(x) for x in (r['park_code'],r['place_slug'],r['rule_type'],r['scope'],r['applies_to'],r['season_text'],str(r['season_year']) if r['season_year'] else None,r['required_text'],pg(r['source_url']),r['fetched_at'][:19]+"Z",r['conflict_text'],pg(r['conflict_source_url']),r['notes']))+")" for r in rows)
+    return ("INSERT INTO public.official_access_rules (park_code,place_slug,rule_type,scope,applies_to,season_text,season_year,required_text,source_url,fetched_at,reviewed,conflict,conflict_text,conflict_source_url,designation,shared_place_slugs,notes)\n"
+     "SELECT code,slug,rt,sc,app,se,yr::int,qt,'https://www.nps.gov/'||code||'/planyourvisit/'||pg||'.htm',fa::timestamptz,false,ct IS NOT NULL,ct,CASE WHEN cp IS NOT NULL THEN 'https://www.nps.gov/'||code||'/planyourvisit/'||cp||'.htm' END,CASE WHEN code='pais' THEN 'national_seashore' ELSE 'national_park' END,CASE WHEN code='seki' THEN ARRAY['kings-canyon-national-park'] END,nt\n"
+     "FROM (VALUES\n"+vals+"\n) v(code,slug,rt,sc,app,se,yr,qt,pg,fa,ct,cp,nt);")
+if not bad:
+    for name,rows in (("a",[crla]+out[2]),("b",out[3])):
+        for r in rows: assert r['source_url']==U(r['park_code'],r['source_url'].rsplit('/',1)[1][:-4])
+        open(f"/tmp/ins_{name}.sql","w").write(compact(rows))
