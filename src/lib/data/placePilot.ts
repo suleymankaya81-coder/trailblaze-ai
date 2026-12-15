@@ -38,10 +38,26 @@ export const PLACE_TRUST_PILOT: readonly string[] = [
   "grand-teton",
   "arches-national-park",
   "great-smoky-mountains",
+  // wave 2 (pilot-wave-2): all 14 pass pilotGateStatus() -- see pilotGate.ts and
+  // scripts/audits/pilot-wave-2-prep/report.md / scripts/audits/park-facts-wave2-data/report.md for how each
+  // one's park-facts file was produced and the gate re-run.
+  "olympic",
+  "joshua-tree",
+  "bryce-canyon",
+  "mount-rainier",
+  "shenandoah",
+  "haleakala-national-park",
+  "death-valley-national-park",
+  "canyonlands-national-park",
+  "capitol-reef-national-park",
+  "sequoia-national-park",
+  "kings-canyon-national-park",
+  "badlands-national-park",
+  "big-bend-national-park",
+  "crater-lake-national-park",
 ];
 
-/** Documented placeholders for the next rollout waves. Add a slug here only after it passes pilotGateStatus(). */
-export const PLACE_TRUST_PILOT_WAVE2: readonly string[] = [];
+/** Documented placeholder for the next rollout wave. Add a slug here only after it passes pilotGateStatus(). */
 export const PLACE_TRUST_PILOT_WAVE3: readonly string[] = [];
 
 export const isTrustPilot = (slug: string): boolean => PLACE_TRUST_PILOT.includes(slug);

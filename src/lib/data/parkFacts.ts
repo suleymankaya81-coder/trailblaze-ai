@@ -221,3 +221,37 @@ export function seasonalAccess(f: ParkFactsView): ParkAccess[] {
 export function hasSourcedRvData(f: ParkFactsView | null | undefined): boolean {
   return !!f?.campgrounds.some((c) => !!c.rv_limit);
 }
+
+// Trailing "(City, ST)" / "(ST)" tags that recreation.gov appends to disambiguate a campground across its whole
+// site (e.g. "Chisos Basin Campground (Big Bend, TX)", "Cold Springs Campground (CA)"), and a trailing
+// "- Park Name"/"-Park Name(s) National Park(s)" qualifier some campground rows carry when two parks share one
+// park-facts file (e.g. "Dorst Creek Campground-Sequoia and Kings Canyon National Park").
+const TRAILING_STATE_TAG = /\s*\((?:[A-Z]{2}|[^(),]+,\s*[A-Z]{2})\)\s*$/;
+const TRAILING_PARK_QUALIFIER = /\s*-\s*[A-Z][A-Za-z' ]+$/;
+
+/** pilot-wave-2: display-only cleanup of a stored campground name -- the stored Fact<string> value (and its
+ * source_url) are never changed, only what the page renders. Strips a trailing recreation.gov state/city-state
+ * tag and a trailing park-name qualifier, never a name's own interior words. */
+export function campgroundDisplayName(name: string): string {
+  return name.replace(TRAILING_STATE_TAG, "").replace(TRAILING_PARK_QUALIFIER, "").trim();
+}
+
+/** pilot-wave-2: the trip-costs box's "Park entrance" row. `fees.entries[0]` alone can be only one season's
+ * price (e.g. Crater Lake's "Private Vehicle (May 22-Oct 31) $30.00" vs "(Nov 1-May 21) $20.00") -- this groups
+ * every entry that shares the same label once its own trailing "(...)" date range is stripped, and shows the
+ * full season-to-season range instead of silently picking the first season alone. Single-season parks (every
+ * other park-facts file today) get back exactly `entries[0]`, unchanged. */
+export function entranceFeeLine(fees: ParkFees): { label: string; value: string; detail?: string } | null {
+  if (!fees.entries.length) return null;
+  const baseLabel = (l: string) => l.replace(/\s*\([^()]*\)\s*$/, "").trim();
+  const first = fees.entries[0];
+  const group = fees.entries.filter((e) => baseLabel(e.label.value) === baseLabel(first.label.value));
+  if (group.length <= 1) return { label: first.label.value, value: first.price.value, detail: first.detail?.value };
+  const toNum = (p: string) => Number(p.replace(/[^0-9.]/g, "")) || 0;
+  const sorted = [...group].sort((a, b) => toNum(a.price.value) - toNum(b.price.value));
+  return {
+    label: baseLabel(first.label.value),
+    value: `${sorted[0].price.value}–${sorted[sorted.length - 1].price.value}`,
+    detail: `Price depends on season: ${group.map((e) => `${e.label.value} ${e.price.value}`).join(", ")}.`,
+  };
+}

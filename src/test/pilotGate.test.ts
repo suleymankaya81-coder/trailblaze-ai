@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import airportParkRaw from "@/data/airport-park.json";
 import accessRulesRaw from "@/data/access-rules.json";
-import { PLACE_TRUST_PILOT, PLACE_TRUST_PILOT_WAVE2, PLACE_TRUST_PILOT_WAVE3 } from "@/lib/data/placePilot";
+import { PLACE_TRUST_PILOT, PLACE_TRUST_PILOT_WAVE3 } from "@/lib/data/placePilot";
 import { pilotGateStatusFromFiles, pilotGateStatus } from "@/lib/data/pilotGate";
 import type { AirportParkFile } from "@/lib/data/airportPark";
 import type { AccessRulesFile } from "@/lib/data/accessRules";
@@ -35,9 +35,8 @@ describe("every PLACE_TRUST_PILOT park passes the four offline-checkable gate cr
   }
 });
 
-describe("wave 2 and wave 3 stay empty documented placeholders", () => {
-  it("no park has been added to either wave yet", () => {
-    expect(PLACE_TRUST_PILOT_WAVE2).toEqual([]);
+describe("wave 3 stays an empty documented placeholder", () => {
+  it("no park has been added to wave 3 yet", () => {
     expect(PLACE_TRUST_PILOT_WAVE3).toEqual([]);
   });
 });
