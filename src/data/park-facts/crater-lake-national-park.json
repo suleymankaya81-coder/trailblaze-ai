@@ -1,0 +1,198 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "crla",
+  "name": "Crater Lake National Park",
+  "nps_url": "https://www.nps.gov/crla/"
+ },
+ "slugs": [
+  "crater-lake-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle (May 22-Oct 31)",
+     "source_url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "This is the summer entrance fee and is charged from mid-May through the end of October. Admits one private, non-commercial vehicle (15-passenger capacity or less) and all occupants. Good for 7 days.",
+     "source_url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Private Vehicle (Nov 1-May 21)",
+     "source_url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$20.00",
+     "source_url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "This is the winter entrance fee. Admits one private, non-commercial vehicle (15-passenger capacity or less) and all occupants. Good for 7 days.",
+     "source_url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle (May 22-Oct 31)",
+     "source_url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers. Summer rate from mid-May to October 31st.",
+     "source_url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle (Nov 1-May 21)",
+     "source_url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers. Winter rate from 11/1 through mid-May.",
+     "source_url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Admits one individual with no motor vehicle (bicyclist, hiker, pedestrian). Youth 15 and under are admitted free of charge. Good for 7 days.",
+     "source_url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$55.00",
+    "source_url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "If you visit twice in 12 months purchasing the park's annual pass will save you money.",
+    "source_url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "10337002",
+   "name": {
+    "value": "Mazama Village Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10337002",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10337002",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 216,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10337002",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "17 of 216 listed sites are electric sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10337002",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10337002",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10337002",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10337002",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/crla/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "sha256": "85ffcb04580f2bdadc32ff65ec51a3656e4accbb67fc17c0d1fb3e99f7cfc8b6",
+   "page_last_updated": "April 22, 2024"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10337002",
+   "retrieved_on": "2026-12-13",
+   "sha256": "3320af09c2cbc5d3df44f72e1115fa4a89ad37f2f091e790d21503c840941083"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2647",
+   "retrieved_on": "2026-12-13",
+   "sha256": "603b1f93c7d378244e187bb759256736736f888863c284ec9a55731734f0d274"
+  }
+ ],
+ "retrieved_on": "2026-12-13",
+ "slug": "crater-lake-national-park"
+}

@@ -162,7 +162,8 @@ def fees(c: Collector, p: Page) -> dict | None:
         cost = item.select_one(".FeesPassesFeesItem__Cost")
         desc = item.select_one(".FeesPassesFeesItem__Description")
         title = own_text(head) if head else ""
-        if title not in FEE_TITLES or not cost:
+        # Seasonal items carry the season in the title, e.g. "Private Vehicle (May 22-Oct 31)"; keep it verbatim.
+        if re.sub(r"\s*\([^)]*\)\s*$", "", title) not in FEE_TITLES or not cost:
             continue
         entry = {"label": p.fact(title, "parsed"), "price": p.fact(clean(cost.get_text()), "parsed")}
         if desc and clean(desc.get_text(" ")):
