@@ -1,0 +1,133 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "maca",
+  "name": "Mammoth Cave National Park",
+  "nps_url": "https://www.nps.gov/maca/"
+ },
+ "slugs": [
+  "mammoth-cave-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/maca/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/maca/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "extraction": "parsed"
+  },
+  "entries": [],
+  "no_entrance_pass": {
+   "value": "An entrance pass is not required to access Mammoth Cave National Park.",
+   "source_url": "https://www.nps.gov/maca/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "258992",
+   "name": {
+    "value": "Houchin Ferry Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258992",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258992",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 12,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258992",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 12 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258992",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/258992",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258992",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "232467",
+   "name": {
+    "value": "Mammoth Cave Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232467",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232467",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 108,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232467",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 108 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232467",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232467",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "Campground is open from March 1st to the end of November.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232467",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/232467",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/232467",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/maca/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "sha256": "b64f599542c8a3eca3f26c0c2ccf2d8756b9bf184e7c74981b96b660d6770294",
+   "page_last_updated": "August 17, 2026"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/232467",
+   "retrieved_on": "2026-12-15",
+   "sha256": "2799694509c81c50668be72a5c1f2172d54520bdc0cf35ac6a6b3f7dee99d539"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/258992",
+   "retrieved_on": "2026-12-15",
+   "sha256": "cc72bf940c24b5c93546cc0471d7c84f908ddfa334680d4ca14443b0f9ca3008"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2818",
+   "retrieved_on": "2026-12-15",
+   "sha256": "5e10b916987dc437c0951f43a5cfe4f2eb227df3f790f4049564e11b0b8a8a7d"
+  }
+ ],
+ "retrieved_on": "2026-12-15",
+ "slug": "mammoth-cave-national-park"
+}

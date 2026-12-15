@@ -114,6 +114,8 @@ function bodyVehicleClause(locale: Locale, input: PilotSearchTextInput): string 
 function feeWord(locale: Locale, feeKind: PilotFeeKind): string | null {
   if (feeKind === "entrance") return tp(locale, "entrance fees");
   if (feeKind === "parking_tag") return tp(locale, "parking tag fees");
+  // park-facts-wave3: a real, sourced fact ("no entrance fee") worth naming, never the words "entrance fees".
+  if (feeKind === "no_entrance_pass") return tp(locale, "no entrance fee");
   return null;
 }
 

@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { allFacts, factDate, feesOneLine, isFact, reservationOneLine, seasonalAccess, sourceHosts, STALE_AFTER_DAYS, toView, validateParkFacts, type ParkFacts } from "./parkFacts";
+import { allFacts, entranceFeeDisplay, factDate, feesOneLine, isFact, reservationOneLine, seasonalAccess, sourceHosts, STALE_AFTER_DAYS, toView, validateParkFacts, type ParkFacts } from "./parkFacts";
 import { parkFactSlugs, parkFactsFor, staleParkFacts } from "./parkFacts.server";
 import geo from "@/data/destination-geo.json";
 
@@ -16,11 +16,16 @@ const RAW: Record<string, ParkFacts> = Object.fromEntries(readdirSync(DIR).filte
 // sufficient (the pilot gate also needs the park's own airport-park.json/access-rules.json rows).
 // park-facts-crla: Crater Lake's fees now parse (extract.py fix for a season in the fee title); still
 // not added to PLACE_TRUST_PILOT by this change.
+// park-facts-wave3: 11 more parks' facts files added (see scripts/park-facts/WAVE3.md), 4 of them with the
+// new fees.no_entrance_pass fact instead of priced entries; none added to PLACE_TRUST_PILOT by this change.
 const PILOT = [
   "acadia", "yellowstone", "grand-canyon", "yosemite", "zion", "glacier", "rocky-mountain", "great-smoky-mountains", "grand-teton", "arches-national-park",
   "badlands-national-park", "big-bend-national-park", "bryce-canyon", "canyonlands-national-park", "capitol-reef-national-park", "death-valley-national-park",
   "haleakala-national-park", "joshua-tree", "kings-canyon-national-park", "mount-rainier", "olympic", "sequoia-national-park", "shenandoah",
   "crater-lake-national-park",
+  "black-canyon-of-the-gunnison", "congaree-national-park", "great-sand-dunes-national-park", "guadalupe-mountains-national-park",
+  "hot-springs-national-park", "indiana-dunes-national-park", "lassen-volcanic-national-park", "mammoth-cave-national-park",
+  "pinnacles-national-park", "theodore-roosevelt-national-park", "wind-cave-national-park",
 ];
 const DAY = new Date("2026-12-01T12:00:00Z");
 
@@ -67,6 +72,63 @@ describe("A1/A2 schema and storage", () => {
   it("places without facts get null", () => {
     expect(parkFactsFor("aare-gorge", DAY)).toBeNull();
     expect(parkFactsFor("yosemite-valley", DAY)).toBeNull();
+  });
+});
+
+describe("park-facts-wave3: fees.no_entrance_pass", () => {
+  const noFeeRaw = (): ParkFacts => structuredClone(RAW["congaree-national-park"]);
+
+  it("Congaree's stored fees validate with empty entries and a sourced no_entrance_pass fact", () => {
+    const v = validateParkFacts(noFeeRaw())!;
+    expect(v.fees?.entries).toEqual([]);
+    expect(v.fees?.no_entrance_pass?.value).toBe("An entrance pass is not required to access Congaree National Park.");
+    expect(isFact(v.fees?.no_entrance_pass)).toBe(true);
+  });
+
+  it("drops no_entrance_pass if it is missing a source URL or retrieval date, same as any other fact", () => {
+    const bad = noFeeRaw();
+    delete (bad.fees!.no_entrance_pass as Partial<NonNullable<ParkFacts["fees"]>["no_entrance_pass"]>)!.source_url;
+    const v = validateParkFacts(bad);
+    // entries is still [] and no_entrance_pass is now invalid, so there is nothing left to back a fees block.
+    expect(v!.fees).toBeUndefined();
+  });
+
+  it("negative: empty entries and no no_entrance_pass must still fail (no silent 'free' fallback)", () => {
+    const bad = noFeeRaw();
+    delete bad.fees!.no_entrance_pass;
+    const v = validateParkFacts(bad);
+    expect(v!.fees).toBeUndefined();
+  });
+
+  it("feesOneLine returns the verbatim sentence as text, never an empty string or '$0'", () => {
+    const v = parkFactsFor("congaree-national-park", DAY)!;
+    expect(feesOneLine(v)).toEqual({
+      text: "An entrance pass is not required to access Congaree National Park.",
+      annual: null,
+      source: "https://www.nps.gov/cong/planyourvisit/fees.htm",
+    });
+  });
+
+  it("entranceFeeDisplay shows the localized word for 'Free' with the sentence as the note, in en/de/fr", () => {
+    const v = parkFactsFor("congaree-national-park", DAY)!;
+    expect(entranceFeeDisplay(v.fees, "en")).toEqual({ value: "Free", note: "An entrance pass is not required to access Congaree National Park." });
+    expect(entranceFeeDisplay(v.fees, "de")?.value).toBe("Kostenlos");
+    expect(entranceFeeDisplay(v.fees, "fr")?.value).toBe("Gratuit");
+  });
+
+  it("a per-person-only park (Guadalupe Mountains, no vehicle entry) still gets a sensible entrance row", () => {
+    const v = parkFactsFor("guadalupe-mountains-national-park", DAY)!;
+    const d = entranceFeeDisplay(v.fees, "en");
+    expect(d?.value).toBe("Per Person $10.00");
+    expect(d?.note).toMatch(/^An entrance fee of \$10 per person/);
+  });
+
+  it("a seasonal fee park (Lassen) groups both season prices into a range, same as Crater Lake", () => {
+    const v = parkFactsFor("lassen-volcanic-national-park", DAY)!;
+    const d = entranceFeeDisplay(v.fees, "en");
+    expect(d?.value).toBe("$10.00–$30.00");
+    expect(d?.note).toContain("Private Vehicle (Apr 16-Nov 30): $30.00");
+    expect(d?.note).toContain("Private Vehicle (Dec 1-Apr 15): $10.00");
   });
 });
 

@@ -61,6 +61,25 @@ class Fees(unittest.TestCase):
         self.assertIsNone(x.fees(c, page('<div id="main"><p>nothing</p></div>')))
         self.assertTrue(any(g[0] == "fees" for g in c.gaps))
 
+    def test_no_entrance_pass_sentence(self):
+        # park-facts-wave3: a park whose fees page states no entrance pass is needed at all (no fee items on
+        # the page) -- entries stays [], and the verbatim sentence is kept as fees.no_entrance_pass instead of
+        # the page being treated as a gap.
+        c = x.Collector("test", "Test")
+        html = '<div id="main"><p>An entrance pass is not required to access Test National Park.</p></div>'
+        f = x.fees(c, page(html))
+        self.assertIsNotNone(f)
+        self.assertEqual(f["entries"], [])
+        self.assertEqual(f["no_entrance_pass"]["value"], "An entrance pass is not required to access Test National Park.")
+        self.assertEqual(f["no_entrance_pass"]["extraction"], "verbatim")
+        self.assertFalse(any(g[0] == "fees" for g in c.gaps))
+
+    def test_no_entrance_pass_requires_the_exact_sentence(self):
+        # A page with neither fee items nor the exact free-entry sentence is still a gap -- the new branch
+        # must not swallow every fee-less page as "free".
+        c = x.Collector("test", "Test")
+        self.assertIsNone(x.fees(c, page('<div id="main"><p>Fees vary by season; check the park website.</p></div>')))
+
 
 class Campgrounds(unittest.TestCase):
     def test_gateway_filter(self):

@@ -109,6 +109,7 @@ const FEE_ANNUAL_LABEL = "Annual park pass:";
 const FEE_NO_ENTRANCE = "No per-vehicle entrance fee.";
 const FEE_PARKING_TAG_WITH_PRICE = "A parking tag is required instead:";
 const FEE_PARKING_TAG_NO_PRICE = "A parking tag is required instead.";
+const FEE_FREE_LEAD = "No entrance fee.";
 
 function feeFaq(parkName: string, accessRow: AccessRow | null, feeKind: PilotFeeKind, parkFacts: ParkFactsView | null, fallbackSourceUrl: string, locale: Locale): TravelAnswer | null {
   if (feeKind === "none") return null;
@@ -118,6 +119,12 @@ function feeFaq(parkName: string, accessRow: AccessRow | null, feeKind: PilotFee
   if (feeKind === "parking_tag") {
     if (!fees) return { question, answer: `${tp(locale, FEE_NO_ENTRANCE)} ${tp(locale, FEE_PARKING_TAG_NO_PRICE)}`, sourceUrl };
     return { question, answer: `${tp(locale, FEE_NO_ENTRANCE)} ${tp(locale, FEE_PARKING_TAG_WITH_PRICE)} ${fees.text}.`, sourceUrl };
+  }
+  // park-facts-wave3: the fees page states outright that no pass is needed at all -- quote that sentence
+  // verbatim (feesOneLine's text for this case), never "$0" and never the words "entrance fees".
+  if (feeKind === "no_entrance_pass") {
+    if (!fees) return null;
+    return { question, answer: `${tp(locale, FEE_FREE_LEAD)} ${tp(locale, NPS_STATES)} ${quoted(fees.text, locale)}`, sourceUrl };
   }
   if (!fees) return null;
   const annual = fees.annual ? ` ${tp(locale, FEE_ANNUAL_LABEL)} ${fees.annual}.` : "";

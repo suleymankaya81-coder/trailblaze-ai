@@ -36,11 +36,16 @@ export function buildPilotFacts(slug: string, airportFile: AirportParkFile, acce
  * entrance fee -- Great Smoky Mountains), or nothing sourced at all. Derived only from the access rule's
  * own `rule_type` (never guessed): "parking_tag" wins even when park-facts also has fee-shaped rows (the
  * rows themselves are the parking-tag prices there), and "entrance" only when real fee entries exist.
+ *
+ * park-facts-wave3: "no_entrance_pass" is its own kind, not folded into "none" -- the park's own fees page
+ * states outright that no pass is needed (a real, sourced fact worth showing), which is different from
+ * "none" (no fee data at all, nothing to say).
  */
-export type PilotFeeKind = "entrance" | "parking_tag" | "none";
+export type PilotFeeKind = "entrance" | "parking_tag" | "no_entrance_pass" | "none";
 
 export function pilotFeeKind(accessRow: AccessRow | null | undefined, parkFacts: ParkFactsView | null | undefined): PilotFeeKind {
   if (accessRow?.entryRule?.rule_type === "parking_tag") return "parking_tag";
+  if (parkFacts?.fees?.no_entrance_pass) return "no_entrance_pass";
   if (parkFacts?.fees && parkFacts.fees.entries.length > 0) return "entrance";
   return "none";
 }

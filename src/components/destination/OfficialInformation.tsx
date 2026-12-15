@@ -60,6 +60,15 @@ export function OfficialInformation({ data, parkFacts, placeName }: { data: Offi
                 {f.detail && <span className="basis-full text-foreground/70">{f.detail.value}</span>}
               </li>
             ))}
+            {local.fees.no_entrance_pass && (
+              // park-facts-wave3: entries is [] for a no-entrance-pass park -- without this row the
+              // heading above would render with nothing under it, reading as missing data rather than
+              // "this park has no entrance fee" (a real, sourced fact).
+              <li className="flex flex-wrap items-baseline gap-x-2">
+                <span className="font-semibold"><T>No entrance fee:</T></span>
+                <span>{local.fees.no_entrance_pass.value}</span>
+              </li>
+            )}
             {local.fees.annual_pass && (
               <li className="flex flex-wrap items-baseline gap-x-2">
                 <span className="font-semibold"><T>Park annual pass</T></span>

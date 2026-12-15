@@ -1,0 +1,190 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "blca",
+  "name": "Black Canyon of the Gunnison National Park",
+  "nps_url": "https://www.nps.gov/blca/"
+ },
+ "slugs": [
+  "black-canyon-of-the-gunnison"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/blca/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/blca/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/blca/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/blca/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "7-Day Vehicle Pass. Entrance fees cover all persons in a single, private, non-commercial vehicle.",
+     "source_url": "https://www.nps.gov/blca/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/blca/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/blca/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/blca/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/blca/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/blca/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "7-Day Individual Pass (pedestrian or bicycle)",
+     "source_url": "https://www.nps.gov/blca/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$55.00",
+    "source_url": "https://www.nps.gov/blca/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "An annual pass to Black Canyon of the Gunnison National Park is available for $55.00 at the South Rim entrance station from early April to late October, and at Recreation.gov.",
+    "source_url": "https://www.nps.gov/blca/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "10020625",
+   "name": {
+    "value": "Black Canyon Of The Gunnison North Rim Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10020625",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 13,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10020625",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 13 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10020625",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10020625",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10020625",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "234052",
+   "name": {
+    "value": "Black Canyon Of The Gunnison South Rim Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234052",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234052",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 84,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234052",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "22 of 84 listed sites are electric sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234052",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "Select campsites are open year-round, but drinking water is only available mid-May through mid-October.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234052",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/234052",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234052",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/blca/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "sha256": "0074e4846a80afeafb2b066694e78104987962e6aa29c1d06245b1437efb088a",
+   "page_last_updated": "April 24, 2025"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10020625",
+   "retrieved_on": "2026-12-15",
+   "sha256": "ceabea81eac9b8cd0a706bf450813dcbac9825add16a9a59007c2c5204a9de3e"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/234052",
+   "retrieved_on": "2026-12-15",
+   "sha256": "4bcc66e8c40daaae01fbdd2a694e2087ce5709a69652595c58fbd4dabb193690"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2592",
+   "retrieved_on": "2026-12-15",
+   "sha256": "81ffeb2762fdc6e7525efbccc5031943b239fa2cb1cf0120ad2f9ad4b6c44f88"
+  }
+ ],
+ "retrieved_on": "2026-12-15",
+ "slug": "black-canyon-of-the-gunnison"
+}

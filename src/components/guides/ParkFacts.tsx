@@ -180,12 +180,15 @@ export function ReservationFactsLine({ view, guidePath }: { view: ParkFactsView 
   return <FactsOneLine view={view} label="Reservation needed:" text={line.text} to={guidePath ? `${guidePath}#reservation-facts` : line.source} linkLabel={guidePath ? "See reservation facts" : "Official page"} source={line.source} />;
 }
 
-/** things-to-do: entrance fees and the park annual pass. */
+/** things-to-do: entrance fees and the park annual pass. park-facts-wave3: a no-entrance-pass park has an
+ *  empty `entries` array, so the label check must never read entries[0] directly. */
 export function FeesFactsLine({ view }: { view: ParkFactsView | null | undefined }) {
   const line = view ? feesOneLine(view) : null;
   if (!view || !line) return null;
-  const isTag = /^Parking tag/.test(view.fees!.entries[0].label.value);
-  return <FactsOneLine view={view} label={isTag ? "Parking tags:" : "Entrance fees:"} text={line.annual ? `${line.text} · Park annual pass ${line.annual}` : line.text} to={line.source} linkLabel="Fees & passes" source={line.source} />;
+  const hasEntries = !!view.fees?.entries.length;
+  const isTag = hasEntries && /^Parking tag/.test(view.fees!.entries[0].label.value);
+  const label = !hasEntries ? "No entrance fee:" : isTag ? "Parking tags:" : "Entrance fees:";
+  return <FactsOneLine view={view} label={label} text={line.annual ? `${line.text} · Park annual pass ${line.annual}` : line.text} to={line.source} linkLabel="Fees & passes" source={line.source} />;
 }
 
 /** best-time: seasonal road / shuttle sentences as stated by the NPS. */

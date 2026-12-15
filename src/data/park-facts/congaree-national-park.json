@@ -1,0 +1,121 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "cong",
+  "name": "Congaree National Park",
+  "nps_url": "https://www.nps.gov/cong/"
+ },
+ "slugs": [
+  "congaree-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/cong/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/cong/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "extraction": "parsed"
+  },
+  "entries": [],
+  "no_entrance_pass": {
+   "value": "An entrance pass is not required to access Congaree National Park.",
+   "source_url": "https://www.nps.gov/cong/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "10191039",
+   "name": {
+    "value": "Bluff Hike In Camping",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10191039",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10191039",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 6,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10191039",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 6 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10191039",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10191039",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10191039",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "10190876",
+   "name": {
+    "value": "Longleaf Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10190876",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10190876",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 16,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10190876",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 16 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10190876",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10190876",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10190876",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/cong/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "sha256": "cf9d84104e90506e111e09d5c3bb6d3c7b7b3e43cc23cb282c38fb7979ac4b14",
+   "page_last_updated": "August 18, 2026"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10190876",
+   "retrieved_on": "2026-12-15",
+   "sha256": "356b65b3b2485628282392fea3af971d897fe4c457ed8e76ba2fe48ce48331e8"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10191039",
+   "retrieved_on": "2026-12-15",
+   "sha256": "0d3e9a037857290a6cd860920de31f70af1e4b792782ef0fdb356750358e8003"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2644",
+   "retrieved_on": "2026-12-15",
+   "sha256": "1e13ad94b8c72c29824482031f336182fdd7cfc5121b09112fd7218031cc9072"
+  }
+ ],
+ "retrieved_on": "2026-12-15",
+ "slug": "congaree-national-park"
+}

@@ -39,6 +39,7 @@ export const FR_PHRASES: Record<string, string> = {
   "Partner code": "Code partenaire",
   "Costs you can check, item by item. No total is estimated.": "Des coûts que vous pouvez vérifier, poste par poste. Aucun total n'est estimé.",
   "Park entrance": "Entrée du parc",
+  "Free": "Gratuit",
   "Campground inside the park": "Camping dans le parc",
   "Standard nightly fees listed by the National Park Service": "Tarifs standard par nuit indiqués par le National Park Service",
   "Rental car": "Voiture de location",
@@ -67,6 +68,7 @@ export const FR_PHRASES: Record<string, string> = {
   "in-park lodges": "lodges dans le parc",
   "entrance fees": "frais d'entrée",
   "parking tag fees": "frais de vignette de stationnement",
+  "no entrance fee": "pas de frais d'entrée",
   "(NPS, English)": "(NPS, anglais)",
   "No — a reservation is not required to enter": "Non — une réservation n'est pas nécessaire pour entrer",
   "Not required, but recommended": "Non obligatoire, mais recommandée",
@@ -82,6 +84,8 @@ export const FR_PHRASES: Record<string, string> = {
   "No per-vehicle entrance fee.": "Pas de frais d'entrée par véhicule.",
   "A parking tag is required instead:": "Un macaron de stationnement est requis à la place :",
   "A parking tag is required instead.": "Un macaron de stationnement est requis à la place.",
+  "No entrance fee:": "Pas de frais d'entrée :",
+  "No entrance fee.": "Pas de frais d'entrée.",
   "Second official NPS page": "Deuxième page officielle du NPS",
 };
 
