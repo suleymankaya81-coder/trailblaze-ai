@@ -14,10 +14,13 @@ const RAW: Record<string, ParkFacts> = Object.fromEntries(readdirSync(DIR).filte
 // park-facts-wave2-data: 13 more parks' facts files added (see scripts/park-facts/WAVE2.md); none of
 // these are added to PLACE_TRUST_PILOT by this change -- having a facts file is necessary but not
 // sufficient (the pilot gate also needs the park's own airport-park.json/access-rules.json rows).
+// park-facts-crla: Crater Lake's fees now parse (extract.py fix for a season in the fee title); still
+// not added to PLACE_TRUST_PILOT by this change.
 const PILOT = [
   "acadia", "yellowstone", "grand-canyon", "yosemite", "zion", "glacier", "rocky-mountain", "great-smoky-mountains", "grand-teton", "arches-national-park",
   "badlands-national-park", "big-bend-national-park", "bryce-canyon", "canyonlands-national-park", "capitol-reef-national-park", "death-valley-national-park",
   "haleakala-national-park", "joshua-tree", "kings-canyon-national-park", "mount-rainier", "olympic", "sequoia-national-park", "shenandoah",
+  "crater-lake-national-park",
 ];
 const DAY = new Date("2026-12-01T12:00:00Z");
 
