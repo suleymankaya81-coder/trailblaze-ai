@@ -1,0 +1,1462 @@
+{
+ "results": [
+  {
+   "slug": "acadia",
+   "source": "site_database",
+   "iata": "BHB",
+   "airport_name": "Hancock County\u2013Bar Harbor Airport",
+   "minutes": 17,
+   "park_latlng": [
+    44.3386,
+    -68.2733
+   ],
+   "airport_latlng": [
+    44.4497,
+    -68.3616
+   ],
+   "csv_drive_km": 15.9,
+   "csv_drive_miles": 9.9,
+   "straight_line_km": 14.2,
+   "implied_speed_kmh": 50.1,
+   "road_speed_kmh": 56.1,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "arches-national-park",
+   "source": "site_database",
+   "iata": "CNY",
+   "airport_name": "Canyonlands Regional Airport",
+   "minutes": 44,
+   "park_latlng": [
+    38.7281,
+    -109.54
+   ],
+   "airport_latlng": [
+    38.755,
+    -109.755
+   ],
+   "csv_drive_km": 41.4,
+   "csv_drive_miles": 25.7,
+   "straight_line_km": 18.9,
+   "implied_speed_kmh": 25.8,
+   "road_speed_kmh": 56.5,
+   "note": null,
+   "flag": "implied speed 25.8 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "badlands-national-park",
+   "source": "site_database",
+   "iata": "RAP",
+   "airport_name": "Rapid City Regional Airport",
+   "minutes": 78,
+   "park_latlng": [
+    43.75,
+    -102.5
+   ],
+   "airport_latlng": [
+    44.0453,
+    -103.057
+   ],
+   "csv_drive_km": 64.9,
+   "csv_drive_miles": 40.3,
+   "straight_line_km": 55.4,
+   "implied_speed_kmh": 42.6,
+   "road_speed_kmh": 49.9,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "big-bend-national-park",
+   "source": "site_database",
+   "iata": "MAF",
+   "airport_name": "Midland International Air and Space Port",
+   "minutes": 341,
+   "park_latlng": [
+    29.25,
+    -103.25
+   ],
+   "airport_latlng": [
+    31.9425,
+    -102.202
+   ],
+   "csv_drive_km": 377.7,
+   "csv_drive_miles": 234.7,
+   "straight_line_km": 315.7,
+   "implied_speed_kmh": 55.5,
+   "road_speed_kmh": 66.5,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "biscayne-national-park",
+   "source": "site_database",
+   "iata": "MIA",
+   "airport_name": "Miami International Airport",
+   "minutes": 69,
+   "park_latlng": [
+    25.4694,
+    -80.1861
+   ],
+   "airport_latlng": [
+    25.796,
+    -80.2898
+   ],
+   "csv_drive_km": 57.0,
+   "csv_drive_miles": 35.4,
+   "straight_line_km": 37.8,
+   "implied_speed_kmh": 32.9,
+   "road_speed_kmh": 49.6,
+   "note": null,
+   "flag": "implied speed 32.9 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "black-canyon-of-the-gunnison",
+   "source": "site_database",
+   "iata": "MTJ",
+   "airport_name": "Montrose Regional Airport",
+   "minutes": 45,
+   "park_latlng": [
+    38.58,
+    -107.7275
+   ],
+   "airport_latlng": [
+    38.5098,
+    -107.894
+   ],
+   "csv_drive_km": 35.7,
+   "csv_drive_miles": 22.2,
+   "straight_line_km": 16.5,
+   "implied_speed_kmh": 22.0,
+   "road_speed_kmh": 47.6,
+   "note": null,
+   "flag": "implied speed 22.0 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "bryce-canyon",
+   "source": "site_database",
+   "iata": "CDC",
+   "airport_name": "Cedar City Regional Airport",
+   "minutes": 115,
+   "park_latlng": [
+    37.6283,
+    -112.1677
+   ],
+   "airport_latlng": [
+    37.701,
+    -113.0988
+   ],
+   "csv_drive_km": 149.0,
+   "csv_drive_miles": 92.6,
+   "straight_line_km": 82.4,
+   "implied_speed_kmh": 43.0,
+   "road_speed_kmh": 77.7,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "canyonlands-national-park",
+   "source": "site_database",
+   "iata": "CNY",
+   "airport_name": "Canyonlands Regional Airport",
+   "minutes": 133,
+   "park_latlng": [
+    38.1669,
+    -109.7597
+   ],
+   "airport_latlng": [
+    38.755,
+    -109.755
+   ],
+   "csv_drive_km": 148.1,
+   "csv_drive_miles": 92.0,
+   "straight_line_km": 65.4,
+   "implied_speed_kmh": 29.5,
+   "road_speed_kmh": 66.8,
+   "note": "Needles district",
+   "flag": "implied speed 29.5 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "capitol-reef-national-park",
+   "source": "site_database",
+   "iata": "CNY",
+   "airport_name": "Canyonlands Regional Airport",
+   "minutes": 189,
+   "park_latlng": [
+    38.2,
+    -111.1667
+   ],
+   "airport_latlng": [
+    38.755,
+    -109.755
+   ],
+   "csv_drive_km": 221.0,
+   "csv_drive_miles": 137.3,
+   "straight_line_km": 137.5,
+   "implied_speed_kmh": 43.7,
+   "road_speed_kmh": 70.2,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "carlsbad-caverns-national-park",
+   "source": "site_database",
+   "iata": "CNM",
+   "airport_name": "Cavern City Air Terminal",
+   "minutes": 38,
+   "park_latlng": [
+    32.1753,
+    -104.4439
+   ],
+   "airport_latlng": [
+    32.3375,
+    -104.263
+   ],
+   "csv_drive_km": 38.3,
+   "csv_drive_miles": 23.8,
+   "straight_line_km": 24.8,
+   "implied_speed_kmh": 39.2,
+   "road_speed_kmh": 60.5,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "congaree-national-park",
+   "source": "site_database",
+   "iata": "CAE",
+   "airport_name": "Columbia Metropolitan Airport",
+   "minutes": 68,
+   "park_latlng": [
+    33.7833,
+    -80.7833
+   ],
+   "airport_latlng": [
+    33.9382,
+    -81.123
+   ],
+   "csv_drive_km": 51.2,
+   "csv_drive_miles": 31.8,
+   "straight_line_km": 35.8,
+   "implied_speed_kmh": 31.6,
+   "road_speed_kmh": 45.2,
+   "note": null,
+   "flag": "implied speed 31.6 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "crater-lake-national-park",
+   "source": "site_database",
+   "iata": "MFR",
+   "airport_name": "Rogue Valley International-Medford Airport",
+   "minutes": 119,
+   "park_latlng": [
+    42.9111,
+    -122.1478
+   ],
+   "airport_latlng": [
+    42.3742,
+    -122.873
+   ],
+   "csv_drive_km": 122.0,
+   "csv_drive_miles": 75.8,
+   "straight_line_km": 84.2,
+   "implied_speed_kmh": 42.5,
+   "road_speed_kmh": 61.5,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "cuyahoga-valley-national-park",
+   "source": "site_database",
+   "iata": "CAK",
+   "airport_name": "Akron Canton Regional Airport",
+   "minutes": 39,
+   "park_latlng": [
+    41.2417,
+    -81.5497
+   ],
+   "airport_latlng": [
+    40.9161,
+    -81.4422
+   ],
+   "csv_drive_km": 45.4,
+   "csv_drive_miles": 28.2,
+   "straight_line_km": 37.3,
+   "implied_speed_kmh": 57.4,
+   "road_speed_kmh": 69.8,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "death-valley-national-park",
+   "source": "editorial_estimate_2026-12-13",
+   "iata": "LAS",
+   "airport_name": "Harry Reid International",
+   "minutes": 135,
+   "park_latlng": [
+    36.45,
+    -116.85
+   ],
+   "airport_latlng": [
+    36.0834,
+    -115.1518
+   ],
+   "csv_drive_km": null,
+   "csv_drive_miles": null,
+   "straight_line_km": 157.6,
+   "implied_speed_kmh": 70.0,
+   "road_speed_kmh": null,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "denali-national-park",
+   "source": "editorial_estimate_2026-12-13",
+   "iata": "FAI",
+   "airport_name": "Fairbanks International",
+   "minutes": 150,
+   "park_latlng": [
+    63.43,
+    -150.32
+   ],
+   "airport_latlng": [
+    64.8151,
+    -147.856
+   ],
+   "csv_drive_km": null,
+   "csv_drive_miles": null,
+   "straight_line_km": 195.0,
+   "implied_speed_kmh": 78.0,
+   "road_speed_kmh": null,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "everglades-national-park",
+   "source": "site_database",
+   "iata": "MIA",
+   "airport_name": "Miami International Airport",
+   "minutes": 96,
+   "park_latlng": [
+    25.3125,
+    -80.6875
+   ],
+   "airport_latlng": [
+    25.796,
+    -80.2898
+   ],
+   "csv_drive_km": 81.1,
+   "csv_drive_miles": 50.4,
+   "straight_line_km": 66.9,
+   "implied_speed_kmh": 41.8,
+   "road_speed_kmh": 50.7,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "gateway-arch-national-park",
+   "source": "site_database",
+   "iata": "STL",
+   "airport_name": "St. Louis Lambert International Airport",
+   "minutes": 25,
+   "park_latlng": [
+    38.6246,
+    -90.185
+   ],
+   "airport_latlng": [
+    38.7487,
+    -90.37
+   ],
+   "csv_drive_km": 27.7,
+   "csv_drive_miles": 17.2,
+   "straight_line_km": 21.2,
+   "implied_speed_kmh": 50.9,
+   "road_speed_kmh": 66.5,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "glacier",
+   "source": "site_database",
+   "iata": "FCA",
+   "airport_name": "Glacier Park International Airport",
+   "minutes": 42,
+   "park_latlng": [
+    48.5287,
+    -113.99
+   ],
+   "airport_latlng": [
+    48.3105,
+    -114.256
+   ],
+   "csv_drive_km": 42.8,
+   "csv_drive_miles": 26.6,
+   "straight_line_km": 31.2,
+   "implied_speed_kmh": 44.6,
+   "road_speed_kmh": 61.1,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "glacier-bay-national-park",
+   "source": "site_database",
+   "iata": "GST",
+   "airport_name": "Gustavus Airport",
+   "minutes": 25,
+   "park_latlng": [
+    58.5,
+    -137.0
+   ],
+   "airport_latlng": [
+    58.4253,
+    -135.707
+   ],
+   "csv_drive_km": 15.8,
+   "csv_drive_miles": 9.8,
+   "straight_line_km": 75.7,
+   "implied_speed_kmh": 181.7,
+   "road_speed_kmh": 37.9,
+   "note": null,
+   "flag": "implied speed 181.7 km/h > 110 (too fast for straight-line distance)"
+  },
+  {
+   "slug": "grand-canyon",
+   "source": "site_database",
+   "iata": "FLG",
+   "airport_name": "Flagstaff Pulliam Airport",
+   "minutes": 111,
+   "park_latlng": [
+    36.0544,
+    -112.1401
+   ],
+   "airport_latlng": [
+    35.1385,
+    -111.6712
+   ],
+   "csv_drive_km": 144.4,
+   "csv_drive_miles": 89.7,
+   "straight_line_km": 110.3,
+   "implied_speed_kmh": 59.6,
+   "road_speed_kmh": 78.1,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "grand-teton",
+   "source": "site_database",
+   "iata": "JAC",
+   "airport_name": "Jackson Hole Airport",
+   "minutes": 30,
+   "park_latlng": [
+    43.7904,
+    -110.6818
+   ],
+   "airport_latlng": [
+    43.6073,
+    -110.7377
+   ],
+   "csv_drive_km": 26.2,
+   "csv_drive_miles": 16.3,
+   "straight_line_km": 20.8,
+   "implied_speed_kmh": 41.6,
+   "road_speed_kmh": 52.4,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "great-sand-dunes-national-park",
+   "source": "site_database",
+   "iata": "ALS",
+   "airport_name": "San Luis Valley Regional Airport/Bergman Field",
+   "minutes": 54,
+   "park_latlng": [
+    37.7329,
+    -105.5121
+   ],
+   "airport_latlng": [
+    37.4349,
+    -105.867
+   ],
+   "csv_drive_km": 59.4,
+   "csv_drive_miles": 36.9,
+   "straight_line_km": 45.6,
+   "implied_speed_kmh": 50.7,
+   "road_speed_kmh": 66.0,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "great-smoky-mountains",
+   "source": "site_database",
+   "iata": "TYS",
+   "airport_name": "McGhee Tyson Airport (Knoxville)",
+   "minutes": 87,
+   "park_latlng": [
+    35.6532,
+    -83.507
+   ],
+   "airport_latlng": [
+    35.811,
+    -83.994
+   ],
+   "csv_drive_km": 74.8,
+   "csv_drive_miles": 46.5,
+   "straight_line_km": 47.3,
+   "implied_speed_kmh": 32.6,
+   "road_speed_kmh": 51.6,
+   "note": null,
+   "flag": "implied speed 32.6 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "guadalupe-mountains-national-park",
+   "source": "editorial_estimate_2026-12-13",
+   "iata": "ELP",
+   "airport_name": "El Paso International",
+   "minutes": 110,
+   "park_latlng": [
+    31.9167,
+    -104.8667
+   ],
+   "airport_latlng": [
+    31.8099,
+    -106.3756
+   ],
+   "csv_drive_km": null,
+   "csv_drive_miles": null,
+   "straight_line_km": 143.0,
+   "implied_speed_kmh": 78.0,
+   "road_speed_kmh": null,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "haleakala-national-park",
+   "source": "editorial_estimate_2026-12-13",
+   "iata": "OGG",
+   "airport_name": "Kahului",
+   "minutes": 90,
+   "park_latlng": [
+    20.7167,
+    -156.1667
+   ],
+   "airport_latlng": [
+    20.8963,
+    -156.4318
+   ],
+   "csv_drive_km": null,
+   "csv_drive_miles": null,
+   "straight_line_km": 34.0,
+   "implied_speed_kmh": 22.7,
+   "road_speed_kmh": null,
+   "note": null,
+   "flag": "implied speed 22.7 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "hawaii-volcanoes-national-park",
+   "source": "site_database",
+   "iata": "ITO",
+   "airport_name": "Hilo International Airport",
+   "minutes": 73,
+   "park_latlng": [
+    19.3833,
+    -155.2
+   ],
+   "airport_latlng": [
+    19.7214,
+    -155.0454
+   ],
+   "csv_drive_km": 60.4,
+   "csv_drive_miles": 37.5,
+   "straight_line_km": 40.9,
+   "implied_speed_kmh": 33.6,
+   "road_speed_kmh": 49.6,
+   "note": null,
+   "flag": "implied speed 33.6 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "hot-springs-national-park",
+   "source": "editorial_estimate_2026-12-13",
+   "iata": "LIT",
+   "airport_name": "Little Rock Clinton National",
+   "minutes": 75,
+   "park_latlng": [
+    34.5136,
+    -93.0536
+   ],
+   "airport_latlng": [
+    34.7292,
+    -92.2236
+   ],
+   "csv_drive_km": null,
+   "csv_drive_miles": null,
+   "straight_line_km": 79.6,
+   "implied_speed_kmh": 63.7,
+   "road_speed_kmh": null,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "indiana-dunes-national-park",
+   "source": "editorial_estimate_2026-12-13",
+   "iata": "ORD",
+   "airport_name": "Chicago O'Hare",
+   "minutes": 75,
+   "park_latlng": [
+    41.6481,
+    -87.1081
+   ],
+   "airport_latlng": [
+    41.9786,
+    -87.9048
+   ],
+   "csv_drive_km": null,
+   "csv_drive_miles": null,
+   "straight_line_km": 75.6,
+   "implied_speed_kmh": 60.5,
+   "road_speed_kmh": null,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "joshua-tree",
+   "source": "site_database",
+   "iata": "PSP",
+   "airport_name": "Palm Springs International Airport",
+   "minutes": 55,
+   "park_latlng": [
+    34.0736,
+    -116.3897
+   ],
+   "airport_latlng": [
+    33.8297,
+    -116.5067
+   ],
+   "csv_drive_km": 57.8,
+   "csv_drive_miles": 35.9,
+   "straight_line_km": 29.2,
+   "implied_speed_kmh": 31.9,
+   "road_speed_kmh": 63.1,
+   "note": null,
+   "flag": "implied speed 31.9 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "kenai-fjords-national-park",
+   "source": "site_database",
+   "iata": "ENA",
+   "airport_name": "Kenai Municipal Airport",
+   "minutes": 174,
+   "park_latlng": [
+    59.9178,
+    -149.9875
+   ],
+   "airport_latlng": [
+    60.5709,
+    -151.2452
+   ],
+   "csv_drive_km": 176.4,
+   "csv_drive_miles": 109.6,
+   "straight_line_km": 100.5,
+   "implied_speed_kmh": 34.7,
+   "road_speed_kmh": 60.8,
+   "note": null,
+   "flag": "implied speed 34.7 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "kings-canyon-national-park",
+   "source": "site_database",
+   "iata": "FAT",
+   "airport_name": "Fresno Yosemite International Airport",
+   "minutes": 127,
+   "park_latlng": [
+    36.7893,
+    -118.6729
+   ],
+   "airport_latlng": [
+    36.7758,
+    -119.718
+   ],
+   "csv_drive_km": 132.6,
+   "csv_drive_miles": 82.4,
+   "straight_line_km": 93.1,
+   "implied_speed_kmh": 44.0,
+   "road_speed_kmh": 62.6,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "lassen-volcanic-national-park",
+   "source": "site_database",
+   "iata": "RDD",
+   "airport_name": "Redding Municipal Airport",
+   "minutes": 95,
+   "park_latlng": [
+    40.4981,
+    -121.4275
+   ],
+   "airport_latlng": [
+    40.509,
+    -122.293
+   ],
+   "csv_drive_km": 95.0,
+   "csv_drive_miles": 59.0,
+   "straight_line_km": 73.2,
+   "implied_speed_kmh": 46.2,
+   "road_speed_kmh": 60.0,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "mammoth-cave-national-park",
+   "source": "site_database",
+   "iata": "SDF",
+   "airport_name": "Louisville Muhammad Ali International Airport",
+   "minutes": 104,
+   "park_latlng": [
+    37.1869,
+    -86.1011
+   ],
+   "airport_latlng": [
+    38.1706,
+    -85.7351
+   ],
+   "csv_drive_km": 139.5,
+   "csv_drive_miles": 86.7,
+   "straight_line_km": 114.0,
+   "implied_speed_kmh": 65.8,
+   "road_speed_kmh": 80.5,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "mesa-verde-national-park",
+   "source": "site_database",
+   "iata": "CEZ",
+   "airport_name": "Cortez Municipal Airport",
+   "minutes": 71,
+   "park_latlng": [
+    37.1838,
+    -108.4887
+   ],
+   "airport_latlng": [
+    37.303,
+    -108.628
+   ],
+   "csv_drive_km": 57.9,
+   "csv_drive_miles": 36.0,
+   "straight_line_km": 18.1,
+   "implied_speed_kmh": 15.3,
+   "road_speed_kmh": 48.9,
+   "note": null,
+   "flag": "implied speed 15.3 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "mount-rainier",
+   "source": "site_database",
+   "iata": "SEA",
+   "airport_name": "Seattle-Tacoma International Airport",
+   "minutes": 159,
+   "park_latlng": [
+    46.7867,
+    -121.7357
+   ],
+   "airport_latlng": [
+    47.4502,
+    -122.3088
+   ],
+   "csv_drive_km": 146.8,
+   "csv_drive_miles": 91.2,
+   "straight_line_km": 85.6,
+   "implied_speed_kmh": 32.3,
+   "road_speed_kmh": 55.4,
+   "note": null,
+   "flag": "implied speed 32.3 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "new-river-gorge-national-park",
+   "source": "site_database",
+   "iata": "BKW",
+   "airport_name": "Raleigh County Memorial Airport",
+   "minutes": 53,
+   "park_latlng": [
+    37.9608,
+    -81.0817
+   ],
+   "airport_latlng": [
+    37.7873,
+    -81.1242
+   ],
+   "csv_drive_km": 40.2,
+   "csv_drive_miles": 25.0,
+   "straight_line_km": 19.6,
+   "implied_speed_kmh": 22.2,
+   "road_speed_kmh": 45.5,
+   "note": null,
+   "flag": "implied speed 22.2 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "north-cascades-national-park",
+   "source": "site_database",
+   "iata": "BLI",
+   "airport_name": "Bellingham International Airport",
+   "minutes": 128,
+   "park_latlng": [
+    48.8328,
+    -121.3475
+   ],
+   "airport_latlng": [
+    48.7928,
+    -122.538
+   ],
+   "csv_drive_km": 139.0,
+   "csv_drive_miles": 86.4,
+   "straight_line_km": 87.3,
+   "implied_speed_kmh": 40.9,
+   "road_speed_kmh": 65.2,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "olympic",
+   "source": "site_database",
+   "iata": "SEA",
+   "airport_name": "Seattle-Tacoma International Airport",
+   "minutes": 182,
+   "park_latlng": [
+    48.1,
+    -123.43
+   ],
+   "airport_latlng": [
+    47.4502,
+    -122.3088
+   ],
+   "csv_drive_km": 204.5,
+   "csv_drive_miles": 127.1,
+   "straight_line_km": 110.6,
+   "implied_speed_kmh": 36.5,
+   "road_speed_kmh": 67.4,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "pinnacles-national-park",
+   "source": "site_database",
+   "iata": "MRY",
+   "airport_name": "Monterey Regional Airport",
+   "minutes": 106,
+   "park_latlng": [
+    36.4869,
+    -121.1669
+   ],
+   "airport_latlng": [
+    36.5868,
+    -121.8442
+   ],
+   "csv_drive_km": 117.3,
+   "csv_drive_miles": 72.9,
+   "straight_line_km": 61.5,
+   "implied_speed_kmh": 34.8,
+   "road_speed_kmh": 66.4,
+   "note": null,
+   "flag": "implied speed 34.8 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "redwood-national-and-state-parks",
+   "source": "site_database",
+   "iata": "ACV",
+   "airport_name": "California Redwood Coast-Humboldt County Airport",
+   "minutes": 50,
+   "park_latlng": [
+    41.3,
+    -124.0
+   ],
+   "airport_latlng": [
+    40.9781,
+    -124.109
+   ],
+   "csv_drive_km": 52.5,
+   "csv_drive_miles": 32.6,
+   "straight_line_km": 36.9,
+   "implied_speed_kmh": 44.3,
+   "road_speed_kmh": 63.0,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "rocky-mountain",
+   "source": "site_database",
+   "iata": "DEN",
+   "airport_name": "Denver International Airport",
+   "minutes": 102,
+   "park_latlng": [
+    40.3772,
+    -105.5217
+   ],
+   "airport_latlng": [
+    39.8561,
+    -104.6737
+   ],
+   "csv_drive_km": 121.5,
+   "csv_drive_miles": 75.5,
+   "straight_line_km": 92.5,
+   "implied_speed_kmh": 54.4,
+   "road_speed_kmh": 71.5,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "saguaro-national-park",
+   "source": "site_database",
+   "iata": "TUS",
+   "airport_name": "Tucson International Airport",
+   "minutes": 29,
+   "park_latlng": [
+    32.1792,
+    -110.7369
+   ],
+   "airport_latlng": [
+    32.115,
+    -110.9381
+   ],
+   "csv_drive_km": 26.1,
+   "csv_drive_miles": 16.2,
+   "straight_line_km": 20.2,
+   "implied_speed_kmh": 41.8,
+   "road_speed_kmh": 54.0,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "sequoia-national-park",
+   "source": "site_database",
+   "iata": "FAT",
+   "airport_name": "Fresno Yosemite International Airport",
+   "minutes": 125,
+   "park_latlng": [
+    36.5647,
+    -118.7728
+   ],
+   "airport_latlng": [
+    36.7758,
+    -119.718
+   ],
+   "csv_drive_km": 130.5,
+   "csv_drive_miles": 81.1,
+   "straight_line_km": 87.5,
+   "implied_speed_kmh": 42.0,
+   "road_speed_kmh": 62.6,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "shenandoah",
+   "source": "site_database",
+   "iata": "CHO",
+   "airport_name": "Charlottesville\u2013Albemarle Airport",
+   "minutes": 63,
+   "park_latlng": [
+    38.53,
+    -78.35
+   ],
+   "airport_latlng": [
+    38.1386,
+    -78.4529
+   ],
+   "csv_drive_km": 54.7,
+   "csv_drive_miles": 34.0,
+   "straight_line_km": 44.4,
+   "implied_speed_kmh": 42.3,
+   "road_speed_kmh": 52.1,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "theodore-roosevelt-national-park",
+   "source": "editorial_estimate_2026-12-13",
+   "iata": "DIK",
+   "airport_name": "Dickinson Theodore Roosevelt Regional",
+   "minutes": 40,
+   "park_latlng": [
+    46.9667,
+    -103.45
+   ],
+   "airport_latlng": [
+    46.7975,
+    -102.8019
+   ],
+   "csv_drive_km": null,
+   "csv_drive_miles": null,
+   "straight_line_km": 52.7,
+   "implied_speed_kmh": 79.1,
+   "road_speed_kmh": null,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "voyageurs-national-park",
+   "source": "site_database",
+   "iata": "INL",
+   "airport_name": "Falls International Airport",
+   "minutes": 57,
+   "park_latlng": [
+    48.5,
+    -92.8833
+   ],
+   "airport_latlng": [
+    48.5662,
+    -93.4031
+   ],
+   "csv_drive_km": 59.7,
+   "csv_drive_miles": 37.1,
+   "straight_line_km": 39.0,
+   "implied_speed_kmh": 41.1,
+   "road_speed_kmh": 62.8,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "white-sands-national-park",
+   "source": "editorial_estimate_2026-12-13",
+   "iata": "ELP",
+   "airport_name": "El Paso International",
+   "minutes": 90,
+   "park_latlng": [
+    32.7792,
+    -106.1719
+   ],
+   "airport_latlng": [
+    31.8099,
+    -106.3756
+   ],
+   "csv_drive_km": null,
+   "csv_drive_miles": null,
+   "straight_line_km": 109.5,
+   "implied_speed_kmh": 73.0,
+   "road_speed_kmh": null,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "wind-cave-national-park",
+   "source": "editorial_estimate_2026-12-13",
+   "iata": "RAP",
+   "airport_name": "Rapid City Regional",
+   "minutes": 60,
+   "park_latlng": [
+    43.5564,
+    -103.4787
+   ],
+   "airport_latlng": [
+    44.0453,
+    -103.057
+   ],
+   "csv_drive_km": null,
+   "csv_drive_miles": null,
+   "straight_line_km": 64.0,
+   "implied_speed_kmh": 64.0,
+   "road_speed_kmh": null,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "yellowstone",
+   "source": "site_database",
+   "iata": "BZN",
+   "airport_name": "Bozeman Yellowstone International Airport",
+   "minutes": 116,
+   "park_latlng": [
+    44.66,
+    -111.1
+   ],
+   "airport_latlng": [
+    45.7775,
+    -111.153
+   ],
+   "csv_drive_km": 145.3,
+   "csv_drive_miles": 90.3,
+   "straight_line_km": 124.3,
+   "implied_speed_kmh": 64.3,
+   "road_speed_kmh": 75.2,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "yosemite",
+   "source": "site_database",
+   "iata": "FAT",
+   "airport_name": "Fresno Yosemite International Airport",
+   "minutes": 150,
+   "park_latlng": [
+    37.7456,
+    -119.5936
+   ],
+   "airport_latlng": [
+    36.7762,
+    -119.7181
+   ],
+   "csv_drive_km": 149.5,
+   "csv_drive_miles": 92.9,
+   "straight_line_km": 108.4,
+   "implied_speed_kmh": 43.4,
+   "road_speed_kmh": 59.8,
+   "note": null,
+   "flag": null
+  },
+  {
+   "slug": "zion",
+   "source": "site_database",
+   "iata": "SGU",
+   "airport_name": "St. George Regional Airport",
+   "minutes": 71,
+   "park_latlng": [
+    37.2002,
+    -112.987
+   ],
+   "airport_latlng": [
+    37.0364,
+    -113.5103
+   ],
+   "csv_drive_km": 76.0,
+   "csv_drive_miles": 47.2,
+   "straight_line_km": 49.8,
+   "implied_speed_kmh": 42.1,
+   "road_speed_kmh": 64.2,
+   "note": null,
+   "flag": null
+  }
+ ],
+ "outliers": [
+  {
+   "slug": "arches-national-park",
+   "source": "site_database",
+   "iata": "CNY",
+   "airport_name": "Canyonlands Regional Airport",
+   "minutes": 44,
+   "park_latlng": [
+    38.7281,
+    -109.54
+   ],
+   "airport_latlng": [
+    38.755,
+    -109.755
+   ],
+   "csv_drive_km": 41.4,
+   "csv_drive_miles": 25.7,
+   "straight_line_km": 18.9,
+   "implied_speed_kmh": 25.8,
+   "road_speed_kmh": 56.5,
+   "note": null,
+   "flag": "implied speed 25.8 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "biscayne-national-park",
+   "source": "site_database",
+   "iata": "MIA",
+   "airport_name": "Miami International Airport",
+   "minutes": 69,
+   "park_latlng": [
+    25.4694,
+    -80.1861
+   ],
+   "airport_latlng": [
+    25.796,
+    -80.2898
+   ],
+   "csv_drive_km": 57.0,
+   "csv_drive_miles": 35.4,
+   "straight_line_km": 37.8,
+   "implied_speed_kmh": 32.9,
+   "road_speed_kmh": 49.6,
+   "note": null,
+   "flag": "implied speed 32.9 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "black-canyon-of-the-gunnison",
+   "source": "site_database",
+   "iata": "MTJ",
+   "airport_name": "Montrose Regional Airport",
+   "minutes": 45,
+   "park_latlng": [
+    38.58,
+    -107.7275
+   ],
+   "airport_latlng": [
+    38.5098,
+    -107.894
+   ],
+   "csv_drive_km": 35.7,
+   "csv_drive_miles": 22.2,
+   "straight_line_km": 16.5,
+   "implied_speed_kmh": 22.0,
+   "road_speed_kmh": 47.6,
+   "note": null,
+   "flag": "implied speed 22.0 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "canyonlands-national-park",
+   "source": "site_database",
+   "iata": "CNY",
+   "airport_name": "Canyonlands Regional Airport",
+   "minutes": 133,
+   "park_latlng": [
+    38.1669,
+    -109.7597
+   ],
+   "airport_latlng": [
+    38.755,
+    -109.755
+   ],
+   "csv_drive_km": 148.1,
+   "csv_drive_miles": 92.0,
+   "straight_line_km": 65.4,
+   "implied_speed_kmh": 29.5,
+   "road_speed_kmh": 66.8,
+   "note": "Needles district",
+   "flag": "implied speed 29.5 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "congaree-national-park",
+   "source": "site_database",
+   "iata": "CAE",
+   "airport_name": "Columbia Metropolitan Airport",
+   "minutes": 68,
+   "park_latlng": [
+    33.7833,
+    -80.7833
+   ],
+   "airport_latlng": [
+    33.9382,
+    -81.123
+   ],
+   "csv_drive_km": 51.2,
+   "csv_drive_miles": 31.8,
+   "straight_line_km": 35.8,
+   "implied_speed_kmh": 31.6,
+   "road_speed_kmh": 45.2,
+   "note": null,
+   "flag": "implied speed 31.6 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "glacier-bay-national-park",
+   "source": "site_database",
+   "iata": "GST",
+   "airport_name": "Gustavus Airport",
+   "minutes": 25,
+   "park_latlng": [
+    58.5,
+    -137.0
+   ],
+   "airport_latlng": [
+    58.4253,
+    -135.707
+   ],
+   "csv_drive_km": 15.8,
+   "csv_drive_miles": 9.8,
+   "straight_line_km": 75.7,
+   "implied_speed_kmh": 181.7,
+   "road_speed_kmh": 37.9,
+   "note": null,
+   "flag": "implied speed 181.7 km/h > 110 (too fast for straight-line distance)"
+  },
+  {
+   "slug": "great-smoky-mountains",
+   "source": "site_database",
+   "iata": "TYS",
+   "airport_name": "McGhee Tyson Airport (Knoxville)",
+   "minutes": 87,
+   "park_latlng": [
+    35.6532,
+    -83.507
+   ],
+   "airport_latlng": [
+    35.811,
+    -83.994
+   ],
+   "csv_drive_km": 74.8,
+   "csv_drive_miles": 46.5,
+   "straight_line_km": 47.3,
+   "implied_speed_kmh": 32.6,
+   "road_speed_kmh": 51.6,
+   "note": null,
+   "flag": "implied speed 32.6 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "haleakala-national-park",
+   "source": "editorial_estimate_2026-12-13",
+   "iata": "OGG",
+   "airport_name": "Kahului",
+   "minutes": 90,
+   "park_latlng": [
+    20.7167,
+    -156.1667
+   ],
+   "airport_latlng": [
+    20.8963,
+    -156.4318
+   ],
+   "csv_drive_km": null,
+   "csv_drive_miles": null,
+   "straight_line_km": 34.0,
+   "implied_speed_kmh": 22.7,
+   "road_speed_kmh": null,
+   "note": null,
+   "flag": "implied speed 22.7 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "hawaii-volcanoes-national-park",
+   "source": "site_database",
+   "iata": "ITO",
+   "airport_name": "Hilo International Airport",
+   "minutes": 73,
+   "park_latlng": [
+    19.3833,
+    -155.2
+   ],
+   "airport_latlng": [
+    19.7214,
+    -155.0454
+   ],
+   "csv_drive_km": 60.4,
+   "csv_drive_miles": 37.5,
+   "straight_line_km": 40.9,
+   "implied_speed_kmh": 33.6,
+   "road_speed_kmh": 49.6,
+   "note": null,
+   "flag": "implied speed 33.6 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "joshua-tree",
+   "source": "site_database",
+   "iata": "PSP",
+   "airport_name": "Palm Springs International Airport",
+   "minutes": 55,
+   "park_latlng": [
+    34.0736,
+    -116.3897
+   ],
+   "airport_latlng": [
+    33.8297,
+    -116.5067
+   ],
+   "csv_drive_km": 57.8,
+   "csv_drive_miles": 35.9,
+   "straight_line_km": 29.2,
+   "implied_speed_kmh": 31.9,
+   "road_speed_kmh": 63.1,
+   "note": null,
+   "flag": "implied speed 31.9 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "kenai-fjords-national-park",
+   "source": "site_database",
+   "iata": "ENA",
+   "airport_name": "Kenai Municipal Airport",
+   "minutes": 174,
+   "park_latlng": [
+    59.9178,
+    -149.9875
+   ],
+   "airport_latlng": [
+    60.5709,
+    -151.2452
+   ],
+   "csv_drive_km": 176.4,
+   "csv_drive_miles": 109.6,
+   "straight_line_km": 100.5,
+   "implied_speed_kmh": 34.7,
+   "road_speed_kmh": 60.8,
+   "note": null,
+   "flag": "implied speed 34.7 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "mesa-verde-national-park",
+   "source": "site_database",
+   "iata": "CEZ",
+   "airport_name": "Cortez Municipal Airport",
+   "minutes": 71,
+   "park_latlng": [
+    37.1838,
+    -108.4887
+   ],
+   "airport_latlng": [
+    37.303,
+    -108.628
+   ],
+   "csv_drive_km": 57.9,
+   "csv_drive_miles": 36.0,
+   "straight_line_km": 18.1,
+   "implied_speed_kmh": 15.3,
+   "road_speed_kmh": 48.9,
+   "note": null,
+   "flag": "implied speed 15.3 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "mount-rainier",
+   "source": "site_database",
+   "iata": "SEA",
+   "airport_name": "Seattle-Tacoma International Airport",
+   "minutes": 159,
+   "park_latlng": [
+    46.7867,
+    -121.7357
+   ],
+   "airport_latlng": [
+    47.4502,
+    -122.3088
+   ],
+   "csv_drive_km": 146.8,
+   "csv_drive_miles": 91.2,
+   "straight_line_km": 85.6,
+   "implied_speed_kmh": 32.3,
+   "road_speed_kmh": 55.4,
+   "note": null,
+   "flag": "implied speed 32.3 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "new-river-gorge-national-park",
+   "source": "site_database",
+   "iata": "BKW",
+   "airport_name": "Raleigh County Memorial Airport",
+   "minutes": 53,
+   "park_latlng": [
+    37.9608,
+    -81.0817
+   ],
+   "airport_latlng": [
+    37.7873,
+    -81.1242
+   ],
+   "csv_drive_km": 40.2,
+   "csv_drive_miles": 25.0,
+   "straight_line_km": 19.6,
+   "implied_speed_kmh": 22.2,
+   "road_speed_kmh": 45.5,
+   "note": null,
+   "flag": "implied speed 22.2 km/h < 35 (too slow even for a direct route)"
+  },
+  {
+   "slug": "pinnacles-national-park",
+   "source": "site_database",
+   "iata": "MRY",
+   "airport_name": "Monterey Regional Airport",
+   "minutes": 106,
+   "park_latlng": [
+    36.4869,
+    -121.1669
+   ],
+   "airport_latlng": [
+    36.5868,
+    -121.8442
+   ],
+   "csv_drive_km": 117.3,
+   "csv_drive_miles": 72.9,
+   "straight_line_km": 61.5,
+   "implied_speed_kmh": 34.8,
+   "road_speed_kmh": 66.4,
+   "note": null,
+   "flag": "implied speed 34.8 km/h < 35 (too slow even for a direct route)"
+  }
+ ],
+ "speed_band": [
+  35,
+  110
+ ]
+}
