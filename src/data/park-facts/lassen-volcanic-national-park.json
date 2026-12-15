@@ -1,0 +1,402 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "lavo",
+  "name": "Lassen Volcanic National Park",
+  "nps_url": "https://www.nps.gov/lavo/"
+ },
+ "slugs": [
+  "lassen-volcanic-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle (Apr 16-Nov 30)",
+     "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Admits one private, non-commercial vehicle. Valid for up to 7 consecutive days from day of purchase at Lassen Volcanic National Park. When entrance station is not staffed, digital passes may be purchased online at recreation.gov.",
+     "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Private Vehicle (Dec 1-Apr 15)",
+     "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$10.00",
+     "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Discounted entry fee during winter. Admits one private, non-commercial vehicle. Valid for up to 7 consecutive days from day of purchase at Lassen Volcanic National Park. When entrance station is not staffed, digital passes may be purchased online at recreation.gov.",
+     "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle (Apr 16-Nov 30)",
+     "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers. When entrance station is not staffed, digital passes may be purchased online at recreation.gov.",
+     "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle (Dec 1-Apr 15)",
+     "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$10.00",
+     "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Discounted entry fee for winter. Admits one private, non-commercial motorcycle and its riders. Valid for up to 7 consecutive days from day of purchase at Lassen Volcanic National Park. When entrance station is not staffed, digital passes may be purchased online at recreation.gov.",
+     "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person (Apr 16-Nov 30)",
+     "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Per-person entrance fee used to admit one person on foot or bicycle. Also used for individuals traveling together in a vehicle as a non-commercial, organized group. Valid for up to 7 consecutive days from day of purchase at Lassen Volcanic National Park. When entrance station is not staffed, digital passes may be purchased online at recreation.gov.",
+     "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person (Dec 1-Apr 15)",
+     "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$10.00",
+     "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Discounted entry fee for winter. Per-person entrance fee used to admit one person on foot or bicycle. Also used for individuals traveling together in a vehicle as a non-commercial, organized group. Valid for up to 7 consecutive days from day of purchase at Lassen Volcanic National Park. When entrance station is not staffed, digital passes may be purchased online at recreation.gov.",
+     "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$55.00",
+    "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "This multi-park annual pass is valid for one year from month of purchase at four NPS units: Lassen Volcanic and Crater Lake national parks, Whiskeytown National Recreation Area, and Lava Beds National Monument.",
+    "source_url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "234156",
+   "name": {
+    "value": "Butte Lake",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234156",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234156",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 79,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234156",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 79 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234156",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/234156",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234156",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "234039",
+   "name": {
+    "value": "Manzanita Lake",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234039",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234039",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 170,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234039",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 170 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234039",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/234039",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234039",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "234041",
+   "name": {
+    "value": "Summit Lake North",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234041",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234041",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 42,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234041",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 42 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234041",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/234041",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234041",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "234040",
+   "name": {
+    "value": "Summit Lake South",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234040",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234040",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 45,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234040",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 45 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234040",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/234040",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234040",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "10370498",
+   "name": {
+    "value": "Southwest Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10370498",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10370498",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 20,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10370498",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 20 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10370498",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10370498",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10370498",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "10047182",
+   "name": {
+    "value": "Warner Valley Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10047182",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10047182",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 17,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10047182",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 17 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10047182",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10047182",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10047182",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "sha256": "5df637129b4d20f6587d1a4ca1d8bb8e06a979d9b1b86aa51b90b8817c4d7219",
+   "page_last_updated": "December 4, 2026"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10047182",
+   "retrieved_on": "2026-12-15",
+   "sha256": "4231b4d7d9cf9663aa769bb790d9f446ae82962803d0593e79911e9f1ebb6b64"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10370498",
+   "retrieved_on": "2026-12-15",
+   "sha256": "ca71d8c465aa5e1c186246ea2f800f74ec493e6eae5dac0a0eb23b8a28eb50a0"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/234039",
+   "retrieved_on": "2026-12-15",
+   "sha256": "ffdf9df2b5b316164fa208530272085eaadbd384e1c51927966e7bfbf220f478"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/234040",
+   "retrieved_on": "2026-12-15",
+   "sha256": "4d556d1011c8fed555311d35ea44ab6c3ad16064e48148da0b4e97e7d94afbdd"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/234041",
+   "retrieved_on": "2026-12-15",
+   "sha256": "d04eed5441b11e03ae1de14633da9387bdddd26a9a9bffbe70f3db964d2efa3c"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/234156",
+   "retrieved_on": "2026-12-15",
+   "sha256": "dff8a9ef24bd3d1bfe6f13c499264d77438e219426292141880c4f33e05ce885"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2803",
+   "retrieved_on": "2026-12-15",
+   "sha256": "a579deb57e0dcaf781e7ee0ccb4ccf8b468607c3c606956283eea3ad465775fe"
+  }
+ ],
+ "retrieved_on": "2026-12-15",
+ "slug": "lassen-volcanic-national-park"
+}

@@ -1,0 +1,83 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "hosp",
+  "name": "Hot Springs National Park",
+  "nps_url": "https://www.nps.gov/hosp/"
+ },
+ "slugs": [
+  "hot-springs-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/hosp/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/hosp/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "extraction": "parsed"
+  },
+  "entries": [],
+  "no_entrance_pass": {
+   "value": "An entrance pass is not required to access Hot Springs National Park.",
+   "source_url": "https://www.nps.gov/hosp/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "247559",
+   "name": {
+    "value": "Gulpha Gorge Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247559",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247559",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 40,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247559",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "40 of 40 listed sites are electric sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247559",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/247559",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/247559",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/hosp/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "sha256": "16ab015fcaf2ae5cb463a1b1ea5a2e1a363fe87ca42c0f6d957480d5de6b0787",
+   "page_last_updated": "April 24, 2025"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/247559",
+   "retrieved_on": "2026-12-15",
+   "sha256": "990ffd56c99ca0d260573c48354b16e81302fc144e876cca4d76b5e968ad8958"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2760",
+   "retrieved_on": "2026-12-15",
+   "sha256": "16c4ffe8be009134380df2ec7c6338bc030c77402e25c74926f2820191227a6b"
+  }
+ ],
+ "retrieved_on": "2026-12-15",
+ "slug": "hot-springs-national-park"
+}

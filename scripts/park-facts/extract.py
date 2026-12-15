@@ -196,6 +196,12 @@ def fees(c: Collector, p: Page) -> dict | None:
             if note:
                 out["pass_note"] = p.fact(note, "verbatim")
     if not out["entries"]:
+        # Parks with no entrance fee at all: the page states it in one sentence ("An entrance pass is not required to access ...").
+        free = p.sentence(r"^An entrance pass is not required to access ")
+        if free:
+            out["no_entrance_pass"] = p.fact(free, "verbatim")
+            return out
+    if not out["entries"]:
         c.gap("fees", "no fee items on the fees page")
         return None
     if "annual_pass" not in out:

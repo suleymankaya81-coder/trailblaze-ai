@@ -7,6 +7,8 @@
  * such fact (and any item whose required facts are gone) before a page sees it.
  */
 
+import { tp, type Locale } from "@/lib/i18n";
+
 export type Extraction = "parsed" | "verbatim" | "manual-from-source";
 export type Fact<T> = { value: T; source_url: string; retrieved_on: string; extraction: Extraction };
 
@@ -46,6 +48,11 @@ export type ParkFees = {
   nonresident?: Fact<string>;
   requirement?: Fact<string>;
   pass_note?: Fact<string>;
+  /** park-facts-wave3: set when the fees page states outright that no entrance pass is needed at all (the
+   *  verbatim NPS sentence, e.g. "An entrance pass is not required to access Congaree National Park.").
+   *  `entries` is [] for these parks -- valid only together with this fact, never on its own (see
+   *  validateParkFacts). Never shown as "$0" or alongside the words "entrance fees". */
+  no_entrance_pass?: Fact<string>;
 };
 
 /** Lodging inside the park, as listed on the park's own lodging page (names only; no prices or availability). */
@@ -130,7 +137,10 @@ export function validateParkFacts(raw: unknown): ParkFacts | null {
   let fees: ParkFees | undefined;
   if (r.fees && isFact(r.fees.official_url)) {
     const entries = (r.fees.entries ?? []).filter((e) => isFact(e.label) && isFact(e.price)).map((e) => keepFacts(e, ["detail"]));
-    if (entries.length) {
+    // park-facts-wave3: entries may be empty ONLY when a sourced no_entrance_pass fact is present -- a fees
+    // block with neither (no fee items and no "no entrance pass" sentence) is dropped, same as before.
+    const noEntrancePass = isFact(r.fees.no_entrance_pass) ? r.fees.no_entrance_pass : undefined;
+    if (entries.length || noEntrancePass) {
       fees = {
         official_url: r.fees.official_url,
         entries,
@@ -138,6 +148,7 @@ export function validateParkFacts(raw: unknown): ParkFacts | null {
         ...(isFact(r.fees.nonresident) ? { nonresident: r.fees.nonresident } : {}),
         ...(isFact(r.fees.requirement) ? { requirement: r.fees.requirement } : {}),
         ...(isFact(r.fees.pass_note) ? { pass_note: r.fees.pass_note } : {}),
+        ...(noEntrancePass ? { no_entrance_pass: noEntrancePass } : {}),
       };
     }
   }
@@ -201,9 +212,15 @@ export function reservationOneLine(f: ParkFactsView): { text: string; source: st
   return { text: r.map((x) => `${x.name!.value}: ${x.covers!.value}`).join(" · "), source: r[0].covers!.source_url };
 }
 
-/** "Private Vehicle $35.00 · Motorcycle $30.00 · Per Person $20.00" (+ park annual pass). */
+/** "Private Vehicle $35.00 · Motorcycle $30.00 · Per Person $20.00" (+ park annual pass). park-facts-wave3:
+ *  for a no-entrance-pass park (entries always []), `text` is the verbatim NPS "no entrance pass" sentence
+ *  instead -- never an empty string, never "$0". */
 export function feesOneLine(f: ParkFactsView): { text: string; annual: string | null; source: string } | null {
   if (!f.fees) return null;
+  if (f.fees.entries.length === 0) {
+    if (!f.fees.no_entrance_pass) return null;
+    return { text: f.fees.no_entrance_pass.value, annual: f.fees.annual_pass ? f.fees.annual_pass.price.value : null, source: f.fees.official_url.value };
+  }
   return {
     text: f.fees.entries.map((e) => `${e.label.value} ${e.price.value}`).join(" · "),
     annual: f.fees.annual_pass ? f.fees.annual_pass.price.value : null,
@@ -266,9 +283,17 @@ export function displayCampgroundName(raw: string): string {
  * category at two different season prices (Crater Lake: summer vs. winter), both season rows are grouped
  * by their shared base label and shown as a price range plus a note breaking out each season's own label
  * and price verbatim, instead of silently picking whichever season happens to be first and hiding the other.
+ *
+ * park-facts-wave3: for a no-entrance-pass park (entries always []), shows the localized word for "Free"
+ * as the value and the verbatim NPS sentence as the note -- never omitted (that would read as missing
+ * data) and never "$0" (no price was ever charged to begin with).
  */
-export function entranceFeeDisplay(fees: ParkFees | undefined): { value: string; note?: string } | null {
-  if (!fees || fees.entries.length === 0) return null;
+export function entranceFeeDisplay(fees: ParkFees | undefined, locale: Locale = "en"): { value: string; note?: string } | null {
+  if (!fees) return null;
+  if (fees.entries.length === 0) {
+    if (!fees.no_entrance_pass) return null;
+    return { value: tp(locale, "Free"), note: fees.no_entrance_pass.value };
+  }
   const first = fees.entries.find((e) => /^private vehicle/i.test(e.label.value)) ?? fees.entries[0];
   const base = stripSeasonSuffix(first.label.value);
   const group = fees.entries.filter((e) => stripSeasonSuffix(e.label.value) === base);

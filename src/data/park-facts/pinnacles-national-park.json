@@ -1,0 +1,164 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "pinn",
+  "name": "Pinnacles National Park",
+  "nps_url": "https://www.nps.gov/pinn/"
+ },
+ "slugs": [
+  "pinnacles-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/pinn/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/pinn/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/pinn/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/pinn/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "This pass is valid for 1-7 days and includes everyone traveling in a single, private (non-commercial) vehicle up to 15 passengers to Pinnacles East Entrance and West Entrance.",
+     "source_url": "https://www.nps.gov/pinn/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/pinn/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/pinn/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles, scooters, or similar motorized vehicles with up to 4 total passengers to Pinnacles East Entrance and West Entrance.",
+     "source_url": "https://www.nps.gov/pinn/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/pinn/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/pinn/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "This entry fee is for a single person traveling on foot or by bicycle. It is valid for 1-7 days to Pinnacles East Entrance and West Entrance.",
+     "source_url": "https://www.nps.gov/pinn/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$55.00",
+    "source_url": "https://www.nps.gov/pinn/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "The Pinnacles Annual Pass is available to U.S citizens and residents only.",
+    "source_url": "https://www.nps.gov/pinn/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "234015",
+   "name": {
+    "value": "Pinnacles Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234015",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234015",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 134,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234015",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "34 of 134 listed sites are electric sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234015",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234015",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "Pinnacles Campground is located on the eastern side of the park and is open year-round.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234015",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/234015",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234015",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/pinn/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "sha256": "040fde4ef33ab9cb5d42f8cfad09f30fe342298608967849319e1d061112dbf2",
+   "page_last_updated": "May 3, 2024"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/234015",
+   "retrieved_on": "2026-12-15",
+   "sha256": "eb08b8a8dc9ccf82d0f9f656c927e3f925e533802e40a0e8bd92131a98c04cb7"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2893",
+   "retrieved_on": "2026-12-15",
+   "sha256": "b49621b07441dd99cc49b2fb337471ee034690862eb66ff4da4997263032ae02"
+  }
+ ],
+ "retrieved_on": "2026-12-15",
+ "slug": "pinnacles-national-park"
+}

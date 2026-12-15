@@ -1,0 +1,190 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "indu",
+  "name": "Indiana Dunes National Park",
+  "nps_url": "https://www.nps.gov/indu/"
+ },
+ "slugs": [
+  "indiana-dunes-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/indu/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/indu/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/indu/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$20.00",
+     "source_url": "https://www.nps.gov/indu/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/indu/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/indu/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/indu/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "7-Day Park Entrance Fee - Family-Size Vehicle Per private family-sized vehicle (valid for 1-7 days from date of purchase).",
+     "source_url": "https://www.nps.gov/indu/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/indu/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/indu/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "7-Day Per Person Entrance Fee (Organized, non-commercial groups) Visitors 16 years of age or older who enter on foot, bicycle, boat, or as part of an organized group not involved in a commercial tour.",
+     "source_url": "https://www.nps.gov/indu/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$45.00",
+    "source_url": "https://www.nps.gov/indu/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "Indiana Dunes National Park Annual Pass This pass provides entry for the pass owner(s) and passengers in a family-sized vehicle.",
+    "source_url": "https://www.nps.gov/indu/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "10177495",
+   "name": {
+    "value": "Central Avenue Walk-in Sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10177495",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10177495",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 5,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10177495",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 5 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10177495",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10177495",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10177495",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "258887",
+   "name": {
+    "value": "Dunewood Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258887",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258887",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 66,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258887",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 66 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258887",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/258887",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258887",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/indu/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "sha256": "47ebab4fa77384707fab233c29ba0bda391db4d301b9e13d0add32ecb6310c2c",
+   "page_last_updated": "February 23, 2026"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10177495",
+   "retrieved_on": "2026-12-15",
+   "sha256": "d3facab2379633e55c5c91d964e14cb927b041e02bde3a87f73e256089cc15f7"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/258887",
+   "retrieved_on": "2026-12-15",
+   "sha256": "008a6c73805871fdbe40fc87dafe9e0bdec0ab161e723a6eea4cf23082e0962b"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2767",
+   "retrieved_on": "2026-12-15",
+   "sha256": "0b1fdf83d51222eeadc5ca2c6f408eb72dd1b283dd5bb5cd1f7beb4606e975f1"
+  }
+ ],
+ "retrieved_on": "2026-12-15",
+ "slug": "indiana-dunes-national-park"
+}

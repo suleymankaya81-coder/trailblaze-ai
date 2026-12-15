@@ -1,0 +1,101 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "wica",
+  "name": "Wind Cave National Park",
+  "nps_url": "https://www.nps.gov/wica/"
+ },
+ "slugs": [
+  "wind-cave-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/wica/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/wica/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "extraction": "parsed"
+  },
+  "entries": [],
+  "no_entrance_pass": {
+   "value": "An entrance pass is not required to access Wind Cave National Park.",
+   "source_url": "https://www.nps.gov/wica/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "246878",
+   "name": {
+    "value": "Elk Mountain Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/246878",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/246878",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_window": {
+    "value": "Reservations may be made 6 months in advance of your stay and same day reservations are available Maximum combined length of campsites is 36 feet NOTE: This is a cashless campground.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/246878",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   },
+   "sites": {
+    "value": 65,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/246878",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 65 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/246878",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "Reservations may be made 6 months in advance of your stay and same day reservations are available Maximum combined length of campsites is 36 feet NOTE: This is a cashless campground.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/246878",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   },
+   "season": {
+    "value": "This 63-site campground is open all year with sites available on a reservation basis from May to September 30th.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/246878",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/246878",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/246878",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/wica/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "sha256": "e39cbc46950f4276c094e265cde3bd6d90a8b244f04cb86ba790837cfec787a0",
+   "page_last_updated": "January 18, 2026"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/246878",
+   "retrieved_on": "2026-12-15",
+   "sha256": "b6dfcee44a4b2c84c7478ac363512003a5f440e74a26ce08543d79100a7cbeae"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2980",
+   "retrieved_on": "2026-12-15",
+   "sha256": "601de862a70c726e90c16f3b1c714fba462dcae90615a8e621a5b4224b972ada"
+  }
+ ],
+ "retrieved_on": "2026-12-15",
+ "slug": "wind-cave-national-park"
+}

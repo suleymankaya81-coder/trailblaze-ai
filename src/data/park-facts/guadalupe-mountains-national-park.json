@@ -1,0 +1,150 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "gumo",
+  "name": "Guadalupe Mountains National Park",
+  "nps_url": "https://www.nps.gov/gumo/"
+ },
+ "slugs": [
+  "guadalupe-mountains-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/gumo/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/gumo/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/gumo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$10.00",
+     "source_url": "https://www.nps.gov/gumo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "An entrance fee of $10 per person (16 years of age and older) is required; entrance fees/passes permit 1-7 consecutive days of use in this national park. Holders of the Annual, Senior, Military, 4th grade and Access Pass can bring in 3 adults free of charge under their pass. Any pass must be displayed in a vehicle while in the national park.",
+     "source_url": "https://www.nps.gov/gumo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$35.00",
+    "source_url": "https://www.nps.gov/gumo/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "This pass is valid for entrance into Guadalupe Mountains National Park for one year from the month of purchase.",
+    "source_url": "https://www.nps.gov/gumo/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "258852",
+   "name": {
+    "value": "Dog Canyon Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258852",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258852",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 14,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258852",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 14 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258852",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/258852",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258852",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "258851",
+   "name": {
+    "value": "Pine Springs Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258851",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258851",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 35,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258851",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 35 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258851",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/258851",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/258851",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/gumo/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "sha256": "a53dbedeb53d115dcfe8fc0f6918b4f51568422860f53a27170dfd564d659b9f",
+   "page_last_updated": "November 24, 2026"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/258851",
+   "retrieved_on": "2026-12-15",
+   "sha256": "28341a6239084311022f76befbebc08b589d127faf8ea07a147809c08d1b9e05"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/258852",
+   "retrieved_on": "2026-12-15",
+   "sha256": "15179fde83d9faa4830c7a1fc7483d132230711c1c3102a95510719cdae9b28b"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2744",
+   "retrieved_on": "2026-12-15",
+   "sha256": "c70ebd1e6a12e2bc798a93a8fe34d56dddee1b7f04014be306ada07ea94c4720"
+  }
+ ],
+ "retrieved_on": "2026-12-15",
+ "slug": "guadalupe-mountains-national-park"
+}

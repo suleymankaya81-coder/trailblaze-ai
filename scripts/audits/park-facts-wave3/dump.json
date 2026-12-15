@@ -1,0 +1,3047 @@
+{
+ "rows": [
+  {
+   "slug": "acadia",
+   "nps_code": "acad",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "BHB",
+    "name": "Hancock County–Bar Harbor Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "acadia",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "arches-national-park",
+   "nps_code": "arch",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "CNY",
+    "name": "Canyonlands Regional Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "arches-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "badlands-national-park",
+   "nps_code": "badl",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "RAP",
+    "name": "Rapid City Regional Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "badlands-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "big-bend-national-park",
+   "nps_code": "bibe",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "MAF",
+    "name": "Midland International Air and Space Port",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "big-bend-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "biscayne-national-park",
+   "nps_code": "bisc",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "MIA",
+    "name": "Miami International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "biscayne-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "black-canyon-of-the-gunnison",
+   "nps_code": "blca",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "MTJ",
+    "name": "Montrose Regional Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "black-canyon-of-the-gunnison",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "bryce-canyon",
+   "nps_code": "brca",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "CDC",
+    "name": "Cedar City Regional Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "bryce-canyon",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "canyonlands-national-park",
+   "nps_code": "cany",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "CNY",
+    "name": "Canyonlands Regional Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "canyonlands-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "capitol-reef-national-park",
+   "nps_code": "care",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "CNY",
+    "name": "Canyonlands Regional Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "capitol-reef-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "carlsbad-caverns-national-park",
+   "nps_code": "cave",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "CNM",
+    "name": "Cavern City Air Terminal",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "timed_entry",
+    "status": "required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "carlsbad-caverns-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "channel-islands-national-park",
+   "nps_code": "chis",
+   "designation": "national_park",
+   "airport": {
+    "status": "excluded",
+    "reason": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "channel-islands-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "congaree-national-park",
+   "nps_code": "cong",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "CAE",
+    "name": "Columbia Metropolitan Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": true,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "congaree-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "crater-lake-national-park",
+   "nps_code": "crla",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "MFR",
+    "name": "Rogue Valley International-Medford Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "crater-lake-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "cuyahoga-valley-national-park",
+   "nps_code": "cuva",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "CAK",
+    "name": "Akron Canton Regional Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "cuyahoga-valley-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "death-valley-national-park",
+   "nps_code": "deva",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "LAS",
+    "name": "Harry Reid International",
+    "source": "editorial_estimate_2026-12-13"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "death-valley-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "denali-national-park",
+   "nps_code": "dena",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "FAI",
+    "name": "Fairbanks International",
+    "source": "editorial_estimate_2026-12-13"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "denali-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "dry-tortugas-national-park",
+   "nps_code": "drto",
+   "designation": "national_park",
+   "airport": {
+    "status": "excluded",
+    "reason": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "dry-tortugas-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "everglades-national-park",
+   "nps_code": "ever",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "MIA",
+    "name": "Miami International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "everglades-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "gates-of-the-arctic-national-park",
+   "nps_code": "gaar",
+   "designation": "national_park",
+   "airport": {
+    "status": "excluded",
+    "reason": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "gates-of-the-arctic-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "gateway-arch-national-park",
+   "nps_code": "jeff",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "STL",
+    "name": "St. Louis Lambert International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "gateway-arch-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "glacier",
+   "nps_code": "glac",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "FCA",
+    "name": "Glacier Park International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": true,
+    "ruleType": "conflict",
+    "status": "conflict"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "glacier",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "glacier-bay-national-park",
+   "nps_code": "glba",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "GST",
+    "name": "Gustavus Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "glacier-bay-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "grand-canyon",
+   "nps_code": "grca",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "FLG",
+    "name": "Flagstaff Pulliam Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "grand-canyon",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "grand-teton",
+   "nps_code": "grte",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "JAC",
+    "name": "Jackson Hole Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "grand-teton",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "great-basin-national-park",
+   "nps_code": "grba",
+   "designation": "national_park",
+   "airport": {
+    "status": "needs_review",
+    "reason": "flagged for review (task author)"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "great-basin-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "great-sand-dunes-national-park",
+   "nps_code": "grsa",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "ALS",
+    "name": "San Luis Valley Regional Airport/Bergman Field",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "great-sand-dunes-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "great-smoky-mountains",
+   "nps_code": "grsm",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "TYS",
+    "name": "McGhee Tyson Airport (Knoxville)",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "parking_tag",
+    "status": "required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "great-smoky-mountains",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "guadalupe-mountains-national-park",
+   "nps_code": "gumo",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "ELP",
+    "name": "El Paso International",
+    "source": "editorial_estimate_2026-12-13"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "guadalupe-mountains-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "haleakala-national-park",
+   "nps_code": "hale",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "OGG",
+    "name": "Kahului",
+    "source": "editorial_estimate_2026-12-13"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "timed_entry",
+    "status": "required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "haleakala-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "hawaii-volcanoes-national-park",
+   "nps_code": "havo",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "ITO",
+    "name": "Hilo International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "hawaii-volcanoes-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "hot-springs-national-park",
+   "nps_code": "hosp",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "LIT",
+    "name": "Little Rock Clinton National",
+    "source": "editorial_estimate_2026-12-13"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": true,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "hot-springs-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "indiana-dunes-national-park",
+   "nps_code": "indu",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "ORD",
+    "name": "Chicago O'Hare",
+    "source": "editorial_estimate_2026-12-13"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "indiana-dunes-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "isle-royale-national-park",
+   "nps_code": "isro",
+   "designation": "national_park",
+   "airport": {
+    "status": "excluded",
+    "reason": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "isle-royale-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "joshua-tree",
+   "nps_code": "jotr",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "PSP",
+    "name": "Palm Springs International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "joshua-tree",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "katmai-national-park",
+   "nps_code": "katm",
+   "designation": "national_park",
+   "airport": {
+    "status": "excluded",
+    "reason": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "katmai-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "kenai-fjords-national-park",
+   "nps_code": "kefj",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "ENA",
+    "name": "Kenai Municipal Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "kenai-fjords-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "kings-canyon-national-park",
+   "nps_code": "seki",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "FAT",
+    "name": "Fresno Yosemite International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "kings-canyon-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "lake-clark-national-park",
+   "nps_code": "lacl",
+   "designation": "national_park",
+   "airport": {
+    "status": "excluded",
+    "reason": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "lake-clark-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "lassen-volcanic-national-park",
+   "nps_code": "lavo",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "RDD",
+    "name": "Redding Municipal Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "lassen-volcanic-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "mammoth-cave-national-park",
+   "nps_code": "maca",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "SDF",
+    "name": "Louisville Muhammad Ali International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": true,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "mammoth-cave-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "mesa-verde-national-park",
+   "nps_code": "meve",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "CEZ",
+    "name": "Cortez Municipal Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "mesa-verde-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "mount-rainier",
+   "nps_code": "mora",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "SEA",
+    "name": "Seattle-Tacoma International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "mount-rainier",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "new-river-gorge-national-park",
+   "nps_code": "neri",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "BKW",
+    "name": "Raleigh County Memorial Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "new-river-gorge-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "north-cascades-national-park",
+   "nps_code": "noca",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "BLI",
+    "name": "Bellingham International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "north-cascades-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "olympic",
+   "nps_code": "olym",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "SEA",
+    "name": "Seattle-Tacoma International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "olympic",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "padre-island-national-seashore",
+   "nps_code": "pais",
+   "designation": "national_seashore",
+   "airport": {
+    "status": "absent"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "padre-island-national-seashore",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "petrified-forest-national-park",
+   "nps_code": "pefo",
+   "designation": "national_park",
+   "airport": {
+    "status": "needs_review",
+    "reason": "flagged for review (task author)"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "petrified-forest-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "pinnacles-national-park",
+   "nps_code": "pinn",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "MRY",
+    "name": "Monterey Regional Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "pinnacles-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "redwood-national-and-state-parks",
+   "nps_code": "redw",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "ACV",
+    "name": "California Redwood Coast-Humboldt County Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "redwood-national-and-state-parks",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "rocky-mountain",
+   "nps_code": "romo",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "DEN",
+    "name": "Denver International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "timed_entry",
+    "status": "required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "rocky-mountain",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "saguaro-national-park",
+   "nps_code": "sagu",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "TUS",
+    "name": "Tucson International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "saguaro-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "sequoia-national-park",
+   "nps_code": "seki",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "FAT",
+    "name": "Fresno Yosemite International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "sequoia-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "shenandoah",
+   "nps_code": "shen",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "CHO",
+    "name": "Charlottesville–Albemarle Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "shenandoah",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "theodore-roosevelt-national-park",
+   "nps_code": "thro",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "DIK",
+    "name": "Dickinson Theodore Roosevelt Regional",
+    "source": "editorial_estimate_2026-12-13"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "theodore-roosevelt-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "voyageurs-national-park",
+   "nps_code": "voya",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "INL",
+    "name": "Falls International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "voyageurs-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "white-sands-national-park",
+   "nps_code": "whsa",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "ELP",
+    "name": "El Paso International",
+    "source": "editorial_estimate_2026-12-13"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "white-sands-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "wind-cave-national-park",
+   "nps_code": "wica",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "RAP",
+    "name": "Rapid City Regional",
+    "source": "editorial_estimate_2026-12-13"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": true,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "wind-cave-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "wrangell-st-elias-national-park",
+   "nps_code": "wrst",
+   "designation": "national_park",
+   "airport": {
+    "status": "needs_review",
+    "reason": "flagged for review (task author)"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "none_listed",
+    "status": "none_listed"
+   },
+   "parkFacts": {
+    "exists": false,
+    "hasFees": false,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": false,
+    "hasLodging": false,
+    "hasRvLimit": false
+   },
+   "gate": {
+    "slug": "wrangell-st-elias-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "yellowstone",
+   "nps_code": "yell",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "BZN",
+    "name": "Bozeman Yellowstone International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": true,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "yellowstone",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "yosemite",
+   "nps_code": "yose",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "FAT",
+    "name": "Fresno Yosemite International Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "yosemite",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "zion",
+   "nps_code": "zion",
+   "designation": "national_park",
+   "airport": {
+    "status": "ok",
+    "iata": "SGU",
+    "name": "St. George Regional Airport",
+    "source": "site_database"
+   },
+   "accessRow": {
+    "present": true,
+    "conflict": false,
+    "ruleType": "stated_not_required",
+    "status": "not_required"
+   },
+   "parkFacts": {
+    "exists": true,
+    "hasFees": true,
+    "hasNoEntrancePass": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "hasRvLimit": true
+   },
+   "gate": {
+    "slug": "zion",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  }
+ ],
+ "passing": [
+  "acadia",
+  "arches-national-park",
+  "badlands-national-park",
+  "big-bend-national-park",
+  "black-canyon-of-the-gunnison",
+  "bryce-canyon",
+  "canyonlands-national-park",
+  "capitol-reef-national-park",
+  "congaree-national-park",
+  "crater-lake-national-park",
+  "death-valley-national-park",
+  "glacier",
+  "grand-canyon",
+  "grand-teton",
+  "great-sand-dunes-national-park",
+  "great-smoky-mountains",
+  "guadalupe-mountains-national-park",
+  "haleakala-national-park",
+  "hot-springs-national-park",
+  "indiana-dunes-national-park",
+  "joshua-tree",
+  "kings-canyon-national-park",
+  "lassen-volcanic-national-park",
+  "mammoth-cave-national-park",
+  "mount-rainier",
+  "olympic",
+  "pinnacles-national-park",
+  "rocky-mountain",
+  "sequoia-national-park",
+  "shenandoah",
+  "theodore-roosevelt-national-park",
+  "wind-cave-national-park",
+  "yellowstone",
+  "yosemite",
+  "zion"
+ ],
+ "wave3Candidates": [
+  {
+   "slug": "black-canyon-of-the-gunnison",
+   "row": {
+    "slug": "black-canyon-of-the-gunnison",
+    "nps_code": "blca",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "MTJ",
+     "name": "Montrose Regional Airport",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "stated_not_required",
+     "status": "not_required"
+    },
+    "parkFacts": {
+     "exists": true,
+     "hasFees": true,
+     "hasNoEntrancePass": false,
+     "hasCampgrounds": true,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "black-canyon-of-the-gunnison",
+     "passes": true,
+     "missing": [],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "feeKind": "entrance"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Black Canyon of the Gunnison: MTJ Airport, Car, Map",
+     "description": "Nearest airport: Montrose Regional Airport (MTJ) for Black Canyon of the Gunnison: route map, car rental, park campgrounds and entrance fees."
+    },
+    "de": {
+     "title": "Black Canyon of the Gunnison: Flughafen MTJ, Auto, Karte",
+     "description": "Nächster Flughafen: Montrose Regional Airport (MTJ) für Black Canyon of the Gunnison: Routenkarte, Mietwagen, Campingplätze im Park und Eintrittsgebühren."
+    },
+    "fr": {
+     "title": "Black Canyon of the Gunnison: Aéroport MTJ, Voiture, Carte",
+     "description": "Aéroport le plus proche MTJ pour Black Canyon of the Gunnison : carte d'itinéraire, location de voiture, campings du parc et frais d'entrée."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Black Canyon of the Gunnison?",
+    "Which airport should I fly into for Black Canyon of the Gunnison?",
+    "What does it cost to enter Black Canyon of the Gunnison?"
+   ],
+   "campgroundDisplay": [
+    {
+     "raw": "Black Canyon Of The Gunnison North Rim Campground",
+     "display": "Black Canyon Of The Gunnison North Rim Campground"
+    },
+    {
+     "raw": "Black Canyon Of The Gunnison South Rim Campground",
+     "display": "Black Canyon Of The Gunnison South Rim Campground"
+    }
+   ],
+   "feeDisplayByLocale": {
+    "en": {
+     "value": "Private Vehicle $30.00",
+     "note": "7-Day Vehicle Pass. Entrance fees cover all persons in a single, private, non-commercial vehicle."
+    },
+    "de": {
+     "value": "Private Vehicle $30.00",
+     "note": "7-Day Vehicle Pass. Entrance fees cover all persons in a single, private, non-commercial vehicle."
+    },
+    "fr": {
+     "value": "Private Vehicle $30.00",
+     "note": "7-Day Vehicle Pass. Entrance fees cover all persons in a single, private, non-commercial vehicle."
+    }
+   }
+  },
+  {
+   "slug": "congaree-national-park",
+   "row": {
+    "slug": "congaree-national-park",
+    "nps_code": "cong",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "CAE",
+     "name": "Columbia Metropolitan Airport",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "none_listed",
+     "status": "none_listed"
+    },
+    "parkFacts": {
+     "exists": true,
+     "hasFees": true,
+     "hasNoEntrancePass": true,
+     "hasCampgrounds": true,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "congaree-national-park",
+     "passes": true,
+     "missing": [],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "feeKind": "no_entrance_pass"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Congaree Trip Planner: CAE Airport, Car, Map",
+     "description": "Nearest airport: Columbia Metropolitan Airport (CAE) for Congaree: route map, car rental, park campgrounds and no entrance fee."
+    },
+    "de": {
+     "title": "Congaree Reiseplaner: Flughafen CAE, Auto, Karte",
+     "description": "Nächster Flughafen: Columbia Metropolitan Airport (CAE) für Congaree: Routenkarte, Mietwagen, Campingplätze im Park und keine Eintrittsgebühr."
+    },
+    "fr": {
+     "title": "Congaree: Aéroport CAE, Voiture, Carte",
+     "description": "Aéroport le plus proche CAE pour Congaree : carte d'itinéraire, location de voiture, campings du parc et pas de frais d'entrée."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Congaree?",
+    "Which airport should I fly into for Congaree?",
+    "What does it cost to enter Congaree?"
+   ],
+   "campgroundDisplay": [
+    {
+     "raw": "Bluff Hike In Camping",
+     "display": "Bluff Hike In Camping"
+    },
+    {
+     "raw": "Longleaf Campground",
+     "display": "Longleaf Campground"
+    }
+   ],
+   "feeDisplayByLocale": {
+    "en": {
+     "value": "Free",
+     "note": "An entrance pass is not required to access Congaree National Park."
+    },
+    "de": {
+     "value": "Kostenlos",
+     "note": "An entrance pass is not required to access Congaree National Park."
+    },
+    "fr": {
+     "value": "Gratuit",
+     "note": "An entrance pass is not required to access Congaree National Park."
+    }
+   }
+  },
+  {
+   "slug": "great-sand-dunes-national-park",
+   "row": {
+    "slug": "great-sand-dunes-national-park",
+    "nps_code": "grsa",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "ALS",
+     "name": "San Luis Valley Regional Airport/Bergman Field",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "stated_not_required",
+     "status": "not_required"
+    },
+    "parkFacts": {
+     "exists": true,
+     "hasFees": true,
+     "hasNoEntrancePass": false,
+     "hasCampgrounds": true,
+     "hasLodging": false,
+     "hasRvLimit": true
+    },
+    "gate": {
+     "slug": "great-sand-dunes-national-park",
+     "passes": true,
+     "missing": [],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": true,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "feeKind": "entrance"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Great Sand Dunes Trip Planner: ALS Airport, Car & RV, Map",
+     "description": "Nearest airport: San Luis Valley Regional Airport/Bergman Field (ALS) for Great Sand Dunes: route map, car and RV rental, park campgrounds and entrance fees."
+    },
+    "de": {
+     "title": "Great Sand Dunes: Flughafen ALS, Auto & Wohnmobil, Karte",
+     "description": "Nächster Flughafen ALS für Great Sand Dunes: Routenkarte, Auto- und Wohnmobilverleih, Campingplätze im Park und Eintrittsgebühren."
+    },
+    "fr": {
+     "title": "Great Sand Dunes: Aéroport ALS, Voiture & camping-car, Carte",
+     "description": "Aéroport le plus proche ALS pour Great Sand Dunes : carte d'itinéraire, location de voiture et de camping-car, campings du parc et frais d'entrée."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Great Sand Dunes?",
+    "Which airport should I fly into for Great Sand Dunes?",
+    "What does it cost to enter Great Sand Dunes?"
+   ],
+   "campgroundDisplay": [
+    {
+     "raw": "Pinon Flats Campground",
+     "display": "Pinon Flats Campground"
+    }
+   ],
+   "feeDisplayByLocale": {
+    "en": {
+     "value": "Private Vehicle $25.00",
+     "note": "Fees are charged only when the entrance station is open in the spring, summer, and fall seasons or when the visitor center is open in the winter season. Fees can be paid by cash, check, or credit card. Passes may also be purchased in advance online through recreation.gov ."
+    },
+    "de": {
+     "value": "Private Vehicle $25.00",
+     "note": "Fees are charged only when the entrance station is open in the spring, summer, and fall seasons or when the visitor center is open in the winter season. Fees can be paid by cash, check, or credit card. Passes may also be purchased in advance online through recreation.gov ."
+    },
+    "fr": {
+     "value": "Private Vehicle $25.00",
+     "note": "Fees are charged only when the entrance station is open in the spring, summer, and fall seasons or when the visitor center is open in the winter season. Fees can be paid by cash, check, or credit card. Passes may also be purchased in advance online through recreation.gov ."
+    }
+   }
+  },
+  {
+   "slug": "guadalupe-mountains-national-park",
+   "row": {
+    "slug": "guadalupe-mountains-national-park",
+    "nps_code": "gumo",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "ELP",
+     "name": "El Paso International",
+     "source": "editorial_estimate_2026-12-13"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "none_listed",
+     "status": "none_listed"
+    },
+    "parkFacts": {
+     "exists": true,
+     "hasFees": true,
+     "hasNoEntrancePass": false,
+     "hasCampgrounds": true,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "guadalupe-mountains-national-park",
+     "passes": true,
+     "missing": [],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "feeKind": "entrance"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Guadalupe Mountains Trip Planner: ELP Airport, Car, Map",
+     "description": "Nearest airport: El Paso International (ELP) for Guadalupe Mountains: route map, car rental, park campgrounds and entrance fees."
+    },
+    "de": {
+     "title": "Guadalupe Mountains Reiseplaner: Flughafen ELP, Auto, Karte",
+     "description": "Nächster Flughafen: El Paso International (ELP) für Guadalupe Mountains: Routenkarte, Mietwagen, Campingplätze im Park und Eintrittsgebühren."
+    },
+    "fr": {
+     "title": "Guadalupe Mountains: Aéroport ELP, Voiture, Carte",
+     "description": "Aéroport le plus proche : El Paso International (ELP) pour Guadalupe Mountains : carte d'itinéraire, location de voiture, campings du parc et frais d'entrée."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Guadalupe Mountains?",
+    "Which airport should I fly into for Guadalupe Mountains?",
+    "What does it cost to enter Guadalupe Mountains?"
+   ],
+   "campgroundDisplay": [
+    {
+     "raw": "Dog Canyon Campground",
+     "display": "Dog Canyon Campground"
+    },
+    {
+     "raw": "Pine Springs Campground",
+     "display": "Pine Springs Campground"
+    }
+   ],
+   "feeDisplayByLocale": {
+    "en": {
+     "value": "Per Person $10.00",
+     "note": "An entrance fee of $10 per person (16 years of age and older) is required; entrance fees/passes permit 1-7 consecutive days of use in this national park. Holders of the Annual, Senior, Military, 4th grade and Access Pass can bring in 3 adults free of charge under their pass. Any pass must be displayed in a vehicle while in the national park."
+    },
+    "de": {
+     "value": "Per Person $10.00",
+     "note": "An entrance fee of $10 per person (16 years of age and older) is required; entrance fees/passes permit 1-7 consecutive days of use in this national park. Holders of the Annual, Senior, Military, 4th grade and Access Pass can bring in 3 adults free of charge under their pass. Any pass must be displayed in a vehicle while in the national park."
+    },
+    "fr": {
+     "value": "Per Person $10.00",
+     "note": "An entrance fee of $10 per person (16 years of age and older) is required; entrance fees/passes permit 1-7 consecutive days of use in this national park. Holders of the Annual, Senior, Military, 4th grade and Access Pass can bring in 3 adults free of charge under their pass. Any pass must be displayed in a vehicle while in the national park."
+    }
+   }
+  },
+  {
+   "slug": "hot-springs-national-park",
+   "row": {
+    "slug": "hot-springs-national-park",
+    "nps_code": "hosp",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "LIT",
+     "name": "Little Rock Clinton National",
+     "source": "editorial_estimate_2026-12-13"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "none_listed",
+     "status": "none_listed"
+    },
+    "parkFacts": {
+     "exists": true,
+     "hasFees": true,
+     "hasNoEntrancePass": true,
+     "hasCampgrounds": true,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "hot-springs-national-park",
+     "passes": true,
+     "missing": [],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "feeKind": "no_entrance_pass"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Hot Springs Trip Planner: LIT Airport, Car, Map",
+     "description": "Nearest airport: Little Rock Clinton National (LIT) for Hot Springs: route map, car rental, park campgrounds and no entrance fee."
+    },
+    "de": {
+     "title": "Hot Springs Reiseplaner: Flughafen LIT, Auto, Karte",
+     "description": "Nächster Flughafen: Little Rock Clinton National (LIT) für Hot Springs: Routenkarte, Mietwagen, Campingplätze im Park und keine Eintrittsgebühr."
+    },
+    "fr": {
+     "title": "Hot Springs: Aéroport LIT, Voiture, Carte",
+     "description": "Aéroport le plus proche LIT pour Hot Springs : carte d'itinéraire, location de voiture, campings du parc et pas de frais d'entrée."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Hot Springs?",
+    "Which airport should I fly into for Hot Springs?",
+    "What does it cost to enter Hot Springs?"
+   ],
+   "campgroundDisplay": [
+    {
+     "raw": "Gulpha Gorge Campground",
+     "display": "Gulpha Gorge Campground"
+    }
+   ],
+   "feeDisplayByLocale": {
+    "en": {
+     "value": "Free",
+     "note": "An entrance pass is not required to access Hot Springs National Park."
+    },
+    "de": {
+     "value": "Kostenlos",
+     "note": "An entrance pass is not required to access Hot Springs National Park."
+    },
+    "fr": {
+     "value": "Gratuit",
+     "note": "An entrance pass is not required to access Hot Springs National Park."
+    }
+   }
+  },
+  {
+   "slug": "indiana-dunes-national-park",
+   "row": {
+    "slug": "indiana-dunes-national-park",
+    "nps_code": "indu",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "ORD",
+     "name": "Chicago O'Hare",
+     "source": "editorial_estimate_2026-12-13"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "none_listed",
+     "status": "none_listed"
+    },
+    "parkFacts": {
+     "exists": true,
+     "hasFees": true,
+     "hasNoEntrancePass": false,
+     "hasCampgrounds": true,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "indiana-dunes-national-park",
+     "passes": true,
+     "missing": [],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "feeKind": "entrance"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Indiana Dunes Trip Planner: ORD Airport, Car, Map",
+     "description": "Nearest airport: Chicago O'Hare (ORD) for Indiana Dunes: route map, car rental, park campgrounds and entrance fees."
+    },
+    "de": {
+     "title": "Indiana Dunes Reiseplaner: Flughafen ORD, Auto, Karte",
+     "description": "Nächster Flughafen: Chicago O'Hare (ORD) für Indiana Dunes: Routenkarte, Mietwagen, Campingplätze im Park und Eintrittsgebühren."
+    },
+    "fr": {
+     "title": "Indiana Dunes: Aéroport ORD, Voiture, Carte",
+     "description": "Aéroport le plus proche : Chicago O'Hare (ORD) pour Indiana Dunes : carte d'itinéraire, location de voiture, campings du parc et frais d'entrée."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Indiana Dunes?",
+    "Which airport should I fly into for Indiana Dunes?",
+    "What does it cost to enter Indiana Dunes?"
+   ],
+   "campgroundDisplay": [
+    {
+     "raw": "Central Avenue Walk-in Sites",
+     "display": "Central Avenue Walk-in Sites"
+    },
+    {
+     "raw": "Dunewood Campground",
+     "display": "Dunewood Campground"
+    }
+   ],
+   "feeDisplayByLocale": {
+    "en": {
+     "value": "Private Vehicle $25.00",
+     "note": "7-Day Park Entrance Fee - Family-Size Vehicle Per private family-sized vehicle (valid for 1-7 days from date of purchase)."
+    },
+    "de": {
+     "value": "Private Vehicle $25.00",
+     "note": "7-Day Park Entrance Fee - Family-Size Vehicle Per private family-sized vehicle (valid for 1-7 days from date of purchase)."
+    },
+    "fr": {
+     "value": "Private Vehicle $25.00",
+     "note": "7-Day Park Entrance Fee - Family-Size Vehicle Per private family-sized vehicle (valid for 1-7 days from date of purchase)."
+    }
+   }
+  },
+  {
+   "slug": "lassen-volcanic-national-park",
+   "row": {
+    "slug": "lassen-volcanic-national-park",
+    "nps_code": "lavo",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "RDD",
+     "name": "Redding Municipal Airport",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "stated_not_required",
+     "status": "not_required"
+    },
+    "parkFacts": {
+     "exists": true,
+     "hasFees": true,
+     "hasNoEntrancePass": false,
+     "hasCampgrounds": true,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "lassen-volcanic-national-park",
+     "passes": true,
+     "missing": [],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "feeKind": "entrance"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Lassen Volcanic Trip Planner: RDD Airport, Car, Map",
+     "description": "Nearest airport: Redding Municipal Airport (RDD) for Lassen Volcanic: route map, car rental, park campgrounds and entrance fees."
+    },
+    "de": {
+     "title": "Lassen Volcanic Reiseplaner: Flughafen RDD, Auto, Karte",
+     "description": "Nächster Flughafen: Redding Municipal Airport (RDD) für Lassen Volcanic: Routenkarte, Mietwagen, Campingplätze im Park und Eintrittsgebühren."
+    },
+    "fr": {
+     "title": "Lassen Volcanic: Aéroport RDD, Voiture, Carte",
+     "description": "Aéroport le plus proche : Redding Municipal Airport (RDD) pour Lassen Volcanic : carte d'itinéraire, location de voiture, campings du parc et frais d'entrée."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Lassen Volcanic?",
+    "Which airport should I fly into for Lassen Volcanic?",
+    "What does it cost to enter Lassen Volcanic?"
+   ],
+   "campgroundDisplay": [
+    {
+     "raw": "Butte Lake",
+     "display": "Butte Lake"
+    },
+    {
+     "raw": "Manzanita Lake",
+     "display": "Manzanita Lake"
+    },
+    {
+     "raw": "Summit Lake North",
+     "display": "Summit Lake North"
+    },
+    {
+     "raw": "Summit Lake South",
+     "display": "Summit Lake South"
+    },
+    {
+     "raw": "Southwest Campground",
+     "display": "Southwest Campground"
+    },
+    {
+     "raw": "Warner Valley Campground",
+     "display": "Warner Valley Campground"
+    }
+   ],
+   "feeDisplayByLocale": {
+    "en": {
+     "value": "$10.00–$30.00",
+     "note": "Private Vehicle (Apr 16-Nov 30): $30.00 · Private Vehicle (Dec 1-Apr 15): $10.00"
+    },
+    "de": {
+     "value": "$10.00–$30.00",
+     "note": "Private Vehicle (Apr 16-Nov 30): $30.00 · Private Vehicle (Dec 1-Apr 15): $10.00"
+    },
+    "fr": {
+     "value": "$10.00–$30.00",
+     "note": "Private Vehicle (Apr 16-Nov 30): $30.00 · Private Vehicle (Dec 1-Apr 15): $10.00"
+    }
+   }
+  },
+  {
+   "slug": "mammoth-cave-national-park",
+   "row": {
+    "slug": "mammoth-cave-national-park",
+    "nps_code": "maca",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "SDF",
+     "name": "Louisville Muhammad Ali International Airport",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "none_listed",
+     "status": "none_listed"
+    },
+    "parkFacts": {
+     "exists": true,
+     "hasFees": true,
+     "hasNoEntrancePass": true,
+     "hasCampgrounds": true,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "mammoth-cave-national-park",
+     "passes": true,
+     "missing": [],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "feeKind": "no_entrance_pass"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Mammoth Cave Trip Planner: SDF Airport, Car, Map",
+     "description": "Nearest airport: Louisville Muhammad Ali International Airport (SDF) for Mammoth Cave: route map, car rental, park campgrounds and no entrance fee."
+    },
+    "de": {
+     "title": "Mammoth Cave Reiseplaner: Flughafen SDF, Auto, Karte",
+     "description": "Nächster Flughafen SDF für Mammoth Cave: Routenkarte, Mietwagen, Campingplätze im Park und keine Eintrittsgebühr."
+    },
+    "fr": {
+     "title": "Mammoth Cave: Aéroport SDF, Voiture, Carte",
+     "description": "Aéroport le plus proche SDF pour Mammoth Cave : carte d'itinéraire, location de voiture, campings du parc et pas de frais d'entrée."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Mammoth Cave?",
+    "Which airport should I fly into for Mammoth Cave?",
+    "What does it cost to enter Mammoth Cave?"
+   ],
+   "campgroundDisplay": [
+    {
+     "raw": "Houchin Ferry Campground",
+     "display": "Houchin Ferry Campground"
+    },
+    {
+     "raw": "Mammoth Cave Campground",
+     "display": "Mammoth Cave Campground"
+    }
+   ],
+   "feeDisplayByLocale": {
+    "en": {
+     "value": "Free",
+     "note": "An entrance pass is not required to access Mammoth Cave National Park."
+    },
+    "de": {
+     "value": "Kostenlos",
+     "note": "An entrance pass is not required to access Mammoth Cave National Park."
+    },
+    "fr": {
+     "value": "Gratuit",
+     "note": "An entrance pass is not required to access Mammoth Cave National Park."
+    }
+   }
+  },
+  {
+   "slug": "pinnacles-national-park",
+   "row": {
+    "slug": "pinnacles-national-park",
+    "nps_code": "pinn",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "MRY",
+     "name": "Monterey Regional Airport",
+     "source": "site_database"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "stated_not_required",
+     "status": "not_required"
+    },
+    "parkFacts": {
+     "exists": true,
+     "hasFees": true,
+     "hasNoEntrancePass": false,
+     "hasCampgrounds": true,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "pinnacles-national-park",
+     "passes": true,
+     "missing": [],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "feeKind": "entrance"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Pinnacles Trip Planner: MRY Airport, Car, Map",
+     "description": "Nearest airport: Monterey Regional Airport (MRY) for Pinnacles: route map, car rental, park campgrounds and entrance fees."
+    },
+    "de": {
+     "title": "Pinnacles Reiseplaner: Flughafen MRY, Auto, Karte",
+     "description": "Nächster Flughafen: Monterey Regional Airport (MRY) für Pinnacles: Routenkarte, Mietwagen, Campingplätze im Park und Eintrittsgebühren."
+    },
+    "fr": {
+     "title": "Pinnacles: Aéroport MRY, Voiture, Carte",
+     "description": "Aéroport le plus proche : Monterey Regional Airport (MRY) pour Pinnacles : carte d'itinéraire, location de voiture, campings du parc et frais d'entrée."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Pinnacles?",
+    "Which airport should I fly into for Pinnacles?",
+    "What does it cost to enter Pinnacles?"
+   ],
+   "campgroundDisplay": [
+    {
+     "raw": "Pinnacles Campground",
+     "display": "Pinnacles Campground"
+    }
+   ],
+   "feeDisplayByLocale": {
+    "en": {
+     "value": "Private Vehicle $30.00",
+     "note": "This pass is valid for 1-7 days and includes everyone traveling in a single, private (non-commercial) vehicle up to 15 passengers to Pinnacles East Entrance and West Entrance."
+    },
+    "de": {
+     "value": "Private Vehicle $30.00",
+     "note": "This pass is valid for 1-7 days and includes everyone traveling in a single, private (non-commercial) vehicle up to 15 passengers to Pinnacles East Entrance and West Entrance."
+    },
+    "fr": {
+     "value": "Private Vehicle $30.00",
+     "note": "This pass is valid for 1-7 days and includes everyone traveling in a single, private (non-commercial) vehicle up to 15 passengers to Pinnacles East Entrance and West Entrance."
+    }
+   }
+  },
+  {
+   "slug": "theodore-roosevelt-national-park",
+   "row": {
+    "slug": "theodore-roosevelt-national-park",
+    "nps_code": "thro",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "DIK",
+     "name": "Dickinson Theodore Roosevelt Regional",
+     "source": "editorial_estimate_2026-12-13"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "stated_not_required",
+     "status": "not_required"
+    },
+    "parkFacts": {
+     "exists": true,
+     "hasFees": true,
+     "hasNoEntrancePass": false,
+     "hasCampgrounds": true,
+     "hasLodging": false,
+     "hasRvLimit": false
+    },
+    "gate": {
+     "slug": "theodore-roosevelt-national-park",
+     "passes": true,
+     "missing": [],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "feeKind": "entrance"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Theodore Roosevelt Trip Planner: DIK Airport, Car, Map",
+     "description": "Nearest airport: Dickinson Theodore Roosevelt Regional (DIK) for Theodore Roosevelt: route map, car rental, park campgrounds and entrance fees."
+    },
+    "de": {
+     "title": "Theodore Roosevelt Reiseplaner: Flughafen DIK, Auto, Karte",
+     "description": "Nächster Flughafen: Dickinson Theodore Roosevelt Regional (DIK) für Theodore Roosevelt: Routenkarte, Mietwagen, Campingplätze im Park und Eintrittsgebühren."
+    },
+    "fr": {
+     "title": "Theodore Roosevelt: Aéroport DIK, Voiture, Carte",
+     "description": "Aéroport le plus proche DIK pour Theodore Roosevelt : carte d'itinéraire, location de voiture, campings du parc et frais d'entrée."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Theodore Roosevelt?",
+    "Which airport should I fly into for Theodore Roosevelt?",
+    "What does it cost to enter Theodore Roosevelt?"
+   ],
+   "campgroundDisplay": [
+    {
+     "raw": "Cottonwood Campground (ND)",
+     "display": "Cottonwood Campground"
+    },
+    {
+     "raw": "Juniper Campground (ND)",
+     "display": "Juniper Campground"
+    }
+   ],
+   "feeDisplayByLocale": {
+    "en": {
+     "value": "Private Vehicle $30.00",
+     "note": "Valid for 7 days for all persons traveling in a single, private, non-commercial vehicle."
+    },
+    "de": {
+     "value": "Private Vehicle $30.00",
+     "note": "Valid for 7 days for all persons traveling in a single, private, non-commercial vehicle."
+    },
+    "fr": {
+     "value": "Private Vehicle $30.00",
+     "note": "Valid for 7 days for all persons traveling in a single, private, non-commercial vehicle."
+    }
+   }
+  },
+  {
+   "slug": "wind-cave-national-park",
+   "row": {
+    "slug": "wind-cave-national-park",
+    "nps_code": "wica",
+    "designation": "national_park",
+    "airport": {
+     "status": "ok",
+     "iata": "RAP",
+     "name": "Rapid City Regional",
+     "source": "editorial_estimate_2026-12-13"
+    },
+    "accessRow": {
+     "present": true,
+     "conflict": false,
+     "ruleType": "none_listed",
+     "status": "none_listed"
+    },
+    "parkFacts": {
+     "exists": true,
+     "hasFees": true,
+     "hasNoEntrancePass": true,
+     "hasCampgrounds": true,
+     "hasLodging": false,
+     "hasRvLimit": true
+    },
+    "gate": {
+     "slug": "wind-cave-national-park",
+     "passes": true,
+     "missing": [],
+     "officialPhoto": "unverified"
+    }
+   },
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": true,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "feeKind": "no_entrance_pass"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Wind Cave Trip Planner: RAP Airport, Car & RV, Map",
+     "description": "Nearest airport: Rapid City Regional (RAP) for Wind Cave: route map, car and RV rental, park campgrounds and no entrance fee."
+    },
+    "de": {
+     "title": "Wind Cave: Flughafen RAP, Auto & Wohnmobil, Karte",
+     "description": "Nächster Flughafen: Rapid City Regional (RAP) für Wind Cave: Routenkarte, Auto- und Wohnmobilverleih, Campingplätze im Park und keine Eintrittsgebühr."
+    },
+    "fr": {
+     "title": "Wind Cave: Aéroport RAP, Voiture & camping-car, Carte",
+     "description": "Aéroport le plus proche RAP pour Wind Cave : carte d'itinéraire, location de voiture et de camping-car, campings du parc et pas de frais d'entrée."
+    }
+   },
+   "faqQuestions": [
+    "Do I need a reservation to enter Wind Cave?",
+    "Which airport should I fly into for Wind Cave?",
+    "What does it cost to enter Wind Cave?"
+   ],
+   "campgroundDisplay": [
+    {
+     "raw": "Elk Mountain Campground",
+     "display": "Elk Mountain Campground"
+    }
+   ],
+   "feeDisplayByLocale": {
+    "en": {
+     "value": "Free",
+     "note": "An entrance pass is not required to access Wind Cave National Park."
+    },
+    "de": {
+     "value": "Kostenlos",
+     "note": "An entrance pass is not required to access Wind Cave National Park."
+    },
+    "fr": {
+     "value": "Gratuit",
+     "note": "An entrance pass is not required to access Wind Cave National Park."
+    }
+   }
+  }
+ ],
+ "samples": [
+  {
+   "slug": "congaree-national-park",
+   "feeKind": "no_entrance_pass",
+   "byLocale": {
+    "en": {
+     "feeLine": "An entrance pass is not required to access Congaree National Park.",
+     "budgetRow": {
+      "value": "Free",
+      "note": "An entrance pass is not required to access Congaree National Park."
+     },
+     "costFaqAnswer": "No entrance fee. NPS states: \"An entrance pass is not required to access Congaree National Park.\""
+    },
+    "de": {
+     "feeLine": "An entrance pass is not required to access Congaree National Park.",
+     "budgetRow": {
+      "value": "Kostenlos",
+      "note": "An entrance pass is not required to access Congaree National Park."
+     },
+     "costFaqAnswer": "Keine Eintrittsgebühr. Der NPS gibt an: \"An entrance pass is not required to access Congaree National Park.\" (NPS, Englisch)"
+    },
+    "fr": {
+     "feeLine": "An entrance pass is not required to access Congaree National Park.",
+     "budgetRow": {
+      "value": "Gratuit",
+      "note": "An entrance pass is not required to access Congaree National Park."
+     },
+     "costFaqAnswer": "Pas de frais d'entrée. Le NPS indique : \"An entrance pass is not required to access Congaree National Park.\" (NPS, anglais)"
+    }
+   }
+  },
+  {
+   "slug": "mammoth-cave-national-park",
+   "feeKind": "no_entrance_pass",
+   "byLocale": {
+    "en": {
+     "feeLine": "An entrance pass is not required to access Mammoth Cave National Park.",
+     "budgetRow": {
+      "value": "Free",
+      "note": "An entrance pass is not required to access Mammoth Cave National Park."
+     },
+     "costFaqAnswer": "No entrance fee. NPS states: \"An entrance pass is not required to access Mammoth Cave National Park.\""
+    },
+    "de": {
+     "feeLine": "An entrance pass is not required to access Mammoth Cave National Park.",
+     "budgetRow": {
+      "value": "Kostenlos",
+      "note": "An entrance pass is not required to access Mammoth Cave National Park."
+     },
+     "costFaqAnswer": "Keine Eintrittsgebühr. Der NPS gibt an: \"An entrance pass is not required to access Mammoth Cave National Park.\" (NPS, Englisch)"
+    },
+    "fr": {
+     "feeLine": "An entrance pass is not required to access Mammoth Cave National Park.",
+     "budgetRow": {
+      "value": "Gratuit",
+      "note": "An entrance pass is not required to access Mammoth Cave National Park."
+     },
+     "costFaqAnswer": "Pas de frais d'entrée. Le NPS indique : \"An entrance pass is not required to access Mammoth Cave National Park.\" (NPS, anglais)"
+    }
+   }
+  },
+  {
+   "slug": "lassen-volcanic-national-park",
+   "feeKind": "entrance",
+   "byLocale": {
+    "en": {
+     "feeLine": "Private Vehicle (Apr 16-Nov 30) $30.00 · Private Vehicle (Dec 1-Apr 15) $10.00 · Motorcycle (Apr 16-Nov 30) $25.00 · Motorcycle (Dec 1-Apr 15) $10.00 · Per Person (Apr 16-Nov 30) $15.00 · Per Person (Dec 1-Apr 15) $10.00 (annual pass $55.00)",
+     "budgetRow": {
+      "value": "$10.00–$30.00",
+      "note": "Private Vehicle (Apr 16-Nov 30): $30.00 · Private Vehicle (Dec 1-Apr 15): $10.00"
+     },
+     "costFaqAnswer": "Entrance fees: Private Vehicle (Apr 16-Nov 30) $30.00 · Private Vehicle (Dec 1-Apr 15) $10.00 · Motorcycle (Apr 16-Nov 30) $25.00 · Motorcycle (Dec 1-Apr 15) $10.00 · Per Person (Apr 16-Nov 30) $15.00 · Per Person (Dec 1-Apr 15) $10.00. Annual park pass: $55.00."
+    },
+    "de": {
+     "feeLine": "Private Vehicle (Apr 16-Nov 30) $30.00 · Private Vehicle (Dec 1-Apr 15) $10.00 · Motorcycle (Apr 16-Nov 30) $25.00 · Motorcycle (Dec 1-Apr 15) $10.00 · Per Person (Apr 16-Nov 30) $15.00 · Per Person (Dec 1-Apr 15) $10.00 (annual pass $55.00)",
+     "budgetRow": {
+      "value": "$10.00–$30.00",
+      "note": "Private Vehicle (Apr 16-Nov 30): $30.00 · Private Vehicle (Dec 1-Apr 15): $10.00"
+     },
+     "costFaqAnswer": "Eintrittsgebühren: Private Vehicle (Apr 16-Nov 30) $30.00 · Private Vehicle (Dec 1-Apr 15) $10.00 · Motorcycle (Apr 16-Nov 30) $25.00 · Motorcycle (Dec 1-Apr 15) $10.00 · Per Person (Apr 16-Nov 30) $15.00 · Per Person (Dec 1-Apr 15) $10.00. Jahreskarte: $55.00."
+    },
+    "fr": {
+     "feeLine": "Private Vehicle (Apr 16-Nov 30) $30.00 · Private Vehicle (Dec 1-Apr 15) $10.00 · Motorcycle (Apr 16-Nov 30) $25.00 · Motorcycle (Dec 1-Apr 15) $10.00 · Per Person (Apr 16-Nov 30) $15.00 · Per Person (Dec 1-Apr 15) $10.00 (annual pass $55.00)",
+     "budgetRow": {
+      "value": "$10.00–$30.00",
+      "note": "Private Vehicle (Apr 16-Nov 30): $30.00 · Private Vehicle (Dec 1-Apr 15): $10.00"
+     },
+     "costFaqAnswer": "Frais d'entrée : Private Vehicle (Apr 16-Nov 30) $30.00 · Private Vehicle (Dec 1-Apr 15) $10.00 · Motorcycle (Apr 16-Nov 30) $25.00 · Motorcycle (Dec 1-Apr 15) $10.00 · Per Person (Apr 16-Nov 30) $15.00 · Per Person (Dec 1-Apr 15) $10.00. Pass annuel du parc : $55.00."
+    }
+   }
+  },
+  {
+   "slug": "guadalupe-mountains-national-park",
+   "feeKind": "entrance",
+   "byLocale": {
+    "en": {
+     "feeLine": "Per Person $10.00 (annual pass $35.00)",
+     "budgetRow": {
+      "value": "Per Person $10.00",
+      "note": "An entrance fee of $10 per person (16 years of age and older) is required; entrance fees/passes permit 1-7 consecutive days of use in this national park. Holders of the Annual, Senior, Military, 4th grade and Access Pass can bring in 3 adults free of charge under their pass. Any pass must be displayed in a vehicle while in the national park."
+     },
+     "costFaqAnswer": "Entrance fees: Per Person $10.00. Annual park pass: $35.00."
+    },
+    "de": {
+     "feeLine": "Per Person $10.00 (annual pass $35.00)",
+     "budgetRow": {
+      "value": "Per Person $10.00",
+      "note": "An entrance fee of $10 per person (16 years of age and older) is required; entrance fees/passes permit 1-7 consecutive days of use in this national park. Holders of the Annual, Senior, Military, 4th grade and Access Pass can bring in 3 adults free of charge under their pass. Any pass must be displayed in a vehicle while in the national park."
+     },
+     "costFaqAnswer": "Eintrittsgebühren: Per Person $10.00. Jahreskarte: $35.00."
+    },
+    "fr": {
+     "feeLine": "Per Person $10.00 (annual pass $35.00)",
+     "budgetRow": {
+      "value": "Per Person $10.00",
+      "note": "An entrance fee of $10 per person (16 years of age and older) is required; entrance fees/passes permit 1-7 consecutive days of use in this national park. Holders of the Annual, Senior, Military, 4th grade and Access Pass can bring in 3 adults free of charge under their pass. Any pass must be displayed in a vehicle while in the national park."
+     },
+     "costFaqAnswer": "Frais d'entrée : Per Person $10.00. Pass annuel du parc : $35.00."
+    }
+   }
+  }
+ ]
+}

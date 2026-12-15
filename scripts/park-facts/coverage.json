@@ -1,18 +1,13 @@
 {
  "acad": {
-  "name": "Acadia National Park",
-  "slugs": [
-   "acadia"
-  ],
-  "reservations": 1,
-  "reservation_fields": "7/7",
-  "campgrounds": 4,
-  "campground_fields": "30/36",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": false,
   "access": 2,
+  "annual_pass": true,
+  "campground_fields": "30/36",
+  "campgrounds": 4,
+  "entry_statement": false,
+  "fees": 3,
   "gaps": 5,
+  "name": "Acadia National Park",
   "pages": [
    "https://www.nps.gov/acad/planyourvisit/blackwoods-campground.htm",
    "https://www.nps.gov/acad/planyourvisit/fees.htm",
@@ -23,225 +18,307 @@
    "https://www.recreation.gov/camping/campgrounds/251833",
    "https://www.recreation.gov/camping/campgrounds/264293",
    "https://www.recreation.gov/camping/gateways/2554"
+  ],
+  "reservation_fields": "7/7",
+  "reservations": 1,
+  "slugs": [
+   "acadia"
   ]
  },
  "arch": {
-  "name": "Arches National Park",
-  "slugs": [
-   "arches-national-park"
-  ],
-  "reservations": 1,
-  "reservation_fields": "6/7",
-  "campgrounds": 1,
-  "campground_fields": "5/9",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": false,
   "access": 2,
+  "annual_pass": true,
+  "campground_fields": "5/9",
+  "campgrounds": 1,
+  "entry_statement": false,
+  "fees": 3,
   "gaps": 4,
+  "name": "Arches National Park",
   "pages": [
    "https://www.nps.gov/arch/planyourvisit/fees.htm",
    "https://www.nps.gov/arch/planyourvisit/fiery-furnace-permit.htm",
    "https://www.nps.gov/arch/planyourvisit/hours.htm",
    "https://www.recreation.gov/camping/campgrounds/234059",
    "https://www.recreation.gov/camping/gateways/2573"
+  ],
+  "reservation_fields": "6/7",
+  "reservations": 1,
+  "slugs": [
+   "arches-national-park"
   ]
  },
  "badl": {
-  "name": "Badlands National Park",
-  "slugs": [
-   "badlands-national-park"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 1,
-  "campground_fields": "6/9",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": false,
   "access": 0,
+  "annual_pass": true,
+  "campground_fields": "6/9",
+  "campgrounds": 1,
+  "entry_statement": false,
+  "fees": 3,
   "gaps": 5,
+  "name": "Badlands National Park",
   "pages": [
    "https://www.nps.gov/badl/planyourvisit/fees.htm",
    "https://www.recreation.gov/camping/campgrounds/10288228",
    "https://www.recreation.gov/camping/gateways/2578"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "badlands-national-park"
   ]
  },
  "bibe": {
-  "name": "Big Bend National Park",
-  "slugs": [
-   "big-bend-national-park"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 3,
-  "campground_fields": "18/27",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": false,
   "access": 0,
+  "annual_pass": true,
+  "campground_fields": "18/27",
+  "campgrounds": 3,
+  "entry_statement": false,
+  "fees": 3,
   "gaps": 9,
+  "name": "Big Bend National Park",
   "pages": [
    "https://www.nps.gov/bibe/planyourvisit/fees.htm",
    "https://www.recreation.gov/camping/campgrounds/234035",
    "https://www.recreation.gov/camping/campgrounds/234038",
    "https://www.recreation.gov/camping/campgrounds/234078",
    "https://www.recreation.gov/camping/gateways/2584"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "big-bend-national-park"
+  ]
+ },
+ "bisc": {
+  "access": 0,
+  "annual_pass": false,
+  "campground_fields": "10/18",
+  "campgrounds": 2,
+  "entry_statement": false,
+  "fees": 0,
+  "gaps": 9,
+  "name": "Biscayne National Park",
+  "pages": [
+   "https://www.nps.gov/bisc/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/campgrounds/10078979",
+   "https://www.recreation.gov/camping/campgrounds/246814",
+   "https://www.recreation.gov/camping/gateways/2588"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "biscayne-national-park"
+  ]
+ },
+ "blca": {
+  "access": 0,
+  "annual_pass": true,
+  "campground_fields": "10/18",
+  "campgrounds": 2,
+  "entry_statement": false,
+  "fees": 3,
+  "gaps": 8,
+  "name": "Black Canyon of the Gunnison National Park",
+  "pages": [
+   "https://www.nps.gov/blca/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/campgrounds/10020625",
+   "https://www.recreation.gov/camping/campgrounds/234052",
+   "https://www.recreation.gov/camping/gateways/2592"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "black-canyon-of-the-gunnison"
   ]
  },
  "brca": {
-  "name": "Bryce Canyon National Park",
-  "slugs": [
-   "bryce-canyon"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 2,
-  "campground_fields": "11/18",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": false,
   "access": 0,
+  "annual_pass": true,
+  "campground_fields": "11/18",
+  "campgrounds": 2,
+  "entry_statement": false,
+  "fees": 3,
   "gaps": 8,
+  "name": "Bryce Canyon National Park",
   "pages": [
    "https://www.nps.gov/brca/planyourvisit/fees.htm",
    "https://www.recreation.gov/camping/campgrounds/234058",
    "https://www.recreation.gov/camping/campgrounds/234079",
    "https://www.recreation.gov/camping/gateways/2599"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "bryce-canyon"
   ]
  },
  "cany": {
-  "name": "Canyonlands National Park",
-  "slugs": [
-   "canyonlands-national-park"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 1,
-  "campground_fields": "7/9",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": false,
   "access": 0,
+  "annual_pass": true,
+  "campground_fields": "7/9",
+  "campgrounds": 1,
+  "entry_statement": false,
+  "fees": 3,
   "gaps": 3,
+  "name": "Canyonlands National Park",
   "pages": [
    "https://www.nps.gov/cany/planyourvisit/fees.htm",
    "https://www.recreation.gov/camping/campgrounds/251535",
    "https://www.recreation.gov/camping/gateways/2616"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "canyonlands-national-park"
   ]
  },
  "care": {
-  "name": "Capitol Reef National Park",
-  "slugs": [
-   "capitol-reef-national-park"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 1,
-  "campground_fields": "5/9",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": false,
   "access": 0,
+  "annual_pass": true,
+  "campground_fields": "5/9",
+  "campgrounds": 1,
+  "entry_statement": false,
+  "fees": 3,
   "gaps": 5,
+  "name": "Capitol Reef National Park",
   "pages": [
    "https://www.nps.gov/care/planyourvisit/fees.htm",
    "https://www.recreation.gov/camping/campgrounds/272245",
    "https://www.recreation.gov/camping/gateways/2617"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "capitol-reef-national-park"
+  ]
+ },
+ "cong": {
+  "access": 0,
+  "annual_pass": false,
+  "campground_fields": "10/18",
+  "campgrounds": 2,
+  "entry_statement": false,
+  "fees": 0,
+  "gaps": 8,
+  "name": "Congaree National Park",
+  "pages": [
+   "https://www.nps.gov/cong/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/campgrounds/10190876",
+   "https://www.recreation.gov/camping/campgrounds/10191039",
+   "https://www.recreation.gov/camping/gateways/2644"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "congaree-national-park"
   ]
  },
  "crla": {
-  "name": "Crater Lake National Park",
-  "slugs": [
-   "crater-lake-national-park"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 1,
-  "campground_fields": "6/9",
-  "fees": 5,
-  "annual_pass": true,
-  "entry_statement": false,
   "access": 0,
+  "annual_pass": true,
+  "campground_fields": "6/9",
+  "campgrounds": 1,
+  "entry_statement": false,
+  "fees": 5,
   "gaps": 5,
+  "name": "Crater Lake National Park",
   "pages": [
    "https://www.nps.gov/crla/planyourvisit/fees.htm",
    "https://www.recreation.gov/camping/campgrounds/10337002",
    "https://www.recreation.gov/camping/gateways/2647"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "crater-lake-national-park"
+  ]
+ },
+ "cuva": {
+  "access": 0,
+  "annual_pass": false,
+  "campground_fields": "0/0",
+  "campgrounds": 0,
+  "entry_statement": false,
+  "fees": 0,
+  "gaps": 2,
+  "name": "Cuyahoga Valley National Park",
+  "pages": [
+   "https://www.nps.gov/cuva/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/gateways/2652"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "cuyahoga-valley-national-park"
   ]
  },
  "dena": {
-  "name": "Denali National Park & Preserve",
-  "slugs": [
-   "denali-national-park"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 0,
-  "campground_fields": "0/0",
-  "fees": 1,
-  "annual_pass": true,
-  "entry_statement": false,
   "access": 0,
+  "annual_pass": true,
+  "campground_fields": "0/0",
+  "campgrounds": 0,
+  "entry_statement": false,
+  "fees": 1,
   "gaps": 2,
+  "name": "Denali National Park & Preserve",
   "pages": [
    "https://www.nps.gov/dena/planyourvisit/fees.htm",
    "https://www.recreation.gov/camping/gateways/2658"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "denali-national-park"
   ]
  },
  "deva": {
-  "name": "Death Valley National Park",
-  "slugs": [
-   "death-valley-national-park"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 1,
-  "campground_fields": "5/9",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": false,
   "access": 0,
+  "annual_pass": true,
+  "campground_fields": "5/9",
+  "campgrounds": 1,
+  "entry_statement": false,
+  "fees": 3,
   "gaps": 5,
+  "name": "Death Valley National Park",
   "pages": [
    "https://www.nps.gov/deva/planyourvisit/fees.htm",
    "https://www.recreation.gov/camping/campgrounds/232496",
    "https://www.recreation.gov/camping/gateways/2662"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "death-valley-national-park"
   ]
  },
  "ever": {
-  "name": "Everglades National Park",
-  "slugs": [
-   "everglades-national-park"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 0,
-  "campground_fields": "0/0",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": false,
   "access": 0,
+  "annual_pass": true,
+  "campground_fields": "0/0",
+  "campgrounds": 0,
+  "entry_statement": false,
+  "fees": 3,
   "gaps": 2,
+  "name": "Everglades National Park",
   "pages": [
    "https://www.nps.gov/ever/planyourvisit/fees.htm",
    "https://www.recreation.gov/camping/gateways/2677"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "everglades-national-park"
   ]
  },
  "glac": {
-  "name": "Glacier National Park",
-  "slugs": [
-   "glacier"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 8,
-  "campground_fields": "55/72",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": true,
   "access": 1,
+  "annual_pass": true,
+  "campground_fields": "55/72",
+  "campgrounds": 8,
+  "entry_statement": true,
+  "fees": 3,
   "gaps": 16,
+  "name": "Glacier National Park",
   "pages": [
    "https://www.nps.gov/glac/planyourvisit/fees.htm",
    "https://www.nps.gov/glac/planyourvisit/gtsrinfo.htm",
@@ -255,22 +332,41 @@
    "https://www.recreation.gov/camping/campgrounds/258796",
    "https://www.recreation.gov/camping/campgrounds/258799",
    "https://www.recreation.gov/camping/gateways/2725"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "glacier"
+  ]
+ },
+ "glba": {
+  "access": 0,
+  "annual_pass": false,
+  "campground_fields": "0/0",
+  "campgrounds": 0,
+  "entry_statement": false,
+  "fees": 0,
+  "gaps": 2,
+  "name": "Glacier Bay National Park & Preserve",
+  "pages": [
+   "https://www.nps.gov/glba/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/gateways/2726"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "glacier-bay-national-park"
   ]
  },
  "grca": {
-  "name": "Grand Canyon National Park",
-  "slugs": [
-   "grand-canyon"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 3,
-  "campground_fields": "18/27",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": true,
   "access": 2,
+  "annual_pass": true,
+  "campground_fields": "18/27",
+  "campgrounds": 3,
+  "entry_statement": true,
+  "fees": 3,
   "gaps": 8,
+  "name": "Grand Canyon National Park",
   "pages": [
    "https://www.nps.gov/grca/planyourvisit/fees.htm",
    "https://www.nps.gov/grca/planyourvisit/permitsandreservations.htm",
@@ -279,23 +375,42 @@
    "https://www.recreation.gov/camping/campgrounds/232490",
    "https://www.recreation.gov/camping/campgrounds/258825",
    "https://www.recreation.gov/camping/gateways/2733"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "grand-canyon"
+  ]
+ },
+ "grsa": {
+  "access": 0,
+  "annual_pass": true,
+  "campground_fields": "7/9",
+  "campgrounds": 1,
+  "entry_statement": false,
+  "fees": 3,
+  "gaps": 4,
+  "name": "Great Sand Dunes National Park & Preserve",
+  "pages": [
+   "https://www.nps.gov/grsa/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/campgrounds/234685",
+   "https://www.recreation.gov/camping/gateways/2738"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "great-sand-dunes-national-park"
   ]
  },
  "grsm": {
-  "name": "Great Smoky Mountains National Park",
-  "slugs": [
-   "great-smoky-mountains",
-   "great-smoky-mountains-national-park"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 10,
-  "campground_fields": "58/90",
-  "fees": 3,
-  "annual_pass": false,
-  "entry_statement": false,
   "access": 2,
+  "annual_pass": false,
+  "campground_fields": "58/90",
+  "campgrounds": 10,
+  "entry_statement": false,
+  "fees": 3,
   "gaps": 28,
+  "name": "Great Smoky Mountains National Park",
   "pages": [
    "https://www.nps.gov/grsm/planyourvisit/fees.htm",
    "https://www.nps.gov/grsm/planyourvisit/seasonalroads.htm",
@@ -310,22 +425,23 @@
    "https://www.recreation.gov/camping/campgrounds/273847",
    "https://www.recreation.gov/camping/campgrounds/273848",
    "https://www.recreation.gov/camping/gateways/2739"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "great-smoky-mountains",
+   "great-smoky-mountains-national-park"
   ]
  },
  "grte": {
-  "name": "Grand Teton National Park",
-  "slugs": [
-   "grand-teton"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 7,
-  "campground_fields": "47/63",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": true,
   "access": 2,
+  "annual_pass": true,
+  "campground_fields": "47/63",
+  "campgrounds": 7,
+  "entry_statement": true,
+  "fees": 3,
   "gaps": 14,
+  "name": "Grand Teton National Park",
   "pages": [
    "https://www.nps.gov/grte/planyourvisit/camping.htm",
    "https://www.nps.gov/grte/planyourvisit/fees.htm",
@@ -339,62 +455,143 @@
    "https://www.recreation.gov/camping/campgrounds/258831",
    "https://www.recreation.gov/camping/campgrounds/258832",
    "https://www.recreation.gov/camping/gateways/13525"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "grand-teton"
+  ]
+ },
+ "gumo": {
+  "access": 0,
+  "annual_pass": true,
+  "campground_fields": "10/18",
+  "campgrounds": 2,
+  "entry_statement": false,
+  "fees": 1,
+  "gaps": 8,
+  "name": "Guadalupe Mountains National Park",
+  "pages": [
+   "https://www.nps.gov/gumo/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/campgrounds/258851",
+   "https://www.recreation.gov/camping/campgrounds/258852",
+   "https://www.recreation.gov/camping/gateways/2744"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "guadalupe-mountains-national-park"
   ]
  },
  "hale": {
-  "name": "Haleakal\u0101 National Park",
-  "slugs": [
-   "haleakala-national-park"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 2,
-  "campground_fields": "10/18",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": false,
   "access": 0,
+  "annual_pass": true,
+  "campground_fields": "10/18",
+  "campgrounds": 2,
+  "entry_statement": false,
+  "fees": 3,
   "gaps": 8,
+  "name": "Haleakalā National Park",
   "pages": [
    "https://www.nps.gov/hale/planyourvisit/fees.htm",
    "https://www.recreation.gov/camping/campgrounds/10068557",
    "https://www.recreation.gov/camping/campgrounds/10068563",
    "https://www.recreation.gov/camping/gateways/2751"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "haleakala-national-park"
   ]
  },
  "havo": {
-  "name": "Hawai\u02bbi Volcanoes National Park",
-  "slugs": [
-   "hawaii-volcanoes-national-park"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 0,
-  "campground_fields": "0/0",
-  "fees": 3,
-  "annual_pass": false,
-  "entry_statement": false,
   "access": 0,
+  "annual_pass": false,
+  "campground_fields": "0/0",
+  "campgrounds": 0,
+  "entry_statement": false,
+  "fees": 3,
   "gaps": 3,
+  "name": "Hawaiʻi Volcanoes National Park",
   "pages": [
    "https://www.nps.gov/havo/planyourvisit/fees.htm",
    "https://www.recreation.gov/camping/gateways/2753"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "hawaii-volcanoes-national-park"
+  ]
+ },
+ "hosp": {
+  "access": 0,
+  "annual_pass": false,
+  "campground_fields": "5/9",
+  "campgrounds": 1,
+  "entry_statement": false,
+  "fees": 0,
+  "gaps": 5,
+  "name": "Hot Springs National Park",
+  "pages": [
+   "https://www.nps.gov/hosp/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/campgrounds/247559",
+   "https://www.recreation.gov/camping/gateways/2760"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "hot-springs-national-park"
+  ]
+ },
+ "indu": {
+  "access": 0,
+  "annual_pass": true,
+  "campground_fields": "10/18",
+  "campgrounds": 2,
+  "entry_statement": false,
+  "fees": 3,
+  "gaps": 8,
+  "name": "Indiana Dunes National Park",
+  "pages": [
+   "https://www.nps.gov/indu/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/campgrounds/10177495",
+   "https://www.recreation.gov/camping/campgrounds/258887",
+   "https://www.recreation.gov/camping/gateways/2767"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "indiana-dunes-national-park"
+  ]
+ },
+ "jeff": {
+  "access": 0,
+  "annual_pass": false,
+  "campground_fields": "0/0",
+  "campgrounds": 0,
+  "entry_statement": false,
+  "fees": 0,
+  "gaps": 3,
+  "name": "Gateway Arch National Park",
+  "pages": [
+   "https://www.nps.gov/jeff/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/gateways/13951"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "gateway-arch-national-park"
   ]
  },
  "jotr": {
-  "name": "Joshua Tree National Park",
-  "slugs": [
-   "joshua-tree"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 5,
-  "campground_fields": "31/45",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": false,
   "access": 0,
+  "annual_pass": true,
+  "campground_fields": "31/45",
+  "campgrounds": 5,
+  "entry_statement": false,
+  "fees": 3,
   "gaps": 12,
+  "name": "Joshua Tree National Park",
   "pages": [
    "https://www.nps.gov/jotr/planyourvisit/fees.htm",
    "https://www.recreation.gov/camping/campgrounds/10056207",
@@ -403,63 +600,172 @@
    "https://www.recreation.gov/camping/campgrounds/272299",
    "https://www.recreation.gov/camping/campgrounds/272300",
    "https://www.recreation.gov/camping/gateways/2782"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "joshua-tree"
+  ]
+ },
+ "kefj": {
+  "access": 0,
+  "annual_pass": false,
+  "campground_fields": "0/0",
+  "campgrounds": 0,
+  "entry_statement": false,
+  "fees": 0,
+  "gaps": 2,
+  "name": "Kenai Fjords National Park",
+  "pages": [
+   "https://www.nps.gov/kefj/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/gateways/2787"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "kenai-fjords-national-park"
+  ]
+ },
+ "lavo": {
+  "access": 0,
+  "annual_pass": true,
+  "campground_fields": "30/54",
+  "campgrounds": 6,
+  "entry_statement": false,
+  "fees": 6,
+  "gaps": 20,
+  "name": "Lassen Volcanic National Park",
+  "pages": [
+   "https://www.nps.gov/lavo/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/campgrounds/10047182",
+   "https://www.recreation.gov/camping/campgrounds/10370498",
+   "https://www.recreation.gov/camping/campgrounds/234039",
+   "https://www.recreation.gov/camping/campgrounds/234040",
+   "https://www.recreation.gov/camping/campgrounds/234041",
+   "https://www.recreation.gov/camping/campgrounds/234156",
+   "https://www.recreation.gov/camping/gateways/2803"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "lassen-volcanic-national-park"
+  ]
+ },
+ "maca": {
+  "access": 0,
+  "annual_pass": false,
+  "campground_fields": "12/18",
+  "campgrounds": 2,
+  "entry_statement": false,
+  "fees": 0,
+  "gaps": 7,
+  "name": "Mammoth Cave National Park",
+  "pages": [
+   "https://www.nps.gov/maca/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/campgrounds/232467",
+   "https://www.recreation.gov/camping/campgrounds/258992",
+   "https://www.recreation.gov/camping/gateways/2818"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "mammoth-cave-national-park"
   ]
  },
  "meve": {
-  "name": "Mesa Verde National Park",
-  "slugs": [
-   "mesa-verde-national-park"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 0,
-  "campground_fields": "0/0",
-  "fees": 0,
-  "annual_pass": false,
-  "entry_statement": false,
   "access": 0,
-  "gaps": 3,
+  "annual_pass": true,
+  "campground_fields": "0/0",
+  "campgrounds": 0,
+  "entry_statement": false,
+  "fees": 6,
+  "gaps": 2,
+  "name": "Mesa Verde National Park",
   "pages": [
    "https://www.nps.gov/meve/planyourvisit/fees.htm",
    "https://www.recreation.gov/camping/gateways/2824"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "mesa-verde-national-park"
   ]
  },
  "mora": {
-  "name": "Mount Rainier National Park",
-  "slugs": [
-   "mount-rainier"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 3,
-  "campground_fields": "15/27",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": false,
   "access": 0,
+  "annual_pass": true,
+  "campground_fields": "15/27",
+  "campgrounds": 3,
+  "entry_statement": false,
+  "fees": 3,
   "gaps": 11,
+  "name": "Mount Rainier National Park",
   "pages": [
    "https://www.nps.gov/mora/planyourvisit/fees.htm",
    "https://www.recreation.gov/camping/campgrounds/232465",
    "https://www.recreation.gov/camping/campgrounds/232466",
    "https://www.recreation.gov/camping/campgrounds/259031",
    "https://www.recreation.gov/camping/gateways/2835"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "mount-rainier"
+  ]
+ },
+ "neri": {
+  "access": 0,
+  "annual_pass": false,
+  "campground_fields": "0/0",
+  "campgrounds": 0,
+  "entry_statement": false,
+  "fees": 0,
+  "gaps": 2,
+  "name": "New River Gorge National Park & Preserve",
+  "pages": [
+   "https://www.nps.gov/neri/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/gateways/2840"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "new-river-gorge-national-park"
+  ]
+ },
+ "noca": {
+  "access": 0,
+  "annual_pass": false,
+  "campground_fields": "34/54",
+  "campgrounds": 6,
+  "entry_statement": false,
+  "fees": 0,
+  "gaps": 19,
+  "name": "North Cascades National Park",
+  "pages": [
+   "https://www.nps.gov/noca/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/campgrounds/10004932",
+   "https://www.recreation.gov/camping/campgrounds/10101324",
+   "https://www.recreation.gov/camping/campgrounds/234060",
+   "https://www.recreation.gov/camping/campgrounds/246852",
+   "https://www.recreation.gov/camping/campgrounds/246855",
+   "https://www.recreation.gov/camping/campgrounds/255201",
+   "https://www.recreation.gov/camping/gateways/2845"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "north-cascades-national-park"
   ]
  },
  "olym": {
-  "name": "Olympic National Park",
-  "slugs": [
-   "olympic"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 6,
-  "campground_fields": "40/54",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": false,
   "access": 0,
+  "annual_pass": true,
+  "campground_fields": "40/54",
+  "campgrounds": 6,
+  "entry_statement": false,
+  "fees": 3,
   "gaps": 13,
+  "name": "Olympic National Park",
   "pages": [
    "https://www.nps.gov/olym/planyourvisit/fees.htm",
    "https://www.recreation.gov/camping/campgrounds/232464",
@@ -469,41 +775,61 @@
    "https://www.recreation.gov/camping/campgrounds/251906",
    "https://www.recreation.gov/camping/campgrounds/259084",
    "https://www.recreation.gov/camping/gateways/2881"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "olympic"
+  ]
+ },
+ "pinn": {
+  "access": 0,
+  "annual_pass": true,
+  "campground_fields": "7/9",
+  "campgrounds": 1,
+  "entry_statement": false,
+  "fees": 3,
+  "gaps": 4,
+  "name": "Pinnacles National Park",
+  "pages": [
+   "https://www.nps.gov/pinn/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/campgrounds/234015",
+   "https://www.recreation.gov/camping/gateways/2893"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "pinnacles-national-park"
   ]
  },
  "redw": {
-  "name": "Redwood National and State Parks",
-  "slugs": [
-   "redwood-national-and-state-parks"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 0,
-  "campground_fields": "0/0",
-  "fees": 0,
-  "annual_pass": false,
-  "entry_statement": false,
   "access": 0,
-  "gaps": 3,
+  "annual_pass": false,
+  "campground_fields": "0/0",
+  "campgrounds": 0,
+  "entry_statement": false,
+  "fees": 0,
+  "gaps": 2,
+  "name": "Redwood National and State Parks",
   "pages": [
    "https://www.nps.gov/redw/planyourvisit/fees.htm",
    "https://www.recreation.gov/camping/gateways/2901"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "redwood-national-and-state-parks"
   ]
  },
  "romo": {
-  "name": "Rocky Mountain National Park",
-  "slugs": [
-   "rocky-mountain"
-  ],
-  "reservations": 2,
-  "reservation_fields": "14/14",
-  "campgrounds": 5,
-  "campground_fields": "35/45",
-  "fees": 6,
-  "annual_pass": true,
-  "entry_statement": false,
   "access": 1,
+  "annual_pass": true,
+  "campground_fields": "35/45",
+  "campgrounds": 5,
+  "entry_statement": false,
+  "fees": 6,
   "gaps": 8,
+  "name": "Rocky Mountain National Park",
   "pages": [
    "https://www.nps.gov/romo/planyourvisit/fees.htm",
    "https://www.nps.gov/romo/planyourvisit/hours.htm",
@@ -514,23 +840,41 @@
    "https://www.recreation.gov/camping/campgrounds/233187",
    "https://www.recreation.gov/camping/campgrounds/260552",
    "https://www.recreation.gov/camping/gateways/2907"
+  ],
+  "reservation_fields": "14/14",
+  "reservations": 2,
+  "slugs": [
+   "rocky-mountain"
+  ]
+ },
+ "sagu": {
+  "access": 0,
+  "annual_pass": true,
+  "campground_fields": "0/0",
+  "campgrounds": 0,
+  "entry_statement": false,
+  "fees": 3,
+  "gaps": 2,
+  "name": "Saguaro National Park",
+  "pages": [
+   "https://www.nps.gov/sagu/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/gateways/2917"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "saguaro-national-park"
   ]
  },
  "seki": {
-  "name": "Sequoia & Kings Canyon National Parks",
-  "slugs": [
-   "sequoia-national-park",
-   "kings-canyon-national-park"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 11,
-  "campground_fields": "57/99",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": false,
   "access": 0,
+  "annual_pass": true,
+  "campground_fields": "57/99",
+  "campgrounds": 11,
+  "entry_statement": false,
+  "fees": 3,
   "gaps": 34,
+  "name": "Sequoia & Kings Canyon National Parks",
   "pages": [
    "https://www.nps.gov/seki/planyourvisit/fees.htm",
    "https://www.recreation.gov/camping/campgrounds/10044710",
@@ -545,22 +889,23 @@
    "https://www.recreation.gov/camping/campgrounds/249982",
    "https://www.recreation.gov/camping/campgrounds/253917",
    "https://www.recreation.gov/camping/gateways/2931"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "sequoia-national-park",
+   "kings-canyon-national-park"
   ]
  },
  "shen": {
-  "name": "Shenandoah National Park",
-  "slugs": [
-   "shenandoah"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 4,
-  "campground_fields": "24/36",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": false,
   "access": 0,
+  "annual_pass": true,
+  "campground_fields": "24/36",
+  "campgrounds": 4,
+  "entry_statement": false,
+  "fees": 3,
   "gaps": 13,
+  "name": "Shenandoah National Park",
   "pages": [
    "https://www.nps.gov/shen/planyourvisit/fees.htm",
    "https://www.recreation.gov/camping/campgrounds/232432",
@@ -568,22 +913,101 @@
    "https://www.recreation.gov/camping/campgrounds/232459",
    "https://www.recreation.gov/camping/campgrounds/259237",
    "https://www.recreation.gov/camping/gateways/2933"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "shenandoah"
+  ]
+ },
+ "thro": {
+  "access": 0,
+  "annual_pass": true,
+  "campground_fields": "13/18",
+  "campgrounds": 2,
+  "entry_statement": false,
+  "fees": 3,
+  "gaps": 6,
+  "name": "Theodore Roosevelt National Park",
+  "pages": [
+   "https://www.nps.gov/thro/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/campgrounds/10386756",
+   "https://www.recreation.gov/camping/campgrounds/251160",
+   "https://www.recreation.gov/camping/gateways/2949"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "theodore-roosevelt-national-park"
+  ]
+ },
+ "voya": {
+  "access": 0,
+  "annual_pass": false,
+  "campground_fields": "0/0",
+  "campgrounds": 0,
+  "entry_statement": false,
+  "fees": 0,
+  "gaps": 2,
+  "name": "Voyageurs National Park",
+  "pages": [
+   "https://www.nps.gov/voya/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/gateways/2970"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "voyageurs-national-park"
+  ]
+ },
+ "whsa": {
+  "access": 0,
+  "annual_pass": true,
+  "campground_fields": "0/0",
+  "campgrounds": 0,
+  "entry_statement": false,
+  "fees": 3,
+  "gaps": 2,
+  "name": "White Sands National Park",
+  "pages": [
+   "https://www.nps.gov/whsa/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/gateways/2979"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "white-sands-national-park"
+  ]
+ },
+ "wica": {
+  "access": 0,
+  "annual_pass": false,
+  "campground_fields": "8/9",
+  "campgrounds": 1,
+  "entry_statement": false,
+  "fees": 0,
+  "gaps": 2,
+  "name": "Wind Cave National Park",
+  "pages": [
+   "https://www.nps.gov/wica/planyourvisit/fees.htm",
+   "https://www.recreation.gov/camping/campgrounds/246878",
+   "https://www.recreation.gov/camping/gateways/2980"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "wind-cave-national-park"
   ]
  },
  "yell": {
-  "name": "Yellowstone National Park",
-  "slugs": [
-   "yellowstone"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 10,
-  "campground_fields": "82/90",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": true,
   "access": 2,
+  "annual_pass": true,
+  "campground_fields": "82/90",
+  "campgrounds": 10,
+  "entry_statement": true,
+  "fees": 3,
   "gaps": 4,
+  "name": "Yellowstone National Park",
   "pages": [
    "https://www.nps.gov/yell/planyourvisit/campgrounds.htm",
    "https://www.nps.gov/yell/planyourvisit/fees.htm",
@@ -600,22 +1024,22 @@
    "https://www.recreation.gov/camping/campgrounds/259309",
    "https://www.recreation.gov/camping/campgrounds/259310",
    "https://www.recreation.gov/camping/gateways/2988"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "yellowstone"
   ]
  },
  "yose": {
-  "name": "Yosemite National Park",
-  "slugs": [
-   "yosemite"
-  ],
-  "reservations": 0,
-  "reservation_fields": "0/0",
-  "campgrounds": 13,
-  "campground_fields": "84/117",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": true,
   "access": 2,
+  "annual_pass": true,
+  "campground_fields": "84/117",
+  "campgrounds": 13,
+  "entry_statement": true,
+  "fees": 3,
   "gaps": 21,
+  "name": "Yosemite National Park",
   "pages": [
    "https://www.nps.gov/yose/planyourvisit/campgrounds.htm",
    "https://www.nps.gov/yose/planyourvisit/fees.htm",
@@ -635,22 +1059,22 @@
    "https://www.recreation.gov/camping/campgrounds/232452",
    "https://www.recreation.gov/camping/campgrounds/232453",
    "https://www.recreation.gov/camping/gateways/2991"
+  ],
+  "reservation_fields": "0/0",
+  "reservations": 0,
+  "slugs": [
+   "yosemite"
   ]
  },
  "zion": {
-  "name": "Zion National Park",
-  "slugs": [
-   "zion"
-  ],
-  "reservations": 1,
-  "reservation_fields": "6/7",
-  "campgrounds": 3,
-  "campground_fields": "19/27",
-  "fees": 3,
-  "annual_pass": true,
-  "entry_statement": true,
   "access": 2,
+  "annual_pass": true,
+  "campground_fields": "19/27",
+  "campgrounds": 3,
+  "entry_statement": true,
+  "fees": 3,
   "gaps": 7,
+  "name": "Zion National Park",
   "pages": [
    "https://www.nps.gov/zion/planyourvisit/angels-landing-hiking-permits.htm",
    "https://www.nps.gov/zion/planyourvisit/fees.htm",
@@ -660,6 +1084,11 @@
    "https://www.recreation.gov/camping/campgrounds/232445",
    "https://www.recreation.gov/camping/campgrounds/272266",
    "https://www.recreation.gov/camping/gateways/2994"
+  ],
+  "reservation_fields": "6/7",
+  "reservations": 1,
+  "slugs": [
+   "zion"
   ]
  }
 }

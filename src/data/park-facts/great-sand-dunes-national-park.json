@@ -1,0 +1,164 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "grsa",
+  "name": "Great Sand Dunes National Park & Preserve",
+  "nps_url": "https://www.nps.gov/grsa/"
+ },
+ "slugs": [
+  "great-sand-dunes-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/grsa/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/grsa/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/grsa/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/grsa/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Fees are charged only when the entrance station is open in the spring, summer, and fall seasons or when the visitor center is open in the winter season. Fees can be paid by cash, check, or credit card. Passes may also be purchased in advance online through recreation.gov .",
+     "source_url": "https://www.nps.gov/grsa/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/grsa/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$20.00",
+     "source_url": "https://www.nps.gov/grsa/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/grsa/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/grsa/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/grsa/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Entrance Fee for Bicycles or Walk-In Visitors",
+     "source_url": "https://www.nps.gov/grsa/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$45.00",
+    "source_url": "https://www.nps.gov/grsa/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "If you visit Great Sand Dunes more than once in a year, consider purchasing an annual pass to save money.",
+    "source_url": "https://www.nps.gov/grsa/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "234685",
+   "name": {
+    "value": "Pinon Flats Campground",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234685",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234685",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 89,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234685",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 89 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234685",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234685",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "rv_limit": {
+    "value": "RVs over 35 feet, or combined vehicle plus trailer length over 35 feet, are not allowed in the campground.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234685",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/234685",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/234685",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/grsa/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "sha256": "22cd598c4bc611502ab23be36e4e8ff0e4a742adf8778030180dd51652812a8e",
+   "page_last_updated": "September 17, 2026"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/234685",
+   "retrieved_on": "2026-12-15",
+   "sha256": "1ae08af2d29a027c040e4f1d9aea34078686646dd35c14e8834354a0161ce877"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2738",
+   "retrieved_on": "2026-12-15",
+   "sha256": "a63b85423403cbd48bf11f65cf3db1ba92d7dea8b4d36cca06a2920ac811ab73"
+  }
+ ],
+ "retrieved_on": "2026-12-15",
+ "slug": "great-sand-dunes-national-park"
+}

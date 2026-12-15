@@ -1,0 +1,208 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "thro",
+  "name": "Theodore Roosevelt National Park",
+  "nps_url": "https://www.nps.gov/thro/"
+ },
+ "slugs": [
+  "theodore-roosevelt-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/thro/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/thro/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/thro/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/thro/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days for all persons traveling in a single, private, non-commercial vehicle.",
+     "source_url": "https://www.nps.gov/thro/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/thro/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/thro/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/thro/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/thro/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/thro/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days for a visitor traveling on foot, bicycle, horse, or other non-motorized means of travel.",
+     "source_url": "https://www.nps.gov/thro/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-15",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$55.00",
+    "source_url": "https://www.nps.gov/thro/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "The Theodore Roosevelt National Park Annual Park Pass is valid for one year from month of purchase.",
+    "source_url": "https://www.nps.gov/thro/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "251160",
+   "name": {
+    "value": "Cottonwood Campground (ND)",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251160",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251160",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 71,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251160",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 71 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251160",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "Located five miles (8 km) from the entrance to the South Unit of the park, the campground is open year-round.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251160",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/251160",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/251160",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  },
+  {
+   "id": "10386756",
+   "name": {
+    "value": "Juniper Campground (ND)",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10386756",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "reservation_system": {
+    "value": "Recreation.gov",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10386756",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "sites": {
+    "value": 46,
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10386756",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "hookups": {
+    "value": "No electric sites among the 46 listed sites",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10386756",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "dump_station": {
+    "value": "Dump station listed",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10386756",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   },
+   "season": {
+    "value": "Located five miles (8 km) from the entrance to the North Unit of the park, the campground is open year-round.",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10386756",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.recreation.gov/camping/campgrounds/10386756",
+    "source_url": "https://www.recreation.gov/camping/campgrounds/10386756",
+    "retrieved_on": "2026-12-15",
+    "extraction": "parsed"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/thro/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-15",
+   "sha256": "c3326b2d8c340104bf1f3e227e1242f1d1453fc50ab271f94bb56973e9b4b42c",
+   "page_last_updated": "April 29, 2024"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/10386756",
+   "retrieved_on": "2026-12-15",
+   "sha256": "4db69ecfca77ccaebfd1622ca743f5c01df6ad915c636346181e5e64dffe1213"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/campgrounds/251160",
+   "retrieved_on": "2026-12-15",
+   "sha256": "031e9fba52a5b5db0bc1c832df1caaa91d2f3bd967fcd1a3a279c48e337b6fd2"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2949",
+   "retrieved_on": "2026-12-15",
+   "sha256": "f9e8cc72d59177fb6a88713287354c4b25cd37099b2df1545d57a882a927380f"
+  }
+ ],
+ "retrieved_on": "2026-12-15",
+ "slug": "theodore-roosevelt-national-park"
+}

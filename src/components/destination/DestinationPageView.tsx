@@ -516,7 +516,7 @@ function TripCosts({ dest }: { dest: DestinationView }) {
   const locale = useLocale();
   const fees = dest.parkFacts?.fees;
   const nightly = dest.officialPlace?.campgroundNightly ?? null;
-  const entranceFee = entranceFeeDisplay(fees);
+  const entranceFee = entranceFeeDisplay(fees, locale);
   const rows: { label: string; value: string; note?: string; raw?: boolean }[] = [];
   if (entranceFee) rows.push({ label: "Park entrance", value: entranceFee.value, ...(entranceFee.note ? { note: entranceFee.note } : {}), raw: true });
   if (fees?.annual_pass) rows.push({ label: "Park annual pass", value: fees.annual_pass.price.value, raw: true });
