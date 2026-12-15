@@ -116,35 +116,6 @@
     }
    }
   },
-  "hot-springs-national-park": {
-   "flags": {
-    "hasCarRental": true,
-    "hasRvRental": false,
-    "hasCampgrounds": true,
-    "hasLodging": false,
-    "feeKind": "no_entrance_pass"
-   },
-   "byLocale": {
-    "en": {
-     "title": "Hot Springs Trip Planner: LIT Airport, Car, Map",
-     "titleLen": 47,
-     "description": "Nearest airport: Little Rock Clinton National (LIT) for Hot Springs: route map, car rental, park campgrounds and no entrance fee.",
-     "descLen": 129
-    },
-    "de": {
-     "title": "Hot Springs Reiseplaner: Flughafen LIT, Auto, Karte",
-     "titleLen": 51,
-     "description": "Nächster Flughafen: Little Rock Clinton National (LIT) für Hot Springs: Routenkarte, Mietwagen, Campingplätze im Park und keine Eintrittsgebühr.",
-     "descLen": 144
-    },
-    "fr": {
-     "title": "Hot Springs: Aéroport LIT, Voiture, Carte",
-     "titleLen": 41,
-     "description": "Aéroport le plus proche LIT pour Hot Springs : carte d'itinéraire, location de voiture, campings du parc et pas de frais d'entrée.",
-     "descLen": 130
-    }
-   }
-  },
   "indiana-dunes-national-park": {
    "flags": {
     "hasCarRental": true,
@@ -203,35 +174,6 @@
     }
    }
   },
-  "mammoth-cave-national-park": {
-   "flags": {
-    "hasCarRental": true,
-    "hasRvRental": false,
-    "hasCampgrounds": true,
-    "hasLodging": false,
-    "feeKind": "no_entrance_pass"
-   },
-   "byLocale": {
-    "en": {
-     "title": "Mammoth Cave Trip Planner: SDF Airport, Car, Map",
-     "titleLen": 48,
-     "description": "Nearest airport: Louisville Muhammad Ali International Airport (SDF) for Mammoth Cave: route map, car rental, park campgrounds and no entrance fee.",
-     "descLen": 147
-    },
-    "de": {
-     "title": "Mammoth Cave Reiseplaner: Flughafen SDF, Auto, Karte",
-     "titleLen": 52,
-     "description": "Nächster Flughafen SDF für Mammoth Cave: Routenkarte, Mietwagen, Campingplätze im Park und keine Eintrittsgebühr.",
-     "descLen": 113
-    },
-    "fr": {
-     "title": "Mammoth Cave: Aéroport SDF, Voiture, Carte",
-     "titleLen": 42,
-     "description": "Aéroport le plus proche SDF pour Mammoth Cave : carte d'itinéraire, location de voiture, campings du parc et pas de frais d'entrée.",
-     "descLen": 131
-    }
-   }
-  },
   "pinnacles-national-park": {
    "flags": {
     "hasCarRental": true,
@@ -287,35 +229,6 @@
      "titleLen": 48,
      "description": "Aéroport le plus proche DIK pour Theodore Roosevelt : carte d'itinéraire, location de voiture, campings du parc et frais d'entrée.",
      "descLen": 130
-    }
-   }
-  },
-  "wind-cave-national-park": {
-   "flags": {
-    "hasCarRental": true,
-    "hasRvRental": true,
-    "hasCampgrounds": true,
-    "hasLodging": false,
-    "feeKind": "no_entrance_pass"
-   },
-   "byLocale": {
-    "en": {
-     "title": "Wind Cave Trip Planner: RAP Airport, Car & RV, Map",
-     "titleLen": 50,
-     "description": "Nearest airport: Rapid City Regional (RAP) for Wind Cave: route map, car and RV rental, park campgrounds and no entrance fee.",
-     "descLen": 125
-    },
-    "de": {
-     "title": "Wind Cave: Flughafen RAP, Auto & Wohnmobil, Karte",
-     "titleLen": 49,
-     "description": "Nächster Flughafen: Rapid City Regional (RAP) für Wind Cave: Routenkarte, Auto- und Wohnmobilverleih, Campingplätze im Park und keine Eintrittsgebühr.",
-     "descLen": 150
-    },
-    "fr": {
-     "title": "Wind Cave: Aéroport RAP, Voiture & camping-car, Carte",
-     "titleLen": 53,
-     "description": "Aéroport le plus proche RAP pour Wind Cave : carte d'itinéraire, location de voiture et de camping-car, campings du parc et pas de frais d'entrée.",
-     "descLen": 146
     }
    }
   }
@@ -451,62 +364,62 @@
     ]
    }
   },
-  "mammoth-cave-national-park": {
+  "congaree-national-park": {
    "en": {
-    "title": "Mammoth Cave Trip Planner: SDF Airport, Car, Map",
-    "description": "Nearest airport: Louisville Muhammad Ali International Airport (SDF) for Mammoth Cave: route map, car rental, park campgrounds and no entrance fee.",
-    "feeLine": "An entrance pass is not required to access Mammoth Cave National Park.",
+    "title": "Congaree Trip Planner: CAE Airport, Car, Map",
+    "description": "Nearest airport: Columbia Metropolitan Airport (CAE) for Congaree: route map, car rental, park campgrounds and no entrance fee.",
+    "feeLine": "An entrance pass is not required to access Congaree National Park.",
     "budgetRow": {
      "value": "Free",
-     "note": "An entrance pass is not required to access Mammoth Cave National Park."
+     "note": "An entrance pass is not required to access Congaree National Park."
     },
     "campgroundHeading": "Campground",
     "campgroundNames": [
-     "Houchin Ferry Campground",
-     "Mammoth Cave Campground"
+     "Bluff Hike In Camping",
+     "Longleaf Campground"
     ],
     "faqQuestions": [
-     "Do I need a reservation to enter Mammoth Cave?",
-     "Which airport should I fly into for Mammoth Cave?",
-     "What does it cost to enter Mammoth Cave?"
+     "Do I need a reservation to enter Congaree?",
+     "Which airport should I fly into for Congaree?",
+     "What does it cost to enter Congaree?"
     ]
    },
    "de": {
-    "title": "Mammoth Cave Reiseplaner: Flughafen SDF, Auto, Karte",
-    "description": "Nächster Flughafen SDF für Mammoth Cave: Routenkarte, Mietwagen, Campingplätze im Park und keine Eintrittsgebühr.",
-    "feeLine": "An entrance pass is not required to access Mammoth Cave National Park.",
+    "title": "Congaree Reiseplaner: Flughafen CAE, Auto, Karte",
+    "description": "Nächster Flughafen: Columbia Metropolitan Airport (CAE) für Congaree: Routenkarte, Mietwagen, Campingplätze im Park und keine Eintrittsgebühr.",
+    "feeLine": "An entrance pass is not required to access Congaree National Park.",
     "budgetRow": {
      "value": "Kostenlos",
-     "note": "An entrance pass is not required to access Mammoth Cave National Park."
+     "note": "An entrance pass is not required to access Congaree National Park."
     },
     "campgroundHeading": "Campingplatz",
     "campgroundNames": [
-     "Houchin Ferry Campground",
-     "Mammoth Cave Campground"
+     "Bluff Hike In Camping",
+     "Longleaf Campground"
     ],
     "faqQuestions": [
-     "Brauche ich eine Reservierung für den Eintritt in Mammoth Cave?",
-     "In welchen Flughafen sollte ich für Mammoth Cave fliegen?",
-     "Was kostet der Eintritt in Mammoth Cave?"
+     "Brauche ich eine Reservierung für den Eintritt in Congaree?",
+     "In welchen Flughafen sollte ich für Congaree fliegen?",
+     "Was kostet der Eintritt in Congaree?"
     ]
    },
    "fr": {
-    "title": "Mammoth Cave: Aéroport SDF, Voiture, Carte",
-    "description": "Aéroport le plus proche SDF pour Mammoth Cave : carte d'itinéraire, location de voiture, campings du parc et pas de frais d'entrée.",
-    "feeLine": "An entrance pass is not required to access Mammoth Cave National Park.",
+    "title": "Congaree: Aéroport CAE, Voiture, Carte",
+    "description": "Aéroport le plus proche CAE pour Congaree : carte d'itinéraire, location de voiture, campings du parc et pas de frais d'entrée.",
+    "feeLine": "An entrance pass is not required to access Congaree National Park.",
     "budgetRow": {
      "value": "Gratuit",
-     "note": "An entrance pass is not required to access Mammoth Cave National Park."
+     "note": "An entrance pass is not required to access Congaree National Park."
     },
     "campgroundHeading": "Camping",
     "campgroundNames": [
-     "Houchin Ferry Campground",
-     "Mammoth Cave Campground"
+     "Bluff Hike In Camping",
+     "Longleaf Campground"
     ],
     "faqQuestions": [
-     "Ai-je besoin d'une réservation pour entrer dans Mammoth Cave ?",
-     "Dans quel aéroport dois-je atterrir pour Mammoth Cave ?",
-     "Combien coûte l'entrée à Mammoth Cave ?"
+     "Ai-je besoin d'une réservation pour entrer dans Congaree ?",
+     "Dans quel aéroport dois-je atterrir pour Congaree ?",
+     "Combien coûte l'entrée à Congaree ?"
     ]
    }
   },

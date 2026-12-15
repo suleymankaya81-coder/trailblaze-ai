@@ -56,21 +56,26 @@ export const PLACE_TRUST_PILOT: readonly string[] = [
   "badlands-national-park",
   "big-bend-national-park",
   "crater-lake-national-park",
-  // wave 3 (pilot-wave-3): the 11 parks park-facts-wave3 added park-facts for (4 of them with the
-  // fees.no_entrance_pass fact instead of priced entries), given by the task in this order -- all 11 pass
-  // the same four gate criteria as waves 1-2 (see scripts/audits/pilot-wave-3/report.md for the 61-slug
-  // gate table and the title/description/render audit every one of them was checked against first).
+  // wave 3 (pilot-wave-3): 8 of the 11 parks park-facts-wave3 added park-facts for, given by the task in
+  // this order -- all 8 pass the same four gate criteria as waves 1-2 (see
+  // scripts/audits/pilot-wave-3/report.md for the 61-slug gate table and the title/description/render
+  // audit every one of them was checked against first).
   "black-canyon-of-the-gunnison",
   "congaree-national-park",
   "great-sand-dunes-national-park",
   "guadalupe-mountains-national-park",
-  "hot-springs-national-park",
   "indiana-dunes-national-park",
   "lassen-volcanic-national-park",
-  "mammoth-cave-national-park",
   "pinnacles-national-park",
   "theodore-roosevelt-national-park",
-  "wind-cave-national-park",
+  // Held back (pilot-wave-3): hot-springs-national-park, mammoth-cave-national-park and
+  // wind-cave-national-park pass the gate and keep their park-facts data, but are intentionally NOT
+  // enabled yet -- their fees.no_entrance_pass fact makes the page say "Free"/"no entrance fee" with
+  // nothing on the page stating that Mammoth Cave's and Wind Cave's ranger-led cave tours, and Hot
+  // Springs' historic bathhouse/spa services, are paid separately. That would read as "the whole visit is
+  // free," which the site has no sourced fact to actually support. Enable them once a real sourced tour/
+  // bathhouse fee fact exists (same path as every other fact: extracted, never hand-written) or the owner
+  // decides how to phrase the caveat without overstating what "free entrance" means.
 ];
 
 /** Documented placeholder for the next rollout wave. Add a slug here only after it passes
