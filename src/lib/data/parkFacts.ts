@@ -221,3 +221,66 @@ export function seasonalAccess(f: ParkFactsView): ParkAccess[] {
 export function hasSourcedRvData(f: ParkFactsView | null | undefined): boolean {
   return !!f?.campgrounds.some((c) => !!c.rv_limit);
 }
+
+/** Removes a trailing "(May 22-Oct 31)"-style season qualifier from a fee label, for grouping entries that
+ * are the same fee category priced differently by season (e.g. Crater Lake's two "Private Vehicle" rows). */
+function stripSeasonSuffix(label: string): string {
+  return label.replace(/\s*\([^)]*\)\s*$/, "").trim();
+}
+
+function parsePriceNumber(price: string): number | null {
+  const m = price.match(/[\d.]+/);
+  return m ? Number(m[0]) : null;
+}
+
+/**
+ * pilot-wave-2: strips a recreation.gov-style location suffix from a campground name for DISPLAY only --
+ * the stored sourced name (name.value) is never changed. Covers the two shapes seen in park-facts data:
+ * a trailing "(City, ST)" / "(ST)" location tag ("Chisos Basin Campground (Big Bend, TX)", "Cottonwood
+ * Campground (CA)"), and a trailing "-<NPS unit name>" clause that repeats the park's own name ("Dorst
+ * Creek Campground-Sequoia and Kings Canyon National Park", shared by the Kings Canyon and Sequoia pages).
+ * The narrower trailing "- <Place>" cleanup only runs once a location tag was actually found and removed
+ * (e.g. "Big Meadows Campground - Shenandoah (VA)"), so it never touches an unrelated hyphenated name that
+ * never had recreation.gov noise to begin with.
+ */
+export function displayCampgroundName(raw: string): string {
+  let s = raw;
+  const beforeParen = s;
+  s = s.replace(/\s*\(([A-Za-z][A-Za-z.\s]*,\s*)?[A-Z]{2}\)\s*$/, "");
+  const parenStripped = s !== beforeParen;
+  const beforeUnit = s;
+  s = s.replace(/\s*[-–]\s*[A-Za-z][A-Za-z&.\s]*national\s+parks?\s*$/i, "");
+  const unitStripped = s !== beforeUnit;
+  if (parenStripped && !unitStripped) {
+    s = s.replace(/\s*[-–]\s*[A-Z][a-zA-Z]*(?:\s+[A-Z][a-zA-Z]*){0,2}\s*$/, "");
+  }
+  return s.trim();
+}
+
+/**
+ * pilot-wave-2: the one fee row the trip-budget card shows as "Park entrance" -- the park's "Private
+ * Vehicle" fee category when nps.gov lists one (the fee almost every pilot visitor actually pays, driving
+ * in by rental car or RV), falling back to the first entry only when no such category exists (Great Smoky
+ * Mountains' parking tag). Never a raw entries[0] read, which for Haleakala would show the motorcycle fee
+ * ahead of the car fee purely because extraction happened to list it first. When nps.gov lists that same
+ * category at two different season prices (Crater Lake: summer vs. winter), both season rows are grouped
+ * by their shared base label and shown as a price range plus a note breaking out each season's own label
+ * and price verbatim, instead of silently picking whichever season happens to be first and hiding the other.
+ */
+export function entranceFeeDisplay(fees: ParkFees | undefined): { value: string; note?: string } | null {
+  if (!fees || fees.entries.length === 0) return null;
+  const first = fees.entries.find((e) => /^private vehicle/i.test(e.label.value)) ?? fees.entries[0];
+  const base = stripSeasonSuffix(first.label.value);
+  const group = fees.entries.filter((e) => stripSeasonSuffix(e.label.value) === base);
+  if (group.length < 2) {
+    return { value: `${first.label.value} ${first.price.value}`, ...(first.detail ? { note: first.detail.value } : {}) };
+  }
+  const parsed = group.map((e) => ({ e, n: parsePriceNumber(e.price.value) }));
+  const allParsed = parsed.every((p) => p.n !== null);
+  const sorted = allParsed ? [...parsed].sort((a, b) => a.n! - b.n!) : parsed;
+  const low = sorted[0].e;
+  const high = sorted[sorted.length - 1].e;
+  const value = allParsed && low.price.value !== high.price.value ? `${low.price.value}–${high.price.value}` : first.price.value;
+  const note = group.map((e) => `${e.label.value}: ${e.price.value}`).join(" · ");
+  return { value, note };
+}

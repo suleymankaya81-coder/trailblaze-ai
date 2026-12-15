@@ -38,9 +38,29 @@ export const PLACE_TRUST_PILOT: readonly string[] = [
   "grand-teton",
   "arches-national-park",
   "great-smoky-mountains",
+  // wave 2 (pilot-wave-2): the 14 parks park-facts-wave2-data and park-facts-crla added park-facts for,
+  // in the task's priority order -- all 14 pass the same four gate criteria as wave 1 (see
+  // scripts/audits/pilot-wave-2/report.md for the 61-slug gate table and the title/description/campground/
+  // fee-display audit every one of them was checked against before being added here).
+  "olympic",
+  "joshua-tree",
+  "bryce-canyon",
+  "mount-rainier",
+  "shenandoah",
+  "haleakala-national-park",
+  "death-valley-national-park",
+  "canyonlands-national-park",
+  "capitol-reef-national-park",
+  "sequoia-national-park",
+  "kings-canyon-national-park",
+  "badlands-national-park",
+  "big-bend-national-park",
+  "crater-lake-national-park",
 ];
 
-/** Documented placeholders for the next rollout waves. Add a slug here only after it passes pilotGateStatus(). */
+/** Documented placeholder for the next rollout wave. Add a slug here only after it passes
+ * pilotGateStatus() -- wave 2's 14 candidates all passed cleanly and are listed directly in
+ * PLACE_TRUST_PILOT above, so this placeholder is retired empty rather than reused. */
 export const PLACE_TRUST_PILOT_WAVE2: readonly string[] = [];
 export const PLACE_TRUST_PILOT_WAVE3: readonly string[] = [];
 
