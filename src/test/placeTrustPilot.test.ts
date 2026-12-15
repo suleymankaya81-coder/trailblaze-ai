@@ -23,11 +23,15 @@ const view = parkFactsFor("yellowstone", new Date("2026-12-11"));
 const page = readFileSync("src/components/destination/DestinationPageView.tsx", "utf8");
 
 describe("place trust pilot", () => {
-  it("covers Yellowstone plus wave 1 (pilot-wave-1); wave 2/3 stay empty", () => {
+  it("covers Yellowstone plus waves 1 and 2 (pilot-wave-1, pilot-wave-2); wave 3 stays empty", () => {
     expect(PLACE_TRUST_PILOT).toEqual([
       "yellowstone", "yosemite", "zion", "grand-canyon", "glacier", "acadia", "rocky-mountain", "grand-teton", "arches-national-park", "great-smoky-mountains",
+      "olympic", "joshua-tree", "bryce-canyon", "mount-rainier", "shenandoah", "haleakala-national-park", "death-valley-national-park",
+      "canyonlands-national-park", "capitol-reef-national-park", "sequoia-national-park", "kings-canyon-national-park", "badlands-national-park",
+      "big-bend-national-park", "crater-lake-national-park",
     ]);
     expect(isTrustPilot("yosemite")).toBe(true);
+    expect(isTrustPilot("crater-lake-national-park")).toBe(true);
     expect(isTrustPilot("denali-national-park")).toBe(false);
   });
 

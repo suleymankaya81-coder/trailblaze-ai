@@ -73,7 +73,7 @@ import { OfficialInformation } from "@/components/destination/OfficialInformatio
 import { OfficialAlerts } from "@/components/destination/OfficialAlerts";
 import { InsideThePark } from "@/components/destination/InsideThePark";
 import { isTrustPilot } from "@/lib/data/placePilot";
-import { factDate } from "@/lib/data/parkFacts";
+import { factDate, entranceFeeDisplay } from "@/lib/data/parkFacts";
 
 const RoadTripMap = lazy(() => import("@/components/destination/RoadTripMap"));
 
@@ -516,9 +516,9 @@ function TripCosts({ dest }: { dest: DestinationView }) {
   const locale = useLocale();
   const fees = dest.parkFacts?.fees;
   const nightly = dest.officialPlace?.campgroundNightly ?? null;
-  const entry = fees?.entries[0];
+  const entranceFee = entranceFeeDisplay(fees);
   const rows: { label: string; value: string; note?: string; raw?: boolean }[] = [];
-  if (entry) rows.push({ label: "Park entrance", value: `${entry.label.value} ${entry.price.value}`, ...(entry.detail ? { note: entry.detail.value } : {}), raw: true });
+  if (entranceFee) rows.push({ label: "Park entrance", value: entranceFee.value, ...(entranceFee.note ? { note: entranceFee.note } : {}), raw: true });
   if (fees?.annual_pass) rows.push({ label: "Park annual pass", value: fees.annual_pass.price.value, raw: true });
   if (nightly) rows.push({ label: "Campground inside the park", value: nightly.min === nightly.max ? `US$${nightly.min} / night` : `US$${nightly.min}–${nightly.max} / night`, note: "Standard nightly fees listed by the National Park Service", raw: true });
   for (const [label, key] of [["Rental car", "standard car"], ["Motorhome or campervan", "class c rv"], ["Hotel or lodge outside the park", "hotel"]] as const)
