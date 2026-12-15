@@ -56,10 +56,25 @@ export const PLACE_TRUST_PILOT: readonly string[] = [
   "badlands-national-park",
   "big-bend-national-park",
   "crater-lake-national-park",
+  // wave 3 (pilot-wave-3): the 11 parks park-facts-wave3 added park-facts for (4 of them with the
+  // fees.no_entrance_pass fact instead of priced entries), given by the task in this order -- all 11 pass
+  // the same four gate criteria as waves 1-2 (see scripts/audits/pilot-wave-3/report.md for the 61-slug
+  // gate table and the title/description/render audit every one of them was checked against first).
+  "black-canyon-of-the-gunnison",
+  "congaree-national-park",
+  "great-sand-dunes-national-park",
+  "guadalupe-mountains-national-park",
+  "hot-springs-national-park",
+  "indiana-dunes-national-park",
+  "lassen-volcanic-national-park",
+  "mammoth-cave-national-park",
+  "pinnacles-national-park",
+  "theodore-roosevelt-national-park",
+  "wind-cave-national-park",
 ];
 
 /** Documented placeholder for the next rollout wave. Add a slug here only after it passes
- * pilotGateStatus() -- wave 2's 14 candidates all passed cleanly and are listed directly in
+ * pilotGateStatus() -- waves 2 and 3's candidates all passed cleanly and are listed directly in
  * PLACE_TRUST_PILOT above, so this placeholder is retired empty rather than reused. */
 export const PLACE_TRUST_PILOT_WAVE2: readonly string[] = [];
 export const PLACE_TRUST_PILOT_WAVE3: readonly string[] = [];

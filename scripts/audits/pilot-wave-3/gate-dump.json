@@ -1,0 +1,678 @@
+{
+ "rows": [
+  {
+   "slug": "acadia",
+   "gate": {
+    "slug": "acadia",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "arches-national-park",
+   "gate": {
+    "slug": "arches-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "badlands-national-park",
+   "gate": {
+    "slug": "badlands-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "big-bend-national-park",
+   "gate": {
+    "slug": "big-bend-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "biscayne-national-park",
+   "gate": {
+    "slug": "biscayne-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "black-canyon-of-the-gunnison",
+   "gate": {
+    "slug": "black-canyon-of-the-gunnison",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "bryce-canyon",
+   "gate": {
+    "slug": "bryce-canyon",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "canyonlands-national-park",
+   "gate": {
+    "slug": "canyonlands-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "capitol-reef-national-park",
+   "gate": {
+    "slug": "capitol-reef-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "carlsbad-caverns-national-park",
+   "gate": {
+    "slug": "carlsbad-caverns-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "channel-islands-national-park",
+   "gate": {
+    "slug": "channel-islands-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "congaree-national-park",
+   "gate": {
+    "slug": "congaree-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "crater-lake-national-park",
+   "gate": {
+    "slug": "crater-lake-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "cuyahoga-valley-national-park",
+   "gate": {
+    "slug": "cuyahoga-valley-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "death-valley-national-park",
+   "gate": {
+    "slug": "death-valley-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "denali-national-park",
+   "gate": {
+    "slug": "denali-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "dry-tortugas-national-park",
+   "gate": {
+    "slug": "dry-tortugas-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "everglades-national-park",
+   "gate": {
+    "slug": "everglades-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "gates-of-the-arctic-national-park",
+   "gate": {
+    "slug": "gates-of-the-arctic-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "gateway-arch-national-park",
+   "gate": {
+    "slug": "gateway-arch-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "glacier",
+   "gate": {
+    "slug": "glacier",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "glacier-bay-national-park",
+   "gate": {
+    "slug": "glacier-bay-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "grand-canyon",
+   "gate": {
+    "slug": "grand-canyon",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "grand-teton",
+   "gate": {
+    "slug": "grand-teton",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "great-basin-national-park",
+   "gate": {
+    "slug": "great-basin-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "great-sand-dunes-national-park",
+   "gate": {
+    "slug": "great-sand-dunes-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "great-smoky-mountains",
+   "gate": {
+    "slug": "great-smoky-mountains",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "guadalupe-mountains-national-park",
+   "gate": {
+    "slug": "guadalupe-mountains-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "haleakala-national-park",
+   "gate": {
+    "slug": "haleakala-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "hawaii-volcanoes-national-park",
+   "gate": {
+    "slug": "hawaii-volcanoes-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "hot-springs-national-park",
+   "gate": {
+    "slug": "hot-springs-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "indiana-dunes-national-park",
+   "gate": {
+    "slug": "indiana-dunes-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "isle-royale-national-park",
+   "gate": {
+    "slug": "isle-royale-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "joshua-tree",
+   "gate": {
+    "slug": "joshua-tree",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "katmai-national-park",
+   "gate": {
+    "slug": "katmai-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "kenai-fjords-national-park",
+   "gate": {
+    "slug": "kenai-fjords-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "kings-canyon-national-park",
+   "gate": {
+    "slug": "kings-canyon-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "lake-clark-national-park",
+   "gate": {
+    "slug": "lake-clark-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "lassen-volcanic-national-park",
+   "gate": {
+    "slug": "lassen-volcanic-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "mammoth-cave-national-park",
+   "gate": {
+    "slug": "mammoth-cave-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "mesa-verde-national-park",
+   "gate": {
+    "slug": "mesa-verde-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "mount-rainier",
+   "gate": {
+    "slug": "mount-rainier",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "new-river-gorge-national-park",
+   "gate": {
+    "slug": "new-river-gorge-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "north-cascades-national-park",
+   "gate": {
+    "slug": "north-cascades-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "olympic",
+   "gate": {
+    "slug": "olympic",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "padre-island-national-seashore",
+   "gate": {
+    "slug": "padre-island-national-seashore",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "petrified-forest-national-park",
+   "gate": {
+    "slug": "petrified-forest-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "pinnacles-national-park",
+   "gate": {
+    "slug": "pinnacles-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "redwood-national-and-state-parks",
+   "gate": {
+    "slug": "redwood-national-and-state-parks",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "rocky-mountain",
+   "gate": {
+    "slug": "rocky-mountain",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "saguaro-national-park",
+   "gate": {
+    "slug": "saguaro-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "sequoia-national-park",
+   "gate": {
+    "slug": "sequoia-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "shenandoah",
+   "gate": {
+    "slug": "shenandoah",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "theodore-roosevelt-national-park",
+   "gate": {
+    "slug": "theodore-roosevelt-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "voyageurs-national-park",
+   "gate": {
+    "slug": "voyageurs-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "white-sands-national-park",
+   "gate": {
+    "slug": "white-sands-national-park",
+    "passes": false,
+    "missing": [
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "wind-cave-national-park",
+   "gate": {
+    "slug": "wind-cave-national-park",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "wrangell-st-elias-national-park",
+   "gate": {
+    "slug": "wrangell-st-elias-national-park",
+    "passes": false,
+    "missing": [
+     "airport",
+     "fees",
+     "campground"
+    ],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "yellowstone",
+   "gate": {
+    "slug": "yellowstone",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "yosemite",
+   "gate": {
+    "slug": "yosemite",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  },
+  {
+   "slug": "zion",
+   "gate": {
+    "slug": "zion",
+    "passes": true,
+    "missing": [],
+    "officialPhoto": "unverified"
+   }
+  }
+ ],
+ "passing": [
+  "acadia",
+  "arches-national-park",
+  "badlands-national-park",
+  "big-bend-national-park",
+  "black-canyon-of-the-gunnison",
+  "bryce-canyon",
+  "canyonlands-national-park",
+  "capitol-reef-national-park",
+  "congaree-national-park",
+  "crater-lake-national-park",
+  "death-valley-national-park",
+  "glacier",
+  "grand-canyon",
+  "grand-teton",
+  "great-sand-dunes-national-park",
+  "great-smoky-mountains",
+  "guadalupe-mountains-national-park",
+  "haleakala-national-park",
+  "hot-springs-national-park",
+  "indiana-dunes-national-park",
+  "joshua-tree",
+  "kings-canyon-national-park",
+  "lassen-volcanic-national-park",
+  "mammoth-cave-national-park",
+  "mount-rainier",
+  "olympic",
+  "pinnacles-national-park",
+  "rocky-mountain",
+  "sequoia-national-park",
+  "shenandoah",
+  "theodore-roosevelt-national-park",
+  "wind-cave-national-park",
+  "yellowstone",
+  "yosemite",
+  "zion"
+ ]
+}
