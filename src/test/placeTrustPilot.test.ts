@@ -12,7 +12,7 @@ vi.mock("@tanstack/react-router", async (orig) => ({
 import { OfficialInformation } from "@/components/destination/OfficialInformation";
 import { InsideThePark } from "@/components/destination/InsideThePark";
 import { parkFactsFor } from "@/lib/data/parkFacts.server";
-import { PLACE_TRUST_PILOT, isTrustPilot, isLeanLayout, pilotSearchText } from "@/lib/data/placePilot";
+import { PLACE_TRUST_PILOT, isTrustPilot, isLeanLayout, LEAN_LAYOUT_EXCLUDED, pilotSearchText } from "@/lib/data/placePilot";
 import { bookingPathItems } from "@/lib/bookingPath";
 import { getDestinationAnswers } from "@/lib/data/destinationAnswers";
 import { estimateFor } from "@/lib/data/servicePhotos";
@@ -112,15 +112,16 @@ describe("place trust pilot", () => {
   });
 
   // Round 2 (owner request 2026-12-11): vehicle-first page without gear, shorter official blocks, airport/RV search text.
-  it("drops the gear step and the gear block on lean pages (every US place + pilots), not elsewhere", () => {
+  it("drops the gear step and the gear block on lean pages (every place in every country)", () => {
     expect(bookingPathItems(true, false).map((i) => i.id)).toEqual(["flights", "vehicle", "stays", "tours"]);
     expect(bookingPathItems(true).map((i) => i.id)).toContain("gear");
     expect(page).toContain("{!lean && <TripEssentials");
     expect(isLeanLayout("sedona", "us")).toBe(true);
     expect(isLeanLayout("antelope-canyon", null)).toBe(true);
     expect(isLeanLayout("yellowstone", "us")).toBe(true);
-    expect(isLeanLayout("banff", "ca")).toBe(false);
-    expect(isLeanLayout("capri", "it")).toBe(false);
+    expect(isLeanLayout("banff", "ca")).toBe(true);
+    expect(isLeanLayout("capri", "it")).toBe(true);
+    expect(LEAN_LAYOUT_EXCLUDED.size).toBe(0);
     // the hidden stay partners keep a tracked compact link under the map
     expect(page).toContain("PILOT_HIDDEN_STAY_PARTNERS.includes(s.partner ?? \"\") ? <CompactStayLink");
     // no empty budget panel anywhere

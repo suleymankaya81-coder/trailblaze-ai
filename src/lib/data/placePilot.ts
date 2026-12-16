@@ -135,13 +135,20 @@ export const PLACE_TRUST_PILOT_WAVE3: readonly string[] = [];
 export const isTrustPilot = (slug: string): boolean => PLACE_TRUST_PILOT.includes(slug);
 
 /**
- * Lean, vehicle-first page layout (owner decision 2026-12-16): every US place plus every trust-pilot place.
- * Layout only: no gear block or gear step, vehicle decision card instead of the top tour card, no unsourced
- * budget/scores, no Harvest Hosts/Campspot/RoverPass cards in the stays section (compact links under the map).
- * Sourced park blocks, generated FAQs and search text still require isTrustPilot.
+ * Places kept on the previous layout (top tour card, gear block). Empty: the owner decided 2026-12-16 that the
+ * lean layout applies to every place in every country; add a slug here only on an owner decision.
  */
-export const isLeanLayout = (slug: string, countryCode: string | null | undefined): boolean =>
-  isTrustPilot(slug) || (countryCode ?? "us") === "us";
+export const LEAN_LAYOUT_EXCLUDED: ReadonlySet<string> = new Set<string>();
+
+/**
+ * Lean, vehicle-first page layout (owner decisions 2026-12-16): every place in every country.
+ * Layout only: no gear block or gear step, vehicle decision card instead of the top tour card (road places),
+ * no unsourced budget/scores, no Harvest Hosts/Campspot/RoverPass cards in the stays section (compact links under the map).
+ * Sourced park blocks, generated FAQs and search text still require isTrustPilot.
+ * countryCode stays in the signature so callers keep passing it; it no longer decides anything.
+ */
+export const isLeanLayout = (slug: string, _countryCode?: string | null): boolean =>
+  isTrustPilot(slug) || !LEAN_LAYOUT_EXCLUDED.has(slug);
 
 export type PilotSearchTextInput = {
   /** This place's display name (dest.name), e.g. "Yellowstone", "Great Smoky Mountains". */

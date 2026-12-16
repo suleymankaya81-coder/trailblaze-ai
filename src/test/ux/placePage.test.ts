@@ -29,6 +29,9 @@ const section = (h: string, id: string) => { const i = h.indexOf(`id="${id}"`); 
 // A gear product link is one ROCKBROS pick; the rule-based picker may swap which product, never how many.
 const GEAR = /awinmid=58007&.*clickref=gear-trip-/;
 const key = (t: string) => (GEAR.test(t) ? "rockbros-pick" : t);
+// Owner decisions 2026-12-11 and 2026-12-16: place pages in every country carry no gear block, so the gear picks
+// (ROCKBROS, WILDGUARDER) are the only partner targets allowed to leave the page. Everything else stays protected.
+const OWNER_REMOVED = (k: string) => k === "rockbros-pick" || /awinmid=126831&.*store\.wildguarder\.com/.test(k);
 const counts = (ts: string[]) => ts.reduce<Record<string, number>>((m, t) => ((m[key(t)] = (m[key(t)] ?? 0) + 1), m), {});
 
 describe("C2/E3 partner coverage never decreases (before = main, captured with the same collector)", () => {
@@ -37,8 +40,10 @@ describe("C2/E3 partner coverage never decreases (before = main, captured with t
       // Owner explicitly removed the site-wide campaign on Dec 2; all regular partner targets remain protected.
       const b = counts((before as Record<string, string[]>)[s.id] ?? []);
       const a = counts(partnerTargets(page(s.id)));
-      const lost = Object.entries(b).filter(([k, n]) => (a[k] ?? 0) < n).map(([k, n]) => `${k} ${n}→${a[k] ?? 0}`);
+      const lost = Object.entries(b).filter(([k, n]) => !OWNER_REMOVED(k) && (a[k] ?? 0) < n).map(([k, n]) => `${k} ${n}→${a[k] ?? 0}`);
       expect(lost).toEqual([]);
+      // the removal is real: no gear product link is left on a place page
+      expect(Object.keys(a).filter(OWNER_REMOVED)).toEqual([]);
     });
   }
 });
@@ -55,11 +60,18 @@ describe("C2 each partner offer once at full size", () => {
     // The full-size flight card is the one under the booking path.
     expect(section(h, "trip-flights") || h.slice(h.indexOf('id="trip-flights"'))).toMatch(/Find flights to YSJ/);
   });
-  it("the top Viator listing is not repeated: the tours frame starts at the second listing", () => {
+  it("road places: no top tour card, the tours frame shows every listing; boat/fly-in places keep the top listing without repeating it", () => {
     for (const s of SAMPLE_PAGES) {
-      const h = page(s.id);
-      expect(h).toContain(`/experiences/place/${s.fixture.dest.slug}?limit=1`);
-      expect(h).toContain(`/experiences/place/${s.fixture.dest.slug}?skip=1`);
+      const h = page(s.id), frame = `/experiences/place/${s.fixture.dest.slug}`;
+      if (s.access === "road") {
+        expect(h).not.toContain(`${frame}?limit=1`);
+        expect(h).not.toContain(`${frame}?skip=1`);
+        expect(h).toContain(frame);
+        expect(section(h, "trip-vehicles")).toContain("data-vehicle-option=\"car\"");
+      } else {
+        expect(h).toContain(`${frame}?limit=1`);
+        expect(h).toContain(`${frame}?skip=1`);
+      }
     }
   });
   it("'Book in this order' is the single booking path: its steps scroll to sections instead of repeating partner links", () => {
@@ -68,18 +80,20 @@ describe("C2 each partner offer once at full size", () => {
       const strip = h.slice(h.indexOf('aria-label="Book your trip in this order"'), h.indexOf('id="trip-flights"'));
       expect(strip.length).toBeGreaterThan(100);
       expect(strip).not.toMatch(/href="https?:/);
-      expect([...strip.matchAll(/href="(#[^"]+)"/g)].map((m) => m[1])).toEqual(expect.arrayContaining(["#stays", "#trip-tours", "#trip-gear"]));
+      expect([...strip.matchAll(/href="(#[^"]+)"/g)].map((m) => m[1])).toEqual(expect.arrayContaining(["#stays", "#trip-tours"]));
+      expect(strip).not.toContain("#trip-gear");
     }
   });
 });
 
 describe("C3 sticky booking path (desktop bar + phone bottom bar)", () => {
-  it("items: Flights, Car/RV (road only), Stays, Tours, Gear; each targets a section on the page", () => {
+  it("items: Flights, Car/RV (road only), Stays, Tours (no Gear on place pages); each targets a section on the page", () => {
     expect(bookingPathItems(true).map((i) => i.label)).toEqual(["Flights", "Car/RV", "Stays", "Tours", "Gear"]);
     expect(bookingPathItems(false).map((i) => i.label)).toEqual(["Flights", "Stays", "Tours", "Gear"]);
     for (const s of SAMPLE_PAGES) {
       const h = page(s.id);
-      for (const i of bookingPathItems(s.access === "road")) expect(h).toContain(`id="${i.href.slice(1)}"`);
+      for (const i of bookingPathItems(s.access === "road", false)) expect(h).toContain(`id="${i.href.slice(1)}"`);
+      expect(h).not.toContain('id="trip-gear"');
       const bar = h.slice(h.indexOf("booking-path-bar"));
       expect(bar.slice(0, bar.indexOf("</nav>"))).toMatch(/min-h-12/);
     }
@@ -129,14 +143,29 @@ describe("B answer card and above-the-fold facts", () => {
     expect(hero).not.toContain("Best time");
   });
   it("Viator frames reserve their height and show a skeleton (no empty white card) until loaded", () => {
+    expect(page("capri-en")).toContain("h-[540px] md:h-[585px]");
     const h = page("dularcha-en");
-    expect(h).toContain("h-[540px] md:h-[585px]");
     expect(h).toContain("h-[1780px] sm:h-[605px]");
     expect((h.match(/animate-pulse/g) ?? []).length).toBeGreaterThan(5);
     expect(h).toMatch(/<iframe[^>]*opacity-0/);
   });
-  it("vitrin columns align to the top (left card does not stretch to the Viator column)", () => {
-    expect(page("fundy-en")).toMatch(/id="trip-vehicles"[^>]*md:items-start/);
+  it("vitrin: boat/fly-in columns align to the top; road places show the two-option vehicle card with country links", () => {
+    expect(page("capri-en")).toMatch(/id="trip-vehicles"[^>]*md:items-start/);
+    const fundy = section(page("fundy-en"), "trip-vehicles"), dularcha = section(page("dularcha-en"), "trip-vehicles");
+    for (const v of [fundy, dularcha]) {
+      expect(v).toContain("data-vehicle-decision");
+      expect(v).toContain("data-vehicle-option=\"rv\"");
+      expect(v).toContain("https://www.airportrentals.com/?affiliate=minialife");
+    }
+    // country pages of the RV partner, never the US page
+    expect(fundy).toMatch(/motorhomerepublic\.com\/canada\//);
+    expect(dularcha).toMatch(/motorhomerepublic\.com\/australia-campervan-rental/);
+  });
+  it("hero shows no unsourced daily budget or scores in any country", () => {
+    for (const s of SAMPLE_PAGES) {
+      const hero = page(s.id).slice(0, page(s.id).indexOf("<main"));
+      expect(hero).not.toMatch(/Scenic score|Camping score|Est\. budget/);
+    }
   });
 });
 
@@ -168,10 +197,7 @@ describe("D trust of commerce blocks", () => {
     expect(at).toBeLessThan(h.indexOf('id="trip-vehicles"'));
     expect(h.slice(h.lastIndexOf("<p", at), at)).toMatch(/text-sm[^"]*text-foreground\/80/);
   });
-  it("gear: five climate-matched picks with a reason line from the climate data", () => {
-    const g = section(page("dularcha-en"), "trip-gear");
-    expect((g.match(/data-product-id=/g) ?? []).length).toBe(5);
-    expect(g).toMatch(/Warm climate: highs around \d+ °C/);
-    expect(g).not.toContain("Thermal Neck Gaiter");
+  it("no gear block on place pages in any country", () => {
+    for (const s of SAMPLE_PAGES) expect(page(s.id)).not.toContain("data-product-id=");
   });
 });

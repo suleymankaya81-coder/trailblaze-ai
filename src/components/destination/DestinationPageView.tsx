@@ -110,7 +110,7 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
   const nonRoad = isNonRoadDestination(dest.slug, dest.accessType);
   const ferryAccess = isFerryDestination(dest.slug, dest.accessType);
   const pilot = isTrustPilot(dest.slug);
-  // Lean, vehicle-first layout: every US place (owner decision 2026-12-16) and every trust-pilot place.
+  // Lean, vehicle-first layout: every place in every country (owner decisions 2026-12-16).
   const lean = isLeanLayout(dest.slug, dest.countryCode);
   return (
     <div className="has-booking-path bg-beige/40">

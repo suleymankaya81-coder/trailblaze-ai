@@ -32,7 +32,7 @@ type ShowcaseDest = Pick<DestinationView, "slug" | "name" | "aliases" | "airport
 export function TopShowcase({ dest }: { dest: ShowcaseDest }) {
   const country = dest.countryCode ?? "us";
   const road = accessKind(dest.slug, dest.accessType) === "road";
-  // Lean layout (US places + trust pilot): the first screen is the vehicle decision only; tours stay in the tours section.
+  // Lean layout (every place, see isLeanLayout): the first screen is the vehicle decision only; tours stay in the tours section.
   if (road && isLeanLayout(dest.slug, dest.countryCode)) return <VehicleDecision dest={dest} />;
   return (
     // items-start: the left card keeps its own height instead of stretching to the Viator column.
