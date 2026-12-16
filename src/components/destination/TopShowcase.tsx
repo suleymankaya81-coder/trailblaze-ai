@@ -10,7 +10,7 @@ import { viatorPlaceSearchUrl } from "@/lib/affiliates/viatorSearch";
 import { airportRentalsLink } from "@/lib/affiliates/webjet";
 import { accessCard, accessKind, accessText, vehicleBlocks } from "@/lib/data/placeChrome";
 import type { DestinationView, OfferView } from "@/lib/data/destinations.functions";
-import { isTrustPilot } from "@/lib/data/placePilot";
+import { isLeanLayout, isTrustPilot } from "@/lib/data/placePilot";
 import { formatDrive } from "./TripRadar";
 import { useTrackedRedirect } from "./useTrackedRedirect";
 import { ListingSkeleton } from "./ListingSkeleton";
@@ -32,8 +32,8 @@ type ShowcaseDest = Pick<DestinationView, "slug" | "name" | "aliases" | "airport
 export function TopShowcase({ dest }: { dest: ShowcaseDest }) {
   const country = dest.countryCode ?? "us";
   const road = accessKind(dest.slug, dest.accessType) === "road";
-  // Trust pilot: the first screen is the vehicle decision only; tours stay in the tours section further down.
-  if (road && isTrustPilot(dest.slug)) return <VehicleDecision dest={dest} />;
+  // Lean layout (US places + trust pilot): the first screen is the vehicle decision only; tours stay in the tours section.
+  if (road && isLeanLayout(dest.slug, dest.countryCode)) return <VehicleDecision dest={dest} />;
   return (
     // items-start: the left card keeps its own height instead of stretching to the Viator column.
     <section id="trip-vehicles" aria-label={`Vehicles and tours for ${dest.name}`} className="scroll-mt-40 grid gap-5 md:grid-cols-2 md:items-start">
@@ -150,7 +150,7 @@ function VehicleDecision({ dest }: { dest: ShowcaseDest }) {
     blocks.car ? { id: "car", icon: Car, title: "Car or SUV", who: "For trips staying in lodges, hotels or cabins", brand: "Airport Rentals", href: l.car,
       rates: [{ label: "Standard car", price: price("standard car") }, { label: "SUV", price: price("suv") }], cta: code ? `Compare cars at ${code}` : "Compare rental cars", foot: null } : null,
     blocks.rv ? { id: "rv", icon: Caravan, title: "RV or campervan", who: "For trips sleeping at campgrounds", brand: "Motorhome Republic", href: l.motorhome,
-      rates: [{ label: "RV / motorhome", price: price("rv") }], cta: "Compare RVs & campervans", foot: { href: "#official-information", label: "Check RV length limits at park campgrounds" } } : null,
+      rates: [{ label: "RV / motorhome", price: price("rv") }], cta: "Compare RVs & campervans", foot: isTrustPilot(dest.slug) ? { href: "#official-information", label: "Check RV length limits at park campgrounds" } : null } : null,
   ].filter((o): o is NonNullable<typeof o> => o !== null);
   return (
     <section id="trip-vehicles" data-vehicle-decision aria-label={`Vehicles for ${dest.name}`} className="scroll-mt-40 rounded-xl border border-border bg-card p-5 md:p-6">

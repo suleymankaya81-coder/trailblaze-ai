@@ -72,7 +72,7 @@ import { ClimateAverages } from "@/components/destination/ClimateAverages";
 import { OfficialInformation } from "@/components/destination/OfficialInformation";
 import { OfficialAlerts } from "@/components/destination/OfficialAlerts";
 import { InsideThePark } from "@/components/destination/InsideThePark";
-import { isTrustPilot } from "@/lib/data/placePilot";
+import { isTrustPilot, isLeanLayout } from "@/lib/data/placePilot";
 import { factDate, entranceFeeDisplay } from "@/lib/data/parkFacts";
 
 const RoadTripMap = lazy(() => import("@/components/destination/RoadTripMap"));
@@ -110,6 +110,8 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
   const nonRoad = isNonRoadDestination(dest.slug, dest.accessType);
   const ferryAccess = isFerryDestination(dest.slug, dest.accessType);
   const pilot = isTrustPilot(dest.slug);
+  // Lean, vehicle-first layout: every US place (owner decision 2026-12-16) and every trust-pilot place.
+  const lean = isLeanLayout(dest.slug, dest.countryCode);
   return (
     <div className="has-booking-path bg-beige/40">
       <Header />
@@ -117,7 +119,7 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
       <Hero dest={dest} crumbs={crumbs} />
       <TripSnapshot trip={dest} compact />
       {/* One booking path: sticky bar on desktop, bottom bar on phones (flights → vehicle → stays → tours → gear). */}
-      <BookingPathNav road={!nonRoad} gear={!pilot} />
+      <BookingPathNav road={!nonRoad} gear={!lean} />
 
       {/* Order: answer card → showcase (vehicles or how to get there + top tour) → know before you go → booking path → flights → more vehicles → itinerary → map → stays → tours → budget/prep → gear */}
       <main className="container-page max-w-[1200px] space-y-12 py-5 md:space-y-16 md:py-6">
@@ -130,7 +132,7 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
           <DestinationAnswers dest={dest} />
         </section>
 
-        <div id="trip-booking" className="scroll-mt-40"><BookingStepsStrip slug={dest.slug} name={dest.name} airportCode={dest.airportCode} anchors access={accessKind(dest.slug, dest.accessType)} gear={!pilot} /></div>
+        <div id="trip-booking" className="scroll-mt-40"><BookingStepsStrip slug={dest.slug} name={dest.name} airportCode={dest.airportCode} anchors access={accessKind(dest.slug, dest.accessType)} gear={!lean} /></div>
         {/* Full-size flight card (single instance); the booking path's Flights item scrolls here. */}
         <div id="trip-flights" className="scroll-mt-40 space-y-4"><TripRadar dest={dest} /><ArrivalAlternatives arrival={dest.arrival} /></div>
 
@@ -154,12 +156,12 @@ export function DestinationPageView({ dest, landingLinks, crumbs }: { dest: Dest
         {/* Budget + preparation: equal panels, never sticky (prevents overlap) */}
         <div className={`grid gap-6 md:items-stretch ${(dest.countryCode ?? "us") === "us" ? "md:grid-cols-2" : ""}`}>
           {/* Budget estimates exist only for US places; elsewhere the panel would be empty. */}
-          {(dest.countryCode ?? "us") === "us" && (pilot ? <TripCosts dest={dest} /> : <TripBudget />)}
+          {(dest.countryCode ?? "us") === "us" && <TripCosts dest={dest} />}
           <TravelServices dest={dest} />
         </div>
 
-        {/* Trust pilot: no gear picks on the place page (owner decision 2026-12-11: outside the site's purpose). */}
-        {!pilot && <TripEssentials context={{ slug: dest.slug, name: dest.name, places: [dest] }} climate={dest.climate} access={accessKind(dest.slug, dest.accessType)} />}
+        {/* Lean layout: no gear picks on the place page (owner decisions 2026-12-11 and 2026-12-16: outside the site's purpose). */}
+        {!lean && <TripEssentials context={{ slug: dest.slug, name: dest.name, places: [dest] }} climate={dest.climate} access={accessKind(dest.slug, dest.accessType)} />}
 
         <PlanDeeper dest={dest} landingLinks={landingLinks} current="destination" climateOnPage={!!dest.climate} />
 
@@ -188,8 +190,8 @@ function Hero({ dest, crumbs }: { dest: DestinationView; crumbs?: Crumb[] }) {
   // No verified season: show the warmest and driest months from the climate averages (never a "best time").
   else for (const c of climateChips(dest.climate, locale, dest.countryCode === "us")) stats.push({ label: c.label, value: c.value, raw: true });
   if (dest.tripDurationDays) stats.push({ label: "Duration", value: dest.tripDurationDays });
-  // Trust pilot: the stored daily budget and the two scores have no source, so they are not shown.
-  const sourcedOnly = isTrustPilot(dest.slug);
+  // Lean layout: the stored daily budget and the two scores have no source, so they are not shown.
+  const sourcedOnly = isLeanLayout(dest.slug, dest.countryCode);
   if (!sourcedOnly && dest.avgDailyBudget != null)
     stats.push({ label: "Est. budget · USD", value: `US$${dest.avgDailyBudget} / day` });
   if (!sourcedOnly && dest.scenicScore != null)
@@ -338,6 +340,22 @@ function OfferCta({
   );
 }
 
+/** Under-map compact partner link: same target and click tracking as the full stay card it replaces on lean pages. */
+function CompactStayLink({ offer, destinationSlug }: { offer: OfferView; destinationSlug: string }) {
+  const o = offer.partner === "harvest_hosts" ? { ...offer, externalUrl: HARVEST_HOSTS_URL, network: "awin" } : offer;
+  const { handleClick, pending } = useTrackedRedirect(o, destinationSlug);
+  if (!o.externalUrl) return null;
+  return (
+    <a href={o.externalUrl} target="_blank" data-compact-stay={offer.partner ?? undefined}
+      rel={o.network === "awin" ? "sponsored nofollow noopener noreferrer" : "noopener noreferrer"}
+      title={outboundLinkTitle(o.partner, o.externalUrl, o.network === "awin")} onClick={handleClick} aria-disabled={pending}
+      className={`grid min-h-11 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-border bg-beige/40 px-3 py-2.5 text-xs text-foreground/80 hover:bg-muted ${pending ? "pointer-events-none opacity-70" : ""}`}>
+      <span className="truncate"><T>{offer.title}</T></span>
+      <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+    </a>
+  );
+}
+
 function SectionHeader({ title, action, id, step }: { title: string; action?: ReactNode; id?: string; step?: number }) {
   return (
     <div className="mb-6 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3" id={id}>
@@ -378,10 +396,10 @@ function bestForLine(offer: OfferView): string {
 }
 
 
-/** Trust pilot: these partners keep their links in "Stays near the end of your drive" under the map, so their cards are not repeated here. */
+/** Lean layout: these partners keep compact tracked links in "Stays near the end of your drive" under the map (CompactStayLink), so their cards are not repeated here. */
 const PILOT_HIDDEN_STAY_PARTNERS = ["harvest_hosts", "campspot", "roverpass"];
 function TopStays({ dest }: { dest: DestinationView }) {
-  const stays = useMemo(() => (isTrustPilot(dest.slug) ? dest.stays.filter((s) => !PILOT_HIDDEN_STAY_PARTNERS.includes(s.partner ?? "")) : dest.stays), [dest]);
+  const stays = useMemo(() => (isLeanLayout(dest.slug, dest.countryCode) ? dest.stays.filter((s) => !PILOT_HIDDEN_STAY_PARTNERS.includes(s.partner ?? "")) : dest.stays), [dest]);
   const cats = useMemo(
     () =>
       Array.from(
@@ -521,7 +539,7 @@ function TripCosts({ dest }: { dest: DestinationView }) {
   if (entranceFee) rows.push({ label: "Park entrance", value: entranceFee.value, ...(entranceFee.note ? { note: entranceFee.note } : {}), raw: true });
   if (fees?.annual_pass) rows.push({ label: "Park annual pass", value: fees.annual_pass.price.value, raw: true });
   if (nightly) rows.push({ label: "Campground inside the park", value: nightly.min === nightly.max ? `US$${nightly.min} / night` : `US$${nightly.min}–${nightly.max} / night`, note: "Standard nightly fees listed by the National Park Service", raw: true });
-  for (const [label, key] of [["Rental car", "standard car"], ["Motorhome or campervan", "class c rv"], ["Hotel or lodge outside the park", "hotel"]] as const)
+  for (const [label, key] of [["Rental car", "standard car"], ["Motorhome or campervan", "class c rv"], [dest.parkFacts ? "Hotel or lodge outside the park" : "Hotel or lodge", "hotel"]] as const)
     rows.push({ label, value: formatPrice(estimateFor(key, dest.slug), locale), note: "typical rate" });
   return (
     <aside data-trip-costs className="h-full rounded-xl border border-border bg-card p-6 md:p-8">
@@ -555,21 +573,6 @@ function FactsChecked({ dest }: { dest: DestinationView }) {
       <T>Facts checked:</T> {factDate(oldest)} · <T>Sources:</T> National Park Service (nps.gov), Recreation.gov ·{" "}
       <Link to="/data-sources" className="font-semibold text-primary underline underline-offset-4"><T>How we source data</T></Link>
     </p>
-  );
-}
-
-function TripBudget() {
-  return (
-    <aside className="h-full rounded-xl border border-border bg-card p-6 md:p-8">
-      <h2 className="font-display text-2xl text-foreground"><T>Your trip budget</T></h2>
-      <p className="mt-0.5 text-xs text-muted-foreground"><T>Estimated for 4 days · 2 travelers</T></p>
-      <p className="mt-5 text-xs text-muted-foreground">
-        <T>Budget estimate isn't available for this destination right now.</T>
-      </p>
-      <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
-        <T>Prices are averages and may vary based on season and preferences.</T>
-      </p>
-    </aside>
   );
 }
 
@@ -637,7 +640,7 @@ function ThingsToDo({ dest }: { dest: DestinationView }) {
       <SectionHeader step={4} title="The moments you came for" />
       <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
         {/* The first listing is the showcase card at the top; this frame continues from the second one. */}
-        <ViatorPlaceBlock slug={dest.slug} name={dest.name} anchored={false} skipTop={!isTrustPilot(dest.slug)} />
+        <ViatorPlaceBlock slug={dest.slug} name={dest.name} anchored={false} skipTop={!(isLeanLayout(dest.slug, dest.countryCode) && accessKind(dest.slug, dest.accessType) === "road")} />
         <div className="travel-card-row sm:grid-cols-2 lg:pt-[92px]"><TourTicketItems slug={dest.slug} name={dest.name} placePhotos={dest.cardPhotos} /></div>
       </div>
       <GetYourGuideWidget query={dest.name} />
@@ -772,6 +775,7 @@ function RoadTrip({ dest }: { dest: DestinationView }) {
     ? `https://www.google.com/maps/dir/?api=1&origin=${dest.airportLat},${dest.airportLng}&destination=${dest.lat},${dest.lng}&travelmode=driving`
     : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dest.name)}`;
   const nearbyStays = dest.stays.slice(0, 3);
+  const lean = isLeanLayout(dest.slug, dest.countryCode);
 
   return (
     <section id="road-trip" className="scroll-mt-24">
@@ -827,6 +831,7 @@ function RoadTrip({ dest }: { dest: DestinationView }) {
               <ul className="mt-2 space-y-2">
                 {nearbyStays.map((s) => (
                   <li key={s.id}>
+                    {lean && PILOT_HIDDEN_STAY_PARTNERS.includes(s.partner ?? "") ? <CompactStayLink offer={s} destinationSlug={dest.slug} /> : (
                     <a
                       href="#stays"
                       className="flex items-center gap-3 rounded-xl border border-border bg-beige/40 px-3 py-2.5 text-xs text-foreground/80 hover:bg-muted"
@@ -834,6 +839,7 @@ function RoadTrip({ dest }: { dest: DestinationView }) {
                       <Thumb src={stayImage} size={32} />
                       <span className="truncate"><T>{s.title}</T></span>
                     </a>
+                    )}
                   </li>
                 ))}
               </ul>

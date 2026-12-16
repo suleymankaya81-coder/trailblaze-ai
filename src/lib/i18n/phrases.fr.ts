@@ -50,6 +50,7 @@ export const FR_PHRASES: Record<string, string> = {
   "Standard nightly fees listed by the National Park Service": "Tarifs standard par nuit indiqués par le National Park Service",
   "Rental car": "Voiture de location",
   "Motorhome or campervan": "Camping-car ou van aménagé",
+  "Hotel or lodge": "Hôtel ou lodge",
   "Hotel or lodge outside the park": "Hôtel ou lodge hors du parc",
   "Park fees:": "Tarifs du parc :",
   "Campground fees:": "Tarifs des campings :",
