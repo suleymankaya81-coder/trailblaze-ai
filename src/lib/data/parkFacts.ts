@@ -53,6 +53,11 @@ export type ParkFees = {
    *  `entries` is [] for these parks -- valid only together with this fact, never on its own (see
    *  validateParkFacts). Never shown as "$0" or alongside the words "entrance fees". */
   no_entrance_pass?: Fact<string>;
+  /** pilot-wave-3 update B: a verbatim NPS sentence stating that some part of the visit (a cave tour, a
+   *  guided activity) is paid separately even though entrance itself is free (Mammoth Cave, Wind Cave).
+   *  Kept only alongside `no_entrance_pass` or a non-empty `entries` (see validateParkFacts) -- it
+   *  qualifies a free-entrance or paid-entrance statement, never stands alone. */
+  paid_extra?: Fact<string>;
 };
 
 /** Lodging inside the park, as listed on the park's own lodging page (names only; no prices or availability). */
@@ -140,6 +145,9 @@ export function validateParkFacts(raw: unknown): ParkFacts | null {
     // park-facts-wave3: entries may be empty ONLY when a sourced no_entrance_pass fact is present -- a fees
     // block with neither (no fee items and no "no entrance pass" sentence) is dropped, same as before.
     const noEntrancePass = isFact(r.fees.no_entrance_pass) ? r.fees.no_entrance_pass : undefined;
+    // pilot-wave-3 update B: paid_extra is dropped unless entries or no_entrance_pass is also present --
+    // automatic here since the whole fees block already requires one of those (see the `if` just below).
+    const paidExtra = isFact(r.fees.paid_extra) ? r.fees.paid_extra : undefined;
     if (entries.length || noEntrancePass) {
       fees = {
         official_url: r.fees.official_url,
@@ -149,6 +157,7 @@ export function validateParkFacts(raw: unknown): ParkFacts | null {
         ...(isFact(r.fees.requirement) ? { requirement: r.fees.requirement } : {}),
         ...(isFact(r.fees.pass_note) ? { pass_note: r.fees.pass_note } : {}),
         ...(noEntrancePass ? { no_entrance_pass: noEntrancePass } : {}),
+        ...(paidExtra ? { paid_extra: paidExtra } : {}),
       };
     }
   }
@@ -203,6 +212,27 @@ export function sourceHosts(urls: string[]): string {
   return hosts.sort((a, b) => (a === "nps.gov" ? -1 : b === "nps.gov" ? 1 : a.localeCompare(b))).join(" / ");
 }
 
+// ---- shared official-quote formatting (fee line, budget row, generated FAQs, Official Information) ---------
+
+const QUOTE_SOURCE_LABEL = "(NPS, English)";
+
+/** The quote stays verbatim in every locale; only the "(NPS, English)" label is added for de/fr -- pilotFaqs.ts
+ *  reuses this for entry-rule and conflict quotes too, so there is exactly one quoting format sitewide. */
+export function quoted(quote: string, locale: Locale): string {
+  return locale === "en" ? `"${quote}"` : `"${quote}" ${tp(locale, QUOTE_SOURCE_LABEL)}`;
+}
+
+export const FEE_FREE_LEAD = "No entrance fee.";
+export const NPS_STATES = "NPS states:";
+
+/** pilot-wave-3 update B: "No entrance fee. NPS states: '<paid_extra sentence>'" -- used wherever the
+ *  free-entrance state is shown once a paid_extra fact exists (fee line, budget row, FAQ answer, Official
+ *  Information). Returns null when there is nothing to add beyond the plain no_entrance_pass sentence. */
+export function paidExtraNote(fees: ParkFees | undefined, locale: Locale): string | null {
+  if (!fees?.paid_extra) return null;
+  return `${tp(locale, FEE_FREE_LEAD)} ${tp(locale, NPS_STATES)} ${quoted(fees.paid_extra.value, locale)}`;
+}
+
 // ---- One-line summaries for other guide families (no new wording beyond the stored facts) -------------------
 
 /** "Cadillac Summit Road Vehicle Reservations: Required to drive Cadillac Summit Road" for each reservation. */
@@ -214,12 +244,15 @@ export function reservationOneLine(f: ParkFactsView): { text: string; source: st
 
 /** "Private Vehicle $35.00 · Motorcycle $30.00 · Per Person $20.00" (+ park annual pass). park-facts-wave3:
  *  for a no-entrance-pass park (entries always []), `text` is the verbatim NPS "no entrance pass" sentence
- *  instead -- never an empty string, never "$0". */
+ *  instead -- never an empty string, never "$0". pilot-wave-3 update B: when that park's fees page also
+ *  states that some part of the visit (a cave tour) is paid separately, `text` is that paid_extra sentence
+ *  instead -- callers that prefix it with "No entrance fee." (feeFaq) then say exactly what is still paid
+ *  for, rather than repeating "an entrance pass is not required" a second time. */
 export function feesOneLine(f: ParkFactsView): { text: string; annual: string | null; source: string } | null {
   if (!f.fees) return null;
   if (f.fees.entries.length === 0) {
     if (!f.fees.no_entrance_pass) return null;
-    return { text: f.fees.no_entrance_pass.value, annual: f.fees.annual_pass ? f.fees.annual_pass.price.value : null, source: f.fees.official_url.value };
+    return { text: f.fees.paid_extra ? f.fees.paid_extra.value : f.fees.no_entrance_pass.value, annual: f.fees.annual_pass ? f.fees.annual_pass.price.value : null, source: f.fees.official_url.value };
   }
   return {
     text: f.fees.entries.map((e) => `${e.label.value} ${e.price.value}`).join(" · "),
@@ -287,12 +320,16 @@ export function displayCampgroundName(raw: string): string {
  * park-facts-wave3: for a no-entrance-pass park (entries always []), shows the localized word for "Free"
  * as the value and the verbatim NPS sentence as the note -- never omitted (that would read as missing
  * data) and never "$0" (no price was ever charged to begin with).
+ *
+ * pilot-wave-3 update B: when that park's fees page also states a part of the visit is paid separately
+ * (a cave tour), the note becomes "No entrance fee. NPS states: '<that sentence>'" instead, so the budget
+ * card's "Free" row still makes clear what visitors do still pay for.
  */
 export function entranceFeeDisplay(fees: ParkFees | undefined, locale: Locale = "en"): { value: string; note?: string } | null {
   if (!fees) return null;
   if (fees.entries.length === 0) {
     if (!fees.no_entrance_pass) return null;
-    return { value: tp(locale, "Free"), note: fees.no_entrance_pass.value };
+    return { value: tp(locale, "Free"), note: paidExtraNote(fees, locale) ?? fees.no_entrance_pass.value };
   }
   const first = fees.entries.find((e) => /^private vehicle/i.test(e.label.value)) ?? fees.entries[0];
   const base = stripSeasonSuffix(first.label.value);

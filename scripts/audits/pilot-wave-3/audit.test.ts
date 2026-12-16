@@ -1,7 +1,9 @@
-// pilot-wave-3: read-only audit of the 8 newly-enabled parks (3 of the original 11 wave-3 candidates --
-// hot-springs-national-park, mammoth-cave-national-park, wind-cave-national-park -- are held back: see the
-// comment in placePilot.ts), using the real production functions (pilotSearchText, pilotGeneratedFaqs,
-// pilotContentFlags, entranceFeeDisplay, CampgroundFactsTable) now that the 8 are in PLACE_TRUST_PILOT.
+// pilot-wave-3: read-only audit of all 11 wave-3 parks (now all enabled in PLACE_TRUST_PILOT -- see
+// placePilot.ts), using the real production functions (pilotSearchText, pilotGeneratedFaqs,
+// pilotContentFlags, feesOneLine, entranceFeeDisplay, CampgroundFactsTable).
+// pilot-wave-3 update B: render samples are now Mammoth Cave, Wind Cave and Hot Springs -- the fee line,
+// budget row and FAQ answer for all three, in en/de/fr, to verify fees.paid_extra (Mammoth Cave, Wind
+// Cave) and the unchanged plain no_entrance_pass rendering (Hot Springs, no paid_extra) side by side.
 // Writes only its own JSON dump next to this file; changes nothing. Self-skips on a bare `vitest run`.
 // Run it with:
 //   RUN_PILOT_WAVE3=1 npx vitest run scripts/audits/pilot-wave-3/audit.test.ts
@@ -31,20 +33,23 @@ const WAVE3: { slug: string; parkName: string; path: string }[] = [
   { slug: "congaree-national-park", parkName: "Congaree", path: "destinations/us/south-carolina/congaree-national-park" },
   { slug: "great-sand-dunes-national-park", parkName: "Great Sand Dunes", path: "destinations/us/colorado/great-sand-dunes-national-park" },
   { slug: "guadalupe-mountains-national-park", parkName: "Guadalupe Mountains", path: "destinations/us/texas/guadalupe-mountains-national-park" },
+  { slug: "hot-springs-national-park", parkName: "Hot Springs", path: "destinations/us/arkansas/hot-springs-national-park" },
   { slug: "indiana-dunes-national-park", parkName: "Indiana Dunes", path: "destinations/us/indiana/indiana-dunes-national-park" },
   { slug: "lassen-volcanic-national-park", parkName: "Lassen Volcanic", path: "destinations/us/california/lassen-volcanic-national-park" },
+  { slug: "mammoth-cave-national-park", parkName: "Mammoth Cave", path: "destinations/us/kentucky/mammoth-cave-national-park" },
   { slug: "pinnacles-national-park", parkName: "Pinnacles", path: "destinations/us/california/pinnacles-national-park" },
   { slug: "theodore-roosevelt-national-park", parkName: "Theodore Roosevelt", path: "destinations/us/north-dakota/theodore-roosevelt-national-park" },
+  { slug: "wind-cave-national-park", parkName: "Wind Cave", path: "destinations/us/south-dakota/wind-cave-national-park" },
 ];
 
-// Mammoth Cave (held back) replaced with Congaree -- still a no_entrance_pass render sample, now from the
-// enabled set.
-const RENDER_SAMPLE_SLUGS = ["lassen-volcanic-national-park", "guadalupe-mountains-national-park", "congaree-national-park", "black-canyon-of-the-gunnison"];
+// pilot-wave-3 update B: Mammoth Cave and Wind Cave now carry fees.paid_extra; Hot Springs stays a plain
+// no_entrance_pass park with no paid_extra -- the three together show both render paths side by side.
+const RENDER_SAMPLE_SLUGS = ["mammoth-cave-national-park", "wind-cave-national-park", "hot-springs-national-park"];
 
 const LOCALE_PREFIX: Record<Locale, string> = { en: "", de: "/de", fr: "/fr" };
 
 describe.skipIf(!process.env.RUN_PILOT_WAVE3)("pilot-wave-3 audit", () => {
-  it("prints the real title/description for all 8 enabled parks and render samples for 4", () => {
+  it("prints the real title/description for all 11 enabled parks and render samples for 3 (Mammoth Cave, Wind Cave, Hot Springs)", () => {
     const accessFile = loadAccessRulesFile();
     const airportFile = loadAirportParkFile();
     const out: Record<string, unknown> = {};
@@ -95,6 +100,10 @@ describe.skipIf(!process.env.RUN_PILOT_WAVE3)("pilot-wave-3 audit", () => {
           campgroundHeading: headingMatch?.[1] ?? null,
           campgroundNames: names,
           faqQuestions: faqs.map((f) => f.question),
+          // pilot-wave-3 update B: the feeFaq "What does it cost to enter" answer verbatim, to verify
+          // fees.paid_extra is quoted there too (Mammoth Cave, Wind Cave), not just in the budget row.
+          // pilotGeneratedFaqs always appends the fee FAQ last (entry, airport, fee order).
+          feeFaqAnswer: faqs.at(-1)?.answer ?? null,
         };
       }
       samples[slug] = byLocale;

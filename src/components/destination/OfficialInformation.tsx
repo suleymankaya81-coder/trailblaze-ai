@@ -7,7 +7,7 @@
  */
 import { ArrowUpRight } from "lucide-react";
 import { T, useLocale } from "@/lib/i18n";
-import { factDate } from "@/lib/data/parkFacts";
+import { factDate, paidExtraNote } from "@/lib/data/parkFacts";
 import type { OfficialPlace } from "@/lib/official/officialPlace.server";
 import type { ParkFactsView } from "@/lib/data/parkFacts";
 import { CampgroundFactsTable, FactsSourceLine } from "@/components/guides/ParkFacts";
@@ -39,6 +39,7 @@ function photoAlt(photo: OfficialPlace["media"][number], placeName: string): str
 }
 
 export function OfficialInformation({ data, parkFacts, placeName }: { data: OfficialPlace | null | undefined; parkFacts?: ParkFactsView | null; placeName: string }) {
+  const locale = useLocale();
   const local = parkFacts && (parkFacts.fees || parkFacts.campgrounds.length) ? parkFacts : null;
   if (!data && !local) return null;
   const { fees, campgrounds, visitorCenters, media, sourceName, retrievedOn } = data ?? { fees: null, campgrounds: [], visitorCenters: [], media: [], sourceName: "", retrievedOn: "" };
@@ -68,6 +69,11 @@ export function OfficialInformation({ data, parkFacts, placeName }: { data: Offi
                 <span className="font-semibold"><T>No entrance fee:</T></span>
                 <span>{local.fees.no_entrance_pass.value}</span>
               </li>
+            )}
+            {paidExtraNote(local.fees, locale) && (
+              // pilot-wave-3 update B: entrance itself is free, but some part of the visit (a cave tour)
+              // is paid separately -- shown so this list never reads as "the whole visit is free".
+              <li className="basis-full text-foreground/70">{paidExtraNote(local.fees, locale)}</li>
             )}
             {local.fees.annual_pass && (
               <li className="flex flex-wrap items-baseline gap-x-2">

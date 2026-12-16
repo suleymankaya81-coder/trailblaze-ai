@@ -116,6 +116,35 @@
     }
    }
   },
+  "hot-springs-national-park": {
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "feeKind": "no_entrance_pass"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Hot Springs Trip Planner: LIT Airport, Car, Map",
+     "titleLen": 47,
+     "description": "Nearest airport: Little Rock Clinton National (LIT) for Hot Springs: route map, car rental, park campgrounds and no entrance fee.",
+     "descLen": 129
+    },
+    "de": {
+     "title": "Hot Springs Reiseplaner: Flughafen LIT, Auto, Karte",
+     "titleLen": 51,
+     "description": "Nächster Flughafen: Little Rock Clinton National (LIT) für Hot Springs: Routenkarte, Mietwagen, Campingplätze im Park und keine Eintrittsgebühr.",
+     "descLen": 144
+    },
+    "fr": {
+     "title": "Hot Springs: Aéroport LIT, Voiture, Carte",
+     "titleLen": 41,
+     "description": "Aéroport le plus proche LIT pour Hot Springs : carte d'itinéraire, location de voiture, campings du parc et pas de frais d'entrée.",
+     "descLen": 130
+    }
+   }
+  },
   "indiana-dunes-national-park": {
    "flags": {
     "hasCarRental": true,
@@ -171,6 +200,35 @@
      "titleLen": 45,
      "description": "Aéroport le plus proche : Redding Municipal Airport (RDD) pour Lassen Volcanic : carte d'itinéraire, location de voiture, campings du parc et frais d'entrée.",
      "descLen": 157
+    }
+   }
+  },
+  "mammoth-cave-national-park": {
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "feeKind": "no_entrance_pass"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Mammoth Cave Trip Planner: SDF Airport, Car, Map",
+     "titleLen": 48,
+     "description": "Nearest airport: Louisville Muhammad Ali International Airport (SDF) for Mammoth Cave: route map, car rental, park campgrounds and no entrance fee.",
+     "descLen": 147
+    },
+    "de": {
+     "title": "Mammoth Cave Reiseplaner: Flughafen SDF, Auto, Karte",
+     "titleLen": 52,
+     "description": "Nächster Flughafen SDF für Mammoth Cave: Routenkarte, Mietwagen, Campingplätze im Park und keine Eintrittsgebühr.",
+     "descLen": 113
+    },
+    "fr": {
+     "title": "Mammoth Cave: Aéroport SDF, Voiture, Carte",
+     "titleLen": 42,
+     "description": "Aéroport le plus proche SDF pour Mammoth Cave : carte d'itinéraire, location de voiture, campings du parc et pas de frais d'entrée.",
+     "descLen": 131
     }
    }
   },
@@ -231,255 +289,216 @@
      "descLen": 130
     }
    }
+  },
+  "wind-cave-national-park": {
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": true,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "feeKind": "no_entrance_pass"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Wind Cave Trip Planner: RAP Airport, Car & RV, Map",
+     "titleLen": 50,
+     "description": "Nearest airport: Rapid City Regional (RAP) for Wind Cave: route map, car and RV rental, park campgrounds and no entrance fee.",
+     "descLen": 125
+    },
+    "de": {
+     "title": "Wind Cave: Flughafen RAP, Auto & Wohnmobil, Karte",
+     "titleLen": 49,
+     "description": "Nächster Flughafen: Rapid City Regional (RAP) für Wind Cave: Routenkarte, Auto- und Wohnmobilverleih, Campingplätze im Park und keine Eintrittsgebühr.",
+     "descLen": 150
+    },
+    "fr": {
+     "title": "Wind Cave: Aéroport RAP, Voiture & camping-car, Carte",
+     "titleLen": 53,
+     "description": "Aéroport le plus proche RAP pour Wind Cave : carte d'itinéraire, location de voiture et de camping-car, campings du parc et pas de frais d'entrée.",
+     "descLen": 146
+    }
+   }
   }
  },
  "samples": {
-  "lassen-volcanic-national-park": {
+  "mammoth-cave-national-park": {
    "en": {
-    "title": "Lassen Volcanic Trip Planner: RDD Airport, Car, Map",
-    "description": "Nearest airport: Redding Municipal Airport (RDD) for Lassen Volcanic: route map, car rental, park campgrounds and entrance fees.",
-    "feeLine": "Private Vehicle (Apr 16-Nov 30) $30.00 · Private Vehicle (Dec 1-Apr 15) $10.00 · Motorcycle (Apr 16-Nov 30) $25.00 · Motorcycle (Dec 1-Apr 15) $10.00 · Per Person (Apr 16-Nov 30) $15.00 · Per Person (Dec 1-Apr 15) $10.00 (annual pass $55.00)",
-    "budgetRow": {
-     "value": "$10.00–$30.00",
-     "note": "Private Vehicle (Apr 16-Nov 30): $30.00 · Private Vehicle (Dec 1-Apr 15): $10.00"
-    },
-    "campgroundHeading": "Campground",
-    "campgroundNames": [
-     "Manzanita Lake",
-     "Butte Lake",
-     "Summit Lake South",
-     "Summit Lake North",
-     "Southwest Campground",
-     "Warner Valley Campground"
-    ],
-    "faqQuestions": [
-     "Do I need a reservation to enter Lassen Volcanic?",
-     "Which airport should I fly into for Lassen Volcanic?",
-     "What does it cost to enter Lassen Volcanic?"
-    ]
-   },
-   "de": {
-    "title": "Lassen Volcanic Reiseplaner: Flughafen RDD, Auto, Karte",
-    "description": "Nächster Flughafen: Redding Municipal Airport (RDD) für Lassen Volcanic: Routenkarte, Mietwagen, Campingplätze im Park und Eintrittsgebühren.",
-    "feeLine": "Private Vehicle (Apr 16-Nov 30) $30.00 · Private Vehicle (Dec 1-Apr 15) $10.00 · Motorcycle (Apr 16-Nov 30) $25.00 · Motorcycle (Dec 1-Apr 15) $10.00 · Per Person (Apr 16-Nov 30) $15.00 · Per Person (Dec 1-Apr 15) $10.00 (annual pass $55.00)",
-    "budgetRow": {
-     "value": "$10.00–$30.00",
-     "note": "Private Vehicle (Apr 16-Nov 30): $30.00 · Private Vehicle (Dec 1-Apr 15): $10.00"
-    },
-    "campgroundHeading": "Campingplatz",
-    "campgroundNames": [
-     "Manzanita Lake",
-     "Butte Lake",
-     "Summit Lake South",
-     "Summit Lake North",
-     "Southwest Campground",
-     "Warner Valley Campground"
-    ],
-    "faqQuestions": [
-     "Brauche ich eine Reservierung für den Eintritt in Lassen Volcanic?",
-     "In welchen Flughafen sollte ich für Lassen Volcanic fliegen?",
-     "Was kostet der Eintritt in Lassen Volcanic?"
-    ]
-   },
-   "fr": {
-    "title": "Lassen Volcanic: Aéroport RDD, Voiture, Carte",
-    "description": "Aéroport le plus proche : Redding Municipal Airport (RDD) pour Lassen Volcanic : carte d'itinéraire, location de voiture, campings du parc et frais d'entrée.",
-    "feeLine": "Private Vehicle (Apr 16-Nov 30) $30.00 · Private Vehicle (Dec 1-Apr 15) $10.00 · Motorcycle (Apr 16-Nov 30) $25.00 · Motorcycle (Dec 1-Apr 15) $10.00 · Per Person (Apr 16-Nov 30) $15.00 · Per Person (Dec 1-Apr 15) $10.00 (annual pass $55.00)",
-    "budgetRow": {
-     "value": "$10.00–$30.00",
-     "note": "Private Vehicle (Apr 16-Nov 30): $30.00 · Private Vehicle (Dec 1-Apr 15): $10.00"
-    },
-    "campgroundHeading": "Camping",
-    "campgroundNames": [
-     "Manzanita Lake",
-     "Butte Lake",
-     "Summit Lake South",
-     "Summit Lake North",
-     "Southwest Campground",
-     "Warner Valley Campground"
-    ],
-    "faqQuestions": [
-     "Ai-je besoin d'une réservation pour entrer dans Lassen Volcanic ?",
-     "Dans quel aéroport dois-je atterrir pour Lassen Volcanic ?",
-     "Combien coûte l'entrée à Lassen Volcanic ?"
-    ]
-   }
-  },
-  "guadalupe-mountains-national-park": {
-   "en": {
-    "title": "Guadalupe Mountains Trip Planner: ELP Airport, Car, Map",
-    "description": "Nearest airport: El Paso International (ELP) for Guadalupe Mountains: route map, car rental, park campgrounds and entrance fees.",
-    "feeLine": "Per Person $10.00 (annual pass $35.00)",
-    "budgetRow": {
-     "value": "Per Person $10.00",
-     "note": "An entrance fee of $10 per person (16 years of age and older) is required; entrance fees/passes permit 1-7 consecutive days of use in this national park. Holders of the Annual, Senior, Military, 4th grade and Access Pass can bring in 3 adults free of charge under their pass. Any pass must be displayed in a vehicle while in the national park."
-    },
-    "campgroundHeading": "Campground",
-    "campgroundNames": [
-     "Dog Canyon Campground",
-     "Pine Springs Campground"
-    ],
-    "faqQuestions": [
-     "Do I need a reservation to enter Guadalupe Mountains?",
-     "Which airport should I fly into for Guadalupe Mountains?",
-     "What does it cost to enter Guadalupe Mountains?"
-    ]
-   },
-   "de": {
-    "title": "Guadalupe Mountains Reiseplaner: Flughafen ELP, Auto, Karte",
-    "description": "Nächster Flughafen: El Paso International (ELP) für Guadalupe Mountains: Routenkarte, Mietwagen, Campingplätze im Park und Eintrittsgebühren.",
-    "feeLine": "Per Person $10.00 (annual pass $35.00)",
-    "budgetRow": {
-     "value": "Per Person $10.00",
-     "note": "An entrance fee of $10 per person (16 years of age and older) is required; entrance fees/passes permit 1-7 consecutive days of use in this national park. Holders of the Annual, Senior, Military, 4th grade and Access Pass can bring in 3 adults free of charge under their pass. Any pass must be displayed in a vehicle while in the national park."
-    },
-    "campgroundHeading": "Campingplatz",
-    "campgroundNames": [
-     "Dog Canyon Campground",
-     "Pine Springs Campground"
-    ],
-    "faqQuestions": [
-     "Brauche ich eine Reservierung für den Eintritt in Guadalupe Mountains?",
-     "In welchen Flughafen sollte ich für Guadalupe Mountains fliegen?",
-     "Was kostet der Eintritt in Guadalupe Mountains?"
-    ]
-   },
-   "fr": {
-    "title": "Guadalupe Mountains: Aéroport ELP, Voiture, Carte",
-    "description": "Aéroport le plus proche : El Paso International (ELP) pour Guadalupe Mountains : carte d'itinéraire, location de voiture, campings du parc et frais d'entrée.",
-    "feeLine": "Per Person $10.00 (annual pass $35.00)",
-    "budgetRow": {
-     "value": "Per Person $10.00",
-     "note": "An entrance fee of $10 per person (16 years of age and older) is required; entrance fees/passes permit 1-7 consecutive days of use in this national park. Holders of the Annual, Senior, Military, 4th grade and Access Pass can bring in 3 adults free of charge under their pass. Any pass must be displayed in a vehicle while in the national park."
-    },
-    "campgroundHeading": "Camping",
-    "campgroundNames": [
-     "Dog Canyon Campground",
-     "Pine Springs Campground"
-    ],
-    "faqQuestions": [
-     "Ai-je besoin d'une réservation pour entrer dans Guadalupe Mountains ?",
-     "Dans quel aéroport dois-je atterrir pour Guadalupe Mountains ?",
-     "Combien coûte l'entrée à Guadalupe Mountains ?"
-    ]
-   }
-  },
-  "congaree-national-park": {
-   "en": {
-    "title": "Congaree Trip Planner: CAE Airport, Car, Map",
-    "description": "Nearest airport: Columbia Metropolitan Airport (CAE) for Congaree: route map, car rental, park campgrounds and no entrance fee.",
-    "feeLine": "An entrance pass is not required to access Congaree National Park.",
+    "title": "Mammoth Cave Trip Planner: SDF Airport, Car, Map",
+    "description": "Nearest airport: Louisville Muhammad Ali International Airport (SDF) for Mammoth Cave: route map, car rental, park campgrounds and no entrance fee.",
+    "feeLine": "To go into the cave, you must purchase a tour ticket.",
     "budgetRow": {
      "value": "Free",
-     "note": "An entrance pass is not required to access Congaree National Park."
+     "note": "No entrance fee. NPS states: \"To go into the cave, you must purchase a tour ticket.\""
     },
     "campgroundHeading": "Campground",
     "campgroundNames": [
-     "Bluff Hike In Camping",
-     "Longleaf Campground"
+     "Houchin Ferry Campground",
+     "Mammoth Cave Campground"
     ],
     "faqQuestions": [
-     "Do I need a reservation to enter Congaree?",
-     "Which airport should I fly into for Congaree?",
-     "What does it cost to enter Congaree?"
-    ]
+     "Do I need a reservation to enter Mammoth Cave?",
+     "Which airport should I fly into for Mammoth Cave?",
+     "What does it cost to enter Mammoth Cave?"
+    ],
+    "feeFaqAnswer": "No entrance fee. NPS states: \"To go into the cave, you must purchase a tour ticket.\""
    },
    "de": {
-    "title": "Congaree Reiseplaner: Flughafen CAE, Auto, Karte",
-    "description": "Nächster Flughafen: Columbia Metropolitan Airport (CAE) für Congaree: Routenkarte, Mietwagen, Campingplätze im Park und keine Eintrittsgebühr.",
-    "feeLine": "An entrance pass is not required to access Congaree National Park.",
+    "title": "Mammoth Cave Reiseplaner: Flughafen SDF, Auto, Karte",
+    "description": "Nächster Flughafen SDF für Mammoth Cave: Routenkarte, Mietwagen, Campingplätze im Park und keine Eintrittsgebühr.",
+    "feeLine": "To go into the cave, you must purchase a tour ticket.",
     "budgetRow": {
      "value": "Kostenlos",
-     "note": "An entrance pass is not required to access Congaree National Park."
+     "note": "Keine Eintrittsgebühr. Der NPS gibt an: \"To go into the cave, you must purchase a tour ticket.\" (NPS, Englisch)"
     },
     "campgroundHeading": "Campingplatz",
     "campgroundNames": [
-     "Bluff Hike In Camping",
-     "Longleaf Campground"
+     "Houchin Ferry Campground",
+     "Mammoth Cave Campground"
     ],
     "faqQuestions": [
-     "Brauche ich eine Reservierung für den Eintritt in Congaree?",
-     "In welchen Flughafen sollte ich für Congaree fliegen?",
-     "Was kostet der Eintritt in Congaree?"
-    ]
+     "Brauche ich eine Reservierung für den Eintritt in Mammoth Cave?",
+     "In welchen Flughafen sollte ich für Mammoth Cave fliegen?",
+     "Was kostet der Eintritt in Mammoth Cave?"
+    ],
+    "feeFaqAnswer": "Keine Eintrittsgebühr. Der NPS gibt an: \"To go into the cave, you must purchase a tour ticket.\" (NPS, Englisch)"
    },
    "fr": {
-    "title": "Congaree: Aéroport CAE, Voiture, Carte",
-    "description": "Aéroport le plus proche CAE pour Congaree : carte d'itinéraire, location de voiture, campings du parc et pas de frais d'entrée.",
-    "feeLine": "An entrance pass is not required to access Congaree National Park.",
+    "title": "Mammoth Cave: Aéroport SDF, Voiture, Carte",
+    "description": "Aéroport le plus proche SDF pour Mammoth Cave : carte d'itinéraire, location de voiture, campings du parc et pas de frais d'entrée.",
+    "feeLine": "To go into the cave, you must purchase a tour ticket.",
     "budgetRow": {
      "value": "Gratuit",
-     "note": "An entrance pass is not required to access Congaree National Park."
+     "note": "Pas de frais d'entrée. Le NPS indique : \"To go into the cave, you must purchase a tour ticket.\" (NPS, anglais)"
     },
     "campgroundHeading": "Camping",
     "campgroundNames": [
-     "Bluff Hike In Camping",
-     "Longleaf Campground"
+     "Houchin Ferry Campground",
+     "Mammoth Cave Campground"
     ],
     "faqQuestions": [
-     "Ai-je besoin d'une réservation pour entrer dans Congaree ?",
-     "Dans quel aéroport dois-je atterrir pour Congaree ?",
-     "Combien coûte l'entrée à Congaree ?"
-    ]
+     "Ai-je besoin d'une réservation pour entrer dans Mammoth Cave ?",
+     "Dans quel aéroport dois-je atterrir pour Mammoth Cave ?",
+     "Combien coûte l'entrée à Mammoth Cave ?"
+    ],
+    "feeFaqAnswer": "Pas de frais d'entrée. Le NPS indique : \"To go into the cave, you must purchase a tour ticket.\" (NPS, anglais)"
    }
   },
-  "black-canyon-of-the-gunnison": {
+  "wind-cave-national-park": {
    "en": {
-    "title": "Black Canyon of the Gunnison: MTJ Airport, Car, Map",
-    "description": "Nearest airport: Montrose Regional Airport (MTJ) for Black Canyon of the Gunnison: route map, car rental, park campgrounds and entrance fees.",
-    "feeLine": "Private Vehicle $30.00 · Motorcycle $25.00 · Per Person $15.00 (annual pass $55.00)",
+    "title": "Wind Cave Trip Planner: RAP Airport, Car & RV, Map",
+    "description": "Nearest airport: Rapid City Regional (RAP) for Wind Cave: route map, car and RV rental, park campgrounds and no entrance fee.",
+    "feeLine": "To go into the cave, you must purchase a ticket.",
     "budgetRow": {
-     "value": "Private Vehicle $30.00",
-     "note": "7-Day Vehicle Pass. Entrance fees cover all persons in a single, private, non-commercial vehicle."
+     "value": "Free",
+     "note": "No entrance fee. NPS states: \"To go into the cave, you must purchase a ticket.\""
     },
     "campgroundHeading": "Campground",
     "campgroundNames": [
-     "Black Canyon Of The Gunnison North Rim Campground",
-     "Black Canyon Of The Gunnison South Rim Campground"
+     "Elk Mountain Campground"
     ],
     "faqQuestions": [
-     "Do I need a reservation to enter Black Canyon of the Gunnison?",
-     "Which airport should I fly into for Black Canyon of the Gunnison?",
-     "What does it cost to enter Black Canyon of the Gunnison?"
-    ]
+     "Do I need a reservation to enter Wind Cave?",
+     "Which airport should I fly into for Wind Cave?",
+     "What does it cost to enter Wind Cave?"
+    ],
+    "feeFaqAnswer": "No entrance fee. NPS states: \"To go into the cave, you must purchase a ticket.\""
    },
    "de": {
-    "title": "Black Canyon of the Gunnison: Flughafen MTJ, Auto, Karte",
-    "description": "Nächster Flughafen: Montrose Regional Airport (MTJ) für Black Canyon of the Gunnison: Routenkarte, Mietwagen, Campingplätze im Park und Eintrittsgebühren.",
-    "feeLine": "Private Vehicle $30.00 · Motorcycle $25.00 · Per Person $15.00 (annual pass $55.00)",
+    "title": "Wind Cave: Flughafen RAP, Auto & Wohnmobil, Karte",
+    "description": "Nächster Flughafen: Rapid City Regional (RAP) für Wind Cave: Routenkarte, Auto- und Wohnmobilverleih, Campingplätze im Park und keine Eintrittsgebühr.",
+    "feeLine": "To go into the cave, you must purchase a ticket.",
     "budgetRow": {
-     "value": "Private Vehicle $30.00",
-     "note": "7-Day Vehicle Pass. Entrance fees cover all persons in a single, private, non-commercial vehicle."
+     "value": "Kostenlos",
+     "note": "Keine Eintrittsgebühr. Der NPS gibt an: \"To go into the cave, you must purchase a ticket.\" (NPS, Englisch)"
     },
     "campgroundHeading": "Campingplatz",
     "campgroundNames": [
-     "Black Canyon Of The Gunnison North Rim Campground",
-     "Black Canyon Of The Gunnison South Rim Campground"
+     "Elk Mountain Campground"
     ],
     "faqQuestions": [
-     "Brauche ich eine Reservierung für den Eintritt in Black Canyon of the Gunnison?",
-     "In welchen Flughafen sollte ich für Black Canyon of the Gunnison fliegen?",
-     "Was kostet der Eintritt in Black Canyon of the Gunnison?"
-    ]
+     "Brauche ich eine Reservierung für den Eintritt in Wind Cave?",
+     "In welchen Flughafen sollte ich für Wind Cave fliegen?",
+     "Was kostet der Eintritt in Wind Cave?"
+    ],
+    "feeFaqAnswer": "Keine Eintrittsgebühr. Der NPS gibt an: \"To go into the cave, you must purchase a ticket.\" (NPS, Englisch)"
    },
    "fr": {
-    "title": "Black Canyon of the Gunnison: Aéroport MTJ, Voiture, Carte",
-    "description": "Aéroport le plus proche MTJ pour Black Canyon of the Gunnison : carte d'itinéraire, location de voiture, campings du parc et frais d'entrée.",
-    "feeLine": "Private Vehicle $30.00 · Motorcycle $25.00 · Per Person $15.00 (annual pass $55.00)",
+    "title": "Wind Cave: Aéroport RAP, Voiture & camping-car, Carte",
+    "description": "Aéroport le plus proche RAP pour Wind Cave : carte d'itinéraire, location de voiture et de camping-car, campings du parc et pas de frais d'entrée.",
+    "feeLine": "To go into the cave, you must purchase a ticket.",
     "budgetRow": {
-     "value": "Private Vehicle $30.00",
-     "note": "7-Day Vehicle Pass. Entrance fees cover all persons in a single, private, non-commercial vehicle."
+     "value": "Gratuit",
+     "note": "Pas de frais d'entrée. Le NPS indique : \"To go into the cave, you must purchase a ticket.\" (NPS, anglais)"
     },
     "campgroundHeading": "Camping",
     "campgroundNames": [
-     "Black Canyon Of The Gunnison North Rim Campground",
-     "Black Canyon Of The Gunnison South Rim Campground"
+     "Elk Mountain Campground"
     ],
     "faqQuestions": [
-     "Ai-je besoin d'une réservation pour entrer dans Black Canyon of the Gunnison ?",
-     "Dans quel aéroport dois-je atterrir pour Black Canyon of the Gunnison ?",
-     "Combien coûte l'entrée à Black Canyon of the Gunnison ?"
-    ]
+     "Ai-je besoin d'une réservation pour entrer dans Wind Cave ?",
+     "Dans quel aéroport dois-je atterrir pour Wind Cave ?",
+     "Combien coûte l'entrée à Wind Cave ?"
+    ],
+    "feeFaqAnswer": "Pas de frais d'entrée. Le NPS indique : \"To go into the cave, you must purchase a ticket.\" (NPS, anglais)"
+   }
+  },
+  "hot-springs-national-park": {
+   "en": {
+    "title": "Hot Springs Trip Planner: LIT Airport, Car, Map",
+    "description": "Nearest airport: Little Rock Clinton National (LIT) for Hot Springs: route map, car rental, park campgrounds and no entrance fee.",
+    "feeLine": "An entrance pass is not required to access Hot Springs National Park.",
+    "budgetRow": {
+     "value": "Free",
+     "note": "An entrance pass is not required to access Hot Springs National Park."
+    },
+    "campgroundHeading": "Campground",
+    "campgroundNames": [
+     "Gulpha Gorge Campground"
+    ],
+    "faqQuestions": [
+     "Do I need a reservation to enter Hot Springs?",
+     "Which airport should I fly into for Hot Springs?",
+     "What does it cost to enter Hot Springs?"
+    ],
+    "feeFaqAnswer": "No entrance fee. NPS states: \"An entrance pass is not required to access Hot Springs National Park.\""
+   },
+   "de": {
+    "title": "Hot Springs Reiseplaner: Flughafen LIT, Auto, Karte",
+    "description": "Nächster Flughafen: Little Rock Clinton National (LIT) für Hot Springs: Routenkarte, Mietwagen, Campingplätze im Park und keine Eintrittsgebühr.",
+    "feeLine": "An entrance pass is not required to access Hot Springs National Park.",
+    "budgetRow": {
+     "value": "Kostenlos",
+     "note": "An entrance pass is not required to access Hot Springs National Park."
+    },
+    "campgroundHeading": "Campingplatz",
+    "campgroundNames": [
+     "Gulpha Gorge Campground"
+    ],
+    "faqQuestions": [
+     "Brauche ich eine Reservierung für den Eintritt in Hot Springs?",
+     "In welchen Flughafen sollte ich für Hot Springs fliegen?",
+     "Was kostet der Eintritt in Hot Springs?"
+    ],
+    "feeFaqAnswer": "Keine Eintrittsgebühr. Der NPS gibt an: \"An entrance pass is not required to access Hot Springs National Park.\" (NPS, Englisch)"
+   },
+   "fr": {
+    "title": "Hot Springs: Aéroport LIT, Voiture, Carte",
+    "description": "Aéroport le plus proche LIT pour Hot Springs : carte d'itinéraire, location de voiture, campings du parc et pas de frais d'entrée.",
+    "feeLine": "An entrance pass is not required to access Hot Springs National Park.",
+    "budgetRow": {
+     "value": "Gratuit",
+     "note": "An entrance pass is not required to access Hot Springs National Park."
+    },
+    "campgroundHeading": "Camping",
+    "campgroundNames": [
+     "Gulpha Gorge Campground"
+    ],
+    "faqQuestions": [
+     "Ai-je besoin d'une réservation pour entrer dans Hot Springs ?",
+     "Dans quel aéroport dois-je atterrir pour Hot Springs ?",
+     "Combien coûte l'entrée à Hot Springs ?"
+    ],
+    "feeFaqAnswer": "Pas de frais d'entrée. Le NPS indique : \"An entrance pass is not required to access Hot Springs National Park.\" (NPS, anglais)"
    }
   }
  }
