@@ -1,0 +1,61 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "wrst",
+  "name": "Wrangell-St. Elias National Park & Preserve",
+  "nps_url": "https://www.nps.gov/wrst/"
+ },
+ "slugs": [
+  "wrangell-st-elias-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/wrst/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/wrst/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [],
+  "no_entrance_pass": {
+   "value": "Wrangell-St. Elias National Park & Preserve is one of the National Park Service sites that does NOT charge an entrance fee.",
+   "source_url": "https://www.nps.gov/wrst/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "nps-kendesnii-campground",
+   "name": {
+    "value": "Kendesnii Campground",
+    "source_url": "https://www.nps.gov/wrst/planyourvisit/camping-along-the-nabesna-road.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/wrst/planyourvisit/camping-along-the-nabesna-road.htm",
+    "source_url": "https://www.nps.gov/wrst/planyourvisit/camping-along-the-nabesna-road.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/wrst/planyourvisit/camping-along-the-nabesna-road.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "afd1f32daeb090eb966f4e52750779959eb01e4acce14bc848b7b7db6b96f7ac",
+   "page_last_updated": "August 16, 2022"
+  },
+  {
+   "url": "https://www.nps.gov/wrst/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "7b93d413c12a6e184893a405aa9e1049ba462f85260931400ad43a8a33e3b777",
+   "page_last_updated": "May 10, 2023"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "wrangell-st-elias-national-park"
+}

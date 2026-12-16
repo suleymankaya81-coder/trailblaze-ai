@@ -1,0 +1,120 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "whsa",
+  "name": "White Sands National Park",
+  "nps_url": "https://www.nps.gov/whsa/"
+ },
+ "slugs": [
+  "white-sands-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/whsa/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/whsa/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/whsa/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/whsa/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Per vehicle fee is charged to visitors for entry by a single, private non-commercial vehicle. Entrance fees are valid for reentry for seven consecutive days from the date of purchase.",
+     "source_url": "https://www.nps.gov/whsa/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/whsa/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$20.00",
+     "source_url": "https://www.nps.gov/whsa/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/whsa/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/whsa/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/whsa/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Per person fee is charged to visitors for entry by means other than a single, private non-commercial vehicle. This includes, but is not limited to, individuals who enter the park by walking and bicycling. Entrance fees are valid for reentry for seven consecutive days from the date of purchase.",
+     "source_url": "https://www.nps.gov/whsa/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$45.00",
+    "source_url": "https://www.nps.gov/whsa/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "This pass admits the pass holder and three persons (16 years and older) in a private non-commercial vehicle into the park for free for a period of one year from month of purchase.",
+    "source_url": "https://www.nps.gov/whsa/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [],
+ "camping_statement": {
+  "value": "White Sands doesn't offer hotel accommodations or RV/car camping within the park, but there are several campgrounds in the general vicinity of the park, including federal, state, and private options.",
+  "source_url": "https://www.nps.gov/whsa/planyourvisit/eatingsleeping.htm",
+  "retrieved_on": "2026-12-16",
+  "extraction": "verbatim"
+ },
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/whsa/planyourvisit/eatingsleeping.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "d98d0adcddb7c4f9f69e651907e2d5b0d8927db7c7a34f374b034c16d65586ff",
+   "page_last_updated": "February 1, 2025"
+  },
+  {
+   "url": "https://www.nps.gov/whsa/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "ec38681648f04f07073222d86bb19e4741d083994ca0f97f30d82ee1aa3b6760",
+   "page_last_updated": "September 13, 2024"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "white-sands-national-park"
+}

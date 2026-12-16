@@ -1,0 +1,51 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "katm",
+  "name": "Katmai National Park & Preserve",
+  "nps_url": "https://www.nps.gov/katm/"
+ },
+ "slugs": [
+  "katmai-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/katm/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/katm/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [],
+  "no_entrance_pass": {
+   "value": "An entrance pass is not required to access Katmai National Park & Preserve.",
+   "source_url": "https://www.nps.gov/katm/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [],
+ "camping_statement": {
+  "value": "From June 1 to September 17, the National Park Service operates a visitor center, ranger station, campground, and auditorium with daily ranger-led programs.",
+  "source_url": "https://www.nps.gov/katm/planyourvisit/brooks-camp.htm",
+  "retrieved_on": "2026-12-16",
+  "extraction": "verbatim"
+ },
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/katm/planyourvisit/brooks-camp.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "b58a6080b36874da107ff201b8108b5255611bb2f0af5e606d5113cdc307742f",
+   "page_last_updated": "June 4, 2024"
+  },
+  {
+   "url": "https://www.nps.gov/katm/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "65e499499c7ac183ed61ec7bac3a27f0689a35c4f7ca89e7ce3b5bdc70498bd9",
+   "page_last_updated": "May 19, 2023"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "katmai-national-park"
+}

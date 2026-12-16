@@ -1,0 +1,51 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "lacl",
+  "name": "Lake Clark National Park & Preserve",
+  "nps_url": "https://www.nps.gov/lacl/"
+ },
+ "slugs": [
+  "lake-clark-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/lacl/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/lacl/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [],
+  "no_entrance_pass": {
+   "value": "An entrance pass is not required to access Lake Clark National Park & Preserve.",
+   "source_url": "https://www.nps.gov/lacl/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [],
+ "camping_statement": {
+  "value": "With a few exceptions, visitors may travel and camp where they like in this trail free environment.",
+  "source_url": "https://www.nps.gov/lacl/planyourvisit/eating-sleeping.htm",
+  "retrieved_on": "2026-12-16",
+  "extraction": "verbatim"
+ },
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/lacl/planyourvisit/eating-sleeping.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "1adb57c61b4c5d2e3e006acceb50bfe00da2cefe33ddc3ec6be557c1a9091c2a",
+   "page_last_updated": "July 6, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/lacl/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "1bb7edc8be3d3ae7ec33aaa538405ec9047501e9a03540cca7e2c67e5303b5fb",
+   "page_last_updated": "May 11, 2023"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "lake-clark-national-park"
+}

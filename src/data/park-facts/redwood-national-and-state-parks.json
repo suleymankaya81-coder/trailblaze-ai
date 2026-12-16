@@ -1,0 +1,51 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "redw",
+  "name": "Redwood National and State Parks",
+  "nps_url": "https://www.nps.gov/redw/"
+ },
+ "slugs": [
+  "redwood-national-and-state-parks"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/redw/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/redw/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [],
+  "no_entrance_pass": {
+   "value": "An entrance pass is not required to access Redwood National and State Parks.",
+   "source_url": "https://www.nps.gov/redw/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [],
+ "camping_statement": {
+  "value": "The park has four developed campgrounds managed by California State Parks.",
+  "source_url": "https://www.nps.gov/redw/planyourvisit/camping.htm",
+  "retrieved_on": "2026-12-16",
+  "extraction": "verbatim"
+ },
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/redw/planyourvisit/camping.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "ccc9182fdc31d2b9408f08a42a4cc3f91dcae3581faec2c49f676dd2ddceeca9",
+   "page_last_updated": "March 19, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/redw/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "4260c9c3d4caa4684dbd9e43eb396237cb8156285a0e09549a9c8230c29967e4",
+   "page_last_updated": "February 5, 2026"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "redwood-national-and-state-parks"
+}

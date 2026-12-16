@@ -1,0 +1,166 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "neri",
+  "name": "New River Gorge National Park & Preserve",
+  "nps_url": "https://www.nps.gov/neri/"
+ },
+ "slugs": [
+  "new-river-gorge-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/neri/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/neri/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [],
+  "no_entrance_pass": {
+   "value": "An entrance pass is not required to access New River Gorge National Park & Preserve.",
+   "source_url": "https://www.nps.gov/neri/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "nps-stone-cliff-beach",
+   "name": {
+    "value": "Stone Cliff Beach",
+    "source_url": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-army-camp",
+   "name": {
+    "value": "Army Camp",
+    "source_url": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-grandview-sandbar",
+   "name": {
+    "value": "Grandview Sandbar",
+    "source_url": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-glade-creek",
+   "name": {
+    "value": "Glade Creek",
+    "source_url": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-war-ridge-backus-mountain",
+   "name": {
+    "value": "War Ridge/Backus Mountain",
+    "source_url": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-brooklyn",
+   "name": {
+    "value": "Brooklyn",
+    "source_url": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-thayer",
+   "name": {
+    "value": "Thayer",
+    "source_url": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-meadow-creek",
+   "name": {
+    "value": "Meadow Creek",
+    "source_url": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/neri/planyourvisit/camping.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "06e84606f07852ec3769ebf2cdba6e47ad187fdadbf462bb0c480bcd1fce8647",
+   "page_last_updated": "June 12, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/neri/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "94217955ceaaaa1cbf71af2239d4d23fed2f877c3b3aef23302372cf2a3ae78c",
+   "page_last_updated": "May 11, 2023"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "new-river-gorge-national-park"
+}

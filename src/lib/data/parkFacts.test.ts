@@ -31,6 +31,13 @@ const PILOT = [
   "hot-springs-national-park", "indiana-dunes-national-park", "lassen-volcanic-national-park", "mammoth-cave-national-park",
   "pinnacles-national-park", "theodore-roosevelt-national-park", "wind-cave-national-park",
   "denali-national-park", "everglades-national-park", "mesa-verde-national-park",
+  // pilot-wave-4 (scripts/park-facts/wave4.py)
+  "biscayne-national-park", "carlsbad-caverns-national-park", "cuyahoga-valley-national-park", "hawaii-volcanoes-national-park",
+  "kenai-fjords-national-park", "new-river-gorge-national-park", "north-cascades-national-park", "redwood-national-and-state-parks",
+  "saguaro-national-park", "voyageurs-national-park", "white-sands-national-park",
+  "great-basin-national-park", "petrified-forest-national-park", "wrangell-st-elias-national-park", "padre-island-national-seashore",
+  "channel-islands-national-park", "dry-tortugas-national-park", "isle-royale-national-park", "gates-of-the-arctic-national-park",
+  "katmai-national-park", "lake-clark-national-park", "glacier-bay-national-park",
 ];
 const DAY = new Date("2026-12-01T12:00:00Z");
 

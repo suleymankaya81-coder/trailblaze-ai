@@ -52,6 +52,11 @@ NEEDS_REVIEW_EXPLICIT = {
     "petrified-forest-national-park": "flagged for review (task author)",
 }
 
+# pilot-wave-4: Padre Island is not in the 2026-12-13 export (national parks only); its row was read from
+# public.destinations on 2026-12-16 (nearest_airport_code, nearest_airport_name, drive_minutes, drive_miles 68.8).
+PAGE_ONLY_EXTRA = ["padre-island-national-seashore"]
+PAGE_ONLY_DB = {"padre-island-national-seashore": {"airport_iata": "CRP", "airport_name": "Corpus Christi International Airport", "drive_minutes": "85", "drive_km": "110.7"}}
+
 # Editorial estimates (this task's author, not a lookup from memory): typical drive time, airport to the
 # park's main entrance/visitor area. Used in place of the DB row for these 9 slugs.
 OVERRIDES = {
@@ -107,6 +112,14 @@ def main():
     parks = []
     excluded = []
     needs_review = []
+    # pilot-wave-4: place-page-only rows -- the destinations export's own airport and drive time for the
+    # needs_review slugs plus Padre Island (a seashore the table does not cover). Never shown by the
+    # /airport-to-park table (it reads "parks" only); the place page already shows this same stored airport.
+    page_only = []
+    for slug in list(NEEDS_REVIEW_EXPLICIT) + PAGE_ONLY_EXTRA:
+        r = csv_rows.get(slug) or PAGE_ONLY_DB.get(slug)
+        if r:
+            page_only.append({"slug": slug, "airport": {"iata": r["airport_iata"], "name": r["airport_name"], "minutes": int(r["drive_minutes"]), "source": "site_database", "distance_km": float(r["drive_km"])}, "note": None})
 
     for slug in all_slugs:
         if slug in EXCLUDED:
@@ -164,6 +177,7 @@ def main():
         "parks": parks,
         "excluded": excluded,
         "needs_review": needs_review,
+        "page_only": page_only,
     }
     with open(f"{ROOT}/src/data/airport-park.json", "w") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)

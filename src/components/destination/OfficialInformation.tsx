@@ -7,7 +7,7 @@
  */
 import { ArrowUpRight } from "lucide-react";
 import { T, useLocale } from "@/lib/i18n";
-import { campgroundHeading, factDate, paidExtraNote } from "@/lib/data/parkFacts";
+import { campgroundHeading, factDate, NPS_STATES, paidExtraNote, quoted } from "@/lib/data/parkFacts";
 import type { OfficialPlace } from "@/lib/official/officialPlace.server";
 import type { ParkFactsView } from "@/lib/data/parkFacts";
 import { CampgroundFactsTable, FactsSourceLine } from "@/components/guides/ParkFacts";
@@ -40,7 +40,7 @@ function photoAlt(photo: OfficialPlace["media"][number], placeName: string): str
 
 export function OfficialInformation({ data, parkFacts, placeName }: { data: OfficialPlace | null | undefined; parkFacts?: ParkFactsView | null; placeName: string }) {
   const locale = useLocale();
-  const local = parkFacts && (parkFacts.fees || parkFacts.campgrounds.length) ? parkFacts : null;
+  const local = parkFacts && (parkFacts.fees || parkFacts.campgrounds.length || parkFacts.camping_statement) ? parkFacts : null;
   if (!data && !local) return null;
   const { fees, campgrounds, visitorCenters, media, sourceName, retrievedOn } = data ?? { fees: null, campgrounds: [], visitorCenters: [], media: [], sourceName: "", retrievedOn: "" };
   if (!local && !fees && !campgrounds.length && !visitorCenters.length && !media.length) return null;
@@ -97,6 +97,15 @@ export function OfficialInformation({ data, parkFacts, placeName }: { data: Offi
         <div data-official="campgrounds" className="rounded-xl border border-border bg-card p-5">
           <h3 className="text-lg font-semibold text-foreground"><T>{campgroundHeading(local.campgrounds)}</T></h3>
           <div className="mt-3"><CampgroundFactsTable view={local} initial={3} /></div>
+        </div>
+      )}
+
+      {local?.camping_statement && (
+        // pilot-wave-4: verbatim NPS sentence about camping for parks with no drive-in campground to list.
+        <div data-official="camping-statement" className="rounded-xl border border-border bg-card p-5">
+          <h3 className="text-lg font-semibold text-foreground"><T>Camping</T></h3>
+          <p className="mt-3 text-sm text-foreground/90"><T>{NPS_STATES}</T> {quoted(local.camping_statement.value, locale)}</p>
+          <FactsSourceLine view={local} urls={[local.camping_statement.source_url]} />
         </div>
       )}
 

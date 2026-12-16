@@ -1,0 +1,121 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "noca",
+  "name": "North Cascades National Park",
+  "nps_url": "https://www.nps.gov/noca/"
+ },
+ "slugs": [
+  "north-cascades-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/noca/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/noca/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [],
+  "no_entrance_pass": {
+   "value": "There is no fee to enter North Cascades National Park Service Complex.",
+   "source_url": "https://www.nps.gov/noca/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "nps-newhalem-creek-campground",
+   "name": {
+    "value": "Newhalem Creek Campground",
+    "source_url": "https://www.nps.gov/noca/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/noca/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/noca/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-gorge-lake-campground",
+   "name": {
+    "value": "Gorge Lake Campground",
+    "source_url": "https://www.nps.gov/noca/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/noca/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/noca/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-goodell-creek-campground",
+   "name": {
+    "value": "Goodell Creek Campground",
+    "source_url": "https://www.nps.gov/noca/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/noca/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/noca/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-colonial-creek-north-campground",
+   "name": {
+    "value": "Colonial Creek North Campground",
+    "source_url": "https://www.nps.gov/noca/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/noca/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/noca/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-colonial-creek-south-campground",
+   "name": {
+    "value": "Colonial Creek South Campground",
+    "source_url": "https://www.nps.gov/noca/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/noca/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/noca/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/noca/planyourvisit/camping.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "2b78f7896a70fc28ddb791ba4eafea295aac7b8fa4c0082704f9f7fe9718a091",
+   "page_last_updated": "October 14, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/noca/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "8d623b670be6c986077404b179b98280ee5d7aaaf1b710443fa91803c4c0490a",
+   "page_last_updated": "June 9, 2026"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "north-cascades-national-park"
+}

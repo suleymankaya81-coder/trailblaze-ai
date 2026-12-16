@@ -32,6 +32,11 @@ export type AirportParkFile = {
   parks: AirportParkFileRow[];
   excluded: ExcludedRow[];
   needs_review: NeedsReviewRow[];
+  /** pilot-wave-4: the site database's own airport + drive time for slugs the table holds back (the three
+   *  `needs_review` slugs and Padre Island, a seashore the table does not cover). Used only on the place page
+   *  (pilotFacts.ts), where the same stored airport is already shown -- never rendered by the
+   *  /airport-to-park table, which reads `parks` alone, until the owner approves moving a row there. */
+  page_only?: AirportParkFileRow[];
 };
 
 export type AirportStop = {

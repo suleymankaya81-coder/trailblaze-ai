@@ -33,8 +33,16 @@ describe("place trust pilot", () => {
       "hot-springs-national-park", "indiana-dunes-national-park", "lassen-volcanic-national-park", "mammoth-cave-national-park",
       "pinnacles-national-park", "theodore-roosevelt-national-park", "wind-cave-national-park",
       "denali-national-park", "everglades-national-park", "mesa-verde-national-park",
+      // pilot-wave-4 (4A road, 4B page-only airport row, 4C boat/fly-in); Gateway Arch stays out (no sourced camping fact)
+      "biscayne-national-park", "carlsbad-caverns-national-park", "cuyahoga-valley-national-park", "hawaii-volcanoes-national-park",
+      "kenai-fjords-national-park", "new-river-gorge-national-park", "north-cascades-national-park", "redwood-national-and-state-parks",
+      "saguaro-national-park", "voyageurs-national-park", "white-sands-national-park",
+      "great-basin-national-park", "petrified-forest-national-park", "wrangell-st-elias-national-park", "padre-island-national-seashore",
+      "channel-islands-national-park", "dry-tortugas-national-park", "isle-royale-national-park", "gates-of-the-arctic-national-park",
+      "katmai-national-park", "lake-clark-national-park", "glacier-bay-national-park",
     ]);
-    expect(PLACE_TRUST_PILOT).toHaveLength(38);
+    expect(PLACE_TRUST_PILOT).toHaveLength(60);
+    expect(isTrustPilot("gateway-arch-national-park")).toBe(false);
     expect(isTrustPilot("yosemite")).toBe(true);
     expect(isTrustPilot("crater-lake-national-park")).toBe(true);
     expect(isTrustPilot("congaree-national-park")).toBe(true);
@@ -49,7 +57,7 @@ describe("place trust pilot", () => {
     expect(isTrustPilot("denali-national-park")).toBe(true);
     expect(isTrustPilot("everglades-national-park")).toBe(true);
     expect(isTrustPilot("mesa-verde-national-park")).toBe(true);
-    expect(isTrustPilot("carlsbad-caverns-national-park")).toBe(false);
+    expect(isTrustPilot("gateway-arch-national-park")).toBe(false);
   });
 
   it("shows entrance fees and in-park campgrounds on the place page, each with its source line", () => {
@@ -201,7 +209,7 @@ describe("place trust pilot", () => {
     // No stored airport -> no title (never a half-built one).
     expect(pilotSearchText("yellowstone", { ...input, airportIata: null })).toBeNull();
     // Not a pilot park -> no title, even with a full input.
-    expect(pilotSearchText("carlsbad-caverns-national-park", input)).toBeNull();
+    expect(pilotSearchText("gateway-arch-national-park", input)).toBeNull();
   });
 
   it("drops the RV wording from the title/description when the park has no sourced RV/campground-length data", () => {

@@ -1,0 +1,51 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "bisc",
+  "name": "Biscayne National Park",
+  "nps_url": "https://www.nps.gov/bisc/"
+ },
+ "slugs": [
+  "biscayne-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/bisc/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/bisc/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [],
+  "no_entrance_pass": {
+   "value": "The park has no entrance fees.",
+   "source_url": "https://www.nps.gov/bisc/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [],
+ "camping_statement": {
+  "value": "There are two campgrounds in the park. Both are located on islands, Elliott Key and Boca Chita Key. The only access to these islands is by boat.",
+  "source_url": "https://www.nps.gov/bisc/planyourvisit/camping.htm",
+  "retrieved_on": "2026-12-16",
+  "extraction": "verbatim"
+ },
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/bisc/planyourvisit/camping.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "04fe71a0f622e090113e816d3d5a8cdc42d4d7383689ceab438c73af9c8ca6f6",
+   "page_last_updated": "September 18, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/bisc/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "11be9f0b966139b2910d88304f1392fa6168d264d835c7a1b0d840dd131a17c2",
+   "page_last_updated": "September 18, 2026"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "biscayne-national-park"
+}

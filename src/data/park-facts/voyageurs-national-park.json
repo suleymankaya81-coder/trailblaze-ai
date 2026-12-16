@@ -1,0 +1,51 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "voya",
+  "name": "Voyageurs National Park",
+  "nps_url": "https://www.nps.gov/voya/"
+ },
+ "slugs": [
+  "voyageurs-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/voya/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/voya/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [],
+  "no_entrance_pass": {
+   "value": "An entrance pass is not required to access Voyageurs National Park.",
+   "source_url": "https://www.nps.gov/voya/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [],
+ "camping_statement": {
+  "value": "All frontcountry and backcountry campsites require travel by boat.",
+  "source_url": "https://www.nps.gov/voya/planyourvisit/camping.htm",
+  "retrieved_on": "2026-12-16",
+  "extraction": "verbatim"
+ },
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/voya/planyourvisit/camping.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "b2f4a5b2538102d2f8cbb292cc4fb443351e113f44627d2c6146a95339b2a88c",
+   "page_last_updated": "November 8, 2024"
+  },
+  {
+   "url": "https://www.nps.gov/voya/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "1268319edf452ddc044181ef9e38ef672d5d5bb19acce1b891839ad3aea381fc",
+   "page_last_updated": "August 13, 2024"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "voyageurs-national-park"
+}

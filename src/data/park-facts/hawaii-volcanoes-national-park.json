@@ -1,0 +1,131 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "havo",
+  "name": "Hawaiʻi Volcanoes National Park",
+  "nps_url": "https://www.nps.gov/havo/"
+ },
+ "slugs": [
+  "hawaii-volcanoes-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/havo/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/havo/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/havo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/havo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Private Vehicle Pass - The private vehicle pass admits the passholder and up to 14 passengers of a single, private (non-commercial) vehicle.",
+     "source_url": "https://www.nps.gov/havo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/havo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/havo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/havo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/havo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/havo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Pedestrian/Cyclist Pass - Admits one individual bicyclist, hiker, or pedestrian visiting without a private vehicle. An individual pass is not required for visitors aged 15 and under.",
+     "source_url": "https://www.nps.gov/havo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "verbatim"
+    }
+   }
+  ]
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "nps-n-makanipaio-campground",
+   "name": {
+    "value": "Nāmakanipaio Campground",
+    "source_url": "https://www.nps.gov/havo/planyourvisit/camp.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/havo/planyourvisit/camp.htm",
+    "source_url": "https://www.nps.gov/havo/planyourvisit/camp.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-kulanaokuaiki-campground",
+   "name": {
+    "value": "Kulanaokuaiki Campground",
+    "source_url": "https://www.nps.gov/havo/planyourvisit/camp.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/havo/planyourvisit/camp.htm",
+    "source_url": "https://www.nps.gov/havo/planyourvisit/camp.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/havo/planyourvisit/camp.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "822187ada79f9e8ff53213bc26be20dfa1e4832fa8e0a7360d37d1aa7425152f",
+   "page_last_updated": "November 15, 2023"
+  },
+  {
+   "url": "https://www.nps.gov/havo/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "49b85ab15b6b9da7488bbc8176491bc79a55e7af5b8ec6def3589c1d78a819cf",
+   "page_last_updated": "December 18, 2025"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "hawaii-volcanoes-national-park"
+}

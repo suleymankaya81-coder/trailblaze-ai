@@ -24,7 +24,7 @@ export type PilotFactsBundle = {
 };
 
 export function buildPilotFacts(slug: string, airportFile: AirportParkFile, accessFile: AccessRulesFile): PilotFactsBundle {
-  const airportRow = airportFile.parks.find((p) => p.slug === slug) ?? null;
+  const airportRow = airportFile.parks.find((p) => p.slug === slug) ?? (airportFile.page_only ?? []).find((p) => p.slug === slug) ?? null;
   return {
     airport: airportRow ? { iata: airportRow.airport.iata, name: airportRow.airport.name, minutes: airportRow.airport.minutes, source: airportRow.airport.source } : null,
     accessRow: rowForSlug(slug, accessFile),

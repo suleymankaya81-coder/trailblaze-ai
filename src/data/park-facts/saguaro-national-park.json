@@ -1,0 +1,120 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "sagu",
+  "name": "Saguaro National Park",
+  "nps_url": "https://www.nps.gov/sagu/"
+ },
+ "slugs": [
+  "saguaro-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/sagu/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/sagu/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/sagu/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/sagu/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "The vehicle entrance pass is sold in the form of a dated register receipt and admits one privately owned, non-commercial vehicle into Saguaro National Park. This includes passenger cars, trucks, vans, recreational vehicles, campers, or converted buses used for private, recreational purposes.",
+     "source_url": "https://www.nps.gov/sagu/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/sagu/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$20.00",
+     "source_url": "https://www.nps.gov/sagu/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/sagu/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/sagu/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/sagu/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Individuals entering the park by means other than a motor vehicle may purchase individual entrance passes. This includes hikers, horseback riders and bicyclists. The individual entrance fee is charged to anyone 16 years of age or older.",
+     "source_url": "https://www.nps.gov/sagu/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$45.00",
+    "source_url": "https://www.nps.gov/sagu/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "This pass covers up to 4 adults (anyone over the age of 16) or everyone in a single, non-commercial, vehicle.",
+    "source_url": "https://www.nps.gov/sagu/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [],
+ "camping_statement": {
+  "value": "There are no accommodations for any vehicle camping (including RV).",
+  "source_url": "https://www.nps.gov/sagu/planyourvisit/camping.htm",
+  "retrieved_on": "2026-12-16",
+  "extraction": "verbatim"
+ },
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/sagu/planyourvisit/camping.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "badf447f4dbed781e753cf9ed8ad940d1008ec863415e57dc7b8bd6d0570510d",
+   "page_last_updated": "May 22, 2025"
+  },
+  {
+   "url": "https://www.nps.gov/sagu/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "ed1875ebee97b660b3299a8212f2efcc43460a69dc685fa454c0c548c50b58f9",
+   "page_last_updated": "December 10, 2025"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "saguaro-national-park"
+}

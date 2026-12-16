@@ -1,0 +1,67 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "kefj",
+  "name": "Kenai Fjords National Park",
+  "nps_url": "https://www.nps.gov/kefj/"
+ },
+ "slugs": [
+  "kenai-fjords-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/kefj/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/kefj/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [],
+  "no_entrance_pass": {
+   "value": "An entrance pass is not required to access Kenai Fjords National Park.",
+   "source_url": "https://www.nps.gov/kefj/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "nps-exit-glacier-campground",
+   "name": {
+    "value": "Exit Glacier Campground",
+    "source_url": "https://www.nps.gov/kefj/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/kefj/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/kefj/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  }
+ ],
+ "camping_statement": {
+  "value": "There are no Recreational Vehicle (RV) campsites within Kenai Fjords National Park.",
+  "source_url": "https://www.nps.gov/kefj/planyourvisit/camping.htm",
+  "retrieved_on": "2026-12-16",
+  "extraction": "verbatim"
+ },
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/kefj/planyourvisit/camping.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "765919a26b0c8cdf6ef6e661f6e42ea52b0b67b92139735fff3abd482f4d6307",
+   "page_last_updated": "April 17, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/kefj/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "25669d6aa290a2caacbd57bb731ffc3e80052a76c2000c6e567bd4f6c115a369",
+   "page_last_updated": "March 26, 2025"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "kenai-fjords-national-park"
+}

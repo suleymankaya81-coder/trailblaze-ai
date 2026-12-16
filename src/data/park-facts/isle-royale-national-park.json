@@ -1,0 +1,80 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "isro",
+  "name": "Isle Royale National Park",
+  "nps_url": "https://www.nps.gov/isro/"
+ },
+ "slugs": [
+  "isle-royale-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/isro/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/isro/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Per Person (Apr 16-Oct 31)",
+     "source_url": "https://www.nps.gov/isro/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$7.00",
+     "source_url": "https://www.nps.gov/isro/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "$7 per person per day to enter or remain in Isle Royale National Park. Children 15 and younger are exempt. Visiting Park Headquarters in Houghton, MI does not require a fee.",
+     "source_url": "https://www.nps.gov/isro/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$60.00",
+    "source_url": "https://www.nps.gov/isro/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "Isle Royale Season Pass: $60 valid from April 16 through October 31 of the year indicated.",
+    "source_url": "https://www.nps.gov/isro/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [],
+ "camping_statement": {
+  "value": "Isle Royale has 36 campgrounds located across the island. Campsites are accessible only by foot or watercraft.",
+  "source_url": "https://www.nps.gov/isro/planyourvisit/camping.htm",
+  "retrieved_on": "2026-12-16",
+  "extraction": "verbatim"
+ },
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/isro/planyourvisit/camping.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "7c2be56307679ca72e1e6560a7304f5d03aff6e7eabb89df36bae937c4316e60",
+   "page_last_updated": "April 14, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/isro/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "0dcf4bd235ae55392e491f1e4bc1bdf0b3e71d8c0a12d00bde1f1fccba34a799",
+   "page_last_updated": "June 1, 2026"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "isle-royale-national-park"
+}

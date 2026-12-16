@@ -1,0 +1,67 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "glba",
+  "name": "Glacier Bay National Park & Preserve",
+  "nps_url": "https://www.nps.gov/glba/"
+ },
+ "slugs": [
+  "glacier-bay-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/glba/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/glba/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [],
+  "no_entrance_pass": {
+   "value": "An entrance pass is not required to access Glacier Bay National Park & Preserve.",
+   "source_url": "https://www.nps.gov/glba/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "nps-bartlett-cove-campground",
+   "name": {
+    "value": "Bartlett Cove Campground",
+    "source_url": "https://www.nps.gov/glba/planyourvisit/campground.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/glba/planyourvisit/campground.htm",
+    "source_url": "https://www.nps.gov/glba/planyourvisit/campground.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  }
+ ],
+ "camping_statement": {
+  "value": "If you plan to visit Glacier Bay with a vehicle, please be aware that the Bartlett Cove campground is a walk in campground, accessible by foot only.",
+  "source_url": "https://www.nps.gov/glba/planyourvisit/campground.htm",
+  "retrieved_on": "2026-12-16",
+  "extraction": "verbatim"
+ },
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/glba/planyourvisit/campground.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "8f117815c6f95e8bbe863be5779213ee5343ba68cb1b1829fc8f991d891b714c",
+   "page_last_updated": "September 30, 2025"
+  },
+  {
+   "url": "https://www.nps.gov/glba/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "0339bf5867c46a4ace80ab16453e44a1ed8702e7e441d0c0de24bae93388f95d",
+   "page_last_updated": "May 11, 2023"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "glacier-bay-national-park"
+}

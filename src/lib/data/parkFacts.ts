@@ -74,6 +74,11 @@ export type ParkFacts = {
   entry?: { statement: Fact<string> };
   reservations: ParkReservation[];
   campgrounds: ParkCampground[];
+  /** pilot-wave-4: the park's own verbatim NPS sentence about camping where there is no campground a
+   *  visitor can drive to (boat-in or hike-in sites only), or no campground at all ("... offers no overnight
+   *  lodging or campgrounds."). Shown as a quote with its source, never reworded; may sit next to a listed
+   *  walk-in campground (Kenai Fjords, Glacier Bay). */
+  camping_statement?: Fact<string>;
   access: ParkAccess[];
   lodging?: ParkLodging;
   retrieved_on: string;
@@ -166,6 +171,7 @@ export function validateParkFacts(raw: unknown): ParkFacts | null {
   }
   const access = (Array.isArray(r.access) ? r.access : []).filter((a) => isFact(a.text) && isFact(a.official_url) && isOfficialUrl(a.official_url.value));
   const entry = r.entry && isFact(r.entry.statement) ? { statement: r.entry.statement } : undefined;
+  const campingStatement = isFact(r.camping_statement) && typeof r.camping_statement.value === "string" ? r.camping_statement : undefined;
   let lodging: ParkLodging | undefined;
   if (r.lodging && isFact(r.lodging.official_url) && isOfficialUrl(r.lodging.official_url.value)) {
     const items = (Array.isArray(r.lodging.items) ? r.lodging.items : []).filter((x) => isFact(x.name));
@@ -174,6 +180,7 @@ export function validateParkFacts(raw: unknown): ParkFacts | null {
   return {
     schema_version: 1, slug: r.slug, park: r.park, slugs: r.slugs ?? [r.slug], retrieved_on: r.retrieved_on,
     reservations, campgrounds, access, ...(fees ? { fees } : {}), ...(entry ? { entry } : {}), ...(lodging ? { lodging } : {}),
+    ...(campingStatement ? { camping_statement: campingStatement } : {}),
   };
 }
 
@@ -185,12 +192,12 @@ export function allFacts(f: ParkFacts): Fact<unknown>[] {
     if (Array.isArray(v)) v.forEach(walk);
     else if (v && typeof v === "object") Object.values(v).forEach(walk);
   };
-  walk({ fees: f.fees, entry: f.entry, reservations: f.reservations, campgrounds: f.campgrounds, access: f.access, lodging: f.lodging });
+  walk({ fees: f.fees, entry: f.entry, reservations: f.reservations, campgrounds: f.campgrounds, access: f.access, lodging: f.lodging, camping_statement: f.camping_statement });
   return out;
 }
 
 export function hasAnyFacts(f: ParkFacts | null | undefined): f is ParkFacts {
-  return !!f && (f.reservations.length > 0 || f.campgrounds.length > 0 || !!f.fees || f.access.length > 0 || !!f.entry);
+  return !!f && (f.reservations.length > 0 || f.campgrounds.length > 0 || !!f.fees || f.access.length > 0 || !!f.entry || !!f.camping_statement);
 }
 
 /** Freshness decision for a render date (server side, so SSR and hydration agree). */

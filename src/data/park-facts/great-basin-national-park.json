@@ -1,0 +1,136 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "grba",
+  "name": "Great Basin National Park",
+  "nps_url": "https://www.nps.gov/grba/"
+ },
+ "slugs": [
+  "great-basin-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/grba/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/grba/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [],
+  "no_entrance_pass": {
+   "value": "An entrance pass is not required to access Great Basin National Park.",
+   "source_url": "https://www.nps.gov/grba/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "nps-lower-lehman-creek-campground",
+   "name": {
+    "value": "Lower Lehman Creek Campground",
+    "source_url": "https://www.nps.gov/grba/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/grba/planyourvisit/campgrounds.htm",
+    "source_url": "https://www.nps.gov/grba/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-upper-lehman-creek-campground",
+   "name": {
+    "value": "Upper Lehman Creek Campground",
+    "source_url": "https://www.nps.gov/grba/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/grba/planyourvisit/campgrounds.htm",
+    "source_url": "https://www.nps.gov/grba/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-wheeler-peak-campground",
+   "name": {
+    "value": "Wheeler Peak Campground",
+    "source_url": "https://www.nps.gov/grba/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/grba/planyourvisit/campgrounds.htm",
+    "source_url": "https://www.nps.gov/grba/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-baker-creek-campground",
+   "name": {
+    "value": "Baker Creek Campground",
+    "source_url": "https://www.nps.gov/grba/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/grba/planyourvisit/campgrounds.htm",
+    "source_url": "https://www.nps.gov/grba/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-grey-cliffs-campground",
+   "name": {
+    "value": "Grey Cliffs Campground",
+    "source_url": "https://www.nps.gov/grba/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/grba/planyourvisit/campgrounds.htm",
+    "source_url": "https://www.nps.gov/grba/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-snake-creek-campgrounds",
+   "name": {
+    "value": "Snake Creek Campgrounds",
+    "source_url": "https://www.nps.gov/grba/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/grba/planyourvisit/campgrounds.htm",
+    "source_url": "https://www.nps.gov/grba/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/grba/planyourvisit/campgrounds.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "2e9bd25f15600a27ecc9b57893d184b21c7182c104515f21a3ca4e33a1488d78",
+   "page_last_updated": "March 5, 2025"
+  },
+  {
+   "url": "https://www.nps.gov/grba/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "53fda50642e532d8dc1272ba1fcea7442ced23a8173358b355e2dd8ea0caacce",
+   "page_last_updated": "December 11, 2025"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "great-basin-national-park"
+}

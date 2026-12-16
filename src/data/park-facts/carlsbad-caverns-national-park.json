@@ -1,0 +1,66 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "cave",
+  "name": "Carlsbad Caverns National Park",
+  "nps_url": "https://www.nps.gov/cave/"
+ },
+ "slugs": [
+  "carlsbad-caverns-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/cave/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/cave/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/cave/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/cave/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Entrance fee provides access to Carlsbad Cavern by elevator and hiking in. Ranger-guided tours are an additional fee and can be reserved on recreation.gov.",
+     "source_url": "https://www.nps.gov/cave/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "verbatim"
+    }
+   }
+  ]
+ },
+ "reservations": [],
+ "campgrounds": [],
+ "camping_statement": {
+  "value": "Carlsbad Caverns National Park offers no overnight lodging or campgrounds.",
+  "source_url": "https://www.nps.gov/cave/planyourvisit/eatingsleeping.htm",
+  "retrieved_on": "2026-12-16",
+  "extraction": "verbatim"
+ },
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/cave/planyourvisit/eatingsleeping.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "118588e136650e90d1b821e8a071b1d59638d8f7bffccd7ec9f30f97bc4b0fdb",
+   "page_last_updated": "September 10, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/cave/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "e14c9063941e6b1f5b82531c2882d09b1c406c5f4b86135893f536b2eb55c545",
+   "page_last_updated": "November 25, 2026"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "carlsbad-caverns-national-park"
+}

@@ -1,0 +1,136 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "chis",
+  "name": "Channel Islands National Park",
+  "nps_url": "https://www.nps.gov/chis/"
+ },
+ "slugs": [
+  "channel-islands-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/chis/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/chis/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [],
+  "no_entrance_pass": {
+   "value": "An entrance pass is not required to access Channel Islands National Park.",
+   "source_url": "https://www.nps.gov/chis/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "nps-anacapa-island-campground",
+   "name": {
+    "value": "Anacapa Island Campground",
+    "source_url": "https://www.nps.gov/chis/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/chis/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/chis/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-scorpion-canyon-campground",
+   "name": {
+    "value": "Scorpion Canyon Campground",
+    "source_url": "https://www.nps.gov/chis/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/chis/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/chis/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-prisoners-harbor-campground",
+   "name": {
+    "value": "Prisoners Harbor Campground",
+    "source_url": "https://www.nps.gov/chis/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/chis/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/chis/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-water-canyon-campground",
+   "name": {
+    "value": "Water Canyon Campground",
+    "source_url": "https://www.nps.gov/chis/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/chis/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/chis/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-san-miguel-island-campground",
+   "name": {
+    "value": "San Miguel Island Campground",
+    "source_url": "https://www.nps.gov/chis/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/chis/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/chis/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-santa-barbara-island-campground",
+   "name": {
+    "value": "Santa Barbara Island Campground",
+    "source_url": "https://www.nps.gov/chis/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/chis/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/chis/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/chis/planyourvisit/camping.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "8fe1eab60b0615a5c1ac7a1f56b41a67b665b27a95c36344ac3208600279a017",
+   "page_last_updated": "September 16, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/chis/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "1ebe4701176b1f612c4ccb080535bc033b7ccd6393050b628ae5face98a36220",
+   "page_last_updated": "November 20, 2023"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "channel-islands-national-park"
+}

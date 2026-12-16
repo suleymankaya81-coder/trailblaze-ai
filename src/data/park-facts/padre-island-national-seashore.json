@@ -1,0 +1,145 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "pais",
+  "name": "Padre Island National Seashore",
+  "nps_url": "https://www.nps.gov/pais/"
+ },
+ "slugs": [
+  "padre-island-national-seashore"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/pais/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/pais/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/pais/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/pais/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Admits the passholder and up to 15 passengers in the same private (non-commercial) vehicle. It expires one week from the date of purchase. For private vehicles, this entrance pass is required for overnight camping. A 1-day entrance pass is available for $10 per vehicle. 1-day entrance passes expire at midnight on the date of purchase and are not valid for overnight camping.",
+     "source_url": "https://www.nps.gov/pais/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/pais/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$20.00",
+     "source_url": "https://www.nps.gov/pais/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers. For motorcyclists, this entrance pass is required for overnight camping. A 1-day entrance pass is available for $5. 1-day entrance passes expire at midnight on the date of purchase and are not valid for overnight camping.",
+     "source_url": "https://www.nps.gov/pais/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/pais/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/pais/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Admits one individual bicyclist, hiker, or pedestrian visiting the facility without a private vehicle. An individual pass is not required for visitors aged 15 and under. It expires one week from the date of purchase. For an individual, this entrance pass is required for overnight camping. A 1-day entrance pass is available for $5 per person. 1-day entrance passes expire at midnight on the date of purchase and are not valid for overnight camping.",
+     "source_url": "https://www.nps.gov/pais/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$45.00",
+    "source_url": "https://www.nps.gov/pais/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "Admits the passholder and up to 15 passengers in the same private (non-commercial) vehicle or motorcycle.",
+    "source_url": "https://www.nps.gov/pais/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "nps-malaquite-campground",
+   "name": {
+    "value": "Malaquite Campground",
+    "source_url": "https://www.nps.gov/pais/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/pais/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/pais/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-bird-island-basin-campground",
+   "name": {
+    "value": "Bird Island Basin Campground",
+    "source_url": "https://www.nps.gov/pais/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/pais/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/pais/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/pais/planyourvisit/camping.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "94e7e70e31fd16ec48f5d9c454abc8bc17d906d939bd1a809153be1009563970",
+   "page_last_updated": "September 4, 2024"
+  },
+  {
+   "url": "https://www.nps.gov/pais/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "dce7f6902075e5878923146249bd409c55f3ea1b8c7f5b4b32599907b7b2a697",
+   "page_last_updated": "December 13, 2025"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "padre-island-national-seashore"
+}

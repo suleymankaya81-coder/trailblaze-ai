@@ -1,0 +1,120 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "pefo",
+  "name": "Petrified Forest National Park",
+  "nps_url": "https://www.nps.gov/pefo/"
+ },
+ "slugs": [
+  "petrified-forest-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/pefo/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/pefo/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/pefo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/pefo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Admits one private, non-commercial vehicle (15-passenger capacity or less) and all occupants. Valid for 7 days.",
+     "source_url": "https://www.nps.gov/pefo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/pefo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$20.00",
+     "source_url": "https://www.nps.gov/pefo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/pefo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/pefo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/pefo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Admits one individual with no motor vehicle (bicyclist, hiker, pedestrian). Youth 15 and under are admitted free of charge. Valid for 7 days.",
+     "source_url": "https://www.nps.gov/pefo/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$45.00",
+    "source_url": "https://www.nps.gov/pefo/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "Come here often?",
+    "source_url": "https://www.nps.gov/pefo/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-16",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [],
+ "camping_statement": {
+  "value": "There is no RV, car, or front country camping in the park.",
+  "source_url": "https://www.nps.gov/pefo/planyourvisit/camping.htm",
+  "retrieved_on": "2026-12-16",
+  "extraction": "verbatim"
+ },
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/pefo/planyourvisit/camping.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "bcce5fd2782f42d57dec4d191790eb3aa601c9a2b40c607ad977d8e253248ca6",
+   "page_last_updated": "April 26, 2025"
+  },
+  {
+   "url": "https://www.nps.gov/pefo/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "0d2d511a75ee197364df9f788cead59dc5cfd3c1bc28a44b2eafb0b03f61b6d3",
+   "page_last_updated": "March 30, 2024"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "petrified-forest-national-park"
+}

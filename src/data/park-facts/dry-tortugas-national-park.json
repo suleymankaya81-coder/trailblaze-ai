@@ -1,0 +1,66 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "drto",
+  "name": "Dry Tortugas National Park",
+  "nps_url": "https://www.nps.gov/drto/"
+ },
+ "slugs": [
+  "dry-tortugas-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/drto/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/drto/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/drto/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/drto/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "The entrance fee for Dry Tortugas National Park is $15.00 per person and is good for 7 consecutive days. Any person 15 years old and under is exempt from paying an entrance fees (including international visitors). Ferry tickets include the cost of entrance to the park, but NOT camping fees. Seaplane will charge the entrance fee upon arrival. Plan to bring cash for each person aged 16-years of age and older. Private boaters may purchase a digital pass in advance or pay cash/check at Garden Key main dock.",
+     "source_url": "https://www.nps.gov/drto/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-16",
+     "extraction": "verbatim"
+    }
+   }
+  ]
+ },
+ "reservations": [],
+ "campgrounds": [],
+ "camping_statement": {
+  "value": "Campsites at Dry Tortugas are available only on Garden Key, where Fort Jefferson resides.",
+  "source_url": "https://www.nps.gov/drto/planyourvisit/camping.htm",
+  "retrieved_on": "2026-12-16",
+  "extraction": "verbatim"
+ },
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/drto/planyourvisit/camping.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "aedfc8c4468131259946b064c4bacc841589817b5bd0de6cc7e531196b051101",
+   "page_last_updated": "July 17, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/drto/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "d666d307838d716b434306c4fd64ea90984d8ce4a9e288c2408985596fb6476c",
+   "page_last_updated": "May 26, 2026"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "dry-tortugas-national-park"
+}

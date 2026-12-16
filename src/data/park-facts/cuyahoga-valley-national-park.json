@@ -1,0 +1,51 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "cuva",
+  "name": "Cuyahoga Valley National Park",
+  "nps_url": "https://www.nps.gov/cuva/"
+ },
+ "slugs": [
+  "cuyahoga-valley-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/cuva/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/cuva/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [],
+  "no_entrance_pass": {
+   "value": "An entrance pass is not required to access Cuyahoga Valley National Park.",
+   "source_url": "https://www.nps.gov/cuva/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [],
+ "camping_statement": {
+  "value": "Cuyahoga Valley does not offer camping within the national park.",
+  "source_url": "https://www.nps.gov/cuva/planyourvisit/camping.htm",
+  "retrieved_on": "2026-12-16",
+  "extraction": "verbatim"
+ },
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/cuva/planyourvisit/camping.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "59e46a690a2f7f513a1143cf8c6feb0a30a0957ee3c8ae4fcdea9f8f50d0e95f",
+   "page_last_updated": "October 15, 2026"
+  },
+  {
+   "url": "https://www.nps.gov/cuva/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "6ce3872bc4e9c0f5265cdddcbef506cd7fc39d180b8e36e6d16eaaad6a42fc3b",
+   "page_last_updated": "November 22, 2024"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "cuyahoga-valley-national-park"
+}

@@ -1,0 +1,51 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "gaar",
+  "name": "Gates of the Arctic National Park & Preserve",
+  "nps_url": "https://www.nps.gov/gaar/"
+ },
+ "slugs": [
+  "gates-of-the-arctic-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/gaar/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/gaar/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "parsed"
+  },
+  "entries": [],
+  "no_entrance_pass": {
+   "value": "An entrance pass is not required to access Gates Of The Arctic National Park & Preserve.",
+   "source_url": "https://www.nps.gov/gaar/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "extraction": "verbatim"
+  }
+ },
+ "reservations": [],
+ "campgrounds": [],
+ "camping_statement": {
+  "value": "There are no designated campsites in Gates of the Arctic National Park and Preserve.",
+  "source_url": "https://www.nps.gov/gaar/planyourvisit/camping.htm",
+  "retrieved_on": "2026-12-16",
+  "extraction": "verbatim"
+ },
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/gaar/planyourvisit/camping.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "3e05e75ce356ff70e4c3355860fe4815a92ea91843dd3cb31ae72f334836cc2b",
+   "page_last_updated": "July 3, 2025"
+  },
+  {
+   "url": "https://www.nps.gov/gaar/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-16",
+   "sha256": "9461d292c06beae5eff1dd112acaaa0e13b76061ea2cc693490840641eae15b9",
+   "page_last_updated": "July 2, 2025"
+  }
+ ],
+ "retrieved_on": "2026-12-16",
+ "slug": "gates-of-the-arctic-national-park"
+}

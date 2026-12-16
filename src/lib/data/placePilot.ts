@@ -92,6 +92,37 @@ export const PLACE_TRUST_PILOT: readonly string[] = [
   "denali-national-park",
   "everglades-national-park",
   "mesa-verde-national-park",
+  // wave 4 (pilot-wave-4): the remaining NPS places, park-facts built by scripts/park-facts/wave4.py from
+  // each park's own nps.gov fees and camping pages (see scripts/audits/pilot-wave-4/report.md).
+  // 4A -- road parks with a row in airport-park.json. Parks with no campground a visitor can drive to carry
+  // the park's own verbatim sentence instead (camping_statement), which the gate accepts.
+  "biscayne-national-park",
+  "carlsbad-caverns-national-park",
+  "cuyahoga-valley-national-park",
+  "hawaii-volcanoes-national-park",
+  "kenai-fjords-national-park",
+  "new-river-gorge-national-park",
+  "north-cascades-national-park",
+  "redwood-national-and-state-parks",
+  "saguaro-national-park",
+  "voyageurs-national-park",
+  "white-sands-national-park",
+  // 4B -- airport row is the site database's own value, kept off the /airport-to-park table (page_only).
+  "great-basin-national-park",
+  "petrified-forest-national-park",
+  "wrangell-st-elias-national-park",
+  "padre-island-national-seashore",
+  // 4C -- boat/fly-in places (destination-access.json, each backed by the park's own directions page):
+  // no drive estimate, no car/RV blocks, the stored "How to get there" card instead.
+  "channel-islands-national-park",
+  "dry-tortugas-national-park",
+  "isle-royale-national-park",
+  "gates-of-the-arctic-national-park",
+  "katmai-national-park",
+  "lake-clark-national-park",
+  "glacier-bay-national-park",
+  // NOT enabled: gateway-arch-national-park -- none of its fetched nps.gov pages says anything about
+  // camping, so gate criterion (d) has no sourced fact to stand on.
 ];
 
 /** Documented placeholder for the next rollout wave. Add a slug here only after it passes
