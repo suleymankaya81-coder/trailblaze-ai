@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { allFacts, entranceFeeDisplay, factDate, feesOneLine, isFact, paidExtraNote, reservationOneLine, seasonalAccess, sourceHosts, STALE_AFTER_DAYS, toView, validateParkFacts, type ParkFacts } from "./parkFacts";
+import { allFacts, campgroundHeading, campgroundSourceKind, entranceFeeDisplay, factDate, feesOneLine, hasSourcedRvData, isFact, paidExtraNote, reservationOneLine, seasonalAccess, sourceHosts, STALE_AFTER_DAYS, toView, validateParkFacts, type ParkFacts } from "./parkFacts";
 import { parkFactSlugs, parkFactsFor, staleParkFacts } from "./parkFacts.server";
 import geo from "@/data/destination-geo.json";
 
@@ -18,6 +18,10 @@ const RAW: Record<string, ParkFacts> = Object.fromEntries(readdirSync(DIR).filte
 // not added to PLACE_TRUST_PILOT by this change.
 // park-facts-wave3: 11 more parks' facts files added (see scripts/park-facts/WAVE3.md), 4 of them with the
 // new fees.no_entrance_pass fact instead of priced entries; none added to PLACE_TRUST_PILOT by this change.
+// park-facts-wave3c: 3 more facts files added (see scripts/park-facts/WAVE3C.md) -- the dena/ever/meve
+// parks WAVE3.md listed as "not delivered" (no Recreation.gov campground), now with NPS-camping-page
+// campgrounds (name + official_url only, no sites/season/hookups). None added to PLACE_TRUST_PILOT by
+// this change -- enabling is explicitly out of scope for this task.
 const PILOT = [
   "acadia", "yellowstone", "grand-canyon", "yosemite", "zion", "glacier", "rocky-mountain", "great-smoky-mountains", "grand-teton", "arches-national-park",
   "badlands-national-park", "big-bend-national-park", "bryce-canyon", "canyonlands-national-park", "capitol-reef-national-park", "death-valley-national-park",
@@ -26,6 +30,7 @@ const PILOT = [
   "black-canyon-of-the-gunnison", "congaree-national-park", "great-sand-dunes-national-park", "guadalupe-mountains-national-park",
   "hot-springs-national-park", "indiana-dunes-national-park", "lassen-volcanic-national-park", "mammoth-cave-national-park",
   "pinnacles-national-park", "theodore-roosevelt-national-park", "wind-cave-national-park",
+  "denali-national-park", "everglades-national-park", "mesa-verde-national-park",
 ];
 const DAY = new Date("2026-12-01T12:00:00Z");
 
@@ -198,6 +203,67 @@ describe("pilot-wave-3 update B: fees.paid_extra", () => {
     const v = parkFactsFor("hot-springs-national-park", DAY)!;
     expect(paidExtraNote(v.fees, "en")).toBeNull();
     expect(paidExtraNote(undefined, "en")).toBeNull();
+  });
+});
+
+describe("park-facts-wave3c: campgrounds with only id + name + official_url", () => {
+  it("a campground with only name + official_url validates (Denali, Everglades, Mesa Verde have no sites/season/hookups)", () => {
+    for (const slug of ["denali-national-park", "everglades-national-park", "mesa-verde-national-park"]) {
+      const v = parkFactsFor(slug, DAY)!;
+      expect(v.campgrounds.length, slug).toBeGreaterThan(0);
+      for (const c of v.campgrounds) {
+        expect(c.name.value, slug).toBeTruthy();
+        expect(c.official_url?.value, slug).toBeTruthy();
+        expect(c.sites, slug).toBeUndefined();
+        expect(c.season, slug).toBeUndefined();
+        expect(c.hookups, slug).toBeUndefined();
+        expect(c.reservation_system, slug).toBeUndefined();
+        expect(c.rv_limit, slug).toBeUndefined();
+      }
+    }
+  });
+
+  it("negative: a campground with only a name (no official_url, no other fact) is still dropped", () => {
+    const bare = structuredClone(RAW["denali-national-park"]);
+    bare.campgrounds = [{ id: "x", name: bare.campgrounds[0].name }];
+    expect(validateParkFacts(bare)!.campgrounds).toHaveLength(0);
+  });
+
+  it("negative: an official_url that is not an official host still drops the campground (name alone left)", () => {
+    const bad = structuredClone(RAW["denali-national-park"]);
+    bad.campgrounds = [{ id: "x", name: bad.campgrounds[0].name, official_url: { value: "https://example.com/camp", source_url: "https://example.com/camp", retrieved_on: "2026-12-15", extraction: "verbatim" } }];
+    expect(validateParkFacts(bad)!.campgrounds).toHaveLength(0);
+  });
+
+  it("campgroundSourceKind: all-nps.gov campgrounds (Denali) vs all-recreation.gov (Acadia) vs mixed (Yellowstone, which already has 2 nps.gov campgrounds among 12 recreation.gov ones)", () => {
+    const denali = parkFactsFor("denali-national-park", DAY)!;
+    const acadia = parkFactsFor("acadia", DAY)!;
+    const yellowstone = parkFactsFor("yellowstone", DAY)!;
+    expect(campgroundSourceKind(denali.campgrounds)).toBe("nps");
+    expect(campgroundSourceKind(acadia.campgrounds)).toBe("recreation");
+    expect(campgroundSourceKind([])).toBeNull();
+    // Yellowstone's Norris and Pebble Creek campgrounds are sourced from nps.gov, the rest from
+    // recreation.gov -- a real mixed park, not a synthetic example.
+    expect(campgroundSourceKind(yellowstone.campgrounds)).toBe("mixed");
+  });
+
+  it("campgroundHeading picks the source-aware EN phrase, never claiming Recreation.gov for NPS-only parks", () => {
+    const denali = parkFactsFor("denali-national-park", DAY)!;
+    const everglades = parkFactsFor("everglades-national-park", DAY)!;
+    const mesaVerde = parkFactsFor("mesa-verde-national-park", DAY)!;
+    const acadia = parkFactsFor("acadia", DAY)!;
+    const yellowstone = parkFactsFor("yellowstone", DAY)!;
+    for (const v of [denali, everglades, mesaVerde]) expect(campgroundHeading(v.campgrounds)).toBe("Campgrounds listed by the National Park Service");
+    expect(campgroundHeading(acadia.campgrounds)).toBe("Campgrounds listed on Recreation.gov");
+    expect(campgroundHeading(yellowstone.campgrounds)).toBe("Campgrounds");
+  });
+
+  it("hasSourcedRvData is false for parks with no rv_limit anywhere (Denali/Everglades/Mesa Verde) -- the pilot's RV/'Car & RV' wording stays off for them", () => {
+    for (const slug of ["denali-national-park", "everglades-national-park", "mesa-verde-national-park"]) {
+      expect(hasSourcedRvData(parkFactsFor(slug, DAY)), slug).toBe(false);
+    }
+    // a park whose campgrounds DO carry a sourced rv_limit still returns true (Yellowstone: Grant Village).
+    expect(hasSourcedRvData(parkFactsFor("yellowstone", DAY))).toBe(true);
   });
 });
 

@@ -1,0 +1,176 @@
+{
+ "titles": {
+  "denali-national-park": {
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "feeKind": "entrance"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Denali Trip Planner: FAI Airport, Car, Map",
+     "titleLen": 42,
+     "description": "Nearest airport: Fairbanks International (FAI) for Denali: route map, car rental, park campgrounds and entrance fees.",
+     "descLen": 117
+    },
+    "de": {
+     "title": "Denali Reiseplaner: Flughafen FAI, Auto, Karte",
+     "titleLen": 46,
+     "description": "Nächster Flughafen: Fairbanks International (FAI) für Denali: Routenkarte, Mietwagen, Campingplätze im Park und Eintrittsgebühren.",
+     "descLen": 130
+    },
+    "fr": {
+     "title": "Planificateur de voyage Denali: Aéroport FAI, Voiture, Carte",
+     "titleLen": 60,
+     "description": "Aéroport le plus proche : Fairbanks International (FAI) pour Denali : carte d'itinéraire, location de voiture, campings du parc et frais d'entrée.",
+     "descLen": 146
+    }
+   },
+   "hasSourcedRvData": false,
+   "campgroundSourceHeading": "Campgrounds listed by the National Park Service",
+   "campgroundNames": [
+    "Riley Creek Campground",
+    "Savage River Campground",
+    "Sanctuary River Campground",
+    "Teklanika River Campground",
+    "Igloo Creek Campground",
+    "Wonder Lake Campground"
+   ]
+  },
+  "everglades-national-park": {
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "feeKind": "entrance"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Everglades Trip Planner: MIA Airport, Car, Map",
+     "titleLen": 46,
+     "description": "Nearest airport: Miami International Airport (MIA) for Everglades: route map, car rental, park campgrounds and entrance fees.",
+     "descLen": 125
+    },
+    "de": {
+     "title": "Everglades Reiseplaner: Flughafen MIA, Auto, Karte",
+     "titleLen": 50,
+     "description": "Nächster Flughafen: Miami International Airport (MIA) für Everglades: Routenkarte, Mietwagen, Campingplätze im Park und Eintrittsgebühren.",
+     "descLen": 138
+    },
+    "fr": {
+     "title": "Everglades: Aéroport MIA, Voiture, Carte",
+     "titleLen": 40,
+     "description": "Aéroport le plus proche : Miami International Airport (MIA) pour Everglades : carte d'itinéraire, location de voiture, campings du parc et frais d'entrée.",
+     "descLen": 154
+    }
+   },
+   "hasSourcedRvData": false,
+   "campgroundSourceHeading": "Campgrounds listed by the National Park Service",
+   "campgroundNames": [
+    "Flamingo Campground",
+    "Long Pine Key Campground"
+   ]
+  },
+  "mesa-verde-national-park": {
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "feeKind": "entrance"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Mesa Verde Trip Planner: CEZ Airport, Car, Map",
+     "titleLen": 46,
+     "description": "Nearest airport: Cortez Municipal Airport (CEZ) for Mesa Verde: route map, car rental, park campgrounds and entrance fees.",
+     "descLen": 122
+    },
+    "de": {
+     "title": "Mesa Verde Reiseplaner: Flughafen CEZ, Auto, Karte",
+     "titleLen": 50,
+     "description": "Nächster Flughafen: Cortez Municipal Airport (CEZ) für Mesa Verde: Routenkarte, Mietwagen, Campingplätze im Park und Eintrittsgebühren.",
+     "descLen": 135
+    },
+    "fr": {
+     "title": "Mesa Verde: Aéroport CEZ, Voiture, Carte",
+     "titleLen": 40,
+     "description": "Aéroport le plus proche : Cortez Municipal Airport (CEZ) pour Mesa Verde : carte d'itinéraire, location de voiture, campings du parc et frais d'entrée.",
+     "descLen": 151
+    }
+   },
+   "hasSourcedRvData": false,
+   "campgroundSourceHeading": "Campgrounds listed by the National Park Service",
+   "campgroundNames": [
+    "Morefield Campground"
+   ]
+  }
+ },
+ "campgroundRenders": {
+  "denali-national-park": {
+   "officialInformationCampgroundsBlock": "<div data-official=\"campgrounds\" class=\"rounded-xl border border-border bg-card p-5\"><h3 class=\"text-lg font-semibold text-foreground\">Campings répertoriés par le National Park Service</h3><div class=\"mt-3\"><div id=\"campground-facts\" data-park-facts=\"campgrounds\" class=\"scroll-mt-24\"><p data-facts-english=\"true\" class=\"mb-3 text-xs italic text-muted-foreground\">Les informations officielles sont affichées en anglais, telles que publiées par le parc.</p><table class=\"w-full border-collapse text-left text-sm sm:table-fixed\"><thead class=\"hidden border-b border-border text-xs uppercase tracking-wider text-muted-foreground sm:table-header-group\"><tr><th scope=\"col\" class=\"px-3 py-2 font-semibold\">Camping</th><th scope=\"col\" class=\"px-3 py-2 font-semibold\">Saison</th><th scope=\"col\" class=\"px-3 py-2 font-semibold\">Réservations</th><th scope=\"col\" class=\"px-3 py-2 font-semibold\">Longueur maximale des camping-cars</th><th scope=\"col\" class=\"px-3 py-2 font-semibold\">Branchements / station de vidange</th></tr></thead><tbody><tr data-campground=\"nps-riley-creek-campground\" class=\"block border-b border-border py-3 sm:table-row sm:py-0\"><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Camping:</span><a href=\"https://www.nps.gov/dena/planyourvisit/campgrounds.htm\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-semibold text-primary underline underline-offset-4\">Riley Creek Campground</a></td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Saison:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Réservations:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Longueur maximale des camping-cars:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Branchements / station de vidange:</span>—</td></tr><tr data-campground=\"nps-savage-river-campground\" class=\"block border-b border-border py-3 sm:table-row sm:py-0\"><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Camping:</span><a href=\"https://www.nps.gov/dena/planyourvisit/campgrounds.htm\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-semibold text-primary underline underline-offset-4\">Savage River Campground</a></td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Saison:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Réservations:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Longueur maximale des camping-cars:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Branchements / station de vidange:</span>—</td></tr><tr data-campground=\"nps-sanctuary-river-campground\" class=\"block border-b border-border py-3 sm:table-row sm:py-0\"><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Camping:</span><a href=\"https://www.nps.gov/dena/planyourvisit/campgrounds.htm\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-semibold text-primary underline underline-offset-4\">Sanctuary River Campground</a></td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Saison:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Réservations:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Longueur maximale des camping-cars:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Branchements / station de vidange:</span>—</td></tr></tbody></table><details data-campgrounds-more=\"true\" class=\"group mt-2\"><summary class=\"flex min-h-11 cursor-pointer items-center text-sm font-semibold text-primary underline underline-offset-4\">Afficher tous les campings</summary><table class=\"w-full border-collapse text-left text-sm sm:table-fixed\"><tbody><tr data-campground=\"nps-teklanika-river-campground\" class=\"block border-b border-border py-3 sm:table-row sm:py-0\"><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Camping:</span><a href=\"https://www.nps.gov/dena/planyourvisit/campgrounds.htm\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-semibold text-primary underline underline-offset-4\">Teklanika River Campground</a></td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Saison:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Réservations:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Longueur maximale des camping-cars:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Branchements / station de vidange:</span>—</td></tr><tr data-campground=\"nps-igloo-creek-campground\" class=\"block border-b border-border py-3 sm:table-row sm:py-0\"><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Camping:</span><a href=\"https://www.nps.gov/dena/planyourvisit/campgrounds.htm\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-semibold text-primary underline underline-offset-4\">Igloo Creek Campground</a></td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Saison:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Réservations:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Longueur maximale des camping-cars:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Branchements / station de vidange:</span>—</td></tr><tr data-campground=\"nps-wonder-lake-campground\" class=\"block border-b border-border py-3 sm:table-row sm:py-0\"><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Camping:</span><a href=\"https://www.nps.gov/dena/planyourvisit/campgrounds.htm\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-semibold text-primary underline underline-offset-4\">Wonder Lake Campground</a></td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Saison:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Réservations:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Longueur maximale des camping-cars:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Branchements / station de vidange:</span>—</td></tr></tbody></table></details><p data-facts-source=\"true\" class=\"mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground\"><span>Source : nps.gov,</span><span>vérifié le Dec 13, 2026</span><a href=\"https://www.nps.gov/dena/planyourvisit/campgrounds.htm\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-flex items-center gap-0.5 font-semibold text-primary underline underline-offset-4\">nps.gov<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right h-3 w-3\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></p></div></div></div></section>",
+   "insideThePark": "<div data-inside-park=\"true\" class=\"mb-6 rounded-xl border border-border bg-card p-4 md:p-5\"><p class=\"text-xs font-semibold uppercase tracking-[0.14em] text-sage-deep\">Dans le parc · réservation officielle uniquement</p><p data-facts-english=\"true\" class=\"mb-3 text-xs italic text-muted-foreground\">Les informations officielles sont affichées en anglais, telles que publiées par le parc.</p><p data-inside-park-campgrounds=\"true\" class=\"mt-2 text-sm leading-relaxed text-foreground/90\"><span class=\"font-semibold\">Campings répertoriés par le National Park Service.</span> <a href=\"#official-information\" class=\"font-semibold text-primary underline underline-offset-4\">Saisons, longueurs de camping-car et raccordements</a></p><p data-facts-source=\"true\" class=\"mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground\"><span>Source : nps.gov,</span><span>vérifié le Dec 13, 2026</span><a href=\"https://www.nps.gov/dena/planyourvisit/campgrounds.htm\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-flex items-center gap-0.5 font-semibold text-primary underline underline-offset-4\">nps.gov<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right h-3 w-3\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></p></div>",
+   "containsRecreationGovClaim": false,
+   "containsUndefinedOrNaN": false
+  },
+  "everglades-national-park": {
+   "officialInformationCampgroundsBlock": "<div data-official=\"campgrounds\" class=\"rounded-xl border border-border bg-card p-5\"><h3 class=\"text-lg font-semibold text-foreground\">Campings répertoriés par le National Park Service</h3><div class=\"mt-3\"><div id=\"campground-facts\" data-park-facts=\"campgrounds\" class=\"scroll-mt-24\"><p data-facts-english=\"true\" class=\"mb-3 text-xs italic text-muted-foreground\">Les informations officielles sont affichées en anglais, telles que publiées par le parc.</p><table class=\"w-full border-collapse text-left text-sm \"><thead class=\"hidden border-b border-border text-xs uppercase tracking-wider text-muted-foreground sm:table-header-group\"><tr><th scope=\"col\" class=\"px-3 py-2 font-semibold\">Camping</th><th scope=\"col\" class=\"px-3 py-2 font-semibold\">Saison</th><th scope=\"col\" class=\"px-3 py-2 font-semibold\">Réservations</th><th scope=\"col\" class=\"px-3 py-2 font-semibold\">Longueur maximale des camping-cars</th><th scope=\"col\" class=\"px-3 py-2 font-semibold\">Branchements / station de vidange</th></tr></thead><tbody><tr data-campground=\"nps-flamingo-campground\" class=\"block border-b border-border py-3 sm:table-row sm:py-0\"><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Camping:</span><a href=\"https://www.nps.gov/ever/planyourvisit/camping.htm\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-semibold text-primary underline underline-offset-4\">Flamingo Campground</a></td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Saison:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Réservations:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Longueur maximale des camping-cars:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Branchements / station de vidange:</span>—</td></tr><tr data-campground=\"nps-long-pine-key-campground\" class=\"block border-b border-border py-3 sm:table-row sm:py-0\"><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Camping:</span><a href=\"https://www.nps.gov/ever/planyourvisit/camping.htm\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"font-semibold text-primary underline underline-offset-4\">Long Pine Key Campground</a></td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Saison:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Réservations:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Longueur maximale des camping-cars:</span>—</td><td class=\"block px-0 py-1 align-top sm:table-cell sm:px-3 sm:py-3\"><span class=\"mr-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground sm:hidden\">Branchements / station de vidange:</span>—</td></tr></tbody></table><p data-facts-source=\"true\" class=\"mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground\"><span>Source : nps.gov,</span><span>vérifié le Dec 13, 2026</span><a href=\"https://www.nps.gov/ever/planyourvisit/camping.htm\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-flex items-center gap-0.5 font-semibold text-primary underline underline-offset-4\">nps.gov<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right h-3 w-3\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></p></div></div></div></section>",
+   "insideThePark": "<div data-inside-park=\"true\" class=\"mb-6 rounded-xl border border-border bg-card p-4 md:p-5\"><p class=\"text-xs font-semibold uppercase tracking-[0.14em] text-sage-deep\">Dans le parc · réservation officielle uniquement</p><p data-facts-english=\"true\" class=\"mb-3 text-xs italic text-muted-foreground\">Les informations officielles sont affichées en anglais, telles que publiées par le parc.</p><p data-inside-park-campgrounds=\"true\" class=\"mt-2 text-sm leading-relaxed text-foreground/90\"><span class=\"font-semibold\">Campings répertoriés par le National Park Service.</span> <a href=\"#official-information\" class=\"font-semibold text-primary underline underline-offset-4\">Saisons, longueurs de camping-car et raccordements</a></p><p data-facts-source=\"true\" class=\"mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground\"><span>Source : nps.gov,</span><span>vérifié le Dec 13, 2026</span><a href=\"https://www.nps.gov/ever/planyourvisit/camping.htm\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"inline-flex items-center gap-0.5 font-semibold text-primary underline underline-offset-4\">nps.gov<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right h-3 w-3\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></p></div>",
+   "containsRecreationGovClaim": false,
+   "containsUndefinedOrNaN": false
+  }
+ },
+ "feeRenders": {
+  "denali-national-park": {
+   "feeLine": "Per Person $15.00 (annual pass $45.00)",
+   "byLocale": {
+    "en": {
+     "budgetRow": {
+      "value": "Per Person $15.00",
+      "note": "Denali charges an entrance fee year-round. Youth age 15 or younger are free. For people age 16 or older, the $15 entrance fee provides a 7-day entrance permit. Be prepared to show your receipt or pass (digital or physical) if requested by park staff."
+     }
+    },
+    "de": {
+     "budgetRow": {
+      "value": "Per Person $15.00",
+      "note": "Denali charges an entrance fee year-round. Youth age 15 or younger are free. For people age 16 or older, the $15 entrance fee provides a 7-day entrance permit. Be prepared to show your receipt or pass (digital or physical) if requested by park staff."
+     }
+    },
+    "fr": {
+     "budgetRow": {
+      "value": "Per Person $15.00",
+      "note": "Denali charges an entrance fee year-round. Youth age 15 or younger are free. For people age 16 or older, the $15 entrance fee provides a 7-day entrance permit. Be prepared to show your receipt or pass (digital or physical) if requested by park staff."
+     }
+    }
+   },
+   "feeFaqAnswer": "Entrance fees: Per Person $15.00. Annual park pass: $45.00."
+  },
+  "mesa-verde-national-park": {
+   "feeLine": "Private Vehicle (May 1-Oct 31) $30.00 · Motorcycle (May 1-Oct 31) $25.00 · Private Vehicle (Nov 1-Apr 30) $20.00 · Motorcycle (Nov 1-Apr 30) $15.00 · Per Person (May 1-Oct 31) $15.00 · Per Person (Nov 1-Apr 30) $15.00 (annual pass $55.00)",
+   "byLocale": {
+    "en": {
+     "budgetRow": {
+      "value": "$20.00–$30.00",
+      "note": "Private Vehicle (May 1-Oct 31): $30.00 · Private Vehicle (Nov 1-Apr 30): $20.00"
+     }
+    },
+    "de": {
+     "budgetRow": {
+      "value": "$20.00–$30.00",
+      "note": "Private Vehicle (May 1-Oct 31): $30.00 · Private Vehicle (Nov 1-Apr 30): $20.00"
+     }
+    },
+    "fr": {
+     "budgetRow": {
+      "value": "$20.00–$30.00",
+      "note": "Private Vehicle (May 1-Oct 31): $30.00 · Private Vehicle (Nov 1-Apr 30): $20.00"
+     }
+    }
+   },
+   "feeFaqAnswer": "Entrance fees: Private Vehicle (May 1-Oct 31) $30.00 · Motorcycle (May 1-Oct 31) $25.00 · Private Vehicle (Nov 1-Apr 30) $20.00 · Motorcycle (Nov 1-Apr 30) $15.00 · Per Person (May 1-Oct 31) $15.00 · Per Person (Nov 1-Apr 30) $15.00. Annual park pass: $55.00."
+  }
+ }
+}

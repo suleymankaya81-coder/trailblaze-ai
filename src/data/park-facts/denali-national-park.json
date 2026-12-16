@@ -1,0 +1,164 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "dena",
+  "name": "Denali National Park & Preserve",
+  "nps_url": "https://www.nps.gov/dena/"
+ },
+ "slugs": [
+  "denali-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/dena/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/dena/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/dena/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/dena/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Denali charges an entrance fee year-round. Youth age 15 or younger are free. For people age 16 or older, the $15 entrance fee provides a 7-day entrance permit. Be prepared to show your receipt or pass (digital or physical) if requested by park staff.",
+     "source_url": "https://www.nps.gov/dena/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$45.00",
+    "source_url": "https://www.nps.gov/dena/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "The Denali Annual Pass covers up to four adults.",
+    "source_url": "https://www.nps.gov/dena/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "nps-riley-creek-campground",
+   "name": {
+    "value": "Riley Creek Campground",
+    "source_url": "https://www.nps.gov/dena/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/dena/planyourvisit/campgrounds.htm",
+    "source_url": "https://www.nps.gov/dena/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-savage-river-campground",
+   "name": {
+    "value": "Savage River Campground",
+    "source_url": "https://www.nps.gov/dena/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/dena/planyourvisit/campgrounds.htm",
+    "source_url": "https://www.nps.gov/dena/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-sanctuary-river-campground",
+   "name": {
+    "value": "Sanctuary River Campground",
+    "source_url": "https://www.nps.gov/dena/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/dena/planyourvisit/campgrounds.htm",
+    "source_url": "https://www.nps.gov/dena/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-teklanika-river-campground",
+   "name": {
+    "value": "Teklanika River Campground",
+    "source_url": "https://www.nps.gov/dena/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/dena/planyourvisit/campgrounds.htm",
+    "source_url": "https://www.nps.gov/dena/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-igloo-creek-campground",
+   "name": {
+    "value": "Igloo Creek Campground",
+    "source_url": "https://www.nps.gov/dena/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/dena/planyourvisit/campgrounds.htm",
+    "source_url": "https://www.nps.gov/dena/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-wonder-lake-campground",
+   "name": {
+    "value": "Wonder Lake Campground",
+    "source_url": "https://www.nps.gov/dena/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/dena/planyourvisit/campgrounds.htm",
+    "source_url": "https://www.nps.gov/dena/planyourvisit/campgrounds.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/dena/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "sha256": "5eed41235596e148e96da87b1f3e9c36190fdca1606df01b0690bf0884797410",
+   "page_last_updated": "November 3, 2026"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2658",
+   "retrieved_on": "2026-12-13",
+   "sha256": "970ad6169bb7c763f36a06aa6bd3b254e517cf4572a27ca0505ea74e7a476f3e"
+  }
+ ],
+ "retrieved_on": "2026-12-13",
+ "slug": "denali-national-park"
+}

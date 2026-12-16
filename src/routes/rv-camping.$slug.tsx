@@ -29,6 +29,7 @@ import { AirportRentalsCards } from "@/components/destination/AirportRentalsCard
 import { ContextLinks, FullGuideLink, GuideFaq, GuideHero, GuideSection, HeroChip, ReservationLine, ReservationPanel } from "@/components/guides/GuideSections";
 import { campgroundSentences, isCampgroundNote, oneLine } from "@/lib/data/reservationText";
 import { CampgroundFactsTable, ReservationFactsLine } from "@/components/guides/ParkFacts";
+import { campgroundHeading } from "@/lib/data/parkFacts";
 import { bestTimeGuideLink, noReservationLink } from "@/lib/data/contextLinks";
 import { noReservationFamily } from "@/lib/seo/families";
 import { getDestinationPageData } from "@/lib/data/destinations.functions";
@@ -136,10 +137,12 @@ export function Page(): React.ReactElement {
             they exist; any non-campground reservation (e.g. a summit-road vehicle permit) stays a sourced one-liner. */}
         {dest.parkFacts && dest.parkFacts.campgrounds.length > 0 ? (
           <>
-            {/* park-facts-wave2-data: these campgrounds are only what Recreation.gov's gateway page lists for
-                the park (never a verified park-wide total), so the intro says exactly that rather than
-                implying NPS itself lists them. */}
-            <GuideSection title="Campgrounds" intro="Campgrounds listed on Recreation.gov.">
+            {/* park-facts-wave2-data: these campgrounds are only what the park's own pages list (never a
+                verified park-wide total), so the intro says exactly that rather than implying a bigger
+                list exists. park-facts-wave3c: campgroundHeading picks the sentence that matches where
+                these campgrounds are actually sourced from -- never claims Recreation.gov for
+                Denali/Everglades/Mesa Verde's NPS-page-only campgrounds. */}
+            <GuideSection title="Campgrounds" intro={`${campgroundHeading(dest.parkFacts.campgrounds)}.`}>
               <CampgroundFactsTable view={dest.parkFacts} />
             </GuideSection>
             {dest.parkFacts.reservations.length > 0 && <section className="container-page pb-6"><ReservationFactsLine view={dest.parkFacts} guidePath={noReservationFamily(dest).linkable ? noReservationFamily(dest).path : null} /></section>}
