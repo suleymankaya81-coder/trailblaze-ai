@@ -1,0 +1,255 @@
+{
+ "titles": {
+  "denali-national-park": {
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "feeKind": "entrance"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Denali Trip Planner: FAI Airport, Car, Map",
+     "titleLen": 42,
+     "description": "Nearest airport: Fairbanks International (FAI) for Denali: route map, car rental, park campgrounds and entrance fees.",
+     "descLen": 117
+    },
+    "de": {
+     "title": "Denali Reiseplaner: Flughafen FAI, Auto, Karte",
+     "titleLen": 46,
+     "description": "Nächster Flughafen: Fairbanks International (FAI) für Denali: Routenkarte, Mietwagen, Campingplätze im Park und Eintrittsgebühren.",
+     "descLen": 130
+    },
+    "fr": {
+     "title": "Planificateur de voyage Denali: Aéroport FAI, Voiture, Carte",
+     "titleLen": 60,
+     "description": "Aéroport le plus proche : Fairbanks International (FAI) pour Denali : carte d'itinéraire, location de voiture, campings du parc et frais d'entrée.",
+     "descLen": 146
+    }
+   },
+   "campgroundSourceHeading": "Campgrounds listed by the National Park Service",
+   "campgroundNames": [
+    "Riley Creek Campground",
+    "Savage River Campground",
+    "Sanctuary River Campground",
+    "Teklanika River Campground",
+    "Igloo Creek Campground",
+    "Wonder Lake Campground"
+   ]
+  },
+  "everglades-national-park": {
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "feeKind": "entrance"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Everglades Trip Planner: MIA Airport, Car, Map",
+     "titleLen": 46,
+     "description": "Nearest airport: Miami International Airport (MIA) for Everglades: route map, car rental, park campgrounds and entrance fees.",
+     "descLen": 125
+    },
+    "de": {
+     "title": "Everglades Reiseplaner: Flughafen MIA, Auto, Karte",
+     "titleLen": 50,
+     "description": "Nächster Flughafen: Miami International Airport (MIA) für Everglades: Routenkarte, Mietwagen, Campingplätze im Park und Eintrittsgebühren.",
+     "descLen": 138
+    },
+    "fr": {
+     "title": "Everglades: Aéroport MIA, Voiture, Carte",
+     "titleLen": 40,
+     "description": "Aéroport le plus proche : Miami International Airport (MIA) pour Everglades : carte d'itinéraire, location de voiture, campings du parc et frais d'entrée.",
+     "descLen": 154
+    }
+   },
+   "campgroundSourceHeading": "Campgrounds listed by the National Park Service",
+   "campgroundNames": [
+    "Flamingo Campground",
+    "Long Pine Key Campground"
+   ]
+  },
+  "mesa-verde-national-park": {
+   "flags": {
+    "hasCarRental": true,
+    "hasRvRental": false,
+    "hasCampgrounds": true,
+    "hasLodging": false,
+    "feeKind": "entrance"
+   },
+   "byLocale": {
+    "en": {
+     "title": "Mesa Verde Trip Planner: CEZ Airport, Car, Map",
+     "titleLen": 46,
+     "description": "Nearest airport: Cortez Municipal Airport (CEZ) for Mesa Verde: route map, car rental, park campgrounds and entrance fees.",
+     "descLen": 122
+    },
+    "de": {
+     "title": "Mesa Verde Reiseplaner: Flughafen CEZ, Auto, Karte",
+     "titleLen": 50,
+     "description": "Nächster Flughafen: Cortez Municipal Airport (CEZ) für Mesa Verde: Routenkarte, Mietwagen, Campingplätze im Park und Eintrittsgebühren.",
+     "descLen": 135
+    },
+    "fr": {
+     "title": "Mesa Verde: Aéroport CEZ, Voiture, Carte",
+     "titleLen": 40,
+     "description": "Aéroport le plus proche : Cortez Municipal Airport (CEZ) pour Mesa Verde : carte d'itinéraire, location de voiture, campings du parc et frais d'entrée.",
+     "descLen": 151
+    }
+   },
+   "campgroundSourceHeading": "Campgrounds listed by the National Park Service",
+   "campgroundNames": [
+    "Morefield Campground"
+   ]
+  }
+ },
+ "driveThroughHits": [],
+ "samples": {
+  "denali-national-park": {
+   "en": {
+    "title": "Denali Trip Planner: FAI Airport, Car, Map",
+    "description": "Nearest airport: Fairbanks International (FAI) for Denali: route map, car rental, park campgrounds and entrance fees.",
+    "feeLine": "Per Person $15.00 (annual pass $45.00)",
+    "budgetRow": {
+     "value": "Per Person $15.00",
+     "note": "Denali charges an entrance fee year-round. Youth age 15 or younger are free. For people age 16 or older, the $15 entrance fee provides a 7-day entrance permit. Be prepared to show your receipt or pass (digital or physical) if requested by park staff."
+    },
+    "campgroundHeading": "Campgrounds listed by the National Park Service",
+    "campgroundHeadingTag": "Campground",
+    "campgroundNames": [
+     "Riley Creek Campground",
+     "Savage River Campground",
+     "Sanctuary River Campground",
+     "Teklanika River Campground",
+     "Igloo Creek Campground",
+     "Wonder Lake Campground"
+    ],
+    "faqQuestions": [
+     "Do I need a reservation to enter Denali?",
+     "Which airport should I fly into for Denali?",
+     "What does it cost to enter Denali?"
+    ],
+    "feeFaqAnswer": "Entrance fees: Per Person $15.00. Annual park pass: $45.00."
+   },
+   "de": {
+    "title": "Denali Reiseplaner: Flughafen FAI, Auto, Karte",
+    "description": "Nächster Flughafen: Fairbanks International (FAI) für Denali: Routenkarte, Mietwagen, Campingplätze im Park und Eintrittsgebühren.",
+    "feeLine": "Per Person $15.00 (annual pass $45.00)",
+    "budgetRow": {
+     "value": "Per Person $15.00",
+     "note": "Denali charges an entrance fee year-round. Youth age 15 or younger are free. For people age 16 or older, the $15 entrance fee provides a 7-day entrance permit. Be prepared to show your receipt or pass (digital or physical) if requested by park staff."
+    },
+    "campgroundHeading": "Campgrounds listed by the National Park Service",
+    "campgroundHeadingTag": "Campingplatz",
+    "campgroundNames": [
+     "Riley Creek Campground",
+     "Savage River Campground",
+     "Sanctuary River Campground",
+     "Teklanika River Campground",
+     "Igloo Creek Campground",
+     "Wonder Lake Campground"
+    ],
+    "faqQuestions": [
+     "Brauche ich eine Reservierung für den Eintritt in Denali?",
+     "In welchen Flughafen sollte ich für Denali fliegen?",
+     "Was kostet der Eintritt in Denali?"
+    ],
+    "feeFaqAnswer": "Eintrittsgebühren: Per Person $15.00. Jahreskarte: $45.00."
+   },
+   "fr": {
+    "title": "Planificateur de voyage Denali: Aéroport FAI, Voiture, Carte",
+    "description": "Aéroport le plus proche : Fairbanks International (FAI) pour Denali : carte d'itinéraire, location de voiture, campings du parc et frais d'entrée.",
+    "feeLine": "Per Person $15.00 (annual pass $45.00)",
+    "budgetRow": {
+     "value": "Per Person $15.00",
+     "note": "Denali charges an entrance fee year-round. Youth age 15 or younger are free. For people age 16 or older, the $15 entrance fee provides a 7-day entrance permit. Be prepared to show your receipt or pass (digital or physical) if requested by park staff."
+    },
+    "campgroundHeading": "Campgrounds listed by the National Park Service",
+    "campgroundHeadingTag": "Camping",
+    "campgroundNames": [
+     "Riley Creek Campground",
+     "Savage River Campground",
+     "Sanctuary River Campground",
+     "Teklanika River Campground",
+     "Igloo Creek Campground",
+     "Wonder Lake Campground"
+    ],
+    "faqQuestions": [
+     "Ai-je besoin d'une réservation pour entrer dans Denali ?",
+     "Dans quel aéroport dois-je atterrir pour Denali ?",
+     "Combien coûte l'entrée à Denali ?"
+    ],
+    "feeFaqAnswer": "Frais d'entrée : Per Person $15.00. Pass annuel du parc : $45.00."
+   }
+  },
+  "mesa-verde-national-park": {
+   "en": {
+    "title": "Mesa Verde Trip Planner: CEZ Airport, Car, Map",
+    "description": "Nearest airport: Cortez Municipal Airport (CEZ) for Mesa Verde: route map, car rental, park campgrounds and entrance fees.",
+    "feeLine": "Private Vehicle (May 1-Oct 31) $30.00 · Motorcycle (May 1-Oct 31) $25.00 · Private Vehicle (Nov 1-Apr 30) $20.00 · Motorcycle (Nov 1-Apr 30) $15.00 · Per Person (May 1-Oct 31) $15.00 · Per Person (Nov 1-Apr 30) $15.00 (annual pass $55.00)",
+    "budgetRow": {
+     "value": "$20.00–$30.00",
+     "note": "Private Vehicle (May 1-Oct 31): $30.00 · Private Vehicle (Nov 1-Apr 30): $20.00"
+    },
+    "campgroundHeading": "Campgrounds listed by the National Park Service",
+    "campgroundHeadingTag": "Campground",
+    "campgroundNames": [
+     "Morefield Campground"
+    ],
+    "faqQuestions": [
+     "Do I need a reservation to enter Mesa Verde?",
+     "Which airport should I fly into for Mesa Verde?",
+     "What does it cost to enter Mesa Verde?"
+    ],
+    "feeFaqAnswer": "Entrance fees: Private Vehicle (May 1-Oct 31) $30.00 · Motorcycle (May 1-Oct 31) $25.00 · Private Vehicle (Nov 1-Apr 30) $20.00 · Motorcycle (Nov 1-Apr 30) $15.00 · Per Person (May 1-Oct 31) $15.00 · Per Person (Nov 1-Apr 30) $15.00. Annual park pass: $55.00."
+   },
+   "de": {
+    "title": "Mesa Verde Reiseplaner: Flughafen CEZ, Auto, Karte",
+    "description": "Nächster Flughafen: Cortez Municipal Airport (CEZ) für Mesa Verde: Routenkarte, Mietwagen, Campingplätze im Park und Eintrittsgebühren.",
+    "feeLine": "Private Vehicle (May 1-Oct 31) $30.00 · Motorcycle (May 1-Oct 31) $25.00 · Private Vehicle (Nov 1-Apr 30) $20.00 · Motorcycle (Nov 1-Apr 30) $15.00 · Per Person (May 1-Oct 31) $15.00 · Per Person (Nov 1-Apr 30) $15.00 (annual pass $55.00)",
+    "budgetRow": {
+     "value": "$20.00–$30.00",
+     "note": "Private Vehicle (May 1-Oct 31): $30.00 · Private Vehicle (Nov 1-Apr 30): $20.00"
+    },
+    "campgroundHeading": "Campgrounds listed by the National Park Service",
+    "campgroundHeadingTag": "Campingplatz",
+    "campgroundNames": [
+     "Morefield Campground"
+    ],
+    "faqQuestions": [
+     "Brauche ich eine Reservierung für den Eintritt in Mesa Verde?",
+     "In welchen Flughafen sollte ich für Mesa Verde fliegen?",
+     "Was kostet der Eintritt in Mesa Verde?"
+    ],
+    "feeFaqAnswer": "Eintrittsgebühren: Private Vehicle (May 1-Oct 31) $30.00 · Motorcycle (May 1-Oct 31) $25.00 · Private Vehicle (Nov 1-Apr 30) $20.00 · Motorcycle (Nov 1-Apr 30) $15.00 · Per Person (May 1-Oct 31) $15.00 · Per Person (Nov 1-Apr 30) $15.00. Jahreskarte: $55.00."
+   },
+   "fr": {
+    "title": "Mesa Verde: Aéroport CEZ, Voiture, Carte",
+    "description": "Aéroport le plus proche : Cortez Municipal Airport (CEZ) pour Mesa Verde : carte d'itinéraire, location de voiture, campings du parc et frais d'entrée.",
+    "feeLine": "Private Vehicle (May 1-Oct 31) $30.00 · Motorcycle (May 1-Oct 31) $25.00 · Private Vehicle (Nov 1-Apr 30) $20.00 · Motorcycle (Nov 1-Apr 30) $15.00 · Per Person (May 1-Oct 31) $15.00 · Per Person (Nov 1-Apr 30) $15.00 (annual pass $55.00)",
+    "budgetRow": {
+     "value": "$20.00–$30.00",
+     "note": "Private Vehicle (May 1-Oct 31): $30.00 · Private Vehicle (Nov 1-Apr 30): $20.00"
+    },
+    "campgroundHeading": "Campgrounds listed by the National Park Service",
+    "campgroundHeadingTag": "Camping",
+    "campgroundNames": [
+     "Morefield Campground"
+    ],
+    "faqQuestions": [
+     "Ai-je besoin d'une réservation pour entrer dans Mesa Verde ?",
+     "Dans quel aéroport dois-je atterrir pour Mesa Verde ?",
+     "Combien coûte l'entrée à Mesa Verde ?"
+    ],
+    "feeFaqAnswer": "Frais d'entrée : Private Vehicle (May 1-Oct 31) $30.00 · Motorcycle (May 1-Oct 31) $25.00 · Private Vehicle (Nov 1-Apr 30) $20.00 · Motorcycle (Nov 1-Apr 30) $15.00 · Per Person (May 1-Oct 31) $15.00 · Per Person (Nov 1-Apr 30) $15.00. Pass annuel du parc : $55.00."
+   }
+  }
+ },
+ "everglades": {
+  "campgroundHeadingH3": "Campgrounds listed by the National Park Service",
+  "containsRecreationGovClaim": false
+ }
+}
