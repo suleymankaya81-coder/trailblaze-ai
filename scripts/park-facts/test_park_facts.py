@@ -1,7 +1,9 @@
 """Rule tests for the park-facts extractor (synthetic pages; no network, no cache)."""
+import json
 import os
 import sys
 import unittest
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(__file__))
 import common  # noqa: E402
@@ -79,6 +81,51 @@ class Fees(unittest.TestCase):
         # must not swallow every fee-less page as "free".
         c = x.Collector("test", "Test")
         self.assertIsNone(x.fees(c, page('<div id="main"><p>Fees vary by season; check the park website.</p></div>')))
+
+
+class PaidExtra(unittest.TestCase):
+    """pilot-wave-3 update B: fees.paid_extra is added by a one-off data script, not by a new extractor
+    rule -- these tests cover the shared shape validator (fact_is_valid/fees_schema_ok) that script uses
+    before writing, and that any future park-facts file must satisfy."""
+
+    def valid_fact(self, value="To go into the cave, you must purchase a tour ticket.", url="https://www.nps.gov/maca/planyourvisit/cave-tours.htm"):
+        return {"value": value, "source_url": url, "retrieved_on": "2026-12-15", "extraction": "verbatim"}
+
+    def test_fact_is_valid_accepts_a_well_formed_fact(self):
+        self.assertTrue(x.fact_is_valid(self.valid_fact()))
+
+    def test_fact_is_valid_rejects_missing_source_url_bad_date_or_unofficial_host(self):
+        self.assertFalse(x.fact_is_valid({**self.valid_fact(), "source_url": None}))
+        self.assertFalse(x.fact_is_valid({**self.valid_fact(), "retrieved_on": "12/15/2026"}))
+        self.assertFalse(x.fact_is_valid({**self.valid_fact(), "source_url": "https://example.com/x"}))
+        self.assertFalse(x.fact_is_valid({**self.valid_fact(), "value": ""}))
+        self.assertFalse(x.fact_is_valid(None))
+
+    def test_paid_extra_valid_alongside_no_entrance_pass(self):
+        fees = {"official_url": self.valid_fact(), "entries": [], "no_entrance_pass": self.valid_fact("An entrance pass is not required to access Mammoth Cave National Park."), "paid_extra": self.valid_fact()}
+        self.assertTrue(x.fees_schema_ok(fees))
+
+    def test_paid_extra_valid_alongside_priced_entries(self):
+        fees = {"official_url": self.valid_fact(), "entries": [{"label": self.valid_fact("Private Vehicle"), "price": self.valid_fact("$35.00")}], "paid_extra": self.valid_fact()}
+        self.assertTrue(x.fees_schema_ok(fees))
+
+    def test_negative_paid_extra_alone_fails(self):
+        # No entrance fee items and no no_entrance_pass sentence -- paid_extra must not stand on its own.
+        fees = {"official_url": self.valid_fact(), "entries": [], "paid_extra": self.valid_fact()}
+        self.assertFalse(x.fees_schema_ok(fees))
+
+    def test_negative_malformed_paid_extra_fails_even_with_no_entrance_pass(self):
+        fees = {"official_url": self.valid_fact(), "entries": [], "no_entrance_pass": self.valid_fact("An entrance pass is not required to access Mammoth Cave National Park."), "paid_extra": {**self.valid_fact(), "source_url": "https://example.com"}}
+        self.assertFalse(x.fees_schema_ok(fees))
+
+    def test_real_mammoth_cave_and_wind_cave_files_match_the_schema(self):
+        # Integration check against this task's actual output files.
+        root = Path(x.ROOT) / "src" / "data" / "park-facts"
+        for slug, sentence in (("mammoth-cave-national-park", "To go into the cave, you must purchase a tour ticket."), ("wind-cave-national-park", "To go into the cave, you must purchase a ticket.")):
+            data = json.loads((root / f"{slug}.json").read_text(encoding="utf8"))
+            self.assertTrue(x.fees_schema_ok(data["fees"]), slug)
+            self.assertEqual(data["fees"]["paid_extra"]["value"], sentence)
+            self.assertEqual(data["fees"]["paid_extra"]["extraction"], "verbatim")
 
 
 class Campgrounds(unittest.TestCase):

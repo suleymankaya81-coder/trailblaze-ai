@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { allFacts, entranceFeeDisplay, factDate, feesOneLine, isFact, reservationOneLine, seasonalAccess, sourceHosts, STALE_AFTER_DAYS, toView, validateParkFacts, type ParkFacts } from "./parkFacts";
+import { allFacts, entranceFeeDisplay, factDate, feesOneLine, isFact, paidExtraNote, reservationOneLine, seasonalAccess, sourceHosts, STALE_AFTER_DAYS, toView, validateParkFacts, type ParkFacts } from "./parkFacts";
 import { parkFactSlugs, parkFactsFor, staleParkFacts } from "./parkFacts.server";
 import geo from "@/data/destination-geo.json";
 
@@ -129,6 +129,75 @@ describe("park-facts-wave3: fees.no_entrance_pass", () => {
     expect(d?.value).toBe("$10.00–$30.00");
     expect(d?.note).toContain("Private Vehicle (Apr 16-Nov 30): $30.00");
     expect(d?.note).toContain("Private Vehicle (Dec 1-Apr 15): $10.00");
+  });
+});
+
+describe("pilot-wave-3 update B: fees.paid_extra", () => {
+  const caveRaw = (): ParkFacts => structuredClone(RAW["mammoth-cave-national-park"]);
+
+  it("Mammoth Cave's stored fees validate with no_entrance_pass and a sourced paid_extra fact", () => {
+    const v = validateParkFacts(caveRaw())!;
+    expect(v.fees?.no_entrance_pass?.value).toBe("An entrance pass is not required to access Mammoth Cave National Park.");
+    expect(v.fees?.paid_extra?.value).toBe("To go into the cave, you must purchase a tour ticket.");
+    expect(isFact(v.fees?.paid_extra)).toBe(true);
+  });
+
+  it("Wind Cave's stored fees validate the same way, with its own paid_extra sentence", () => {
+    const v = validateParkFacts(structuredClone(RAW["wind-cave-national-park"]))!;
+    expect(v.fees?.no_entrance_pass?.value).toBe("An entrance pass is not required to access Wind Cave National Park.");
+    expect(v.fees?.paid_extra?.value).toBe("To go into the cave, you must purchase a ticket.");
+  });
+
+  it("drops paid_extra if it is missing a source URL or retrieval date, same as any other fact", () => {
+    const bad = caveRaw();
+    delete (bad.fees!.paid_extra as Partial<NonNullable<ParkFacts["fees"]>["paid_extra"]>)!.source_url;
+    const v = validateParkFacts(bad);
+    expect(v!.fees?.paid_extra).toBeUndefined();
+    // the rest of the fees block (no_entrance_pass) still stands -- only the invalid fact is dropped
+    expect(v!.fees?.no_entrance_pass?.value).toBe("An entrance pass is not required to access Mammoth Cave National Park.");
+  });
+
+  it("negative: paid_extra alone, without no_entrance_pass or entries, is dropped -- it never stands alone", () => {
+    const bad = caveRaw();
+    delete bad.fees!.no_entrance_pass;
+    expect(bad.fees!.entries).toEqual([]);
+    const v = validateParkFacts(bad);
+    expect(v!.fees).toBeUndefined();
+  });
+
+  it("feesOneLine prefers the paid_extra sentence over the no_entrance_pass sentence once both exist", () => {
+    const v = parkFactsFor("mammoth-cave-national-park", DAY)!;
+    expect(feesOneLine(v)).toEqual({
+      text: "To go into the cave, you must purchase a tour ticket.",
+      annual: null,
+      source: "https://www.nps.gov/maca/planyourvisit/fees.htm",
+    });
+  });
+
+  it("feesOneLine falls back to the plain no_entrance_pass sentence when there is no paid_extra (Hot Springs)", () => {
+    const v = parkFactsFor("hot-springs-national-park", DAY)!;
+    expect(feesOneLine(v)?.text).toBe("An entrance pass is not required to access Hot Springs National Park.");
+  });
+
+  it("entranceFeeDisplay's note becomes 'No entrance fee. NPS states: \"<paid_extra>\"' once paid_extra exists, in en/de/fr", () => {
+    const v = parkFactsFor("mammoth-cave-national-park", DAY)!;
+    expect(entranceFeeDisplay(v.fees, "en")).toEqual({
+      value: "Free",
+      note: 'No entrance fee. NPS states: "To go into the cave, you must purchase a tour ticket."',
+    });
+    expect(entranceFeeDisplay(v.fees, "de")?.note).toBe('Keine Eintrittsgebühr. Der NPS gibt an: "To go into the cave, you must purchase a tour ticket." (NPS, Englisch)');
+    expect(entranceFeeDisplay(v.fees, "fr")?.note).toBe('Pas de frais d\'entrée. Le NPS indique : "To go into the cave, you must purchase a tour ticket." (NPS, anglais)');
+  });
+
+  it("entranceFeeDisplay stays unchanged for a no_entrance_pass park without paid_extra (Hot Springs)", () => {
+    const v = parkFactsFor("hot-springs-national-park", DAY)!;
+    expect(entranceFeeDisplay(v.fees, "en")).toEqual({ value: "Free", note: "An entrance pass is not required to access Hot Springs National Park." });
+  });
+
+  it("paidExtraNote is null when fees has no paid_extra fact", () => {
+    const v = parkFactsFor("hot-springs-national-park", DAY)!;
+    expect(paidExtraNote(v.fees, "en")).toBeNull();
+    expect(paidExtraNote(undefined, "en")).toBeNull();
   });
 });
 

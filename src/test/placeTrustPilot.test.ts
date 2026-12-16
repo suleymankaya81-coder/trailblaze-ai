@@ -23,15 +23,27 @@ const view = parkFactsFor("yellowstone", new Date("2026-12-11"));
 const page = readFileSync("src/components/destination/DestinationPageView.tsx", "utf8");
 
 describe("place trust pilot", () => {
-  it("covers Yellowstone plus waves 1 and 2 (pilot-wave-1, pilot-wave-2); wave 3 stays empty", () => {
+  it("covers Yellowstone plus waves 1, 2 and 3 (pilot-wave-1, pilot-wave-2, pilot-wave-3); all 11 wave-3 parks enabled", () => {
     expect(PLACE_TRUST_PILOT).toEqual([
       "yellowstone", "yosemite", "zion", "grand-canyon", "glacier", "acadia", "rocky-mountain", "grand-teton", "arches-national-park", "great-smoky-mountains",
       "olympic", "joshua-tree", "bryce-canyon", "mount-rainier", "shenandoah", "haleakala-national-park", "death-valley-national-park",
       "canyonlands-national-park", "capitol-reef-national-park", "sequoia-national-park", "kings-canyon-national-park", "badlands-national-park",
       "big-bend-national-park", "crater-lake-national-park",
+      "black-canyon-of-the-gunnison", "congaree-national-park", "great-sand-dunes-national-park", "guadalupe-mountains-national-park",
+      "hot-springs-national-park", "indiana-dunes-national-park", "lassen-volcanic-national-park", "mammoth-cave-national-park",
+      "pinnacles-national-park", "theodore-roosevelt-national-park", "wind-cave-national-park",
     ]);
+    expect(PLACE_TRUST_PILOT).toHaveLength(35);
     expect(isTrustPilot("yosemite")).toBe(true);
     expect(isTrustPilot("crater-lake-national-park")).toBe(true);
+    expect(isTrustPilot("congaree-national-park")).toBe(true);
+    // re-enabled (update A): NPS's own fees page states outright there are no additional charges at all,
+    // including for ranger-led tours -- nothing on the page contradicts "Free".
+    expect(isTrustPilot("hot-springs-national-park")).toBe(true);
+    // re-enabled (update B): fees.paid_extra now carries each park's own sourced cave-tour-cost sentence,
+    // rendered alongside "No entrance fee." everywhere the free-entrance state is shown.
+    expect(isTrustPilot("mammoth-cave-national-park")).toBe(true);
+    expect(isTrustPilot("wind-cave-national-park")).toBe(true);
     expect(isTrustPilot("denali-national-park")).toBe(false);
   });
 

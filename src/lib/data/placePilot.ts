@@ -56,10 +56,36 @@ export const PLACE_TRUST_PILOT: readonly string[] = [
   "badlands-national-park",
   "big-bend-national-park",
   "crater-lake-national-park",
+  // wave 3 (pilot-wave-3): all 11 parks park-facts-wave3 added park-facts for, given by the task in this
+  // order -- all 11 pass the same four gate criteria as waves 1-2 (see
+  // scripts/audits/pilot-wave-3/report.md for the 61-slug gate table and the title/description/render
+  // audit every one of them was checked against first).
+  "black-canyon-of-the-gunnison",
+  "congaree-national-park",
+  "great-sand-dunes-national-park",
+  "guadalupe-mountains-national-park",
+  // hot-springs-national-park (pilot-wave-3 update A): re-enabled -- NPS's own fees page states outright
+  // "Hot Springs National Park is a fee-free park! There is no entrance fee nor are there any additional
+  // charges for the park's brochure, junior ranger program, or ranger-led tours."
+  // (https://www.nps.gov/hosp/planyourvisit/fees.htm), so "Free" is complete here; unlike Mammoth Cave and
+  // Wind Cave, there is no paid cave tour this park's own source contradicts.
+  "hot-springs-national-park",
+  "indiana-dunes-national-park",
+  "lassen-volcanic-national-park",
+  // mammoth-cave-national-park and wind-cave-national-park (pilot-wave-3 update B): were held back because
+  // their fees.no_entrance_pass fact alone would read as "the whole visit is free," with nothing on the
+  // page saying their ranger-led cave tours are paid separately. Now enabled: fees.paid_extra holds each
+  // park's own verbatim NPS sentence about that cave-tour cost (same sourcing rules as every other fact --
+  // extracted, never hand-written), and every surface that shows the free-entrance state (fee line, budget
+  // row, generated FAQ, Official Information) renders it alongside "No entrance fee."
+  "mammoth-cave-national-park",
+  "pinnacles-national-park",
+  "theodore-roosevelt-national-park",
+  "wind-cave-national-park",
 ];
 
 /** Documented placeholder for the next rollout wave. Add a slug here only after it passes
- * pilotGateStatus() -- wave 2's 14 candidates all passed cleanly and are listed directly in
+ * pilotGateStatus() -- waves 2 and 3's candidates all passed cleanly and are listed directly in
  * PLACE_TRUST_PILOT above, so this placeholder is retired empty rather than reused. */
 export const PLACE_TRUST_PILOT_WAVE2: readonly string[] = [];
 export const PLACE_TRUST_PILOT_WAVE3: readonly string[] = [];

@@ -24,7 +24,7 @@
 import type { TravelAnswer } from "./destinationAnswers";
 import { yearSuffixFor, type AccessRow, type AccessRule } from "./accessRules";
 import { driveBand, formatDriveBand } from "./airportPark";
-import { feesOneLine, type ParkFactsView } from "./parkFacts";
+import { feesOneLine, quoted, FEE_FREE_LEAD, NPS_STATES, type ParkFactsView } from "./parkFacts";
 import type { PilotAirportFact, PilotFeeKind } from "./pilotFacts";
 import { tp, type Locale } from "@/lib/i18n";
 
@@ -48,13 +48,6 @@ function hasEditorialTopic(editorialQuestions: string[], topic: FaqTopic): boole
 
 // ---- small translatable pieces (exact phrases + the few whole-string patterns that carry a quote/number) --
 
-const QUOTE_SOURCE_LABEL = "(NPS, English)";
-
-/** The quote stays verbatim in every locale; only the "(NPS, English)" label is added for de/fr. */
-function quoted(quote: string, locale: Locale): string {
-  return locale === "en" ? `"${quote}"` : `"${quote}" ${tp(locale, QUOTE_SOURCE_LABEL)}`;
-}
-
 function localizedYearPhrase(rule: Pick<AccessRule, "status" | "season_year">, locale: Locale): string {
   const suffix = yearSuffixFor(rule);
   if (!suffix) return "";
@@ -67,7 +60,6 @@ const LEAD = {
   recommended: "Not required, but recommended",
   required: "Yes — a reservation is required",
 } as const;
-const NPS_STATES = "NPS states:";
 const NOT_STATED = "Not stated on the NPS pages we read — check before you go.";
 const CONFLICT_LEAD = "NPS pages disagree on this.";
 const CONFLICT_ONE = "One page states:";
@@ -109,7 +101,6 @@ const FEE_ANNUAL_LABEL = "Annual park pass:";
 const FEE_NO_ENTRANCE = "No per-vehicle entrance fee.";
 const FEE_PARKING_TAG_WITH_PRICE = "A parking tag is required instead:";
 const FEE_PARKING_TAG_NO_PRICE = "A parking tag is required instead.";
-const FEE_FREE_LEAD = "No entrance fee.";
 
 function feeFaq(parkName: string, accessRow: AccessRow | null, feeKind: PilotFeeKind, parkFacts: ParkFactsView | null, fallbackSourceUrl: string, locale: Locale): TravelAnswer | null {
   if (feeKind === "none") return null;

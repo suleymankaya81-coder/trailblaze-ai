@@ -149,6 +149,42 @@ class Collector:
 # Fees (structured NPS "FeesPasses" component, identical on every park fees page)
 # ---------------------------------------------------------------------------------------------------------------
 FEE_TITLES = ("Private Vehicle", "Motorcycle", "Per Person")
+OFFICIAL_HOSTS = ("www.nps.gov", "www.recreation.gov")
+
+
+def fact_is_valid(f: dict | None) -> bool:
+    """Same invariant as src/lib/data/parkFacts.ts's isFact(): a non-empty value, an official https source
+    URL and a well-formed ISO retrieval date, with a recognised extraction marker."""
+    if not isinstance(f, dict):
+        return False
+    value = f.get("value")
+    has_value = bool(value) if isinstance(value, str) else value is not None
+    url_ok = isinstance(f.get("source_url"), str) and f["source_url"].startswith("https://") and any(h in f["source_url"] for h in OFFICIAL_HOSTS)
+    date_ok = bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", f.get("retrieved_on") or ""))
+    try:
+        if date_ok:
+            dt.date.fromisoformat(f["retrieved_on"])
+    except ValueError:
+        date_ok = False
+    return has_value and url_ok and date_ok and f.get("extraction") in ("parsed", "verbatim", "manual-from-source")
+
+
+def fees_schema_ok(fees: dict | None) -> bool:
+    """pilot-wave-3 update B: fees.paid_extra (a verbatim NPS sentence that some part of the visit is paid
+    separately, e.g. a cave tour) is allowed only alongside a non-empty `entries` or a valid
+    `no_entrance_pass` fact -- same invariant as validateParkFacts() in parkFacts.ts. A fees block with
+    neither is not a valid shape to write to a park-facts file."""
+    if not isinstance(fees, dict):
+        return False
+    entries = fees.get("entries") or []
+    no_entrance_pass = fees.get("no_entrance_pass")
+    paid_extra = fees.get("paid_extra")
+    if paid_extra is not None:
+        if not fact_is_valid(paid_extra):
+            return False
+        if not entries and not (no_entrance_pass and fact_is_valid(no_entrance_pass)):
+            return False
+    return True
 
 
 def own_text(el) -> str:
