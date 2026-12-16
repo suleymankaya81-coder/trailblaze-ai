@@ -361,6 +361,8 @@ export const DE_PHRASES: Record<string, string> = {
   "All Trip Guides": "Alle Reiseführer",
   "RV & Camping": "Wohnmobil & Camping",
   "No Reservation": "Ohne Reservierung",
+  "Airport to Park": "Flughafen zum Park",
+  "Airports and drive times for all US national parks": "Flughäfen und Fahrzeiten für alle US-Nationalparks",
   "Trip Essentials": "Reiseausrüstung",
   "Gear Shop": "Ausrüstungsshop",
   "Bikepacking Essentials": "Bikepacking-Ausrüstung",

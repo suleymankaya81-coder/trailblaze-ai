@@ -20,6 +20,7 @@ const groups = [
     { to: "/fly-and-drive", label: "Fly & Drive" },
     { to: "/rv-camping", label: "RV & Camping" },
     { to: "/no-reservation", label: "No Reservation" },
+    { to: "/airport-to-park", label: "Airport to Park" },
   ] },
   // The 3 gear guide articles were removed from here (internal-links-2): they still get a server-rendered
   // link each from the gear hub's own "Buying Guides" grid, not sitewide on every page.

@@ -7,13 +7,16 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/components/site/LocalLink";
 import { destinationPath } from "@/lib/routes/paths";
+import { CiteThisData } from "@/components/guides/CiteThisData";
+import { accessCsv, latestChecked } from "@/components/guides/tableCsv";
+import { SITE_ORIGIN } from "@/config/site";
 import { activityLine, totalParkSlugs, type AccessRow, type AccessSections, type AccessRule, seasonNoteFor, yearSuffixFor } from "@/lib/data/accessRules";
 
 const ext = { target: "_blank", rel: "noopener" } as const;
 const linkCls = "font-semibold text-primary underline underline-offset-4";
 
 /** "2026-12-12" -> "12 Dec 2026". */
-function formatChecked(iso: string): string {
+export function formatChecked(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   return `${d} ${months[m - 1]} ${y}`;
@@ -24,7 +27,7 @@ function hostOf(url: string): string {
 }
 
 /** "Not required" + 2026 (not_required) -> "Not required in 2026"; "Timed entry reservation" + 2026 (required) -> "Timed entry reservation (2026 season)". */
-function withYear(label: string, rule: Pick<AccessRule, "status" | "season_year">): string {
+export function withYear(label: string, rule: Pick<AccessRule, "status" | "season_year">): string {
   const s = yearSuffixFor(rule);
   if (!s) return label;
   return s.mode === "in" ? `${label} in ${s.year}` : `${label} (${s.year} season)`;
@@ -186,6 +189,14 @@ export function AccessTable({ sections }: { sections: AccessSections }) {
       <Section id="access-not-required" heading="NPS states no reservation is needed to enter" rows={sections.notRequired} />
       <Section id="access-none-listed" heading="Not stated on the NPS pages we read — check before you go" rows={sections.noneListed} />
       {sections.seashore && <SeashoreNote row={sections.seashore} />}
+      <CiteThisData
+        locale="en"
+        title={`Entry & reservation rules for ${total} US national parks`}
+        url={`${SITE_ORIGIN}/no-reservation`}
+        detail={`Rules quoted from National Park Service pages, checked ${formatChecked(latestChecked(sections))}.`}
+        csvName="us-national-park-entry-rules.csv"
+        csv={accessCsv(sections, "en", `${SITE_ORIGIN}/no-reservation`)}
+      />
       <p className="mt-6 text-sm">
         <Link to="/airport-to-park" className={linkCls}>Which airport to fly into for each national park →</Link>
       </p>

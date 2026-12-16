@@ -21,7 +21,7 @@
  * - A conflict row (Glacier) carries both NPS pages' source links (sourceUrl2), never collapsing two
  *   disagreeing pages into one link.
  */
-import type { TravelAnswer } from "./destinationAnswers";
+import type { AnswerLink, TravelAnswer } from "./destinationAnswers";
 import { yearSuffixFor, type AccessRow, type AccessRule } from "./accessRules";
 import { driveBand, formatDriveBand } from "./airportPark";
 import { feesOneLine, quoted, FEE_FREE_LEAD, NPS_STATES, type ParkFactsView } from "./parkFacts";
@@ -89,11 +89,14 @@ function entryRuleFaq(parkName: string, row: AccessRow, fallbackSourceUrl: strin
   return { question, answer, sourceUrl };
 }
 
+/** link-magnet-1: every airport answer on a pilot park page links to the full airport table. */
+export const AIRPORT_TABLE_LINK: AnswerLink = { to: "/airport-to-park", label: "Airports and drive times for all US national parks" };
+
 function airportFaq(parkName: string, airport: PilotAirportFact, fallbackSourceUrl: string, locale: Locale): TravelAnswer {
   const band = formatDriveBand(driveBand(airport.minutes), locale);
   const question = tp(locale, `Which airport should I fly into for ${parkName}?`);
   const answer = tp(locale, `${airport.name} (${airport.iata}) is about ${band} away by car (estimate — times vary with traffic, season and the entrance you use).`);
-  return { question, answer, sourceUrl: fallbackSourceUrl };
+  return { question, answer, sourceUrl: fallbackSourceUrl, moreLink: AIRPORT_TABLE_LINK };
 }
 
 const FEE_ENTRANCE_LABEL = "Entrance fees:";

@@ -1,6 +1,8 @@
 /** sourceUrl2: a second official source, shown alongside the first only when two NPS pages disagree
  *  (pilot-wave-1-fix: Glacier's conflicting entry-rule pages) -- never set for a single-source answer. */
-export type TravelAnswer = { question: string; answer: string; sourceUrl: string; sourceUrl2?: string };
+/** moreLink: one internal "see the full table" link under the answer (visible only; never part of the FAQ JSON-LD text). */
+export type AnswerLink = { to: string; label: string };
+export type TravelAnswer = { question: string; answer: string; sourceUrl: string; sourceUrl2?: string; moreLink?: AnswerLink };
 type PilotGuide = {
   checkedOn: string;
   reservation: { headline: string; note: string; sourceUrl: string };

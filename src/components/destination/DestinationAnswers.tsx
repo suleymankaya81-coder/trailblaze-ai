@@ -1,5 +1,6 @@
 import { T, useLocale } from "@/lib/i18n";
 import { ExternalLink } from "lucide-react";
+import { Link } from "@/components/site/LocalLink";
 import { placePageAnswers } from "@/lib/seo/visibleAnswers";
 import type { DestinationView } from "@/lib/data/destinations.functions";
 
@@ -20,6 +21,7 @@ export function DestinationAnswers({ dest }: { dest: DestinationView }) {
           {answer.a}
           <a href={answer.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-3 flex w-fit items-center gap-1 text-xs font-semibold text-primary underline underline-offset-4"><T>Official park information</T><ExternalLink className="h-3 w-3" /></a>
           {answer.sourceUrl2 && <a href={answer.sourceUrl2} target="_blank" rel="noopener noreferrer" className="mt-2 flex w-fit items-center gap-1 text-xs font-semibold text-primary underline underline-offset-4"><T>Second official NPS page</T><ExternalLink className="h-3 w-3" /></a>}
+          {answer.moreLink && <Link to={answer.moreLink.to} className="mt-2 block w-fit text-xs font-semibold text-primary underline underline-offset-4"><T>{answer.moreLink.label}</T> →</Link>}
         </dd>
       </div>)}
     </dl>

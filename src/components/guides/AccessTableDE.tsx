@@ -6,6 +6,9 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "@/components/site/LocalLink";
 import { destinationPath } from "@/lib/routes/paths";
+import { CiteThisData } from "@/components/guides/CiteThisData";
+import { accessCsv, latestChecked } from "@/components/guides/tableCsv";
+import { SITE_ORIGIN } from "@/config/site";
 import { activityLine, totalParkSlugs, type AccessRow, type AccessSections, type AccessRule, seasonNoteFor, yearSuffixFor } from "@/lib/data/accessRules";
 
 const ext = { target: "_blank", rel: "noopener" } as const;
@@ -78,21 +81,21 @@ export function appliesToDe(en: string): string {
   return APPLIES_TO_DE[en] ?? en;
 }
 
-function activityLineDe(rule: AccessRule): string {
+export function activityLineDe(rule: AccessRule): string {
   const en = activityLine(rule);
   const verb = en.slice(en.indexOf(": ") + 2);
   return `${appliesToDe(rule.applies_to)}: ${ACTIVITY_VERB_DE[verb.toLowerCase()] ?? verb}`;
 }
 
 /** "Nicht erforderlich" + 2026 (not_required) -> "Nicht erforderlich in 2026"; else "<label> (Saison <year>)". */
-function withYearDe(label: string, rule: Pick<AccessRule, "status" | "season_year">): string {
+export function withYearDe(label: string, rule: Pick<AccessRule, "status" | "season_year">): string {
   const s = yearSuffixFor(rule);
   if (!s) return label;
   return s.mode === "in" ? `${label} in ${s.year}` : `${label} (Saison ${s.year})`;
 }
 
 /** "2026-12-12" -> "12.12.2026" (German date order, matching the rest of the DE site). */
-function formatDe(iso: string): string {
+export function formatDe(iso: string): string {
   const [y, m, d] = iso.split("-");
   return `${d}.${m}.${y}`;
 }
@@ -149,7 +152,7 @@ function QuoteDetailsDe({ row }: { row: AccessRow }) {
   );
 }
 
-const ENTRY_LABEL_DE: Record<string, string> = {
+export const ENTRY_LABEL_DE: Record<string, string> = {
   "Not required": "Nicht erforderlich",
   Recommended: "Empfohlen",
   "Not stated": "Nicht angegeben",
@@ -271,6 +274,14 @@ export function AccessTableDE({ sections }: { sections: AccessSections }) {
       <SectionDe id="access-not-required" heading="NPS: keine Reservierung zur Einreise nötig" rows={sections.notRequired} />
       <SectionDe id="access-none-listed" heading="Auf den gelesenen NPS-Seiten nicht angegeben — vor der Reise prüfen" rows={sections.noneListed} />
       {sections.seashore && <SeashoreNoteDe row={sections.seashore} />}
+      <CiteThisData
+        locale="de"
+        title={`Einreise- und Reservierungsregeln für ${total} US-Nationalparks`}
+        url={`${SITE_ORIGIN}/de/no-reservation`}
+        detail={`Regeln zitiert von Seiten des National Park Service, geprüft am ${formatDe(latestChecked(sections))}.`}
+        csvName="us-nationalparks-einreiseregeln.csv"
+        csv={accessCsv(sections, "de", `${SITE_ORIGIN}/de/no-reservation`)}
+      />
       <p className="mt-6 text-sm">
         <Link to="/airport-to-park" className={linkCls}>Welcher Flughafen für jeden Nationalpark →</Link>
       </p>

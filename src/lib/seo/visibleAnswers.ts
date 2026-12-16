@@ -1,12 +1,13 @@
 import { getDestinationAnswers } from "@/lib/data/destinationAnswers";
 import { isTrustPilot } from "@/lib/data/placePilot";
-import { pilotGeneratedFaqs } from "@/lib/data/pilotFaqs";
+import { AIRPORT_TABLE_LINK, pilotGeneratedFaqs } from "@/lib/data/pilotFaqs";
+import type { AnswerLink } from "@/lib/data/destinationAnswers";
 import { pilotContentFlags, type PilotFactsBundle } from "@/lib/data/pilotFacts";
 import type { ParkFactsView } from "@/lib/data/parkFacts";
 import { tp, type Locale } from "@/lib/i18n";
 import type { Faq } from "./flyDrive";
 
-export type VisibleAnswer = { q: string; a: string; sourceUrl: string; sourceUrl2?: string };
+export type VisibleAnswer = { q: string; a: string; sourceUrl: string; sourceUrl2?: string; moreLink?: AnswerLink };
 
 /**
  * The reviewed answers exactly as the destination page shows them (questions run through
@@ -46,8 +47,14 @@ export function placePageAnswers(
   locale: Locale,
   pilot: { parkName: string; npsUrl: string; accessType: string | null | undefined; facts: PilotFactsBundle | null | undefined; parkFacts: ParkFactsView | null | undefined },
 ): { checkedOn: string; items: VisibleAnswer[] } | null {
-  const editorial = visibleDestinationAnswers(slug, locale);
-  if (!isTrustPilot(slug) || !pilot.facts) return editorial;
+  const plain = visibleDestinationAnswers(slug, locale);
+  if (!isTrustPilot(slug) || !pilot.facts) return plain;
+  // link-magnet-1: a pilot park's own hand-written airport answer gets the same link to the full airport
+  // table as the generated one (matched on the stored English question, so it works in every locale).
+  const stored = getDestinationAnswers(slug)?.answers ?? [];
+  const editorial = plain && pilot.facts.airport
+    ? { ...plain, items: plain.items.map((item, i) => (/airport/i.test(stored[i]?.question ?? "") ? { ...item, moreLink: AIRPORT_TABLE_LINK } : item)) }
+    : plain;
   const flags = pilotContentFlags(slug, pilot.accessType, pilot.facts, pilot.parkFacts);
   const editorialQuestions = getDestinationAnswers(slug)?.answers.map((a) => a.question) ?? [];
   const generated = pilotGeneratedFaqs({
@@ -55,7 +62,7 @@ export function placePageAnswers(
     parkFacts: pilot.parkFacts ?? null, feeKind: flags.feeKind, locale, editorialQuestions,
   });
   if (!generated.length) return editorial;
-  const items = [...(editorial?.items ?? []), ...generated.map((x) => ({ q: x.question, a: x.answer, sourceUrl: x.sourceUrl, ...(x.sourceUrl2 ? { sourceUrl2: x.sourceUrl2 } : {}) }))];
+  const items = [...(editorial?.items ?? []), ...generated.map((x) => ({ q: x.question, a: x.answer, sourceUrl: x.sourceUrl, ...(x.sourceUrl2 ? { sourceUrl2: x.sourceUrl2 } : {}), ...(x.moreLink ? { moreLink: x.moreLink } : {}) }))];
   return { checkedOn: editorial?.checkedOn ?? pilot.facts.accessRow?.checkedAt ?? new Date().toISOString().slice(0, 10), items };
 }
 

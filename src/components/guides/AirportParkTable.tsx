@@ -8,6 +8,9 @@
  */
 import { Link } from "@/components/site/LocalLink";
 import { destinationPath } from "@/lib/routes/paths";
+import { CiteThisData } from "@/components/guides/CiteThisData";
+import { airportCsv } from "@/components/guides/tableCsv";
+import { SITE_ORIGIN } from "@/config/site";
 import { formatDriveBand, type AirportParkRow } from "@/lib/data/airportPark";
 
 const linkCls = "font-semibold text-primary underline underline-offset-4";
@@ -16,6 +19,10 @@ const TEXT = {
   en: {
     estimate: "estimate",
     plannerLink: "View in the trip planner",
+    citeTitle: (n: number) => `Nearest airport and approximate drive time for ${n} US national parks`,
+    citeDetail: "Drive times are estimates to the main entrance area.",
+    csvName: "us-national-park-airports.csv",
+    path: "/airport-to-park",
     th: ["Park", "Airport", "Approx. drive", "Trip planner"],
     noPlanner: "—",
     footnote: "Times are typical drive times to the main entrance area; they vary with season, traffic and entrance used. Check NPS for road closures.",
@@ -23,6 +30,10 @@ const TEXT = {
   de: {
     estimate: "Schätzung",
     plannerLink: "Im Reiseplaner ansehen",
+    citeTitle: (n: number) => `Nächster Flughafen und ungefähre Fahrzeit für ${n} US-Nationalparks`,
+    citeDetail: "Die Fahrzeiten sind Schätzungen bis zum Haupteingang.",
+    csvName: "us-nationalparks-flughaefen.csv",
+    path: "/de/airport-to-park",
     th: ["Park", "Flughafen", "Ungef. Fahrzeit", "Reiseplaner"],
     noPlanner: "—",
     footnote: "Die Fahrzeiten gelten typischerweise bis zum Haupteingang; sie variieren je nach Saison, Verkehr und genutztem Eingang. Aktuelle Straßensperrungen bitte beim NPS prüfen.",
@@ -75,6 +86,14 @@ export function AirportParkTable({ rows, locale }: { rows: AirportParkRow[]; loc
         </table>
       </div>
       <p className="mt-3 text-sm text-muted-foreground">{t.footnote}</p>
+      <CiteThisData
+        locale={locale}
+        title={t.citeTitle(rows.length)}
+        url={`${SITE_ORIGIN}${t.path}`}
+        detail={t.citeDetail}
+        csvName={t.csvName}
+        csv={airportCsv(rows, locale, `${SITE_ORIGIN}${t.path}`)}
+      />
     </div>
   );
 }
