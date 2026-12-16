@@ -2,6 +2,9 @@ import generated from "./phrases.fr.generated.json";
 // French wording for fixed English page text, keyed by the exact English phrase.
 // Missing phrases fall back to English; generated once, never per visit.
 export const FR_PHRASES: Record<string, string> = {
+  "Country averages in US$, not live quotes; season, taxes and extras vary.": "Moyennes par pays en US$, pas des offres en direct ; saison, taxes et options varient.",
+  "Car averages (KAYAK)": "Moyennes voitures (KAYAK)",
+  "Campervan price index (Motorhome Republic)": "Indice des prix des vans (Motorhome Republic)",
   "Trip planner: map, stays & RV rentals": "Planificateur de voyage : carte, hébergements et camping-cars",
   ...(generated as Record<string, string>),
   // place trust pilot, round 2 (2026-12-11): vehicle decision card, compact in-park box, two more answers.

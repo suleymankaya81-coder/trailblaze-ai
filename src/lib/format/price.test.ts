@@ -28,9 +28,10 @@ describe("D3 one price format, currency always shown", () => {
   const PLACES = { au: "dularcha-national-park-qld", ca: "bay-of-fundy", it: "capri-and-the-blue-grotto", us: "zion-national-park" };
   it("place estimates for AU, CA, IT, US always carry the currency", () => {
     const out = Object.fromEntries(Object.entries(PLACES).map(([c, slug]) => [c, (["en", "de", "fr"] as const).map((l) => formatPrice(estimateFor("standard car", slug), l))]));
-    expect(out.au).toEqual(["Est. from US$45 / day", `Geschätzt ab 45${NB}US$ / Tag`, `Estimation dès 45${NB}US$ / jour`]);
-    expect(out.it).toEqual(out.au);
-    expect(out.us).toEqual(out.au);
+    expect(out.us).toEqual(["Est. from US$45 / day", `Geschätzt ab 45${NB}US$ / Tag`, `Estimation dès 45${NB}US$ / jour`]);
+    // Outside the US: the country's own sourced average (KAYAK, 16 Dec 2026), never the US rate.
+    expect(out.au).toEqual(["Est. from US$39 / day", `Geschätzt ab 39${NB}US$ / Tag`, `Estimation dès 39${NB}US$ / jour`]);
+    expect(out.it).toEqual(["Est. from US$35 / day", `Geschätzt ab 35${NB}US$ / Tag`, `Estimation dès 35${NB}US$ / jour`]);
     // Canada: reviewed Canadian averages converted to USD (C$52 → US$36).
     expect(out.ca).toEqual(["Est. from US$36 / day", `Geschätzt ab 36${NB}US$ / Tag`, `Estimation dès 36${NB}US$ / jour`]);
     for (const list of Object.values(out)) for (const s of list) expect(s).toMatch(/US\$/);

@@ -2,6 +2,7 @@ import library from "@/data/servicePhotos.json";
 import type { Photo } from "./destinationCardPhotos";
 import { destinationGeo } from "@/lib/routes/paths";
 import { canadaEstimateFor } from "./canadaPricing";
+import { vehicleBenchmark, type VehicleKind } from "./vehiclePricing";
 import { formatPrice, type PriceInput, type PriceUnit } from "@/lib/format/price";
 
 export type ServicePhotoCategory = "flight" | "car" | "bike" | "rv" | "campervan" | "tour" | "attraction" | "tent" | "rvpark" | "cabin" | "hotel" | "glamping" | "tinyhouse" | "kayak" | "bottle" | "headlamp" | "jacket" | "firstaid" | "layers" | "power" | "parkentry";
@@ -60,15 +61,16 @@ export function serviceCategory(text: string, category: "stay" | "rental" | "gea
   return undefined;
 }
 // Typical entry-level prices shown only when a partner gives no price; always labelled as estimates (US$).
-const ESTIMATES: Array<[RegExp, number, PriceUnit]> = [
+// The last column marks rental vehicles: outside the US these come only from the country's sourced benchmark.
+const ESTIMATES: Array<[RegExp, number, PriceUnit, (VehicleKind | "towable")?]> = [
   [/glamp|yurt/, 90, "night"],
   [/cabin|vacation|tiny|home/, 120, "night"],
   [/hotel|lodge|inn|resort/, 110, "night"],
-  [/trailer|towable/, 95, "day"],
-  [/small camper|sleeps 2|2-berth/, 95, "day"],
-  [/motorhome|\brv\b|class [abc]|campervan|\bvan\b/, 150, "day"],
-  [/\bsuv\b/, 55, "day"],
-  [/car|sedan/, 45, "day"],
+  [/trailer|towable/, 95, "day", "towable"],
+  [/small camper|sleeps 2|2-berth/, 95, "day", "rv"],
+  [/motorhome|\brv\b|class [abc]|campervan|\bvan\b/, 150, "day", "rv"],
+  [/\bsuv\b/, 55, "day", "suv"],
+  [/car|sedan/, 45, "day", "car"],
   [/bike|bicycle|kayak|canoe/, 35, "day"],
   [/camp|tent|site|harvest|roverpass/, 35, "night"],
 ];
@@ -76,12 +78,16 @@ const ESTIMATES: Array<[RegExp, number, PriceUnit]> = [
 export function estimateFor(text: string, destinationSlug?: string): PriceInput {
   const country = destinationSlug ? destinationGeo(destinationSlug)?.country : undefined;
   if (country === "ca") return canadaEstimateFor(text);
-  // No reviewed UK price benchmark yet: never show US-based estimates on UK pages.
-  if (country === "gb") return { kind: "unknown" };
   const t = text.toLowerCase();
   const hit = ESTIMATES.find(([re]) => re.test(t));
+  // Vehicles outside the US: only the country's own sourced benchmark, never the US rate.
+  if (country && country !== "us" && hit?.[3]) return hit[3] === "towable" ? { kind: "unknown" } : vehicleBenchmark(country, hit[3]);
+  // No reviewed UK stay benchmark yet: never show US-based estimates on UK pages.
+  if (country === "gb") return { kind: "unknown" };
   return hit ? { kind: "estimate", amount: hit[1], currency: "USD", unit: hit[2] } : { kind: "unknown" };
 }
+/** True when a typical rate exists for the service at the place (the "typical rate" label is shown only then). */
+export const hasEstimate = (text: string, destinationSlug?: string): boolean => estimateFor(text, destinationSlug).kind !== "unknown";
 /** English label in the shared price format ("Est. from US$45 / day"); pages pass it through <T> or call formatPrice. */
 export function estimatedFrom(text: string, destinationSlug?: string): string {
   return formatPrice(estimateFor(text, destinationSlug), "en");

@@ -1,0 +1,213 @@
+{
+ "retrieved": "2026-12-16",
+ "currency": "USD",
+ "unit": "day",
+ "fx": {
+  "date": "2026-12-11",
+  "source": "https://www.federalreserve.gov/releases/h10/current/",
+  "usdPer": {
+   "AUD": 0.6528,
+   "NZD": 0.5385
+  }
+ },
+ "countries": {
+  "it": {
+   "car": 35,
+   "suv": 60,
+   "carSource": "https://www.kayak.com/Italy-Car-Rentals.118.crc.html"
+  },
+  "nl": {
+   "car": 52,
+   "suv": 100,
+   "carSource": "https://www.kayak.com/Netherlands-Car-Rentals.174.crc.html"
+  },
+  "de": {
+   "car": 46,
+   "suv": 87,
+   "carSource": "https://www.kayak.com/Germany-Car-Rentals.90.crc.html"
+  },
+  "es": {
+   "car": 26,
+   "suv": 51,
+   "carSource": "https://www.kayak.com/Spain-Car-Rentals.225.crc.html"
+  },
+  "au": {
+   "car": 39,
+   "suv": 52,
+   "carSource": "https://www.kayak.com/Australia-Car-Rentals.14.crc.html",
+   "rv": 119,
+   "rvLocal": {
+    "amount": 183,
+    "currency": "AUD",
+    "city": "Sydney"
+   },
+   "rvSource": "https://www.motorhomerepublic.com/inspiration/campervan-price-index"
+  },
+  "gb": {
+   "car": 33,
+   "suv": 60,
+   "carSource": "https://www.kayak.com/United-Kingdom-Car-Rentals.252.crc.html"
+  },
+  "no": {
+   "car": 101,
+   "suv": 92,
+   "carSource": "https://www.kayak.com/Norway-Car-Rentals.184.crc.html"
+  },
+  "ie": {
+   "car": 29,
+   "suv": 72,
+   "carSource": "https://www.kayak.com/Ireland-Car-Rentals.116.crc.html"
+  },
+  "is": {
+   "car": 70,
+   "suv": 138,
+   "carSource": "https://www.kayak.com/Iceland-Car-Rentals.111.crc.html"
+  },
+  "fr": {
+   "car": 48,
+   "suv": 71,
+   "carSource": "https://www.kayak.com/France-Car-Rentals.82.crc.html"
+  },
+  "fi": {
+   "car": 69,
+   "suv": 131,
+   "carSource": "https://www.kayak.com/Finland-Car-Rentals.81.crc.html"
+  },
+  "se": {
+   "car": 62,
+   "suv": 72,
+   "carSource": "https://www.kayak.com/Sweden-Car-Rentals.232.crc.html"
+  },
+  "at": {
+   "car": 42,
+   "suv": 67,
+   "carSource": "https://www.kayak.com/Austria-Car-Rentals.15.crc.html"
+  },
+  "ch": {
+   "car": 59,
+   "suv": 108,
+   "carSource": "https://www.kayak.com/Switzerland-Car-Rentals.233.crc.html"
+  },
+  "pl": {
+   "car": 27,
+   "suv": 44,
+   "carSource": "https://www.kayak.com/Poland-Car-Rentals.196.crc.html"
+  },
+  "nz": {
+   "car": 47,
+   "suv": 64,
+   "carSource": "https://www.kayak.com/New-Zealand-Car-Rentals.177.crc.html",
+   "rv": 114,
+   "rvLocal": {
+    "amount": 212,
+    "currency": "NZD",
+    "city": "Christchurch"
+   },
+   "rvSource": "https://www.motorhomerepublic.com/inspiration/campervan-price-index"
+  },
+  "sk": {
+   "car": 38,
+   "suv": 92,
+   "carSource": "https://www.kayak.com/Slovakia-Car-Rentals.219.crc.html"
+  },
+  "dk": {
+   "car": 50,
+   "suv": 86,
+   "carSource": "https://www.kayak.com/Denmark-Car-Rentals.65.crc.html"
+  },
+  "ee": {
+   "car": 43,
+   "suv": 79,
+   "carSource": "https://www.kayak.com/Estonia-Car-Rentals.75.crc.html"
+  },
+  "gr": {
+   "car": 37,
+   "suv": 60,
+   "carSource": "https://www.kayak.com/Greece-Car-Rentals.94.crc.html"
+  },
+  "pt": {
+   "car": 32,
+   "suv": 53,
+   "carSource": "https://www.kayak.com/Portugal-Car-Rentals.197.crc.html"
+  },
+  "be": {
+   "car": 56,
+   "suv": 91,
+   "carSource": "https://www.kayak.com/Belgium-Car-Rentals.24.crc.html"
+  },
+  "ba": {
+   "car": 29,
+   "suv": 57,
+   "carSource": "https://www.kayak.com/Bosnia-and-Herzegovina-Car-Rentals.30.crc.html"
+  },
+  "ro": {
+   "car": 25,
+   "suv": 29,
+   "carSource": "https://www.kayak.com/Romania-Car-Rentals.201.crc.html"
+  },
+  "hr": {
+   "car": 31,
+   "suv": 50,
+   "carSource": "https://www.kayak.com/Croatia-Car-Rentals.61.crc.html"
+  },
+  "mk": {
+   "car": 30,
+   "suv": 85,
+   "carSource": "https://www.kayak.com/North-Macedonia-Car-Rentals.145.crc.html"
+  },
+  "bg": {
+   "car": 22,
+   "suv": 32,
+   "carSource": "https://www.kayak.com/Bulgaria-Car-Rentals.37.crc.html"
+  },
+  "si": {
+   "car": 38,
+   "suv": 83,
+   "carSource": "https://www.kayak.com/Slovenia-Car-Rentals.220.crc.html"
+  },
+  "cz": {
+   "car": 21,
+   "suv": 59,
+   "carSource": "https://www.kayak.com/Czech-Republic-Car-Rentals.64.crc.html"
+  },
+  "hu": {
+   "car": 27,
+   "suv": 40,
+   "carSource": "https://www.kayak.com/Hungary-Car-Rentals.110.crc.html"
+  },
+  "al": {
+   "car": 35,
+   "suv": 44,
+   "carSource": "https://www.kayak.com/Albania-Car-Rentals.2.crc.html"
+  },
+  "lt": {
+   "car": 28,
+   "suv": 62,
+   "carSource": "https://www.kayak.com/Lithuania-Car-Rentals.142.crc.html"
+  },
+  "lv": {
+   "car": 23,
+   "suv": 70,
+   "carSource": "https://www.kayak.com/Latvia-Car-Rentals.136.crc.html"
+  },
+  "mt": {
+   "car": 15,
+   "suv": 61,
+   "carSource": "https://www.kayak.com/Malta-Car-Rentals.151.crc.html"
+  },
+  "lu": {
+   "car": 50,
+   "suv": 85,
+   "carSource": "https://www.kayak.com/Luxembourg-Car-Rentals.143.crc.html"
+  },
+  "cy": {
+   "car": 28,
+   "suv": 104,
+   "carSource": "https://www.kayak.com/Cyprus-Car-Rentals.63.crc.html"
+  }
+ },
+ "noSource": [
+  "rs",
+  "me"
+ ]
+}

@@ -2,6 +2,9 @@ import generated from "./phrases.de.generated.json";
 // German wording for fixed English page text, keyed by the exact English phrase.
 // Missing phrases fall back to English.
 export const DE_PHRASES: Record<string, string> = {
+  "Country averages in US$, not live quotes; season, taxes and extras vary.": "Länderdurchschnitte in US$, keine Live-Angebote; Saison, Steuern und Extras variieren.",
+  "Car averages (KAYAK)": "Mietwagen-Durchschnitte (KAYAK)",
+  "Campervan price index (Motorhome Republic)": "Camper-Preisindex (Motorhome Republic)",
   ...(generated as Record<string, string>),
   // place trust pilot, round 2 (2026-12-11): vehicle decision card, compact in-park box, two more answers.
   // pilot-wave-1-fix (2026-12-13): the two Yellowstone-only hand-written FAQ questions these translated

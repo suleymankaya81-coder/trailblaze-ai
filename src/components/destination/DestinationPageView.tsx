@@ -18,7 +18,7 @@ import gearImage from "@/assets/thumbs/gear.jpg";
 import roadImage from "@/assets/thumbs/road.jpg";
 import mapImage from "@/assets/thumbs/map.jpg";
 import { TripEssentials } from "@/components/destination/TripEssentials";
-import { estimateFor } from "@/lib/data/servicePhotos";
+import { estimateFor, hasEstimate } from "@/lib/data/servicePhotos";
 import { Link } from "@/components/site/LocalLink";
 import { VrboExpediaItems } from "@/components/destination/VrboSearchWidget";
 import { HarvestHostsOffer, HARVEST_HOSTS_URL } from "@/components/destination/HarvestHostsCard";
@@ -98,6 +98,7 @@ import { ROAD_PREPARATION_PARTNERS, preparationLink } from "@/lib/affiliates/tra
 import { commonsFilePage, parsePhotoCredit } from "@/lib/seo/imageCredit";
 import { isFerryDestination, isNonRoadDestination } from "@/lib/data/destinationAccess";
 import { CANADA_PRICE_BASIS } from "@/lib/data/canadaPricing";
+import { vehiclePriceSources } from "@/lib/data/vehiclePricing";
 import { genuineSeason } from "@/lib/seo/season";
 
 
@@ -540,7 +541,7 @@ function TripCosts({ dest }: { dest: DestinationView }) {
   if (fees?.annual_pass) rows.push({ label: "Park annual pass", value: fees.annual_pass.price.value, raw: true });
   if (nightly) rows.push({ label: "Campground inside the park", value: nightly.min === nightly.max ? `US$${nightly.min} / night` : `US$${nightly.min}–${nightly.max} / night`, note: "Standard nightly fees listed by the National Park Service", raw: true });
   for (const [label, key] of [["Rental car", "standard car"], ["Motorhome or campervan", "class c rv"], [dest.parkFacts ? "Hotel or lodge outside the park" : "Hotel or lodge", "hotel"]] as const)
-    rows.push({ label, value: formatPrice(estimateFor(key, dest.slug), locale), note: "typical rate" });
+    rows.push({ label, value: formatPrice(estimateFor(key, dest.slug), locale), ...(hasEstimate(key, dest.slug) ? { note: "typical rate" } : {}) });
   return (
     <aside data-trip-costs className="h-full rounded-xl border border-border bg-card p-6 md:p-8">
       <h2 className="font-display text-2xl text-foreground"><T>Your trip budget</T></h2>
@@ -586,6 +587,7 @@ function RentBeforeYouGo({ dest }: { dest: DestinationView }) {
   const [pick, setPick] = useState<VehiclePick | null>(null);
   const pilot = VEHICLE_PILOT_SLUGS.includes(dest.slug);
   const at = dest.airportCode ? ` at ${dest.airportCode}` : "";
+  const priceSources = vehiclePriceSources(dest.countryCode);
   // Full-size vehicle offers live in the showcase at the top; here every other vehicle/flight link stays as a
   // compact chip with the SAME link builder and tracking (no partner link is lost).
   const chip = "flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold text-foreground transition hover:border-primary";
@@ -615,6 +617,7 @@ function RentBeforeYouGo({ dest }: { dest: DestinationView }) {
         </a></li>
       </ul>
       {dest.countryCode === "ca" && <p className="mt-4 text-xs text-muted-foreground">Canadian market averages in USD, not live quotes. C${CANADA_PRICE_BASIS.cadPerUsd} = US$1 ({CANADA_PRICE_BASIS.exchangeDate}); season, taxes and extras vary. <a className="underline" href={CANADA_PRICE_BASIS.carSource} target="_blank" rel="noopener noreferrer">Car averages</a> · <a className="underline" href={CANADA_PRICE_BASIS.rvSource} target="_blank" rel="noopener noreferrer">RV averages</a></p>}
+      {priceSources && <p className="mt-4 text-xs text-muted-foreground"><T>Country averages in US$, not live quotes; season, taxes and extras vary.</T> {priceSources.car && <a className="underline" href={priceSources.car} target="_blank" rel="noopener noreferrer"><T>Car averages (KAYAK)</T></a>}{priceSources.car && priceSources.rv ? " · " : ""}{priceSources.rv && <a className="underline" href={priceSources.rv} target="_blank" rel="noopener noreferrer"><T>Campervan price index (Motorhome Republic)</T></a>}</p>}
     </section>
   );
 }

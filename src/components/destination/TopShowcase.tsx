@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Car, Caravan, Compass, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { corridorPartnerLinks } from "@/lib/affiliates/corridorPartners";
-import { estimateFor } from "@/lib/data/servicePhotos";
+import { estimateFor, hasEstimate } from "@/lib/data/servicePhotos";
 import { formatPrice } from "@/lib/format/price";
 import { validViatorHeight } from "@/lib/affiliates/viatorDisplay";
 import { viatorPlaceSearchUrl } from "@/lib/affiliates/viatorSearch";
@@ -97,9 +97,9 @@ function VehicleShowcase({ slug, accessType, airportCode, vehicleNote }: { slug:
   const l = corridorPartnerLinks(slug);
   const blocks = vehicleBlocks(slug, accessType, l);
   const rows = [
-    { icon: Car, label: "Standard car", price: formatPrice(estimateFor("standard car", slug), locale), brand: "Airport Rentals", href: l.car },
-    { icon: Truck, label: "SUV", price: formatPrice(estimateFor("suv", slug), locale), brand: "Airport Rentals", href: l.car },
-    { icon: Caravan, label: "RV / motorhome", price: formatPrice(estimateFor("rv", slug), locale), brand: "Motorhome Republic", href: l.motorhome },
+    { icon: Car, label: "Standard car", price: formatPrice(estimateFor("standard car", slug), locale), known: hasEstimate("standard car", slug), brand: "Airport Rentals", href: l.car },
+    { icon: Truck, label: "SUV", price: formatPrice(estimateFor("suv", slug), locale), known: hasEstimate("suv", slug), brand: "Airport Rentals", href: l.car },
+    { icon: Caravan, label: "RV / motorhome", price: formatPrice(estimateFor("rv", slug), locale), known: hasEstimate("rv", slug), brand: "Motorhome Republic", href: l.motorhome },
   // Same decision as the hero subtitle (vehicleBlocks), so the subtitle never names a block that is not here.
   ].filter((r) => (r.brand === "Motorhome Republic" ? blocks.rv : blocks.car));
   return (
@@ -117,7 +117,7 @@ function VehicleShowcase({ slug, accessType, airportCode, vehicleNote }: { slug:
               </span>
               <span className="text-right">
                 <span className="block text-sm font-semibold text-foreground">{r.price}</span>
-                <span className="block text-[10px] text-muted-foreground"><T>typical rate</T></span>
+                {r.known && <span className="block text-[10px] text-muted-foreground"><T>typical rate</T></span>}
               </span>
               <ArrowUpRight className="h-4 w-4 shrink-0 text-foreground/40" />
             </a>
@@ -144,13 +144,14 @@ function VehicleDecision({ dest }: { dest: ShowcaseDest }) {
   const blocks = vehicleBlocks(dest.slug, dest.accessType, l);
   const code = dest.airportCode;
   const price = (key: string) => formatPrice(estimateFor(key, dest.slug), locale);
+  const known = (key: string) => hasEstimate(key, dest.slug);
   // Time only: the page's map prints its own route distance, so a second mileage here could disagree with it.
   const drive = dest.driveMinutes != null ? formatDrive(dest.driveMinutes) : null;
   const options = [
     blocks.car ? { id: "car", icon: Car, title: "Car or SUV", who: "For trips staying in lodges, hotels or cabins", brand: "Airport Rentals", href: l.car,
-      rates: [{ label: "Standard car", price: price("standard car") }, { label: "SUV", price: price("suv") }], cta: code ? `Compare cars at ${code}` : "Compare rental cars", foot: null } : null,
+      rates: [{ label: "Standard car", price: price("standard car"), known: known("standard car") }, { label: "SUV", price: price("suv"), known: known("suv") }], cta: code ? `Compare cars at ${code}` : "Compare rental cars", foot: null } : null,
     blocks.rv ? { id: "rv", icon: Caravan, title: "RV or campervan", who: "For trips sleeping at campgrounds", brand: "Motorhome Republic", href: l.motorhome,
-      rates: [{ label: "RV / motorhome", price: price("rv") }], cta: "Compare RVs & campervans", foot: isTrustPilot(dest.slug) ? { href: "#official-information", label: "Check RV length limits at park campgrounds" } : null } : null,
+      rates: [{ label: "RV / motorhome", price: price("rv"), known: known("rv") }], cta: "Compare RVs & campervans", foot: isTrustPilot(dest.slug) ? { href: "#official-information", label: "Check RV length limits at park campgrounds" } : null } : null,
   ].filter((o): o is NonNullable<typeof o> => o !== null);
   return (
     <section id="trip-vehicles" data-vehicle-decision aria-label={`Vehicles for ${dest.name}`} className="scroll-mt-40 rounded-xl border border-border bg-card p-5 md:p-6">
@@ -175,7 +176,7 @@ function VehicleDecision({ dest }: { dest: ShowcaseDest }) {
               {o.rates.map((r) => (
                 <li key={r.label} className="flex items-baseline justify-between gap-3 py-2.5 text-sm">
                   <span className="font-medium text-foreground"><T>{r.label}</T></span>
-                  <span className="text-right"><span className="font-semibold text-foreground">{r.price}</span> <span className="text-[11px] text-muted-foreground"><T>typical rate</T></span></span>
+                  <span className="text-right"><span className="font-semibold text-foreground">{r.price}</span>{r.known && <> <span className="text-[11px] text-muted-foreground"><T>typical rate</T></span></>}</span>
                 </li>
               ))}
             </ul>
