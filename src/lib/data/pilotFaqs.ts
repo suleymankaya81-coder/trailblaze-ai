@@ -93,10 +93,21 @@ function entryRuleFaq(parkName: string, row: AccessRow, fallbackSourceUrl: strin
 export const AIRPORT_TABLE_LINK: AnswerLink = { to: "/airport-to-park", label: "Airports and drive times for all US national parks" };
 
 function airportFaq(parkName: string, airport: PilotAirportFact, fallbackSourceUrl: string, locale: Locale): TravelAnswer {
-  const band = formatDriveBand(driveBand(airport.minutes), locale);
   const question = tp(locale, `Which airport should I fly into for ${parkName}?`);
+  const sourceUrl = airport.sourceUrl ?? fallbackSourceUrl;
+  if (airport.source === "nps_directions_2026-12-16" && airport.distanceMiles != null) {
+    const endpoint = airport.endpoint ?? parkName;
+    const answer = airport.minutes != null
+      ? tp(locale, `${airport.name} (${airport.iata}): NPS states ${airport.minutes} minutes and ${airport.distanceMiles} miles from ${endpoint}.`)
+      : tp(locale, `${airport.name} (${airport.iata}): NPS gives ${airport.distanceMiles} miles to ${endpoint}; no drive time is stated.`);
+    return { question, answer, sourceUrl, moreLink: AIRPORT_TABLE_LINK };
+  }
+  if (airport.minutes == null) {
+    return { question, answer: `${airport.name} (${airport.iata}).`, sourceUrl, moreLink: AIRPORT_TABLE_LINK };
+  }
+  const band = formatDriveBand(driveBand(airport.minutes), locale);
   const answer = tp(locale, `${airport.name} (${airport.iata}) is about ${band} away by car (estimate — times vary with traffic, season and the entrance you use).`);
-  return { question, answer, sourceUrl: fallbackSourceUrl, moreLink: AIRPORT_TABLE_LINK };
+  return { question, answer, sourceUrl, moreLink: AIRPORT_TABLE_LINK };
 }
 
 const FEE_ENTRANCE_LABEL = "Entrance fees:";

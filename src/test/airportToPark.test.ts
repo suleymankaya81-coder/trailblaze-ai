@@ -28,7 +28,7 @@ const ALL_SLUGS = new Set(ACCESS.parks.flatMap((p) => slugsFor(p)));
 // not the raw slug, and FEATURED_PARKS matching (plannerLinkable) depends on that real name.
 const PUBLISHED_ALL: Record<string, string> = Object.fromEntries([...ALL_SLUGS].map((s) => [s, fallbackLabel(s)]));
 
-const SOURCES = new Set(["site_database", "editorial_estimate_2026-12-13"]);
+const SOURCES = new Set(["site_database", "editorial_estimate_2026-12-13", "nps_directions_2026-12-16"]);
 
 describe("airport-park.json: data shape", () => {
   it("every park row has slug/airport {iata, name, minutes, source}, minutes a positive integer", () => {
@@ -50,11 +50,13 @@ describe("airport-park.json: data shape", () => {
     }
   });
 
-  it("parks + excluded + needs_review covers all 60 national park slugs (Padre Island excluded, Kings Canyon/Sequoia as 2), no duplicates", () => {
+  it("parks + excluded + needs_review + national page_only rows cover all 60 slugs, with no duplicates", () => {
     const slugs60 = ACCESS.parks.filter((p) => p.designation === "national_park").flatMap((p) => slugsFor(p));
-    const covered = [...FILE.parks.map((p) => p.slug), ...FILE.excluded.map((n) => n.slug), ...FILE.needs_review.map((n) => n.slug)];
+    const national = new Set(slugs60);
+    const pageOnly = (FILE.page_only ?? []).map((p) => p.slug).filter((slug) => national.has(slug));
+    const covered = [...FILE.parks.map((p) => p.slug), ...FILE.excluded.map((n) => n.slug), ...FILE.needs_review.map((n) => n.slug), ...pageOnly];
     expect(covered.length).toBe(slugs60.length);
-    expect(new Set(covered).size).toBe(covered.length); // no duplicates
+    expect(new Set(covered).size).toBe(covered.length);
     expect([...covered].sort()).toEqual([...slugs60].sort());
   });
 
@@ -66,10 +68,11 @@ describe("airport-park.json: data shape", () => {
     expect(kc!.slug).not.toBe(seq!.slug);
   });
 
-  it("the page's page count is 51 (60 - 6 excluded - 3 needs_review)", () => {
+  it("the table keeps 51 time-based rows; three corrected NPS distance-only rows stay page-only", () => {
     expect(FILE.parks.length).toBe(51);
     expect(FILE.excluded.length).toBe(6);
-    expect(FILE.needs_review.length).toBe(3);
+    expect(FILE.needs_review.length).toBe(0);
+    expect((FILE.page_only ?? []).filter((p) => p.airport.minutes == null)).toHaveLength(3);
   });
 
   it("fly-in/boat-only parks with no road at all are excluded, never given a drive estimate", () => {
@@ -78,10 +81,16 @@ describe("airport-park.json: data shape", () => {
     for (const slug of NON_ROAD) expect(excludedSlugs.has(slug), slug).toBe(true);
   });
 
-  it("the 3 explicitly flagged slugs are held in needs_review, not shown", () => {
-    const FLAGGED = ["wrangell-st-elias-national-park", "great-basin-national-park", "petrified-forest-national-park"];
-    const needsReviewSlugs = new Set(FILE.needs_review.map((n) => n.slug));
-    for (const slug of FLAGGED) expect(needsReviewSlugs.has(slug), slug).toBe(true);
+  it("the 3 formerly flagged slugs now have NPS page-only rows, not table or review rows", () => {
+    const corrected = ["wrangell-st-elias-national-park", "great-basin-national-park", "petrified-forest-national-park"];
+    const pageOnly = new Set((FILE.page_only ?? []).map((p) => p.slug));
+    const needsReview = new Set(FILE.needs_review.map((n) => n.slug));
+    const table = new Set(FILE.parks.map((p) => p.slug));
+    for (const slug of corrected) {
+      expect(pageOnly.has(slug), slug).toBe(true);
+      expect(needsReview.has(slug), slug).toBe(false);
+      expect(table.has(slug), slug).toBe(false);
+    }
   });
 
   it("canyonlands-national-park carries the 'Needles district' note (its stored coordinate points there)", () => {

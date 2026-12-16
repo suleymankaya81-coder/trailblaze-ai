@@ -187,6 +187,8 @@ export const FR_PATTERNS: [RegExp, string][] = [
   [/^Nearest airport: (.+) \(([A-Z]{3})\) for (.+):$/, "Aéroport le plus proche : $1 ($2) pour $3 :"],
   [/^Nearest airport ([A-Z]{3}) for (.+):$/, "Aéroport le plus proche $1 pour $2 :"],
   [/^(.+) \(([A-Z]{3})\) is about (.+) away by car \(estimate — times vary with traffic, season and the entrance you use\)\.$/, "$1 ($2) est à environ $3 en voiture (estimation — la durée varie selon le trafic, la saison et l'entrée utilisée)."],
+  [/^(.+) \(([A-Z]{3})\): NPS states (\d+) minutes and (\d+) miles from (.+)\.$/, "$1 ($2) : selon le NPS, $3 minutes et $4 miles depuis $5."],
+  [/^(.+) \(([A-Z]{3})\): NPS gives (\d+) miles to (.+); no drive time is stated\.$/, "$1 ($2) : le NPS indique $3 miles jusqu’à $4 ; aucune durée de trajet n’est précisée."],
   [/^(\d+)-day core route map$/, "itinéraire principal de $1 jours"],
   [/^Do I need a reservation to enter (.+)\?$/, "Ai-je besoin d'une réservation pour entrer dans $1 ?"],
   [/^Which airport should I fly into for (.+)\?$/, "Dans quel aéroport dois-je atterrir pour $1 ?"],

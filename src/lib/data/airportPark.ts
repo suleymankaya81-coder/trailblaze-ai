@@ -4,9 +4,11 @@
  * public.destinations committed as destinations-drive-export-2026-12-13.csv; source "site_database".
  * A handful of slugs instead use this task's own typical-drive-time estimate, source
  * "editorial_estimate_2026-12-13"; see scripts/audits/airport-guide-1/report.md for which and why).
+ * Four place-page-only rows use "nps_directions_2026-12-16": official airport, miles, endpoint and source;
+ * when NPS states no time, minutes is null and no estimate band is produced.
  * destinations has no column recording how a DB drive_minutes value was produced, so a "site_database"
- * row is site data of unknown provenance, not a verified fact -- every row still carries the "estimate"
- * label and the page's footnote on typical drive times.
+ * row is site data of unknown provenance, not a verified fact -- every table row still carries the
+ * "estimate" label and the page's footnote on typical drive times.
  * The display band (-15%/+25%, rounded to the nearest 30 minutes, never below 30) and the long-haul
  * "more than N hours" phrasing are computed here, from the single stored `minutes` value, so the formula
  * lives in one place. This module is browser-safe: types, the band formula and the pure row builder; the
@@ -14,28 +16,38 @@
  */
 import { FEATURED_PARKS } from "@/lib/seo/nationalParkPlanner";
 
-export type DriveSource = "site_database" | "editorial_estimate_2026-12-13";
+export type DriveSource = "site_database" | "editorial_estimate_2026-12-13" | "nps_directions_2026-12-16";
 
 export type AirportParkFileRow = {
   slug: string;
-  /** distance_km is for the plausibility-guard test only (airportToPark.test.ts) -- never shown on the page. */
-  airport: { iata: string; name: string; minutes: number; source: DriveSource; distance_km: number | null };
+  airport: {
+    iata: string;
+    name: string;
+    /** Null when the official NPS page gives road miles but no drive time; never substitute an estimate. */
+    minutes: number | null;
+    source: DriveSource;
+    /** Plausibility-guard data only; official page-only rows display distance_miles instead. */
+    distance_km: number | null;
+    distance_miles?: number | null;
+    source_url?: string | null;
+    retrieved_on?: string | null;
+  };
+  /** For page-only rows, the exact NPS endpoint (visitor center, park or named highway exit). */
   note?: string | null;
 };
 
+export type AirportParkTableFileRow = AirportParkFileRow & { airport: AirportParkFileRow["airport"] & { minutes: number } };
 export type ExcludedRow = { slug: string; reason: string };
 export type NeedsReviewRow = { slug: string; reason: string };
 
 export type AirportParkFile = {
   generated: string;
   method: string;
-  parks: AirportParkFileRow[];
+  parks: AirportParkTableFileRow[];
   excluded: ExcludedRow[];
   needs_review: NeedsReviewRow[];
-  /** pilot-wave-4: the site database's own airport + drive time for slugs the table holds back (the three
-   *  `needs_review` slugs and Padre Island, a seashore the table does not cover). Used only on the place page
-   *  (pilotFacts.ts), where the same stored airport is already shown -- never rendered by the
-   *  /airport-to-park table, which reads `parks` alone, until the owner approves moving a row there. */
+  /** Place-page-only rows, currently the four NPS-verified corrections of 2026-12-16. They never render in
+   *  /airport-to-park (which reads `parks` alone); a null minutes value renders official miles, not a band. */
   page_only?: AirportParkFileRow[];
 };
 

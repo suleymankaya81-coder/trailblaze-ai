@@ -16,6 +16,8 @@ A park slug is one of:
   - OVERRIDES: the site owner's assistant's own editorial estimate (source "editorial_estimate_2026-12-13"),
     used instead of the DB row for a handful of slugs where the DB value looked wrong or was missing a
     sane airport.
+  - PAGE_ONLY_NPS: airport, official road miles and (only where NPS states one) minutes from the park's own
+    nps.gov directions page, corrected on 2026-12-16. These feed place pages, not the airport table.
   - everything else: the DB row as-is (source "site_database").
 
 This script only resolves "which airport, how many minutes, from where" per slug -- it does not compute a
@@ -45,17 +47,34 @@ EXCLUDED = {
     "isle-royale-national-park": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)",
 }
 
-# Flagged by the task author for a data-quality review -- not shown until resolved.
-NEEDS_REVIEW_EXPLICIT = {
-    "wrangell-st-elias-national-park": "flagged for review (task author)",
-    "great-basin-national-park": "flagged for review (task author)",
-    "petrified-forest-national-park": "flagged for review (task author)",
+# Owner-approved NPS corrections, read from each park's directions page on 2026-12-16. A null minute value
+# is deliberate: NPS gives road miles but no drive time. `note` is the exact endpoint named by NPS.
+PAGE_ONLY_NPS = {
+    "great-basin-national-park": {
+        "airport_iata": "SLC", "airport_name": "Salt Lake City International Airport",
+        "drive_minutes": None, "drive_miles": 234, "drive_km": None,
+        "source_url": "https://www.nps.gov/grba/planyourvisit/directions.htm",
+        "note": "Great Basin National Park",
+    },
+    "petrified-forest-national-park": {
+        "airport_iata": "ABQ", "airport_name": "Albuquerque International Sunport",
+        "drive_minutes": None, "drive_miles": 204, "drive_km": None,
+        "source_url": "https://www.nps.gov/pefo/planyourvisit/directions.htm",
+        "note": "I-40 Exit 311",
+    },
+    "wrangell-st-elias-national-park": {
+        "airport_iata": "ANC", "airport_name": "Ted Stevens Anchorage International Airport",
+        "drive_minutes": None, "drive_miles": 200, "drive_km": None,
+        "source_url": "https://www.nps.gov/wrst/planyourvisit/directions.htm",
+        "note": "Wrangell-St. Elias Visitor Center",
+    },
+    "padre-island-national-seashore": {
+        "airport_iata": "CRP", "airport_name": "Corpus Christi International Airport",
+        "drive_minutes": 45, "drive_miles": 38, "drive_km": 61.0,
+        "source_url": "https://www.nps.gov/pais/planyourvisit/directions.htm",
+        "note": "Malaquite Visitor Center",
+    },
 }
-
-# pilot-wave-4: Padre Island is not in the 2026-12-13 export (national parks only); its row was read from
-# public.destinations on 2026-12-16 (nearest_airport_code, nearest_airport_name, drive_minutes, drive_miles 68.8).
-PAGE_ONLY_EXTRA = ["padre-island-national-seashore"]
-PAGE_ONLY_DB = {"padre-island-national-seashore": {"airport_iata": "CRP", "airport_name": "Corpus Christi International Airport", "drive_minutes": "85", "drive_km": "110.7"}}
 
 # Editorial estimates (this task's author, not a lookup from memory): typical drive time, airport to the
 # park's main entrance/visitor area. Used in place of the DB row for these 9 slugs.
@@ -112,22 +131,26 @@ def main():
     parks = []
     excluded = []
     needs_review = []
-    # pilot-wave-4: place-page-only rows -- the destinations export's own airport and drive time for the
-    # needs_review slugs plus Padre Island (a seashore the table does not cover). Never shown by the
-    # /airport-to-park table (it reads "parks" only); the place page already shows this same stored airport.
+    # Place-page-only NPS corrections. Never shown by /airport-to-park (which reads "parks" only): three
+    # rows have official miles but no official minutes, and Padre Island is a seashore outside that table.
     page_only = []
-    for slug in list(NEEDS_REVIEW_EXPLICIT) + PAGE_ONLY_EXTRA:
-        r = csv_rows.get(slug) or PAGE_ONLY_DB.get(slug)
-        if r:
-            page_only.append({"slug": slug, "airport": {"iata": r["airport_iata"], "name": r["airport_name"], "minutes": int(r["drive_minutes"]), "source": "site_database", "distance_km": float(r["drive_km"])}, "note": None})
+    for slug, r in PAGE_ONLY_NPS.items():
+        page_only.append({
+            "slug": slug,
+            "airport": {
+                "iata": r["airport_iata"], "name": r["airport_name"], "minutes": r["drive_minutes"],
+                "source": "nps_directions_2026-12-16", "distance_km": r["drive_km"],
+                "distance_miles": r["drive_miles"], "source_url": r["source_url"], "retrieved_on": "2026-12-16",
+            },
+            "note": r["note"],
+        })
 
     for slug in all_slugs:
         if slug in EXCLUDED:
             excluded.append({"slug": slug, "reason": EXCLUDED[slug]})
             continue
-        if slug in NEEDS_REVIEW_EXPLICIT:
-            needs_review.append({"slug": slug, "reason": NEEDS_REVIEW_EXPLICIT[slug]})
-            continue
+        if slug in PAGE_ONLY_NPS:
+            continue  # corrected from NPS; emitted in page_only, not the time-based airport table
         csv_row = csv_rows.get(slug)
         if slug in OVERRIDES:
             iata, name, minutes = OVERRIDES[slug]
@@ -161,18 +184,14 @@ def main():
     out = {
         "generated": date.today().isoformat(),
         "method": (
-            "Per-slug airport and drive_minutes come from one of three sources, recorded per row: "
-            "'site_database' (public.destinations, a Supabase export committed as "
-            "destinations-drive-export-2026-12-13.csv -- the table has no column recording how this number "
-            "was produced, so this is site data of unknown provenance, not a verified fact); "
-            "'editorial_estimate_2026-12-13' (this task's own typical-drive-time estimate for 9 slugs where "
-            "the DB row was missing or looked wrong); or the slug is excluded (no road) or held in "
-            "needs_review (a data-quality concern, listed in the audit report, not shown on the page). "
-            "The display band (-15%/+25%, rounded to 30 minutes, long-haul phrasing) is computed from the "
-            "single `minutes` value here by src/lib/data/airportPark.ts, not stored in this file. Each "
-            "row's distance_km is only for the plausibility-guard test (site_database: the DB's own "
-            "drive_km, a real road distance; editorial_estimate: a straight-line approximation from the "
-            "park's stored coordinate to the override airport) -- never shown on the page."
+            "Per-slug airport and drive_minutes come from recorded sources: 'site_database' "
+            "(public.destinations, a committed export of unknown provenance); 'editorial_estimate_2026-12-13' "
+            "(this task's typical-drive-time estimate for 9 slugs); or 'nps_directions_2026-12-16' for four "
+            "page-only corrections read from each park's official directions page. NPS rows with minutes=null "
+            "display only their official distance_miles and source_url; no replacement drive time is estimated. "
+            "Other slugs are excluded (no road) or held in needs_review. The table's display band (-15%/+25%, "
+            "rounded to 30 minutes, long-haul phrasing) is computed from minutes by airportPark.ts. distance_km "
+            "is only for the plausibility-guard test and is never shown; official page-only rows display miles."
         ),
         "parks": parks,
         "excluded": excluded,

@@ -107,7 +107,8 @@ export const PLACE_TRUST_PILOT: readonly string[] = [
   "saguaro-national-park",
   "voyageurs-national-park",
   "white-sands-national-park",
-  // 4B -- airport row is the site database's own value, kept off the /airport-to-park table (page_only).
+  // 4B -- NPS-verified airport/road-mile rows, kept off the time-based /airport-to-park table (page_only).
+  // Great Basin, Petrified Forest and Wrangell-St. Elias have no NPS drive time, so minutes stays null.
   "great-basin-national-park",
   "petrified-forest-national-park",
   "wrangell-st-elias-national-park",

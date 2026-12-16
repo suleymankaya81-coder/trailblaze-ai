@@ -13,7 +13,7 @@
  *       camping fact, same reasoning as no_entrance_pass
  * pilot-wave-4: (a) does not apply to a place the reviewed access list (destination-access.json) marks as
  * boat/fly-in -- there is no drive from an airport to state, and airport-park.json deliberately lists these
- * under `excluded`. (a) is also met by a `page_only` row (the site database's own airport and drive time,
+ * under `excluded`. (a) is also met by a `page_only` row (an NPS-sourced airport and road distance/time,
  * shown on the place page but held off the /airport-to-park table until the owner approves it).
  * The fifth, "at least one official photo available" (official_media_public, a live Supabase table), needs
  * a database this sandbox cannot reach -- see scripts/audits/pilot-wave-1/report.md. It is reported, never

@@ -91,7 +91,7 @@ describe("pilot-wave-4 gate", () => {
   it("page-only airport rows feed the place page but never the airport table", () => {
     const tableSlugs = new Set(buildAirportParkRows({}, airportFile).map((r) => r.slug));
     for (const slug of PAGE_ONLY) {
-      expect(buildPilotFacts(slug, airportFile, accessFile).airport?.source, slug).toBe("site_database");
+      expect(buildPilotFacts(slug, airportFile, accessFile).airport?.source, slug).toBe("nps_directions_2026-12-16");
       expect(tableSlugs.has(slug), slug).toBe(false);
     }
   });

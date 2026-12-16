@@ -1,6 +1,6 @@
 /**
  * pilot-wave-1: the two stored facts a trust-pilot place page's generated title and FAQs are built from --
- * this park's row in src/data/airport-park.json (airport + estimate band) and its row in
+ * this park's row in src/data/airport-park.json (airport + estimate band, or official NPS miles) and its row in
  * src/data/access-rules.json (entry rule, season, source). Both are small, already-reviewed static files;
  * this module is browser-safe (types + the pure builder), the raw files are read only by
  * pilotFacts.server.ts. Computed for every destination (cheap, synchronous, no DB) so DestinationView has
@@ -16,7 +16,15 @@ import type { AirportParkFile, DriveSource } from "./airportPark";
 import { vehicleBlocks } from "./placeChrome";
 import { hasSourcedRvData, type ParkFactsView } from "./parkFacts";
 
-export type PilotAirportFact = { iata: string; name: string; minutes: number; source: DriveSource };
+export type PilotAirportFact = {
+  iata: string;
+  name: string;
+  minutes: number | null;
+  source: DriveSource;
+  distanceMiles?: number | null;
+  sourceUrl?: string | null;
+  endpoint?: string | null;
+};
 
 export type PilotFactsBundle = {
   airport: PilotAirportFact | null;
@@ -26,7 +34,15 @@ export type PilotFactsBundle = {
 export function buildPilotFacts(slug: string, airportFile: AirportParkFile, accessFile: AccessRulesFile): PilotFactsBundle {
   const airportRow = airportFile.parks.find((p) => p.slug === slug) ?? (airportFile.page_only ?? []).find((p) => p.slug === slug) ?? null;
   return {
-    airport: airportRow ? { iata: airportRow.airport.iata, name: airportRow.airport.name, minutes: airportRow.airport.minutes, source: airportRow.airport.source } : null,
+    airport: airportRow ? {
+      iata: airportRow.airport.iata,
+      name: airportRow.airport.name,
+      minutes: airportRow.airport.minutes,
+      source: airportRow.airport.source,
+      distanceMiles: airportRow.airport.distance_miles ?? null,
+      sourceUrl: airportRow.airport.source_url ?? null,
+      endpoint: airportRow.note ?? null,
+    } : null,
     accessRow: rowForSlug(slug, accessFile),
   };
 }

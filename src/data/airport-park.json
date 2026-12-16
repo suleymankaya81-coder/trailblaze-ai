@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-13",
- "method": "Per-slug airport and drive_minutes come from one of three sources, recorded per row: 'site_database' (public.destinations, a Supabase export committed as destinations-drive-export-2026-12-13.csv -- the table has no column recording how this number was produced, so this is site data of unknown provenance, not a verified fact); 'editorial_estimate_2026-12-13' (this task's own typical-drive-time estimate for 9 slugs where the DB row was missing or looked wrong); or the slug is excluded (no road) or held in needs_review (a data-quality concern, listed in the audit report, not shown on the page). The display band (-15%/+25%, rounded to 30 minutes, long-haul phrasing) is computed from the single `minutes` value here by src/lib/data/airportPark.ts, not stored in this file. Each row's distance_km is only for the plausibility-guard test (site_database: the DB's own drive_km, a real road distance; editorial_estimate: a straight-line approximation from the park's stored coordinate to the override airport) -- never shown on the page.",
+ "generated": "2026-12-16",
+ "method": "Per-slug airport and drive_minutes come from recorded sources: 'site_database' (public.destinations, a committed export of unknown provenance); 'editorial_estimate_2026-12-13' (this task's typical-drive-time estimate for 9 slugs); or 'nps_directions_2026-12-16' for four page-only corrections read from each park's official directions page. NPS rows with minutes=null display only their official distance_miles and source_url; no replacement drive time is estimated. Other slugs are excluded (no road) or held in needs_review. The table's display band (-15%/+25%, rounded to 30 minutes, long-haul phrasing) is computed from minutes by airportPark.ts. distance_km is only for the plausibility-guard test and is never shown; official page-only rows display miles.",
  "parks": [
   {
    "slug": "acadia",
@@ -590,64 +590,63 @@
    "reason": "fly-in/boat-only, no road connection (see airport-guide-1 report for sourcing)"
   }
  ],
- "needs_review": [
-  {
-   "slug": "great-basin-national-park",
-   "reason": "flagged for review (task author)"
-  },
-  {
-   "slug": "petrified-forest-national-park",
-   "reason": "flagged for review (task author)"
-  },
-  {
-   "slug": "wrangell-st-elias-national-park",
-   "reason": "flagged for review (task author)"
-  }
- ],
+ "needs_review": [],
  "page_only": [
   {
-   "slug": "wrangell-st-elias-national-park",
-   "airport": {
-    "iata": "GKN",
-    "name": "Gulkana Airport",
-    "minutes": 239,
-    "source": "site_database",
-    "distance_km": 207.8
-   },
-   "note": null
-  },
-  {
    "slug": "great-basin-national-park",
    "airport": {
-    "iata": "CDC",
-    "name": "Cedar City Regional Airport",
-    "minutes": 181,
-    "source": "site_database",
-    "distance_km": 230.9
+    "iata": "SLC",
+    "name": "Salt Lake City International Airport",
+    "minutes": null,
+    "source": "nps_directions_2026-12-16",
+    "distance_km": null,
+    "distance_miles": 234,
+    "source_url": "https://www.nps.gov/grba/planyourvisit/directions.htm",
+    "retrieved_on": "2026-12-16"
    },
-   "note": null
+   "note": "Great Basin National Park"
   },
   {
    "slug": "petrified-forest-national-park",
    "airport": {
-    "iata": "GUP",
-    "name": "Gallup Municipal Airport",
-    "minutes": 81,
-    "source": "site_database",
-    "distance_km": 112.7
+    "iata": "ABQ",
+    "name": "Albuquerque International Sunport",
+    "minutes": null,
+    "source": "nps_directions_2026-12-16",
+    "distance_km": null,
+    "distance_miles": 204,
+    "source_url": "https://www.nps.gov/pefo/planyourvisit/directions.htm",
+    "retrieved_on": "2026-12-16"
    },
-   "note": null
+   "note": "I-40 Exit 311"
+  },
+  {
+   "slug": "wrangell-st-elias-national-park",
+   "airport": {
+    "iata": "ANC",
+    "name": "Ted Stevens Anchorage International Airport",
+    "minutes": null,
+    "source": "nps_directions_2026-12-16",
+    "distance_km": null,
+    "distance_miles": 200,
+    "source_url": "https://www.nps.gov/wrst/planyourvisit/directions.htm",
+    "retrieved_on": "2026-12-16"
+   },
+   "note": "Wrangell-St. Elias Visitor Center"
   },
   {
    "slug": "padre-island-national-seashore",
    "airport": {
     "iata": "CRP",
     "name": "Corpus Christi International Airport",
-    "minutes": 85,
-    "source": "site_database",
-    "distance_km": 110.7
+    "minutes": 45,
+    "source": "nps_directions_2026-12-16",
+    "distance_km": 61.0,
+    "distance_miles": 38,
+    "source_url": "https://www.nps.gov/pais/planyourvisit/directions.htm",
+    "retrieved_on": "2026-12-16"
    },
-   "note": null
+   "note": "Malaquite Visitor Center"
   }
  ]
 }
