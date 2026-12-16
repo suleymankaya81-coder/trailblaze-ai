@@ -1,4 +1,5 @@
 import { SITE_ORIGIN } from "@/config/site";
+import { legalSitemapEntries } from "@/lib/legal/legalPages";
 import { canonicalPath, COUNTRIES, GUIDES, countryPath, destinationGeo, destinationPath, parseLegacyGuidePath, regionPath, regionSlugsOf } from "@/lib/routes/paths";
 import { CORRIDORS } from "@/lib/seo/corridors";
 // Server-only: sitemap index at /sitemap.xml plus child sitemaps under
@@ -11,7 +12,7 @@ import { hreflangLocales, localeIndexing } from "./localeGate";
 import { areaBestTimeFamily, flyDriveFamily, noReservationFamily, noReservationHubFamily, placeGuideFamily, placePageFamily, rvCampingFamily } from "./families";
 import bestTimeAreas from "@/data/best-time-areas.json";
 
-const STATIC_PATHS = ["/", "/destinations", "/about", "/contact", "/privacy", "/terms", "/affiliate-disclosure", "/data-sources", "/road-trips", "/corridors", "/trip-guides", "/national-park-trip-planner", "/fly-and-drive", "/rv-camping", noReservationHubFamily("en").path!, noReservationHubFamily("de").path!, "/airport-to-park", "/de/airport-to-park", ...CORRIDORS.filter((c) => !c.pilot).map((c) => `/corridors/${c.slug}`), "/gear", "/gear/7-bikepacking-essentials", "/gear/best-cycling-accessories", "/gear/bike-repair-kit-essentials", ...["camping", "hiking", "cycling", "lights", "apparel", "eyewear", "bags"].map((k) => `/gear/category/${k}`)];
+const STATIC_PATHS = ["/", "/destinations", "/about", "/contact", "/data-sources", "/road-trips", "/corridors", "/trip-guides", "/national-park-trip-planner", "/fly-and-drive", "/rv-camping", noReservationHubFamily("en").path!, noReservationHubFamily("de").path!, "/airport-to-park", "/de/airport-to-park", ...CORRIDORS.filter((c) => !c.pilot).map((c) => `/corridors/${c.slug}`), "/gear", "/gear/7-bikepacking-essentials", "/gear/best-cycling-accessories", "/gear/bike-repair-kit-essentials", ...["camping", "hiking", "cycling", "lights", "apparel", "eyewear", "bags"].map((k) => `/gear/category/${k}`)];
 // de-nores-seo-fix: /de/no-reservation is now listed too (it previously was not, so it never reached the
 // sitemap even though the route itself answers 200 with a correct canonical and hreflang pair).
 // airport-guide-1: /de/airport-to-park is listed explicitly too, same reasoning.
@@ -226,7 +227,8 @@ export async function buildChildSitemap(name: string): Promise<Response | null> 
   if (!parsed) return null;
   const { country } = parsed;
   name = parsed.kind;
-  if (name === "pages") return urlset([...STATIC_PATHS, "/de", "/de/destinations", "/fr", "/fr/destinations"].map((p) => ({ loc: `${BASE_URL}${p}`, ...(["/", "/destinations", "/de", "/de/destinations", "/fr", "/fr/destinations"].includes(p) ? { alternates: ["en", "de", "fr", "x-default"].map(lang => ({ lang, href: `${BASE_URL}${lang === "en" || lang === "x-default" ? (p.endsWith("destinations") ? "/destinations" : "/") : `/${lang}${p.endsWith("destinations") ? "/destinations" : ""}`}` })) } : {}) })));
+  // Legal pages (en + de) carry their own language pair; see legalPages.ts.
+  if (name === "pages") return urlset([...legalSitemapEntries().map((e) => ({ loc: `${BASE_URL}${e.path}`, alternates: e.alternates })), ...[...STATIC_PATHS, "/de", "/de/destinations", "/fr", "/fr/destinations"].map((p) => ({ loc: `${BASE_URL}${p}`, ...(["/", "/destinations", "/de", "/de/destinations", "/fr", "/fr/destinations"].includes(p) ? { alternates: ["en", "de", "fr", "x-default"].map(lang => ({ lang, href: `${BASE_URL}${lang === "en" || lang === "x-default" ? (p.endsWith("destinations") ? "/destinations" : "/") : `/${lang}${p.endsWith("destinations") ? "/destinations" : ""}`}` })) } : {}) }))]);
   if (name === "best-time") return urlset(bestTimeSitemapUrls());
   try {
     if (name === "de-destinations" || name === "fr-destinations") {

@@ -30,6 +30,7 @@ const groups = [
   { title: "WildParkRoutes", links: [
     { to: "/about", label: "About" },
     { to: "/contact", label: "Contact" },
+    { to: "/legal-notice", label: "Legal Notice" },
     { to: "/affiliate-disclosure", label: "Affiliate Disclosure" },
     { to: "/data-sources", label: "Official Data Sources" },
     { to: "/privacy", label: "Privacy Policy" },

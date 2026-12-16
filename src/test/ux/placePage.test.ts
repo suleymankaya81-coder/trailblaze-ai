@@ -160,7 +160,7 @@ describe("D trust of commerce blocks", () => {
     }
   });
   it("disclosure: existing wording, readable, directly in the answer card above the first partner block", () => {
-    const wording = readFileSync("src/routes/affiliate-disclosure.tsx", "utf8");
+    const wording = readFileSync("src/components/legal/AffiliateEn.tsx", "utf8");
     expect(wording).toContain(AFFILIATE_DISCLOSURE);
     const h = page("fundy-en");
     const at = h.indexOf(AFFILIATE_DISCLOSURE);

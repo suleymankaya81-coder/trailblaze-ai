@@ -11,7 +11,10 @@ describe("German link targets", () => {
   it("keeps saved search guides and untranslated pages in English", () => {
     // Guides have no German version: the link goes to the English guide at its new address.
     expect(localTarget("/acadia-best-time-to-visit", "de")).toBe("/destinations/us/maine/acadia/best-time");
-    expect(localTarget("/privacy", "de")).toBeNull();
+    expect(localTarget("/contact", "de")).toBeNull();
+    // Legal pages have German versions; the notice has its own German address.
+    expect(localTarget("/privacy", "de")).toBe("/de/privacy");
+    expect(localTarget("/legal-notice", "de")).toBe("/de/rechtliche-hinweise");
     expect(localTarget("/gear/category/bike", "de")).toBeNull();
   });
   it("rewrites old English addresses and leaves current ones unchanged", () => {

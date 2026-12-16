@@ -21,11 +21,17 @@ export function localeFromPath(pathname: string): Locale {
   return isLocale(first) && first !== DEFAULT_LOCALE ? first : DEFAULT_LOCALE;
 }
 
+/** Pages whose localized address is not just the prefixed English path (English path → localized path). */
+const RENAMED_PATHS: Partial<Record<Locale, Record<string, string>>> = {
+  de: { "/legal-notice": "/rechtliche-hinweise" },
+};
+
 /** "/destinations/zion" + "de" → "/de/destinations/zion". English paths stay unprefixed. */
 export function localizePath(path: string, locale: Locale): string {
   const prefix = LOCALES.find((l) => l.code === locale)?.prefix ?? "";
   if (!prefix) return path;
-  return path === "/" ? prefix : `${prefix}${path}`;
+  const renamed = RENAMED_PATHS[locale]?.[path] ?? path;
+  return renamed === "/" ? prefix : `${prefix}${renamed}`;
 }
 
 /** Inverse of localizePath: "/de/destinations" → "/destinations". */
@@ -33,5 +39,6 @@ export function stripLocale(pathname: string): string {
   const loc = localeFromPath(pathname);
   if (loc === DEFAULT_LOCALE) return pathname;
   const rest = pathname.slice(loc.length + 1);
-  return rest === "" ? "/" : rest;
+  const english = Object.entries(RENAMED_PATHS[loc] ?? {}).find(([, local]) => local === rest)?.[0];
+  return english ?? (rest === "" ? "/" : rest);
 }

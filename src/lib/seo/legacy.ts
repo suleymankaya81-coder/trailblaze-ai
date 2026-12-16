@@ -6,6 +6,9 @@ import destinationGeo from "@/data/destination-geo.json";
 // with 301 (clear modern equivalent) or 410 Gone so Google drops them fast.
 export const REDIRECTS: Record<string, string> = {
   "/disclaimer": "/affiliate-disclosure",
+  // legal-de-1: the German legal notice lives at /de/rechtliche-hinweise (it is not a full Impressum).
+  "/de/impressum": "/de/rechtliche-hinweise",
+  "/de/legal-notice": "/de/rechtliche-hinweise",
   "/planner": "/destinations",
   "/guides": "/destinations",
   // smokies-merge: great-smoky-mountains-national-park (Tennessee gateway slug) merged into the canonical

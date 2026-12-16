@@ -18,6 +18,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DataSourcesRouteImport } from './routes/data-sources'
 import { Route as DeRouteImport } from './routes/de'
 import { Route as FrRouteImport } from './routes/fr'
+import { Route as LegalNoticeRouteImport } from './routes/legal-notice'
 import { Route as NationalParkTripPlannerRouteImport } from './routes/national-park-trip-planner'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SearchRouteImport } from './routes/search'
@@ -27,7 +28,11 @@ import { Route as CorridorsIndexRouteImport } from './routes/corridors.index'
 import { Route as CorridorsSlugRouteImport } from './routes/corridors.$slug'
 import { Route as DeIndexRouteImport } from './routes/de.index'
 import { Route as DeAboutRouteImport } from './routes/de.about'
+import { Route as DeAffiliateDisclosureRouteImport } from './routes/de.affiliate-disclosure'
 import { Route as DeAirportToParkRouteImport } from './routes/de.airport-to-park'
+import { Route as DePrivacyRouteImport } from './routes/de.privacy'
+import { Route as DeRechtlicheHinweiseRouteImport } from './routes/de.rechtliche-hinweise'
+import { Route as DeTermsRouteImport } from './routes/de.terms'
 import { Route as DeTripGuidesRouteImport } from './routes/de.trip-guides'
 import { Route as DestinationsIndexRouteImport } from './routes/destinations.index'
 import { Route as ExperiencesCorridorRouteImport } from './routes/experiences.$corridor'
@@ -126,6 +131,11 @@ const FrRoute = FrRouteImport.update({
   path: '/fr',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LegalNoticeRoute = LegalNoticeRouteImport.update({
+  id: '/legal-notice',
+  path: '/legal-notice',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NationalParkTripPlannerRoute = NationalParkTripPlannerRouteImport.update({
   id: '/national-park-trip-planner',
   path: '/national-park-trip-planner',
@@ -171,9 +181,29 @@ const DeAboutRoute = DeAboutRouteImport.update({
   path: '/about',
   getParentRoute: () => DeRoute,
 } as any)
+const DeAffiliateDisclosureRoute = DeAffiliateDisclosureRouteImport.update({
+  id: '/affiliate-disclosure',
+  path: '/affiliate-disclosure',
+  getParentRoute: () => DeRoute,
+} as any)
 const DeAirportToParkRoute = DeAirportToParkRouteImport.update({
   id: '/airport-to-park',
   path: '/airport-to-park',
+  getParentRoute: () => DeRoute,
+} as any)
+const DePrivacyRoute = DePrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => DeRoute,
+} as any)
+const DeRechtlicheHinweiseRoute = DeRechtlicheHinweiseRouteImport.update({
+  id: '/rechtliche-hinweise',
+  path: '/rechtliche-hinweise',
+  getParentRoute: () => DeRoute,
+} as any)
+const DeTermsRoute = DeTermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => DeRoute,
 } as any)
 const DeTripGuidesRoute = DeTripGuidesRouteImport.update({
@@ -463,6 +493,7 @@ export interface FileRoutesByFullPath {
   '/data-sources': typeof DataSourcesRoute
   '/de': typeof DeRouteWithChildren
   '/fr': typeof FrRouteWithChildren
+  '/legal-notice': typeof LegalNoticeRoute
   '/national-park-trip-planner': typeof NationalParkTripPlannerRoute
   '/privacy': typeof PrivacyRoute
   '/search': typeof SearchRoute
@@ -470,7 +501,11 @@ export interface FileRoutesByFullPath {
   '/trip-guides': typeof TripGuidesRoute
   '/corridors/$slug': typeof CorridorsSlugRoute
   '/de/about': typeof DeAboutRoute
+  '/de/affiliate-disclosure': typeof DeAffiliateDisclosureRoute
   '/de/airport-to-park': typeof DeAirportToParkRoute
+  '/de/privacy': typeof DePrivacyRoute
+  '/de/rechtliche-hinweise': typeof DeRechtlicheHinweiseRoute
+  '/de/terms': typeof DeTermsRoute
   '/de/trip-guides': typeof DeTripGuidesRoute
   '/experiences/$corridor': typeof ExperiencesCorridorRoute
   '/experiences/home': typeof ExperiencesHomeRoute
@@ -534,6 +569,7 @@ export interface FileRoutesByTo {
   '/airport-to-park': typeof AirportToParkRoute
   '/contact': typeof ContactRoute
   '/data-sources': typeof DataSourcesRoute
+  '/legal-notice': typeof LegalNoticeRoute
   '/national-park-trip-planner': typeof NationalParkTripPlannerRoute
   '/privacy': typeof PrivacyRoute
   '/search': typeof SearchRoute
@@ -541,7 +577,11 @@ export interface FileRoutesByTo {
   '/trip-guides': typeof TripGuidesRoute
   '/corridors/$slug': typeof CorridorsSlugRoute
   '/de/about': typeof DeAboutRoute
+  '/de/affiliate-disclosure': typeof DeAffiliateDisclosureRoute
   '/de/airport-to-park': typeof DeAirportToParkRoute
+  '/de/privacy': typeof DePrivacyRoute
+  '/de/rechtliche-hinweise': typeof DeRechtlicheHinweiseRoute
+  '/de/terms': typeof DeTermsRoute
   '/de/trip-guides': typeof DeTripGuidesRoute
   '/experiences/$corridor': typeof ExperiencesCorridorRoute
   '/experiences/home': typeof ExperiencesHomeRoute
@@ -608,6 +648,7 @@ export interface FileRoutesById {
   '/data-sources': typeof DataSourcesRoute
   '/de': typeof DeRouteWithChildren
   '/fr': typeof FrRouteWithChildren
+  '/legal-notice': typeof LegalNoticeRoute
   '/national-park-trip-planner': typeof NationalParkTripPlannerRoute
   '/privacy': typeof PrivacyRoute
   '/search': typeof SearchRoute
@@ -615,7 +656,11 @@ export interface FileRoutesById {
   '/trip-guides': typeof TripGuidesRoute
   '/corridors/$slug': typeof CorridorsSlugRoute
   '/de/about': typeof DeAboutRoute
+  '/de/affiliate-disclosure': typeof DeAffiliateDisclosureRoute
   '/de/airport-to-park': typeof DeAirportToParkRoute
+  '/de/privacy': typeof DePrivacyRoute
+  '/de/rechtliche-hinweise': typeof DeRechtlicheHinweiseRoute
+  '/de/terms': typeof DeTermsRoute
   '/de/trip-guides': typeof DeTripGuidesRoute
   '/experiences/$corridor': typeof ExperiencesCorridorRoute
   '/experiences/home': typeof ExperiencesHomeRoute
@@ -683,6 +728,7 @@ export interface FileRouteTypes {
     | '/data-sources'
     | '/de'
     | '/fr'
+    | '/legal-notice'
     | '/national-park-trip-planner'
     | '/privacy'
     | '/search'
@@ -690,7 +736,11 @@ export interface FileRouteTypes {
     | '/trip-guides'
     | '/corridors/$slug'
     | '/de/about'
+    | '/de/affiliate-disclosure'
     | '/de/airport-to-park'
+    | '/de/privacy'
+    | '/de/rechtliche-hinweise'
+    | '/de/terms'
     | '/de/trip-guides'
     | '/experiences/$corridor'
     | '/experiences/home'
@@ -754,6 +804,7 @@ export interface FileRouteTypes {
     | '/airport-to-park'
     | '/contact'
     | '/data-sources'
+    | '/legal-notice'
     | '/national-park-trip-planner'
     | '/privacy'
     | '/search'
@@ -761,7 +812,11 @@ export interface FileRouteTypes {
     | '/trip-guides'
     | '/corridors/$slug'
     | '/de/about'
+    | '/de/affiliate-disclosure'
     | '/de/airport-to-park'
+    | '/de/privacy'
+    | '/de/rechtliche-hinweise'
+    | '/de/terms'
     | '/de/trip-guides'
     | '/experiences/$corridor'
     | '/experiences/home'
@@ -827,6 +882,7 @@ export interface FileRouteTypes {
     | '/data-sources'
     | '/de'
     | '/fr'
+    | '/legal-notice'
     | '/national-park-trip-planner'
     | '/privacy'
     | '/search'
@@ -834,7 +890,11 @@ export interface FileRouteTypes {
     | '/trip-guides'
     | '/corridors/$slug'
     | '/de/about'
+    | '/de/affiliate-disclosure'
     | '/de/airport-to-park'
+    | '/de/privacy'
+    | '/de/rechtliche-hinweise'
+    | '/de/terms'
     | '/de/trip-guides'
     | '/experiences/$corridor'
     | '/experiences/home'
@@ -901,6 +961,7 @@ export interface RootRouteChildren {
   DataSourcesRoute: typeof DataSourcesRoute
   DeRoute: typeof DeRouteWithChildren
   FrRoute: typeof FrRouteWithChildren
+  LegalNoticeRoute: typeof LegalNoticeRoute
   NationalParkTripPlannerRoute: typeof NationalParkTripPlannerRoute
   PrivacyRoute: typeof PrivacyRoute
   SearchRoute: typeof SearchRoute
@@ -1001,6 +1062,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FrRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/legal-notice': {
+      id: '/legal-notice'
+      path: '/legal-notice'
+      fullPath: '/legal-notice'
+      preLoaderRoute: typeof LegalNoticeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/national-park-trip-planner': {
       id: '/national-park-trip-planner'
       path: '/national-park-trip-planner'
@@ -1064,11 +1132,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DeAboutRouteImport
       parentRoute: typeof DeRoute
     }
+    '/de/affiliate-disclosure': {
+      id: '/de/affiliate-disclosure'
+      path: '/affiliate-disclosure'
+      fullPath: '/de/affiliate-disclosure'
+      preLoaderRoute: typeof DeAffiliateDisclosureRouteImport
+      parentRoute: typeof DeRoute
+    }
     '/de/airport-to-park': {
       id: '/de/airport-to-park'
       path: '/airport-to-park'
       fullPath: '/de/airport-to-park'
       preLoaderRoute: typeof DeAirportToParkRouteImport
+      parentRoute: typeof DeRoute
+    }
+    '/de/privacy': {
+      id: '/de/privacy'
+      path: '/privacy'
+      fullPath: '/de/privacy'
+      preLoaderRoute: typeof DePrivacyRouteImport
+      parentRoute: typeof DeRoute
+    }
+    '/de/rechtliche-hinweise': {
+      id: '/de/rechtliche-hinweise'
+      path: '/rechtliche-hinweise'
+      fullPath: '/de/rechtliche-hinweise'
+      preLoaderRoute: typeof DeRechtlicheHinweiseRouteImport
+      parentRoute: typeof DeRoute
+    }
+    '/de/terms': {
+      id: '/de/terms'
+      path: '/terms'
+      fullPath: '/de/terms'
+      preLoaderRoute: typeof DeTermsRouteImport
       parentRoute: typeof DeRoute
     }
     '/de/trip-guides': {
@@ -1440,7 +1536,11 @@ declare module '@tanstack/react-router' {
 
 interface DeRouteChildren {
   DeAboutRoute: typeof DeAboutRoute
+  DeAffiliateDisclosureRoute: typeof DeAffiliateDisclosureRoute
   DeAirportToParkRoute: typeof DeAirportToParkRoute
+  DePrivacyRoute: typeof DePrivacyRoute
+  DeRechtlicheHinweiseRoute: typeof DeRechtlicheHinweiseRoute
+  DeTermsRoute: typeof DeTermsRoute
   DeTripGuidesRoute: typeof DeTripGuidesRoute
   DeIndexRoute: typeof DeIndexRoute
   DeCorridorsSlugRoute: typeof DeCorridorsSlugRoute
@@ -1465,7 +1565,11 @@ interface DeRouteChildren {
 
 const DeRouteChildren: DeRouteChildren = {
   DeAboutRoute: DeAboutRoute,
+  DeAffiliateDisclosureRoute: DeAffiliateDisclosureRoute,
   DeAirportToParkRoute: DeAirportToParkRoute,
+  DePrivacyRoute: DePrivacyRoute,
+  DeRechtlicheHinweiseRoute: DeRechtlicheHinweiseRoute,
+  DeTermsRoute: DeTermsRoute,
   DeTripGuidesRoute: DeTripGuidesRoute,
   DeIndexRoute: DeIndexRoute,
   DeCorridorsSlugRoute: DeCorridorsSlugRoute,
@@ -1524,6 +1628,7 @@ const rootRouteChildren: RootRouteChildren = {
   DataSourcesRoute: DataSourcesRoute,
   DeRoute: DeRouteWithChildren,
   FrRoute: FrRouteWithChildren,
+  LegalNoticeRoute: LegalNoticeRoute,
   NationalParkTripPlannerRoute: NationalParkTripPlannerRoute,
   PrivacyRoute: PrivacyRoute,
   SearchRoute: SearchRoute,

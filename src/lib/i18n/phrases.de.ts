@@ -372,6 +372,7 @@ export const DE_PHRASES: Record<string, string> = {
   "Contact": "Kontakt",
   "Affiliate Disclosure": "Affiliate-Hinweis",
   "Privacy Policy": "Datenschutz",
+  "Legal Notice": "Rechtliche Hinweise",
   "Terms of Use": "Nutzungsbedingungen",
   "All rights reserved.": "Alle Rechte vorbehalten.",
   "Crafted for the great outdoors.": "Gemacht für die freie Natur.",

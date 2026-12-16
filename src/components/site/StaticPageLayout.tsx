@@ -13,10 +13,11 @@ export function StaticPageLayout({
   updated,
   children,
 }: {
-  eyebrow: string;
-  title: string;
-  lede?: string;
-  updated?: string;
+  /** Strings go through the phrase table; a node (fully written German legal text) is printed as it is. */
+  eyebrow: ReactNode;
+  title: ReactNode;
+  lede?: ReactNode;
+  updated?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -33,7 +34,7 @@ export function StaticPageLayout({
           </p>
           <h1 className="mt-3 font-display text-[34px] leading-tight text-foreground md:text-[56px]">{typeof title==="string"?<T>{title}</T>:title}</h1>
           {lede && <p className="mt-4 text-base text-muted-foreground">{typeof lede==="string"?<T>{lede}</T>:lede}</p>}
-          {updated && <p className="mt-2 text-xs text-muted-foreground"><T>Last updated</T> <T>{updated}</T></p>}
+          {updated && <p className="mt-2 text-xs text-muted-foreground">{typeof updated==="string"?<><T>Last updated</T> <T>{updated}</T></>:updated}</p>}
         </div>
         </div>
         </div>
