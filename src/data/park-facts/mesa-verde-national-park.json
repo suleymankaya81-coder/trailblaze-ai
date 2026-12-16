@@ -1,0 +1,189 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "meve",
+  "name": "Mesa Verde National Park",
+  "nps_url": "https://www.nps.gov/meve/"
+ },
+ "slugs": [
+  "mesa-verde-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle (May 1-Oct 31)",
+     "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days.",
+     "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle (May 1-Oct 31)",
+     "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$25.00",
+     "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Private Vehicle (Nov 1-Apr 30)",
+     "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$20.00",
+     "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Purchase digital park entrance passes on recreation.gov at no additional cost. Once purchased, passes for Mesa Verde National Park must be printed or saved on your mobile device prior to use. Connectivity is limited in the park, therefore printing the permit or saving it on your phone is highly recommended. Passes, including the America the Beautiful, National Parks & Federal Recreational Lands Passes, such as the Annual, Access, or Senior pass may be purchased at the entrance station upon arrival.",
+     "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle (Nov 1-Apr 30)",
+     "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person (May 1-Oct 31)",
+     "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days.",
+     "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person (Nov 1-Apr 30)",
+     "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$15.00",
+     "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Purchase digital park entrance passes on recreation.gov at no additional cost. Once purchased, passes for Mesa Verde National Park must be printed or saved on your mobile device prior to use. Connectivity is limited in the park, therefore printing the permit or saving it on your phone is highly recommended. Passes, including the America the Beautiful, National Parks & Federal Recreational Lands Passes, such as the Annual, Access, or Senior pass may be purchased at the entrance station upon arrival.",
+     "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$55.00",
+    "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "Details: Fee good for a year, beginning from the date of sale.",
+    "source_url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "nps-morefield-campground",
+   "name": {
+    "value": "Morefield Campground",
+    "source_url": "https://www.nps.gov/meve/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/meve/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/meve/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/meve/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "sha256": "fa638a98e609ed853ac2d4de5c9dfb2904047bdbd89f528603d33ab8b3bc8ace",
+   "page_last_updated": "May 7, 2025"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2824",
+   "retrieved_on": "2026-12-13",
+   "sha256": "dd157200e31c31eca31371ed28c9df904228304f2a99b39a729253e4ed6f0209"
+  }
+ ],
+ "retrieved_on": "2026-12-13",
+ "slug": "mesa-verde-national-park"
+}

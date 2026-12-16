@@ -1,0 +1,144 @@
+{
+ "schema_version": 1,
+ "park": {
+  "code": "ever",
+  "name": "Everglades National Park",
+  "nps_url": "https://www.nps.gov/ever/"
+ },
+ "slugs": [
+  "everglades-national-park"
+ ],
+ "fees": {
+  "official_url": {
+   "value": "https://www.nps.gov/ever/planyourvisit/fees.htm",
+   "source_url": "https://www.nps.gov/ever/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "extraction": "parsed"
+  },
+  "entries": [
+   {
+    "label": {
+     "value": "Private Vehicle",
+     "source_url": "https://www.nps.gov/ever/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$35.00",
+     "source_url": "https://www.nps.gov/ever/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Admits the passholder and passengers of a single vehicle or vessel. Good for 7 consecutive days at all park entrances.",
+     "source_url": "https://www.nps.gov/ever/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Motorcycle",
+     "source_url": "https://www.nps.gov/ever/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$30.00",
+     "source_url": "https://www.nps.gov/ever/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Valid for 7 days. Admits up to 2 private, non-commercial motorcycles with up to 4 total passengers.",
+     "source_url": "https://www.nps.gov/ever/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   },
+   {
+    "label": {
+     "value": "Per Person",
+     "source_url": "https://www.nps.gov/ever/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "price": {
+     "value": "$20.00",
+     "source_url": "https://www.nps.gov/ever/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "parsed"
+    },
+    "detail": {
+     "value": "Good for 7 consecutive days at all park entrances. Admits one individual hiker, bicyclist, pedestrian, or human-powered paddlecraft, when not arriving in a vehicle or vessel. Individuals 15 years old and younger, are admitted free of charge.",
+     "source_url": "https://www.nps.gov/ever/planyourvisit/fees.htm",
+     "retrieved_on": "2026-12-13",
+     "extraction": "verbatim"
+    }
+   }
+  ],
+  "annual_pass": {
+   "price": {
+    "value": "$70.00",
+    "source_url": "https://www.nps.gov/ever/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "parsed"
+   },
+   "detail": {
+    "value": "The Everglades Annual Pass admits the pass holder, passenger on one motorcycle, or passengers of a single vehicle or vessel to Everglades National Park.",
+    "source_url": "https://www.nps.gov/ever/planyourvisit/fees.htm",
+    "retrieved_on": "2026-12-13",
+    "extraction": "verbatim"
+   }
+  }
+ },
+ "reservations": [],
+ "campgrounds": [
+  {
+   "id": "nps-flamingo-campground",
+   "name": {
+    "value": "Flamingo Campground",
+    "source_url": "https://www.nps.gov/ever/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/ever/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/ever/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   }
+  },
+  {
+   "id": "nps-long-pine-key-campground",
+   "name": {
+    "value": "Long Pine Key Campground",
+    "source_url": "https://www.nps.gov/ever/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   },
+   "official_url": {
+    "value": "https://www.nps.gov/ever/planyourvisit/camping.htm",
+    "source_url": "https://www.nps.gov/ever/planyourvisit/camping.htm",
+    "retrieved_on": "2026-12-15",
+    "extraction": "verbatim"
+   }
+  }
+ ],
+ "access": [],
+ "sources": [
+  {
+   "url": "https://www.nps.gov/ever/planyourvisit/fees.htm",
+   "retrieved_on": "2026-12-13",
+   "sha256": "fabb5f8c1661eaa417519a5a750f9cf2e01b42dc4446cd5982ca14255bc212ab",
+   "page_last_updated": "July 22, 2025"
+  },
+  {
+   "url": "https://www.recreation.gov/camping/gateways/2677",
+   "retrieved_on": "2026-12-13",
+   "sha256": "5483de27021cc5870d1c167a483c467a73ac74e493e9bf25c7ade66234f9885d"
+  }
+ ],
+ "retrieved_on": "2026-12-13",
+ "slug": "everglades-national-park"
+}

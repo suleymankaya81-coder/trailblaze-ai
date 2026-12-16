@@ -20,6 +20,12 @@ export const FR_PHRASES: Record<string, string> = {
   "Show all campgrounds": "Afficher tous les campings",
   "Campgrounds listed on Recreation.gov": "Campings répertoriés sur Recreation.gov",
   "Campgrounds listed on Recreation.gov.": "Campings répertoriés sur Recreation.gov.",
+  // park-facts-wave3c: source-aware campground heading -- "nps" (Denali/Everglades/Mesa Verde's plain NPS
+  // camping-page campgrounds, no Recreation.gov listing) and "mixed" (both sources combined for one park).
+  "Campgrounds listed by the National Park Service": "Campings répertoriés par le National Park Service",
+  "Campgrounds listed by the National Park Service.": "Campings répertoriés par le National Park Service.",
+  "Campgrounds": "Campings",
+  "Campgrounds.": "Campings.",
   "sites listed on nps.gov": "emplacements répertoriés sur nps.gov",
   "by car from the airport": "en voiture depuis l'aéroport",
   // place trust pilot (Yellowstone): sourced costs, in-park lodging, core-route wording.

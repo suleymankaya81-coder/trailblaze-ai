@@ -137,8 +137,11 @@ export function validateParkFacts(raw: unknown): ParkFacts | null {
   const campgrounds = (Array.isArray(r.campgrounds) ? r.campgrounds : [])
     .map((x) => keepFacts(x, CG_KEYS))
     .filter((x) => x.name && (!x.official_url || isOfficialUrl(x.official_url.value)))
-    // A row needs at least one traveler fact beyond its name.
-    .filter((x) => CG_KEYS.some((k) => k !== "name" && k !== "official_url" && x[k]));
+    // park-facts-wave3c: a row needs at least one fact beyond its bare name -- a sourced official_url link
+    // counts (Denali/Everglades/Mesa Verde's NPS camping-page campgrounds have nothing else: no sites,
+    // season, hookups or Recreation.gov fields, since these are plain NPS text pages, not Recreation.gov
+    // listings). A name with no link and nothing else is still dropped as pointless to show.
+    .filter((x) => CG_KEYS.some((k) => k !== "name" && x[k]));
   let fees: ParkFees | undefined;
   if (r.fees && isFact(r.fees.official_url)) {
     const entries = (r.fees.entries ?? []).filter((e) => isFact(e.label) && isFact(e.price)).map((e) => keepFacts(e, ["detail"]));
@@ -210,6 +213,39 @@ export function factDate(iso: string): string {
 export function sourceHosts(urls: string[]): string {
   const hosts = [...new Set(urls.map((u) => new URL(u).host.replace(/^www\./, "")))];
   return hosts.sort((a, b) => (a === "nps.gov" ? -1 : b === "nps.gov" ? 1 : a.localeCompare(b))).join(" / ");
+}
+
+// ---- source-aware campground heading (park-facts-wave3c) -----------------------------------------------------
+
+/** Which official source every listed campground's own name fact (always present) comes from -- never a
+ *  mix of what the page says and a guess. "recreation": every campground's name.source_url is on
+ *  recreation.gov (the original shape, Recreation.gov gateway listings). "nps": every one is on nps.gov
+ *  (Denali/Everglades/Mesa Verde's plain NPS camping-page campgrounds, which have no Recreation.gov
+ *  listing at all). "mixed": the two are combined for this park -- callers show a neutral heading and let
+ *  each row's own link carry its real source. */
+export type CampgroundSourceKind = "recreation" | "nps" | "mixed";
+export function campgroundSourceKind(campgrounds: ParkCampground[]): CampgroundSourceKind | null {
+  if (!campgrounds.length) return null;
+  const hosts = new Set(campgrounds.map((c) => new URL(c.name.source_url).host));
+  if (hosts.size === 1) {
+    const [host] = hosts;
+    if (host === "www.recreation.gov") return "recreation";
+    if (host === "www.nps.gov") return "nps";
+  }
+  return "mixed";
+}
+
+const CAMPGROUND_HEADING: Record<CampgroundSourceKind, string> = {
+  recreation: "Campgrounds listed on Recreation.gov",
+  nps: "Campgrounds listed by the National Park Service",
+  mixed: "Campgrounds",
+};
+
+/** The section heading / intro sentence for a park's campground list, chosen from where its campgrounds are
+ *  actually sourced -- never assumes Recreation.gov. Callers wrap the result in `<T>` (or `tp()`) as usual;
+ *  it is always one of the three fixed English phrases above, so every phrase table carries exactly those. */
+export function campgroundHeading(campgrounds: ParkCampground[]): string {
+  return CAMPGROUND_HEADING[campgroundSourceKind(campgrounds) ?? "recreation"];
 }
 
 // ---- shared official-quote formatting (fee line, budget row, generated FAQs, Official Information) ---------

@@ -139,10 +139,14 @@ describe("place trust pilot", () => {
     expect(pebbleRow).toContain("sites listed on nps.gov");
     expect(pebbleRow).not.toContain("sites listed on Recreation.gov");
     const html = renderToStaticMarkup(createElement(InsideThePark, { view }));
-    // park-facts-wave2-data: the label names the real source (Recreation.gov) and never a total count.
-    expect(html).toContain("Campgrounds listed on Recreation.gov");
+    // park-facts-wave2-data: the label names the real source and never a total count.
+    // park-facts-wave3c: Yellowstone's campgrounds are a real mix of recreation.gov and nps.gov (Norris,
+    // Pebble Creek) sources, so campgroundHeading correctly picks the neutral "Campgrounds" label here,
+    // not "...on Recreation.gov" (which would misstate Norris/Pebble Creek's actual source).
+    expect(html).toContain("Campgrounds.");
+    expect(html).not.toContain("Campgrounds listed on Recreation.gov");
     expect(html).not.toContain("Park campgrounds");
-    expect(html).not.toMatch(/Campgrounds listed on Recreation\.gov\.\s*\d/);
+    expect(html).not.toMatch(/Campgrounds\.\s*\d/);
   });
 
   it("gives every official gallery photo non-empty alt text containing the place name", () => {
