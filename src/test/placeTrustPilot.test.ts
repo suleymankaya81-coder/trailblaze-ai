@@ -23,7 +23,7 @@ const view = parkFactsFor("yellowstone", new Date("2026-12-11"));
 const page = readFileSync("src/components/destination/DestinationPageView.tsx", "utf8");
 
 describe("place trust pilot", () => {
-  it("covers Yellowstone plus waves 1, 2 and 3 (pilot-wave-1, pilot-wave-2, pilot-wave-3); all 11 wave-3 parks enabled", () => {
+  it("covers Yellowstone plus waves 1, 2, 3 and 3c (pilot-wave-1, pilot-wave-2, pilot-wave-3, pilot-wave-3c); all wave-3/3c parks enabled", () => {
     expect(PLACE_TRUST_PILOT).toEqual([
       "yellowstone", "yosemite", "zion", "grand-canyon", "glacier", "acadia", "rocky-mountain", "grand-teton", "arches-national-park", "great-smoky-mountains",
       "olympic", "joshua-tree", "bryce-canyon", "mount-rainier", "shenandoah", "haleakala-national-park", "death-valley-national-park",
@@ -32,8 +32,9 @@ describe("place trust pilot", () => {
       "black-canyon-of-the-gunnison", "congaree-national-park", "great-sand-dunes-national-park", "guadalupe-mountains-national-park",
       "hot-springs-national-park", "indiana-dunes-national-park", "lassen-volcanic-national-park", "mammoth-cave-national-park",
       "pinnacles-national-park", "theodore-roosevelt-national-park", "wind-cave-national-park",
+      "denali-national-park", "everglades-national-park", "mesa-verde-national-park",
     ]);
-    expect(PLACE_TRUST_PILOT).toHaveLength(35);
+    expect(PLACE_TRUST_PILOT).toHaveLength(38);
     expect(isTrustPilot("yosemite")).toBe(true);
     expect(isTrustPilot("crater-lake-national-park")).toBe(true);
     expect(isTrustPilot("congaree-national-park")).toBe(true);
@@ -44,7 +45,11 @@ describe("place trust pilot", () => {
     // rendered alongside "No entrance fee." everywhere the free-entrance state is shown.
     expect(isTrustPilot("mammoth-cave-national-park")).toBe(true);
     expect(isTrustPilot("wind-cave-national-park")).toBe(true);
-    expect(isTrustPilot("denali-national-park")).toBe(false);
+    // pilot-wave-3c: the 3 parks whose campgrounds are NPS-camping-page listings, not Recreation.gov.
+    expect(isTrustPilot("denali-national-park")).toBe(true);
+    expect(isTrustPilot("everglades-national-park")).toBe(true);
+    expect(isTrustPilot("mesa-verde-national-park")).toBe(true);
+    expect(isTrustPilot("carlsbad-caverns-national-park")).toBe(false);
   });
 
   it("shows entrance fees and in-park campgrounds on the place page, each with its source line", () => {
@@ -196,7 +201,7 @@ describe("place trust pilot", () => {
     // No stored airport -> no title (never a half-built one).
     expect(pilotSearchText("yellowstone", { ...input, airportIata: null })).toBeNull();
     // Not a pilot park -> no title, even with a full input.
-    expect(pilotSearchText("denali-national-park", input)).toBeNull();
+    expect(pilotSearchText("carlsbad-caverns-national-park", input)).toBeNull();
   });
 
   it("drops the RV wording from the title/description when the park has no sourced RV/campground-length data", () => {

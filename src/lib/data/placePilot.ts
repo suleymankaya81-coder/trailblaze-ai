@@ -82,6 +82,16 @@ export const PLACE_TRUST_PILOT: readonly string[] = [
   "pinnacles-national-park",
   "theodore-roosevelt-national-park",
   "wind-cave-national-park",
+  // wave 3c (pilot-wave-3c): the 3 parks park-facts-wave3c added park-facts for -- the exact 3 wave-3
+  // flagged as "not delivered" for lacking a Recreation.gov campground (their campgrounds are plain
+  // NPS-camping-page listings instead: name + official_url only, no sites/season/hookups). All 3 pass
+  // the same four gate criteria as every earlier wave (see scripts/audits/pilot-wave-3c/report.md for the
+  // 61-slug gate table and the title/description/render audit, including a specific check that no
+  // generated sentence implies private-vehicle access to Denali's Park Road beyond the point most of it
+  // is actually closed to non-commercial vehicles).
+  "denali-national-park",
+  "everglades-national-park",
+  "mesa-verde-national-park",
 ];
 
 /** Documented placeholder for the next rollout wave. Add a slug here only after it passes
