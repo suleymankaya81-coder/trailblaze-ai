@@ -3,10 +3,13 @@ import unittest
 from datetime import timedelta
 from email import policy
 from email.parser import BytesParser
+from io import BytesIO
+from urllib.error import HTTPError
 from unittest.mock import patch
 
 from prepare import (HOME, SENDER, Page, check_url, excluded, fresh,
                      prepare, public_url, raw_message, utcnow, validate_profile, validate_row)
+from record import verified_draft
 
 
 def candidate(n=0):
@@ -104,6 +107,40 @@ class Safeguards(unittest.TestCase):
         with patch('prepare.socket.getaddrinfo', return_value=[(None, None, None, None, ('127.0.0.1', 443))]):
             with self.assertRaises(ValueError):
                 public_url('https://example.org')
+
+    def test_redirects_are_rejected(self):
+        with patch('prepare.public_url'), patch('prepare.build_opener') as opener:
+            opener.return_value.open.side_effect = HTTPError(HOME, 301, 'Moved', {}, None)
+            with self.assertRaisesRegex(ValueError, 'HTTP 301'):
+                check_url(HOME, own=True)
+
+    def test_gmail_readback_is_recorded_as_draft_not_sent(self):
+        row = candidate()
+        entry = dict(row, key='unique-key', body={'message': {'raw': raw_message(row)}})
+        readback = {'id': 'draft-id', 'message': {'raw': raw_message(row), 'labelIds': ['DRAFT']}}
+        self.assertEqual(verified_draft(entry, readback)['status'], 'draft_created')
+        self.assertEqual(verified_draft(entry, readback)['sent_at'], '')
+        changed = dict(readback, message={'raw': raw_message(dict(row, subject='Different')), 'labelIds': ['DRAFT']})
+        with self.assertRaises(ValueError):
+            verified_draft(entry, changed)
+        with self.assertRaises(ValueError):
+            verified_draft(entry, dict(readback, message={'raw': raw_message(row), 'labelIds': ['SENT']}))
+
+    def test_wrong_canonical_is_rejected_but_root_slash_is_equivalent(self):
+        from email.message import Message
+        class Response(BytesIO):
+            status = 200
+            headers = Message()
+        Response.headers['Content-Type'] = 'text/html; charset=utf-8'
+        for canonical, passes in ((HOME + '/', True), (HOME + '/wrong', False)):
+            with patch('prepare.public_url'), patch('prepare.build_opener') as opener:
+                opener.return_value.open.return_value = Response(
+                    f'<link rel="canonical" href="{canonical}">'.encode())
+                if passes:
+                    check_url(HOME, own=True)
+                else:
+                    with self.assertRaisesRegex(ValueError, 'canonical'):
+                        check_url(HOME, own=True)
 
 
 if __name__ == '__main__':

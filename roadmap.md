@@ -1,7 +1,7 @@
 ## December 17 Gmail outreach infrastructure
-- [ ] Verify the new sender mailbox and compose permissions; never use the retired mailbox.
-- [ ] Build 30-per-day draft preparation, URL/source checks, deduplication and owner-controlled Gmail workflow.
-- [ ] Recover previous recipients, initialize private tracking, test the safeguards and deliver usage instructions.
+- [x] New mailbox profile/sendAs and compose permissions verified: info@wildparkroutes.com; old mailbox read-only for exclusions.
+- [x] 30-per-requested-day offline preparation, live URL/evidence checks, deduplication, Gmail readback recorder and manual-send workflow; Outreach label created.
+- [x] Read 77 previous sent-message recipients, protect 59 unique previous addresses, initialize private tracking; 14 tests and three live URLs pass; Turkish usage note delivered. No prospect drafts created or sent during infrastructure setup.
 
 ## December 8 official-data follow-up
 - [x] Allow anonymous and signed-in reads of reviewed place mappings and facts only; correct DOC and Natural England source terms.

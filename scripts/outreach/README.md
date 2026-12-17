@@ -12,7 +12,7 @@ with invented addresses or unverified contacts. Never call `messages/send` or `d
 2. Read private tracking under `/mnt/documents/.lovable/outreach/`. Recover prior outreach
    recipients from chat history and the retired mailbox's Sent search (read-only).
    Search the new mailbox's Sent and Inbox, paginate all results, and use Gmail multipart
-   metadata batches of at most 50. Do not mark unrelated messages read or label them.
+   small sequential metadata batches of 10. Do not mark unrelated messages read or label them.
    Inspect ambiguous replies manually. Record refusals as `do_not_contact`, delivery
    failures as `bounced`, drafts as `draft_created`, and only actual SENT as `sent`.
    A draft is not delivery, and a reply is not a backlink.
@@ -38,10 +38,16 @@ with invented addresses or unverified contacts. Never call `messages/send` or `d
    recipients. For uncertain write outcomes, reconcile first; never blindly retry.
 7. Create drafts only through `standard_connectors.call_gateway_connection` on the verified
    new connection: POST `/gmail/v1/users/me/drafts` with the manifest's `body` object.
-   Immediately record each successful draft ID, key and recipient in the private ledger.
+   Immediately capture each successful draft ID, key and recipient in a private write journal.
+   After GET `/gmail/v1/users/me/drafts/{id}?format=raw`, save the tool response locally and run
+   `python3 scripts/outreach/record.py MANIFEST KEY READBACK --profile PROFILE`.
+   This compares the actual sender, recipient, subject and both MIME bodies before atomically
+   recording `draft_created` in the private ledger. It never records a draft as sent.
    Stop on auth/permission errors. Do not copy private tracking into source control.
 8. Create/find `Outreach/YYYY-MM-DD` with Gmail labels; inspect each created draft's
    message ID and modify that message to add the label. Reuse an existing label.
+   Inspect every embedded HTTP status in batch responses. On 429 reduce concurrency and
+   retry only failed reads; never treat the outer HTTP 200 as complete success.
    Read back every created draft's From, Reply-To, To, Subject and body; count IDs from
    THIS batch, not the whole Drafts folder. Report the actual number and any shortage.
 9. Present the owner a dated list with links to Gmail drafts and evidence. The owner sends.

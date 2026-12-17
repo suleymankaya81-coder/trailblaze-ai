@@ -95,7 +95,10 @@ def check_url(url, own=False):
             page.feed(data.decode(r.headers.get_content_charset() or 'utf-8', errors='replace'))
     except HTTPError as e:
         raise ValueError(f'HTTP {e.code}: {url}') from e
-    if own and (len(page.canonical) != 1 or urljoin(url, page.canonical[0]) != url):
+    def canonical_key(value):
+        p = urlparse(value)
+        return (p.scheme, p.netloc, p.path or '/', p.query, p.fragment)
+    if own and (len(page.canonical) != 1 or canonical_key(urljoin(url, page.canonical[0])) != canonical_key(url)):
         raise ValueError('Kendi sayfamızın canonical adresi eşleşmiyor')
     return page
 
