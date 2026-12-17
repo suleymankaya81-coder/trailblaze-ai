@@ -1,3 +1,8 @@
+## December 17 Gmail outreach infrastructure
+- [ ] Verify the new sender mailbox and compose permissions; never use the retired mailbox.
+- [ ] Build 30-per-day draft preparation, URL/source checks, deduplication and owner-controlled Gmail workflow.
+- [ ] Recover previous recipients, initialize private tracking, test the safeguards and deliver usage instructions.
+
 ## December 8 official-data follow-up
 - [x] Allow anonymous and signed-in reads of reviewed place mappings and facts only; correct DOC and Natural England source terms.
 - [x] Point the root project rules to the official-data rules and pass the focused access tests.
