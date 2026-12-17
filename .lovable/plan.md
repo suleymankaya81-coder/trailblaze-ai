@@ -19,7 +19,7 @@ Her gün Gmail'de (info@wildparkroutes.com) 30 hazır taslak: alıcı, konu ve k
 4. **Eleme kuralları.**
    - E-posta adresi sitenin kendi sayfasında görülmüş olmalı; tahmin edilen adres (info@, hello@ gibi) kullanılmaz.
    - Yalnızca iletişim formu olan siteler taslak olmaz; "formdan yazılacaklar" listesine girer.
-   - Bağlantı satan ya da bağlantı takası isteyen siteler çıkarılır.
+   - Bağlantı satan siteler çıkarılır.
    - Aynı siteye ikinci kez yazılmaz; eski 46 e-postanın alıcıları da listeye alınır.
 5. **E-posta metni.** İngilizce, kısa, yazarın kendi yazısına atıf yapan bir giriş; ardından tek bir kaynak önerisi. Ücretli tanıtım ya da karşılıklı bağlantı teklifi yok; sitenin iş ortaklığı bağlantılarıyla gelir elde ettiği açıkça yazılır. İmza: "WildParkRoutes Editorial Team", info@wildparkroutes.com, https://wildparkroutes.com.
 6. **Adres doğruluğu.** Metne giren her bağlantı taslak oluşturulmadan hemen önce canlı sitede denenir: doğrudan açılmalı, yönlendirme ya da hata vermemeli. Metinde geçen sayılar (63 park, 60 park gibi) o an sayfadan okunur. Karşı tarafın yazı adresi de açılıyor olmalı. Biri bile tutmazsa o e-posta partiden çıkar.
