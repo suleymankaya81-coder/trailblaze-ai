@@ -1,3 +1,8 @@
+## December 18 selected security fixes
+- [x] Restrict plan-saving database function to published destinations without changing existing records or access grants.
+- [x] Add published-only checks to both public form handlers; eight rejection/success tests pass via `bunx vitest run --config src/test/security.vitest.config.ts`, build OK, live function and execution grants verified.
+- [x] Mark only the two selected findings as fixed; no other finding changed.
+
 ## December 17 Gmail outreach infrastructure
 - [x] New mailbox profile/sendAs and compose permissions verified: info@wildparkroutes.com; old mailbox read-only for exclusions.
 - [x] 30-per-requested-day offline preparation, live URL/evidence checks, deduplication, Gmail readback recorder and manual-send workflow; Outreach label created.

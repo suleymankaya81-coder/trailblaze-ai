@@ -13,6 +13,16 @@ export const captureLead = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => Input.parse(d))
   .handler(async ({ data }): Promise<{ ok: true }> => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    // Unknown and unpublished identifiers must have the same public result.
+    const { data: destination, error: lookupError } = await supabaseAdmin
+      .from("destinations")
+      .select("id")
+      .eq("id", data.destinationId)
+      .eq("status", "published")
+      .maybeSingle();
+    if (lookupError || !destination) {
+      throw new Error("Could not save your email. Please try again.");
+    }
     const { error } = await supabaseAdmin
       .from("email_leads")
       .upsert(

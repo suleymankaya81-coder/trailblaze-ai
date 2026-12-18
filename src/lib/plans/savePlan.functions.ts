@@ -13,6 +13,17 @@ export const saveTripPlan = createServerFn({ method: "POST" })
     // so it runs through the trusted server-side client (never the browser).
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
+    // Never let a privileged write reveal a destination hidden by public RLS.
+    const { data: destination, error: lookupError } = await supabaseAdmin
+      .from("destinations")
+      .select("id")
+      .eq("slug", data.destinationSlug)
+      .eq("status", "published")
+      .maybeSingle();
+    if (lookupError || !destination) {
+      throw new Error("Could not save this plan. Please try again.");
+    }
+
     // The save_trip_plan function isn't in the generated types yet, so the
     // client is widened here rather than hand-editing the generated file.
     const { error } = await (
